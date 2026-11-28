@@ -1497,6 +1497,38 @@ def main():
             print(f"     {p[len(tree)+1:]}  ({i})")
         sys.exit(1)
 
+    # ---- 4d. drop the build run's -ffile-prefix-map flags from installed configs.
+    # The workspace maps live in CMAKE_<LANG>_FLAGS (cmake/toolchain.cmake), and a package
+    # that copies its compile flags into what it INSTALLS ships them: dartsim writes
+    # CMAKE_CXX_FLAGS verbatim into dart.pc's Cflags, so the keg carried
+    #   -ffile-prefix-map=/Users/runner/work/ros2_macOS/ros2_macOS/=
+    #   -ffile-prefix-map=/Applications/Xcode_26.6.app/.../clang/21=/Library/...
+    # -- the build machine's checkout and Xcode, in a pkg-config file an overlay really
+    # does read (kilted smoke 46119747309: the only two TEXT findings in 302015 files).
+    # A prefix-map only renames paths in the CONSUMER's own debug info, so dropping it
+    # changes nothing for anyone compiling against the keg.
+    scrubbed = 0
+    for root, dirs, names in os.walk(tree):
+        for n in names:
+            if not n.endswith((".pc", ".cmake")):
+                continue
+            q = os.path.join(root, n)
+            if os.path.islink(q):
+                continue
+            try:
+                txt = open(q, encoding="utf-8", errors="surrogateescape").read()
+            except OSError:
+                continue
+            new = re.sub(r" *-f(?:file|debug|macro)-prefix-map=\S+", "", txt)
+            if new == txt:
+                continue
+            try:
+                open(q, "w", encoding="utf-8", errors="surrogateescape").write(new)
+                scrubbed += 1
+            except OSError:
+                print(f"::warning::could not rewrite {q[len(tree) + 1:]}")
+    print(f"  prefix-map flags     : dropped from {scrubbed} installed config(s)", flush=True)
+
     # ---- 5. re-sign everything we touched
     for p in targets:
         resign(p)
