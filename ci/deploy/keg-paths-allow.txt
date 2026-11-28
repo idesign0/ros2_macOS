@@ -83,6 +83,12 @@ kegref vendor/opt/unixodbc/include/unixODBC/unixodbc_conf.h
 # (mostly rosidl_generator_py), plus Rust crates (cargo registry/git: zenoh_bridge_dds,
 # foxglove), libcartographer.a, lanelet2_examples, traffic-editor; and three static
 # archives keep Xcode SDK paths. Remove once a build ships without them.
+# The linker's debug map is no longer part of this: check_keg_paths.py skips a hit
+# inside a thin Mach-O's symbol-table string table or __DWARF, which on kilted was 21
+# of 36 findings. It leaves 359 of humble's 375 -- and 341 of those are a bare
+# build/<pkg> directory in lib<pkg>__rosidl_generator_py.dylib, the shape of an
+# LC_RPATH ament leaves behind, not a debug string. That is worth deleting at package
+# time rather than allowing; until it is, the blanket below stays as the user set it.
 runner-bin *
 sdk-bin lib/libqpOASES.a
 sdk-bin lib/libsick_scan_xd_lib.a
