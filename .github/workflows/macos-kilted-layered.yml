@@ -33,6 +33,11 @@ env:
   CXXFLAGS: -ffile-prefix-map=${{ github.workspace }}/install=/opt/homebrew/opt/ros2-kilted -ffile-prefix-map=${{ github.workspace }}/=
   OBJCFLAGS: -ffile-prefix-map=${{ github.workspace }}/install=/opt/homebrew/opt/ros2-kilted -ffile-prefix-map=${{ github.workspace }}/=
   OBJCXXFLAGS: -ffile-prefix-map=${{ github.workspace }}/install=/opt/homebrew/opt/ros2-kilted -ffile-prefix-map=${{ github.workspace }}/=
+  # cargo reads none of the four above, so the Rust packages (zenoh_cpp_vendor,
+  # foxglove, zenoh_bridge_dds) kept /Users/runner/.cargo/... as panic locations --
+  # 811 distinct in zenoh_bridge_dds, 676 in libfoxglove (kilted smoke 46119747309).
+  # rustc spells the same idea --remap-path-prefix; it invalidates cargo's cache once.
+  RUSTFLAGS: --remap-path-prefix=/Users/runner/.cargo=/cargo --remap-path-prefix=${{ github.workspace }}/install=/opt/homebrew/opt/ros2-kilted --remap-path-prefix=${{ github.workspace }}/=
   CI_BUILD: "TRUE"
   # ExternalProject vendors (e.g. clips_vendor) run `git apply` inside their build dir.
   # When build/ is under the workspace git checkout, git apply finds the PARENT repo and

@@ -74,3 +74,42 @@ kegref vendor/opt/boost-1.89/lib/cmake/boost_python314-1.89.0/boost_python314-co
 # in by sqltypes.h), the library's own default tool dir. Seen in brew-install-test 45177269583.
 kegref vendor/opt/libxml2/lib/cmake/libxml2/libxml2-config.cmake
 kegref vendor/opt/unixodbc/include/unixODBC/unixodbc_conf.h
+
+# ---------------------------------------------------------------------------------------
+# Our own binaries, kilted smoke 46119747309. The linker's debug map is no longer a
+# finding (check_keg_paths.py debug_ranges), which left these: paths compiled into
+# __TEXT, where -ffile-prefix-map could not reach them or where the program means them.
+
+# Rust. cargo does not read CFLAGS/CXXFLAGS, so the workspace's -ffile-prefix-map never
+# applied: these carry /Users/runner/.cargo/... as panic locations (file!()/line!()),
+# 811 of them in zenoh_bridge_dds alone. Nothing opens them -- they are printed only when
+# the program is already aborting. The layered workflow now sets RUSTFLAGS with the
+# matching --remap-path-prefix, so the NEXT build drops this class; until a tree built
+# with it is packaged, these stay.
+runner-bin bin/zenoh_bridge_dds
+runner-bin lib/zenoh_bridge_dds/zenoh_bridge_dds
+runner-bin lib/libfoxglove.dylib
+runner-bin opt/zenoh_cpp_vendor/lib/libzenohc.dylib
+# ...and the SDK path the same cc/rustc build recorded in the static archive.
+sdk-bin opt/zenoh_cpp_vendor/lib/libzenohc.a
+
+# Static archives. Link-time input: a .a is never loaded, and the DWARF its members carry
+# ends up in whatever links them, not in the keg. Its paths cannot be looked up by
+# anything the keg ships.
+runner-bin *.a
+
+# Compiled-in default data directories -- the one class here the program really does look
+# up. Each is a FALLBACK next to an installed path that works: cartographer resolves
+# configuration files against its install dir first (configuration_file_resolver.cc),
+# lanelet2's examples take a data dir argument, and mola_launcher scans its module dir
+# only after MOLA_MODULES_SHARED_PATH. On a user's machine the fallback simply does not
+# exist, which is what upstream already handles; a wrong path would be a different bug.
+runner-bin bin/cartographer_pbstream
+runner-bin lib/lanelet2_examples/*
+runner-bin lib/libmola_launcher.*.dylib
+
+# Fast DDS: Boost.Interprocess's shared-memory directory, compiled in as its documented
+# default. /private/tmp is on every macOS machine and is where the segments belong -- a
+# runtime default the program really uses, which is the exception the `tmp` pattern's own
+# comment describes.
+tmp-bin bin/fast-discovery-server-*

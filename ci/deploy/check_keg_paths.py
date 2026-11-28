@@ -17,6 +17,10 @@ Checks, over EVERY regular file (text and Mach-O alike):
 A hit inside a binary (compiled-in string, static archive) is reported as <category>-bin:
 a config is wrong if it names the build machine; a compiled-in string is only wrong if the
 program looks it up, and bundled Homebrew bottles carry their own build records there.
+A hit in a thin Mach-O's debug information -- the symbol table's string table or a __DWARF
+section -- is not reported at all: see debug_ranges(). That is where the linker's debug map
+keeps each .o's absolute path, nothing resolves a path from there, and `strip -S` removes
+it; it was 21 of the 36 findings on kilted 46119747309 and recurs in every C++ package.
 and for Mach-O load commands:
   load     absolute load path outside the keg, the system and python.org 3.11
   rpath    @rpath/@loader_path/@executable_path load that resolves to nothing in the keg
@@ -79,6 +83,46 @@ def add(cat, value, rel):
     if not allowed(cat, rel):
         findings[cat][value].add(rel)
 
+THIN = b"\xcf\xfa\xed\xfe"
+_dbg_cache = {}
+def debug_ranges(f):
+    """Byte ranges of a thin Mach-O that hold debug information and nothing else: the
+    symbol table's string table, and any __DWARF section.
+
+    Without a dSYM the DWARF stays in the .o files and the linker records each one's
+    ABSOLUTE path in the debug map, as an OSO stab whose name lives in that string
+    table -- 53 of them in libsick_scan_xd_shared_lib.dylib, which is every
+    /Users/runner path that file still carries. -ffile-prefix-map is a compiler flag
+    and cannot reach them; only the linker (-oso_prefix) or `strip -S` can, and both
+    mean relinking or stripping a tree that has already passed its load test.
+
+    Nothing resolves a path out of either region: dyld reads neither, and `strip -S`
+    deletes both without changing what the binary does. So a hit here is build
+    provenance by construction, not a lookup -- which is the distinction the <cat>-bin
+    categories were introduced to make, now drawn mechanically instead of per file.
+
+    Thin only. A fat binary's section offsets are slice-relative, so the arithmetic
+    below would mask the wrong bytes; those keep the old, stricter treatment.
+    """
+    if f in _dbg_cache:
+        return _dbg_cache[f]
+    out = subprocess.run(["otool", "-l", f], capture_output=True, text=True).stdout
+    rng, cur = [], {}
+    for line in out.splitlines():
+        s = line.strip()
+        for k in ("segname", "size", "offset", "stroff", "strsize"):
+            if s.startswith(k + " "):
+                cur[k] = s.split(None, 1)[1].strip()
+        try:
+            if s.startswith("strsize "):                     # LC_SYMTAB string table
+                rng.append((int(cur["stroff"]), int(cur["strsize"])))
+            elif s.startswith("offset ") and cur.get("segname") == "__DWARF":
+                rng.append((int(cur["offset"]), int(cur["size"], 16)))
+        except (KeyError, ValueError):
+            continue
+    _dbg_cache[f] = rng
+    return rng
+
 machos, n_files = [], 0
 for root, dirs, names in os.walk(tree):
     for n in names:
@@ -93,9 +137,15 @@ for root, dirs, names in os.walk(tree):
                     continue
                 with mmap.mmap(h.fileno(), 0, access=mmap.ACCESS_READ) as m:
                     is_macho = m[:4] in MAGIC
-                    is_text = not is_macho and b"\0" not in m[:8192]
+                    # A static archive is a binary whatever its first 8 KiB look like:
+                    # libcartographer.a has no NUL in that window and was classified as
+                    # TEXT, which the allow file never excuses. It is also link-time
+                    # input only -- nothing in it is ever loaded.
+                    is_ar = m[:8] == b"!<arch>\n"
+                    is_text = not is_macho and not is_ar and b"\0" not in m[:8192]
                     if is_macho:
                         machos.append(f)
+                    pending = []
                     for cat, rx in PATTERNS.items():
                         if cat == "kegref" and not is_text:
                             continue
@@ -105,7 +155,17 @@ for root, dirs, names in os.walk(tree):
                                 v = v.rstrip("/")
                                 if re.search(r"[$%*@]", v) or in_keg(v) is not False:
                                     continue
-                            add(cat if is_text else cat + "-bin", v, rel)
+                            if is_macho:
+                                pending.append((cat, v, hit.start()))
+                            else:
+                                add(cat if is_text else cat + "-bin", v, rel)
+                    # One otool call per mach-o that actually has a hit (35 of 6947 on
+                    # kilted 45603889822), not per mach-o.
+                    rng = debug_ranges(f) if pending and m[:4] == THIN else []
+                    for cat, v, off in pending:
+                        if any(o <= off < o + sz for o, sz in rng):
+                            continue            # the linker's debug map, not a lookup
+                        add(cat + "-bin", v, rel)
         except (OSError, ValueError):
             continue
 
