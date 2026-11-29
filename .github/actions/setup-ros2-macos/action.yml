@@ -731,10 +731,16 @@ runs:
     - name: Python 3.11
       shell: bash
       run: |
-        export PATH="/Library/Frameworks/Python.framework/Versions/3.11/bin:$PATH"
+        # Homebrew python@3.11 instead of the python.org framework. It is keg-only, and
+        # only libexec/bin carries UNVERSIONED python3/pip3 -- $BREW/bin has just
+        # python3.11, so putting that on PATH would leave `which python3` on the system
+        # 3.9. Installed explicitly: today it only arrives as some other formula's
+        # dependency, which is not something to rely on.
+        brew list --versions python@3.11 >/dev/null 2>&1 || brew install python@3.11
+        export PATH="/opt/homebrew/opt/python@3.11/libexec/bin:$PATH"
         which python3
         python3 --version
-        echo "/Library/Frameworks/Python.framework/Versions/3.11/bin" >> $GITHUB_PATH
+        echo "/opt/homebrew/opt/python@3.11/libexec/bin" >> $GITHUB_PATH
         python3 -m pip install --upgrade pip --break-system-packages
         python3 -m pip install -U \
           --break-system-packages \

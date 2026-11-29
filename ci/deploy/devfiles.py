@@ -1399,7 +1399,9 @@ def link(a, tree):
     # without a hint FindPython3 takes whichever python3 is first, often Homebrew's
     try:
         sheb = open(os.path.join(tree, "bin", "ros2")).readline()
-        m = re.match(r"#!\s*(/Library/Frameworks/Python\.framework/Versions/[0-9.]+)/bin/python",
+        # any framework layout, not just python.org's: the build now runs on Homebrew
+        # python@3.11, whose framework lives under its own opt prefix
+        m = re.match(r"#!\s*(\S*/Python\.framework/Versions/[0-9.]+)/bin/python",
                      sheb)
         if m:
             # Python3_ROOT is what FindPython3 reads from the environment (CMP0074);

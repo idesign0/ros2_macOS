@@ -107,10 +107,11 @@ list(APPEND CMAKE_PREFIX_PATH "${ROS_WORKSPACE_INSTALL}")
 # found by CMake's default search. Bridge via cmake/Modules/Findtl_expected.cmake.
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 
-# --- Force System Python 3.11 ---
-set(PYTHON_EXECUTABLE "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3" CACHE FILEPATH "Python 3.11 interpreter" FORCE)
-set(Python3_EXECUTABLE "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3" CACHE FILEPATH "Python 3.11 executable" FORCE)
-set(Python3_ROOT_DIR "/Library/Frameworks/Python.framework/Versions/3.11" CACHE PATH "Python3 root directory" FORCE)
+# --- Force Homebrew python@3.11 (was the python.org framework) ---
+# The interpreter is the VERSIONED name: brew's framework bin has python3.11 only.
+set(PYTHON_EXECUTABLE "/opt/homebrew/opt/python@3.11/bin/python3.11" CACHE FILEPATH "Python 3.11 interpreter" FORCE)
+set(Python3_EXECUTABLE "/opt/homebrew/opt/python@3.11/bin/python3.11" CACHE FILEPATH "Python 3.11 executable" FORCE)
+set(Python3_ROOT_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11" CACHE PATH "Python3 root directory" FORCE)
 # Make find_package(Python3) honor the forced 3.11 executable/root instead of
 # picking the runner newest (3.14). mrt FindBoostPython uses find_package(Python3).
 set(Python3_FIND_STRATEGY LOCATION CACHE STRING "" FORCE)
@@ -118,13 +119,13 @@ set(Python3_FIND_UNVERSIONED_NAMES FIRST CACHE STRING "" FORCE)
 # --- versionless FindPython pin: find_package(Python)/mrt AutoDeps derive the Boost
 #     python component from THIS; pin to 3.11 so consumers request boost_python311
 #     (present in the vendored boost-1.89), not boost_python314 (runner default). ---
-set(Python_EXECUTABLE "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3" CACHE FILEPATH "Python 3.11 (versionless)" FORCE)
-set(Python_ROOT_DIR "/Library/Frameworks/Python.framework/Versions/3.11" CACHE PATH "Python 3.11 root (versionless)" FORCE)
+set(Python_EXECUTABLE "/opt/homebrew/opt/python@3.11/bin/python3.11" CACHE FILEPATH "Python 3.11 (versionless)" FORCE)
+set(Python_ROOT_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11" CACHE PATH "Python 3.11 root (versionless)" FORCE)
 set(Python_FIND_STRATEGY "LOCATION" CACHE STRING "" FORCE)
 
 # Optional: if you want CMake to locate headers & libs too
-set(PYTHON_LIBRARY "/Library/Frameworks/Python.framework/Versions/3.11/lib/libpython3.11.dylib" CACHE FILEPATH "Python 3.11 library" FORCE)
-set(PYTHON_INCLUDE_DIR "/Library/Frameworks/Python.framework/Versions/3.11/include/python3.11" CACHE PATH "Python 3.11 include dir" FORCE)
+set(PYTHON_LIBRARY "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/lib/libpython3.11.dylib" CACHE FILEPATH "Python 3.11 library" FORCE)
+set(PYTHON_INCLUDE_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/include/python3.11" CACHE PATH "Python 3.11 include dir" FORCE)
 
 # Check the package/project name
 if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers)$")
