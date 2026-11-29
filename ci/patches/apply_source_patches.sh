@@ -121,6 +121,26 @@ if [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ] && ! grep -q 'ci-imu-noqt6' "$d/CMa
   perl -0pi -e 's{(\nproject\(rviz_imu_plugin[^\n]*\)\n)}{$1# ci-imu-noqt6: keep this Qt5 plugin off the transitively-reachable brew Qt6 (QT_MAJOR_VERSION clash)\nset(CMAKE_DISABLE_FIND_PACKAGE_Qt6 ON)\n}' "$d/CMakeLists.txt"
   echo "  rviz_imu_plugin: block Qt6 discovery (CMAKE_DISABLE_FIND_PACKAGE_Qt6) in ${d#$ROOT/}"
 fi
+# --- ci-imu-qt-major: imu_tools' kilted branch writes Qt${QT_VERSION_MAJOR} where the jazzy
+#     branch writes a literal Qt5. Qt6's config package sets QT_VERSION_MAJOR; Qt5's does not,
+#     and ci-imu-noqt6 above deliberately blocks Qt6 discovery here -- so the variable is
+#     always empty in this build and the package EXPORTS a bare "Qt". Every overlay consumer
+#     then dies on "By not providing Findqt.cmake ... asked CMake to find a package
+#     configuration file provided by Qt" (kilted overlay probe 46173170401). Define it, which
+#     fixes the export and pins the link names to Qt5::Widgets instead of the versionless
+#     aliases. Guarded on the ${QT_VERSION_MAJOR} spelling, so it no-ops on the jazzy/humble
+#     branches and the day upstream hardcodes a version.
+d="$(_pkg_dir rviz_imu_plugin)"
+if [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ] && ! grep -q 'ci-imu-qt-major' "$d/CMakeLists.txt" \
+   && grep -q 'Qt${QT_VERSION_MAJOR}' "$d/CMakeLists.txt"; then
+  perl -0pi -e 's{(\n(\s*)find_package\(Qt5 REQUIRED COMPONENTS [^\n]*\)\n)}{$1$2set(QT_VERSION_MAJOR 5)  # ci-imu-qt-major: Qt5 config does not set it, Qt6 does\n}' "$d/CMakeLists.txt"
+  if grep -q 'ci-imu-qt-major' "$d/CMakeLists.txt"; then
+    echo "  rviz_imu_plugin: set QT_VERSION_MAJOR=5 so it exports Qt5, not a bare Qt"
+  else
+    echo "::error::rviz_imu_plugin: QT_VERSION_MAJOR fix did not apply"
+  fi
+fi
+
 # onnxruntime_vendor: hard-rejects Darwin with FATAL_ERROR, but Microsoft publishes an osx-arm64
 # prebuilt with the SAME .tgz layout the Linux path uses (verified onnxruntime-osx-arm64-<ver>.tgz
 # exists on the v<ver> release). The vendor's copy/install is platform-agnostic (file(COPY) +
@@ -1706,6 +1726,54 @@ PYEOF
   if [ $? -ne 0 ] || ! grep -q 'ci-macos-python311' "$_f"; then
     echo "::error::webots_ros2_driver: Python 3.11 patch did not apply"
   fi
+fi
+
+# --- ci-export-real-libs: ament_export_libraries() of things that are not libraries in lib/,
+#     so find_package(<pkg>) fails in EVERY overlay ("exports the library X which couldn't be
+#     found") -- upstream, Linux too. Ported from jazzy, whose overlay probe is clean because
+#     of it; without it the 26.11 kegs carried 14 such exports (kilted keg 26.11.15.20) and
+#     the probe failed on grid_map_loader, open_manipulator_*, dataspeed_can_tools,
+#     autoware_lanelet2_extension_python and all five sm_dance_bot*.
+#     Export what really is a library, where ament looks -- or nothing, where there is none.
+#     NOT ported from jazzy: so_arm_100_hardware, depth_obstacle_detect_ros and
+#     cx_ros_msgs_plugin, which the probe reports ok here already; patching a package that
+#     passes would only move its install destinations for no gain.
+_f="$(_pkg_cml grid_map_loader)"
+if [ -f "$_f" ] && grep -q '^ament_export_libraries(${PROJECT_NAME})' "$_f" && grep -q 'set(library_name ${PROJECT_NAME}_core)' "$_f"; then
+  perl -pi -e 's{^ament_export_libraries\(\$\{PROJECT_NAME\}\)}{ament_export_libraries(\${library_name})  # ci-export-real-libs}' "$_f"
+  echo "  grid_map_loader: export grid_map_loader_core (the library), not the executable"
+fi
+# open_manipulator: the exported names are add_executable targets, installed to
+# lib/<pkg>/<node>. kilted spells them out (self_collision_node, omx_f_gui_node, ...),
+# humble's open_manipulator_x_gui writes ${PROJECT_NAME}_node -- jazzy's literal
+# _gui_node pattern does not reach that spelling, so match both.
+for _p in open_manipulator_collision open_manipulator_gui open_manipulator_x_gui; do
+  _f="$(_pkg_cml $_p)"
+  if [ -f "$_f" ] && grep -qE '^ament_export_libraries\((self_collision_node|[a-z0-9_]+_gui_node|\$\{PROJECT_NAME\}_node)\)' "$_f"; then
+    perl -pi -e 's{^(ament_export_libraries\((?:self_collision_node|[a-z0-9_]+_gui_node|\$\{PROJECT_NAME\}_node)\))}{# ci-export-real-libs: an executable, not a library: $1}' "$_f"
+    echo "  $_p: drop ament_export_libraries() of executables"
+  fi
+done
+# smacc2's reference library: each sm_dance_bot* exports ${PROJECT_NAME} and defines no
+# add_library at all -- it builds ${PROJECT_NAME}_node plus two server nodes. The guard is
+# the absence of a library, so this cannot fire on a package that gains one upstream.
+for _p in sm_dance_bot sm_dance_bot_strikes_back sm_dance_bot_warehouse \
+          sm_dance_bot_warehouse_2 sm_dance_bot_warehouse_3; do
+  _f="$(_pkg_cml $_p)"
+  if [ -f "$_f" ] && grep -q '^ament_export_libraries(${PROJECT_NAME})' "$_f" && ! grep -q '^add_library' "$_f"; then
+    perl -pi -e 's{^(ament_export_libraries\(\$\{PROJECT_NAME\}\))}{# ci-export-real-libs: this package builds no library: $1}' "$_f"
+    echo "  $_p: drop ament_export_libraries() -- the package builds no library"
+  fi
+done
+_f="$(_pkg_cml dataspeed_can_tools)"
+if [ -f "$_f" ] && ! grep -q 'ci-export-real-libs' "$_f" && grep -q 'ARCHIVE DESTINATION lib/${PROJECT_NAME}' "$_f"; then
+  perl -0pi -e 's{install\(TARGETS \$\{PROJECT_NAME\} (dbc_node dbc_bag)\s*\n(\s*)ARCHIVE DESTINATION lib/\$\{PROJECT_NAME\}\s*\n\s*LIBRARY DESTINATION lib/\$\{PROJECT_NAME\}\s*\n\s*RUNTIME DESTINATION lib/\$\{PROJECT_NAME\}}{install(TARGETS \${PROJECT_NAME}  # ci-export-real-libs: the exported library goes where ament looks\n$2ARCHIVE DESTINATION lib LIBRARY DESTINATION lib RUNTIME DESTINATION bin)\ninstall(TARGETS $1\n$2RUNTIME DESTINATION lib/\${PROJECT_NAME}}' "$_f"
+  grep -q 'ci-export-real-libs' "$_f" && echo "  dataspeed_can_tools: library to lib/" || echo "::error::dataspeed_can_tools: export fix did not apply"
+fi
+_f="$(_pkg_cml autoware_lanelet2_extension_python)"
+if [ -f "$_f" ] && ! grep -q 'ci-export-real-libs' "$_f" && grep -q '^ament_auto_package(' "$_f"; then
+  perl -0pi -e 's{^ament_auto_package\(}{# ci-export-real-libs: the _*_boost_python_* targets are Python extension modules\nlist(FILTER \${PROJECT_NAME}_LIBRARIES EXCLUDE REGEX "^_\${PROJECT_NAME}_boost_python_")\nament_auto_package(}m' "$_f"
+  echo "  autoware_lanelet2_extension_python: python modules not exported as libraries"
 fi
 
 # --- ci-data-paths-in-prefix: compiled-in DATA paths named the runner's source tree ------
