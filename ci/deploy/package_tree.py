@@ -47,6 +47,7 @@ Usage:
   package_tree.py <tree> --install-prefix ... --allow-missing          # local only
   package_tree.py <tree> --install-prefix ... --verify-only
 """
+import glob
 import argparse, collections, io, json, os, re, shutil, subprocess, sys
 
 HB = "/opt/homebrew/opt"
@@ -753,6 +754,43 @@ def stage_gm_runtime(tree, vendor_abs, cl, install_prefix):
     return {"files": files, "env": env}
 
 
+def stage_ogre_runtime(tree, vendor_abs, cl):
+    """OGRE 2 loads its render systems (RenderSystem_Metal / GL3Plus / NULL) and
+    Plugin_ParticleFX by dlopen from a plugin directory, so -- like the Qt plugins and the
+    GraphicsMagick coders -- none of them is in the link closure. gz-rendering's ogre2 engine
+    looks for them in OGRE2_RESOURCE_PATH (a compiled-in Homebrew path when unset). Humble
+    builds gz from gz-macOS against Homebrew ogre2.3, whose plugins live in
+    lib/OGRE-2.3/OGRE; without them the gz GUI and every camera/gpu_lidar sensor fail to
+    create a render engine (jazzy/kilted ship OGRE-Next through gz_ogre_next_vendor
+    instead, which sets the variable itself). Copy that directory next to the vendored
+    libOgreMain, relink its plugins through the second pass, and point
+    OGRE2_RESOURCE_PATH at it."""
+    roots = {os.path.dirname(os.path.dirname(os.path.realpath(p))) for p in cl
+             if re.search(r"/libOgreMain\.2\.\d+\.\d+\.dylib$", p) and os.path.exists(p)}
+    if len(roots) != 1:
+        return None
+    root = roots.pop()
+    srcs = sorted(glob.glob(os.path.join(root, "lib", "OGRE-2.*", "OGRE")))
+    if len(srcs) != 1:
+        return None
+    src = srcs[0]
+    dst = os.path.join(vendor_abs, os.path.relpath(src, os.path.join(root, "lib")))
+    os.makedirs(dst, exist_ok=True)
+    files = []
+    for n in sorted(os.listdir(src)):
+        s_p, d_p = os.path.join(src, n), os.path.join(dst, n)
+        if os.path.lexists(d_p):
+            continue
+        if os.path.islink(s_p):
+            os.symlink(os.readlink(s_p), d_p)       # Plugin.dylib -> Plugin.2.3.3.dylib
+        elif os.path.isfile(s_p):
+            shutil.copy2(s_p, d_p)
+            os.chmod(d_p, os.stat(d_p).st_mode | 0o200)
+            if is_macho(d_p):
+                files.append(d_p)
+    return {"files": files, "env": {"OGRE2_RESOURCE_PATH": os.path.relpath(dst, tree)}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tree")
@@ -815,6 +853,12 @@ def main():
         cl |= closure(gm["files"], resolve_rpaths=True)
         print(f"  graphicsmagick staged: {len(gm['files'])} coder/filter modules + config; "
               + ", ".join(f"{k}={v}" for k, v in sorted(gm["env"].items())), flush=True)
+    og = stage_ogre_runtime(tree, vendor_abs, cl)
+    if og:
+        files += og["files"]
+        cl |= closure(og["files"], resolve_rpaths=True)
+        print(f"  ogre2 plugins staged : {len(og['files'])} render-system/plugin modules; "
+              + ", ".join(f"{k}={v}" for k, v in sorted(og["env"].items())), flush=True)
     present = sorted(p for p in cl if os.path.exists(p))
     missing = sorted(p for p in cl if not os.path.exists(p))
     print(f"  closure              : {len(cl)} dylibs "
@@ -1187,7 +1231,7 @@ def main():
     print(f"  relocated            : {' | '.join(olds) or '(none)'} -> {a.install_prefix}")
     print(f"                         {text_fixed} text files, {macho_fixed} mach-o files",
           flush=True)
-    envs = write_install_prefix_env(tree, gm["env"] if gm else None)
+    envs = write_install_prefix_env(tree, {**(gm["env"] if gm else {}), **(og["env"] if og else {})})
     if envs:
         print(f"  gz install prefixes  : {len(envs)} via share/{ENV_PKG}: "
               + ", ".join(f"{k}={v or '.'}" for k, v in sorted(envs.items())))
