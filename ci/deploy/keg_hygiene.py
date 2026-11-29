@@ -118,20 +118,27 @@ for root, dirs, names in os.walk(tree):
 # overlay run find_package(Qt5 QUIET REQUIRED) with no component, which Qt5Config rejects
 # ("The Qt5 package requires at least one component") -- nav2_rviz_plugins, rviz_imu_plugin
 # and 7 more (upstream). Qt5Widgets brings Core and Gui and is what those plugins link.
+# A bare "Qt" is the same bug one step worse, and is why rviz_imu_plugin still failed the
+# kilted overlay probe (46173170401) after the Qt5 rule above: imu_tools' kilted branch
+# exports Qt${QT_VERSION_MAJOR}, Qt5's config package does not define QT_VERSION_MAJOR
+# (Qt6's does) and apply_source_patches.sh deliberately blocks Qt6 discovery there, so the
+# name reaches the keg empty -> find_package(Qt) -> "By not providing FindQt.cmake". The
+# source side is fixed by ci-imu-qt-major, which only helps a tree built after it landed;
+# this catches kegs packaged from any older tree.
 qt5_fixed = 0
 for root, dirs, names in os.walk(os.path.join(tree, "share")):
     if "ament_cmake_export_dependencies-extras.cmake" in names:
         f = os.path.join(root, "ament_cmake_export_dependencies-extras.cmake")
         t = open(f).read()
         m = re.search(r'set\(_exported_dependencies "([^"]*)"\)', t)
-        if m and "Qt5" in m.group(1).split(";"):
-            deps = ["Qt5Widgets" if d == "Qt5" else d for d in m.group(1).split(";")]
+        if m and {"Qt5", "Qt"} & set(m.group(1).split(";")):
+            deps = ["Qt5Widgets" if d in ("Qt5", "Qt") else d for d in m.group(1).split(";")]
             t = t[:m.start(1)] + ";".join(dict.fromkeys(deps)) + t[m.end(1):]
             st = os.stat(f); os.chmod(f, st.st_mode | 0o200)
             io.open(f, "w", encoding="utf-8", newline="").write(t); os.chmod(f, st.st_mode)
             qt5_fixed += 1
 if qt5_fixed:
-    print(f"  hygiene: {qt5_fixed} exported dependency list(s): Qt5 -> Qt5Widgets")
+    print(f"  hygiene: {qt5_fixed} exported dependency list(s): Qt5/Qt -> Qt5Widgets")
 
 # ---- 1c. CMake import blocks for files that are not shipped.
 # devfiles.py mirrors a big formula's CMake package (g2o, arrow, libkml, ...) but only the
