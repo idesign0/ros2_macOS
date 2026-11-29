@@ -1738,11 +1738,10 @@ fi
 #     NOT ported from jazzy: so_arm_100_hardware, depth_obstacle_detect_ros and
 #     cx_ros_msgs_plugin, which the probe reports ok here already; patching a package that
 #     passes would only move its install destinations for no gain.
-_f="$(_pkg_cml grid_map_loader)"
-if [ -f "$_f" ] && grep -q '^ament_export_libraries(${PROJECT_NAME})' "$_f" && grep -q 'set(library_name ${PROJECT_NAME}_core)' "$_f"; then
-  perl -pi -e 's{^ament_export_libraries\(\$\{PROJECT_NAME\}\)}{ament_export_libraries(\${library_name})  # ci-export-real-libs}' "$_f"
-  echo "  grid_map_loader: export grid_map_loader_core (the library), not the executable"
-fi
+# grid_map_loader and the five sm_dance_bot* are NOT patched here any more: both repos are
+# our own forks (idesign0/id_grid_map, idesign0/id_smacc2), so the fix is a commit on the
+# branch CI builds instead of a perl rewrite of a line upstream may reword -- id_grid_map
+# 01532c8 (kilted) / a655844 (humble) and id_smacc2 da0fe30 (rolling).
 # open_manipulator: the exported names are add_executable targets, installed to
 # lib/<pkg>/<node>. kilted spells them out (self_collision_node, omx_f_gui_node, ...),
 # humble's open_manipulator_x_gui writes ${PROJECT_NAME}_node -- jazzy's literal
@@ -1752,17 +1751,6 @@ for _p in open_manipulator_collision open_manipulator_gui open_manipulator_x_gui
   if [ -f "$_f" ] && grep -qE '^ament_export_libraries\((self_collision_node|[a-z0-9_]+_gui_node|\$\{PROJECT_NAME\}_node)\)' "$_f"; then
     perl -pi -e 's{^(ament_export_libraries\((?:self_collision_node|[a-z0-9_]+_gui_node|\$\{PROJECT_NAME\}_node)\))}{# ci-export-real-libs: an executable, not a library: $1}' "$_f"
     echo "  $_p: drop ament_export_libraries() of executables"
-  fi
-done
-# smacc2's reference library: each sm_dance_bot* exports ${PROJECT_NAME} and defines no
-# add_library at all -- it builds ${PROJECT_NAME}_node plus two server nodes. The guard is
-# the absence of a library, so this cannot fire on a package that gains one upstream.
-for _p in sm_dance_bot sm_dance_bot_strikes_back sm_dance_bot_warehouse \
-          sm_dance_bot_warehouse_2 sm_dance_bot_warehouse_3; do
-  _f="$(_pkg_cml $_p)"
-  if [ -f "$_f" ] && grep -q '^ament_export_libraries(${PROJECT_NAME})' "$_f" && ! grep -q '^add_library' "$_f"; then
-    perl -pi -e 's{^(ament_export_libraries\(\$\{PROJECT_NAME\}\))}{# ci-export-real-libs: this package builds no library: $1}' "$_f"
-    echo "  $_p: drop ament_export_libraries() -- the package builds no library"
   fi
 done
 _f="$(_pkg_cml dataspeed_can_tools)"
