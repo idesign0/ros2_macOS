@@ -13,6 +13,12 @@
 # kilted 37193722020). Add a name here only after confirming the same way.
 ogre1.9
 ogre2.2
+# ogre2.3 is tolerated again on this branch: gz now comes from the gz_*_vendor
+# packages and gz_ogre_next_vendor builds ogre-next from source, so brew's copy is
+# not what gz-rendering links. It was made fatal for the gz-macOS route, where it
+# WAS the only source of a render engine; letting a third-party tap hard-fail the
+# whole base job buys nothing here.
+ogre2.3
 osrf/simulation/tinyxml1
 ros2-jazzy
 sdformat14
