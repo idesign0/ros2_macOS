@@ -118,20 +118,56 @@ for root, dirs, names in os.walk(tree):
 # overlay run find_package(Qt5 QUIET REQUIRED) with no component, which Qt5Config rejects
 # ("The Qt5 package requires at least one component") -- nav2_rviz_plugins, rviz_imu_plugin
 # and 7 more (upstream). Qt5Widgets brings Core and Gui and is what those plugins link.
+# A bare "Qt" is the same bug one step worse, and is why rviz_imu_plugin still failed the
+# kilted overlay probe (46173170401) after the Qt5 rule above: imu_tools' kilted branch
+# exports Qt${QT_VERSION_MAJOR}, Qt5's config package does not define QT_VERSION_MAJOR
+# (Qt6's does) and apply_source_patches.sh deliberately blocks Qt6 discovery there, so the
+# name reaches the keg empty -> find_package(Qt) -> "By not providing FindQt.cmake". The
+# source side is fixed by ci-imu-qt-major, which only helps a tree built after it landed;
+# this catches kegs packaged from any older tree.
 qt5_fixed = 0
 for root, dirs, names in os.walk(os.path.join(tree, "share")):
     if "ament_cmake_export_dependencies-extras.cmake" in names:
         f = os.path.join(root, "ament_cmake_export_dependencies-extras.cmake")
         t = open(f).read()
         m = re.search(r'set\(_exported_dependencies "([^"]*)"\)', t)
-        if m and "Qt5" in m.group(1).split(";"):
-            deps = ["Qt5Widgets" if d == "Qt5" else d for d in m.group(1).split(";")]
+        if m and {"Qt5", "Qt"} & set(m.group(1).split(";")):
+            deps = ["Qt5Widgets" if d in ("Qt5", "Qt") else d for d in m.group(1).split(";")]
             t = t[:m.start(1)] + ";".join(dict.fromkeys(deps)) + t[m.end(1):]
             st = os.stat(f); os.chmod(f, st.st_mode | 0o200)
             io.open(f, "w", encoding="utf-8", newline="").write(t); os.chmod(f, st.st_mode)
             qt5_fixed += 1
 if qt5_fixed:
-    print(f"  hygiene: {qt5_fixed} exported dependency list(s): Qt5 -> Qt5Widgets")
+    print(f"  hygiene: {qt5_fixed} exported dependency list(s): Qt5/Qt -> Qt5Widgets")
+
+# ---- 1b3. tinyxml2_vendor-extras.cmake reads TINYXML2_LIBRARY (all caps). The keg also
+# ships share/mrt_cmake_modules/cmake/Modules/FindTinyXML2.cmake, which is reached first on
+# CMAKE_MODULE_PATH and sets TinyXML2_LIBRARY (CamelCase) plus TinyXML2_FOUND -- never the
+# all-caps name. The extras then runs (its guard is TinyXML2_FOUND AND NOT TARGET
+# tinyxml2::tinyxml2), reads an EMPTY list, and list(LENGTH) 0 is neither 1 nor 4:
+#   CMake Error ... tinyxml2_vendor-extras.cmake:27 (message):
+#     Unable to extract the library file path from
+# which took out autoware_perception_rviz_plugin on the humble overlay probe (46161989699).
+# An upstream interaction bug, Linux too, whenever both packages share one prefix. Accept
+# the CamelCase spelling, and fall back to a plain find_library when neither is set.
+TINYXML_GUARD = "if(TinyXML2_FOUND AND NOT TARGET tinyxml2::tinyxml2)\n"
+TINYXML_FIX = """  # ci-tinyxml2-varcase: mrt_cmake_modules ships a FindTinyXML2.cmake that sets the
+  # CamelCase name and TinyXML2_FOUND, but not the all-caps one this file reads.
+  if(NOT TINYXML2_LIBRARY AND TinyXML2_LIBRARY)
+    set(TINYXML2_LIBRARY "${TinyXML2_LIBRARY}")
+  endif()
+  if(NOT TINYXML2_LIBRARY)
+    find_library(TINYXML2_LIBRARY tinyxml2)
+  endif()
+"""
+_tx = os.path.join(tree, "share", "tinyxml2_vendor", "cmake", "tinyxml2_vendor-extras.cmake")
+if os.path.isfile(_tx) and os.path.realpath(_tx).startswith(tree + os.sep):
+    _t = open(_tx, errors="replace").read()
+    if "ci-tinyxml2-varcase" not in _t and _t.count(TINYXML_GUARD) == 1:
+        _t = _t.replace(TINYXML_GUARD, TINYXML_GUARD + TINYXML_FIX, 1)
+        _st = os.stat(_tx); os.chmod(_tx, _st.st_mode | 0o200)
+        io.open(_tx, "w", encoding="utf-8", newline="").write(_t); os.chmod(_tx, _st.st_mode)
+        print("  hygiene: tinyxml2_vendor-extras.cmake: accept TinyXML2_LIBRARY (CamelCase)")
 
 # ---- 1c. CMake import blocks for files that are not shipped.
 # devfiles.py mirrors a big formula's CMake package (g2o, arrow, libkml, ...) but only the
