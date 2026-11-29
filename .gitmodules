@@ -134,6 +134,76 @@
 	path = gazebo-release/gz_math6_vendor
 	url = https://github.com/gazebo-release/gz_math6_vendor.git
 	branch = humble
+# The gz_*_vendor packages have no humble branch upstream -- the earliest is jazzy,
+# which is also GZ_VERSION=harmonic, so these are the same sources jazzy ships.
+[submodule "gazebo-release/gz_cmake_vendor"]
+	path = gazebo-release/gz_cmake_vendor
+	url = https://github.com/gazebo-release/gz_cmake_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_common_vendor"]
+	path = gazebo-release/gz_common_vendor
+	url = https://github.com/gazebo-release/gz_common_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_dartsim_vendor"]
+	path = gazebo-release/gz_dartsim_vendor
+	url = https://github.com/idesign0/id_gz_dartsim_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_fuel_tools_vendor"]
+	path = gazebo-release/gz_fuel_tools_vendor
+	url = https://github.com/gazebo-release/gz_fuel_tools_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_gui_vendor"]
+	path = gazebo-release/gz_gui_vendor
+	url = https://github.com/idesign0/id_gz_gui_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_math_vendor"]
+	path = gazebo-release/gz_math_vendor
+	url = https://github.com/idesign0/id_gz_math_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_msgs_vendor"]
+	path = gazebo-release/gz_msgs_vendor
+	url = https://github.com/gazebo-release/gz_msgs_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_ogre_next_vendor"]
+	path = gazebo-release/gz_ogre_next_vendor
+	url = https://github.com/idesign0/id_gz_ogre_next_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_physics_vendor"]
+	path = gazebo-release/gz_physics_vendor
+	url = https://github.com/gazebo-release/gz_physics_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_plugin_vendor"]
+	path = gazebo-release/gz_plugin_vendor
+	url = https://github.com/gazebo-release/gz_plugin_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_rendering_vendor"]
+	path = gazebo-release/gz_rendering_vendor
+	url = https://github.com/gazebo-release/gz_rendering_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_sensors_vendor"]
+	path = gazebo-release/gz_sensors_vendor
+	url = https://github.com/gazebo-release/gz_sensors_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_sim_vendor"]
+	path = gazebo-release/gz_sim_vendor
+	url = https://github.com/gazebo-release/gz_sim_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_tools_vendor"]
+	path = gazebo-release/gz_tools_vendor
+	url = https://github.com/gazebo-release/gz_tools_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_transport_vendor"]
+	path = gazebo-release/gz_transport_vendor
+	url = https://github.com/gazebo-release/gz_transport_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/gz_utils_vendor"]
+	path = gazebo-release/gz_utils_vendor
+	url = https://github.com/gazebo-release/gz_utils_vendor.git
+	branch = jazzy
+[submodule "gazebo-release/sdformat_vendor"]
+	path = gazebo-release/sdformat_vendor
+	url = https://github.com/gazebo-release/sdformat_vendor.git
+	branch = jazzy
 [submodule "ros2_control/filters"]
 	path = ros2_control/filters
 	url = https://github.com/ros/filters.git

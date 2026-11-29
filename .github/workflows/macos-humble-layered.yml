@@ -49,6 +49,12 @@ env:
   HOMEBREW_NO_AUTO_UPDATE: "1"
   GZ_VERSION: harmonic
   GZ_DIR: gz-harmonic
+  # Build gz from gz-macOS in the gz job? Humble now ships gz through the gz_*_vendor
+  # packages (built in base), as jazzy and kilted already do. Building gz-macOS as well
+  # would put a SECOND gz stack in lib/ that the vendor libs resolve through @rpath --
+  # the gz-sim 9.6 / gz-rendering 9.5 mismatch kilted hit. Only protobuf from gz-macOS
+  # is still needed, and the step keeps building that either way.
+  GZ_BUILD_STACK: "false"
   BREW_BASE: "graphviz eigen@3 geographiclib vtk opencv@4 zbar png++ sophus vrpn draco aravis zeromq cppzmq glfw libusb g2o librealsense libfreenect pdal qtsvg libpqxx leveldb libmodbus readline openvdb"
 
 jobs:
@@ -230,9 +236,13 @@ jobs:
             -Dprotobuf_BUILD_CONFORMANCE=OFF -Dprotobuf_BUILD_EXAMPLES=OFF \
             -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN_FILE}" -DCI_BUILD=TRUE \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache || true
+          if [ "$GZ_BUILD_STACK" = "true" ]; then
           colcon build --install-base "$ROS2_PREFIX" --base-paths "$GZ_DIR/" --packages-ignore protobuf --executor parallel --parallel-workers $(sysctl -n hw.ncpu) \
             --merge-install --continue-on-error --cmake-args -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN_FILE}" -DCI_BUILD=TRUE \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee build_gz.log || true
+          else
+            echo "GZ_BUILD_STACK=false: gz comes from the gz_*_vendor packages; built protobuf only"
+          fi
           # ci-gz-nopartial: this whole step runs under `|| true` + --continue-on-error, so
           # without this guard a failed gz package is packed into gz-install.tar.zst and SAVED
           # to the cache; the next run restores the hole and skips this step entirely
