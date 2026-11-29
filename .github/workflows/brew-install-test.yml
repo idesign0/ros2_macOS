@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.distro == 'humble' && 'humble-new' || inputs.distro }}
+          ref: ${{ inputs.distro }}
           submodules: false
 
       - name: What this machine has before the install
