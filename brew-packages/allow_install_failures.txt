@@ -13,7 +13,6 @@
 # kilted 37193722020). Add a name here only after confirming the same way.
 ogre1.9
 ogre2.2
-ogre2.3
 osrf/simulation/tinyxml1
 ros2-jazzy
 sdformat14

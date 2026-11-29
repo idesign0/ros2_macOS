@@ -535,6 +535,10 @@ runs:
           done
         }
         retry brew tap osrf/simulation https://github.com/osrf/homebrew-simulation
+        # Homebrew refuses formulae from untrusted taps ("Refusing to load formula
+        # osrf/simulation/ogre2.3 from untrusted tap"), so humble's gz-rendering was built with
+        # NO render engine and the shipped keg segfaults any world with a camera/lidar.
+        if brew trust --help >/dev/null 2>&1; then retry brew trust --tap osrf/simulation; fi
         retry brew install ccache ${{ inputs.brew-base-formulae }}
         # Symlink eigen3 for standard discovery
         sudo ln -sfn /opt/homebrew/opt/eigen@3/include/eigen3 /opt/homebrew/include/eigen3
