@@ -43,13 +43,13 @@ jobs:
 
       - name: What this machine has before the install
         run: |
-          echo "python.org frameworks: $(ls /Library/Frameworks/Python.framework/Versions/ | tr '\n' ' ')"
+          echo "brew python@3.11: $(brew list --versions python@3.11 || echo ABSENT)"
           hits=$(brew list --formula | grep -E '^(qt|qtbase|qt@5|vtk|opencv|pcl|ogre.*|dartsim|gz-.*|boost.*|abseil|protobuf)$' || true)
           echo "build-side formulae already installed: ${hits:-none}"
 
       - name: Python modules the formula's caveats ask for
         run: |
-          /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 -m pip install -q \
+          /opt/homebrew/opt/python@3.11/bin/python3.11 -m pip install -q \
             --break-system-packages empy==3.3.4 lark==1.1.1 catkin_pkg netifaces osrf-pycommon \
             PyYAML packaging psutil typeguard jinja2 lxml numpy \
             argcomplete typing_extensions
@@ -76,13 +76,13 @@ jobs:
           # A stock Mac has /usr/bin/ruby only (bin/gz is `#!/usr/bin/env ruby`); the runner
           # image puts a newer Homebrew ruby first on PATH, which would hide a dependency.
           mkdir -p /tmp/sysruby && ln -sf /usr/bin/ruby /tmp/sysruby/ruby
-          export PATH="/tmp/sysruby:/Library/Frameworks/Python.framework/Versions/3.11/bin:$PATH"
+          export PATH="/tmp/sysruby:/opt/homebrew/opt/python@3.11/libexec/bin:$PATH"
           bash ci/deploy/functional_smoke.sh "$(brew --prefix)/opt/ros2-$DISTRO"
 
       - name: ros2 CLI -- talker/listener from a sourced zsh
         if: ${{ !cancelled() }}
         run: |
-          export PATH="/Library/Frameworks/Python.framework/Versions/3.11/bin:$PATH"
+          export PATH="/opt/homebrew/opt/python@3.11/libexec/bin:$PATH"
           cat > /tmp/chat.zsh <<'ZSH'
           source "$(brew --prefix)/opt/ros2-$DISTRO/setup.zsh"
           echo "packages: $(ros2 pkg list | wc -l | tr -d ' ')"

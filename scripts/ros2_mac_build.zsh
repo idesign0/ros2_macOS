@@ -22,7 +22,7 @@ ROS2_WORKSPACE="ros2-$DISTRO"
 GZ_WORKSPACE="gz-$GZ_BRANCH"
 
 # Path setup for Framework Python 3.11
-export PATH="/Library/Frameworks/Python.framework/Versions/3.11/bin:$HOME/Library/Python/3.11/bin:$PATH"
+export PATH="/opt/homebrew/opt/python@3.11/libexec/bin:$HOME/Library/Python/3.11/bin:$PATH"
 
 # ==============================================================================
 
@@ -89,7 +89,7 @@ else
     echo "✔️ Eigen3 symlink already exists, skipping."
 fi
 
-PYTHON="/Library/Frameworks/Python.framework/Versions/3.11/bin/python3"
+PYTHON="/opt/homebrew/opt/python@3.11/bin/python3.11"
 PIP="$PYTHON -m pip"
 echo "🐍 Installing Python dependencies..."
 

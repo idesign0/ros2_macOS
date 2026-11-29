@@ -53,10 +53,11 @@ PATTERNS = {
     "tmp": re.compile(rb"(?:/private/tmp/|/private/var/folders/|/tmp/buildd/)" + END),
     "cellar": re.compile(rb"/opt/homebrew/Cellar/" + END),
     "sdk": re.compile(rb"(?:/[\w./-]*/SDKs/MacOSX\d[\d.]*\.sdk|/Applications/Xcode[\w.-]*\.app)" + END),
-    "python": re.compile(rb"/Library/Frameworks/Python\.framework/Versions/(?!3\.11\b)\d+\.\d+" + END),
+    "python": re.compile(rb"/Library/Frameworks/Python\.framework/Versions/\d+\.\d+"
+                           rb"|/opt/homebrew/opt/python@(?!3\.11\b)3\.\d+" + END),
     "kegref": re.compile(re.escape(prefix.encode()) + rb"(?:/" + END + rb")?"),
 }
-PY311 = "/Library/Frameworks/Python.framework/Versions/3.11/"
+PY311 = "/opt/homebrew/opt/python@3.11/"
 
 allow = []
 if a.allow:
