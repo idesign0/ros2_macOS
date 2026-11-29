@@ -25,3 +25,11 @@ sm_dance_bot_strikes_back
 sm_dance_bot_warehouse
 sm_dance_bot_warehouse_2
 sm_dance_bot_warehouse_3
+
+# needs a package the keg cannot ship: gazebo_dev-extras.cmake does find_package(gazebo),
+# i.e. Gazebo CLASSIC, which reached end of life in January 2025 and has no Homebrew
+# formula at all (`brew info gazebo` -> "No available formula"; only osrf/simulation's
+# ignition-gazebo6 exists, which is a different project). humble is the only distro that
+# still carries this package -- it is absent from kilted and jazzy. Nothing to fix here or
+# upstream; a consumer that wants Gazebo classic has to build it themselves.
+gazebo_dev
