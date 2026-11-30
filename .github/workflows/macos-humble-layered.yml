@@ -37,7 +37,9 @@ env:
   # foxglove, zenoh_bridge_dds) kept /Users/runner/.cargo/... as panic locations --
   # 4 of the 375 runner-bin files in humble smoke 45977199947 are nothing else.
   # rustc spells the same idea --remap-path-prefix; it invalidates cargo's cache once.
-  RUSTFLAGS: --remap-path-prefix=/Users/runner/.cargo=/cargo --remap-path-prefix=${{ github.workspace }}/install=/opt/homebrew/opt/ros2-humble --remap-path-prefix=${{ github.workspace }}/=
+  # NOT the workspace root itself: that also rewrites file!() in build scripts, and zenoh-c's
+  # build.rs derives its own directory from file!() (relative path -> Cargo.lock copy panics).
+  RUSTFLAGS: --remap-path-prefix=/Users/runner/.cargo=/cargo --remap-path-prefix=${{ github.workspace }}/install=/opt/homebrew/opt/ros2-humble
   CI_BUILD: "TRUE"
   # ExternalProject vendors (e.g. clips_vendor) run `git apply` inside their build dir.
   # When build/ is under the workspace git checkout, git apply finds the PARENT repo and
