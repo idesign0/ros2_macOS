@@ -774,3 +774,25 @@ runs:
         echo "CMAKE_TOOLCHAIN_FILE=${GITHUB_WORKSPACE}/cmake/toolchain.cmake" >> $GITHUB_ENV
         echo "CCACHE_DIR=${HOME}/.cache/ccache" >> $GITHUB_ENV
         echo "CCACHE_MAXSIZE=8G" >> $GITHUB_ENV
+        # colcon installs ament_python / setup.py packages by overriding sys.prefix through a
+        # sitecustomize.py on PYTHONPATH. Homebrew python@3.11 defeats both halves of that: with
+        # PYTHONPATH set it reports sys.prefix as the Cellar path, so colcon's override never
+        # matches, and its osx_framework_library scheme pins purelib/data to absolute Homebrew
+        # dirs. ament_package and every other Python package then went to the RUNNER's
+        # /opt/homebrew/lib/python3.11/site-packages, not into the install prefix: base-a still
+        # worked on that machine, base-b got an install-base without ament_package and failed 12
+        # packages ("No module named 'ament_package'"), so rclcpp was never built (kilted-python
+        # 46384659271). Pin the install locations for the build prefix. setuptools 59.6 (pinned
+        # above) uses the stdlib distutils, which reads ~/.pydistutils.cfg (DIST_EXTRA_CONFIG is
+        # newer); the runner home is per job and no pip install runs after this step.
+        if [ -n "${ROS2_PREFIX:-}" ]; then
+          {
+            echo "[install]"
+            echo "prefix = ${ROS2_PREFIX}"
+            echo 'install_lib = $base/lib/python$py_version_short/site-packages'
+            echo 'install_data = $base'
+            echo 'install_scripts = $base/bin'
+            echo 'install_headers = $base/include/python$py_version_short/$dist_name'
+          } > "$HOME/.pydistutils.cfg"
+          echo "setuptools installs pinned to ${ROS2_PREFIX} via ~/.pydistutils.cfg"
+        fi
