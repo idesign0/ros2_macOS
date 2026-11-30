@@ -1,10 +1,10 @@
 # ROS 2 macOS CI — autofix status
 
-_updated **2026-11-29 22:15 UTC** · refreshed every autofix cycle_
+_updated **2026-11-30 02:11 UTC** · refreshed every autofix cycle_
 
 ## 🔧 What the autofixer is doing
 
-> **💤 idle — all completed shards drained, waiting for more to finish — 2026-11-29 22:15 UTC**
+> **💤 idle — all completed shards drained, waiting for more to finish — 2026-11-30 02:11 UTC**
 
 > ⚠️ **Self-check: parity drift detected** in `ci/patches/apply_source_patches.sh` `ci/skip-list.txt` — should be byte-identical across the 3 distros. Needs a look.
 
@@ -14,7 +14,7 @@ _updated **2026-11-29 22:15 UTC** · refreshed every autofix cycle_
 |---|---|--:|---|
 | humble | completed | 20/20 | success |
 | jazzy | completed | 21/21 | failure |
-| kilted | completed | 21/21 | success |
+| kilted | (query failed) | - | - |
 
 ## Auto-fixed: **96** packages tracked
 
