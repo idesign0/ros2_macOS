@@ -226,6 +226,58 @@ jobs:
           chmod +x scripts/update_forked_submodules.sh
           ./scripts/update_forked_submodules.sh 2>&1 | tee /tmp/fork-update.log
 
+      # Report only. A fork whose commit is already upstream (very often our own PR, merged
+      # after review) can never replay cleanly, so the rebase step flags it as a "real
+      # conflict" every week: 7 of the 9 flagged on 2026-11-29 were that. This lists, per flagged
+      # fork, which of our commits upstream already contains (revert them) and which still
+      # matter. Pushes nothing.
+      - name: Triage forks that need manual work
+        if: always()
+        run: |
+          cat > /tmp/triage_manual_forks.sh <<'TRIAGE_EOF'
+          #!/usr/bin/env bash
+          # triage_manual_forks.sh <fork-update.log> [upstream-remote-name]
+          # For every fork the updater flagged "has real conflicts -- needs manual fix", classify each of
+          # OUR commits against the upstream tip: a commit whose change upstream already contains (very
+          # often our own PR, merged after review) can never replay cleanly, so the updater calls it a
+          # conflict forever; the fix is to revert it, not to resolve anything. Report only -- nothing is
+          # pushed. Uses a temporary index (git read-tree), so no checkout of large repos is needed.
+          set -u
+          LOG="${1:-/tmp/fork-update.log}"
+          UP="${2:-upstream}"
+          grep -oE '[^ ]+ \[[^]]+\]: has real conflicts' "$LOG" 2>/dev/null | sed -E 's/: has real conflicts$//' | sort -u |
+          while read -r path br; do
+            br="${br#[}"; br="${br%]}"
+            [ -d "$path" ] || { echo "#### $path [$br]: not checked out here"; continue; }
+            (
+              cd "$path" || exit 0
+              git rev-parse -q --verify "$UP/$br" >/dev/null || git fetch -q "$UP" "$br" 2>/dev/null || { echo "#### $path [$br]: cannot fetch $UP/$br"; exit 0; }
+              ours="origin/$br"; git rev-parse -q --verify "$ours" >/dev/null || ours=HEAD
+              idx=$(mktemp); GIT_INDEX_FILE="$idx" git read-tree "$UP/$br"
+              n_drop=0; n_keep=0; n_hand=0; lines=""
+              for c in $(git rev-list --reverse --no-merges "$UP/$br..$ours"); do
+                d=$(mktemp); git diff "$c^" "$c" > "$d"
+                if GIT_INDEX_FILE="$idx" git apply --cached --check --reverse "$d" 2>/dev/null; then
+                  v="already upstream -> revert it"; n_drop=$((n_drop+1))
+                elif GIT_INDEX_FILE="$idx" git apply --cached --check "$d" 2>/dev/null; then
+                  v="still needed, applies cleanly"; n_keep=$((n_keep+1))
+                else
+                  v="clashes with upstream -> compare by hand (often our own PR, reworded in review)"; n_hand=$((n_hand+1))
+                fi
+                lines="$lines- \`$(git log -1 --format='%h %s' "$c" | cut -c1-90)\`: $v"$'\n'
+                rm -f "$d"
+              done
+              rm -f "$idx"
+              echo "#### $path [$br]: $n_drop already upstream, $n_keep clean, $n_hand to compare"
+              printf '%s' "$lines"
+            )
+          done
+          TRIAGE_EOF
+          out=$(bash /tmp/triage_manual_forks.sh /tmp/fork-update.log upstream)
+          [ -n "$out" ] || exit 0
+          printf '%s\n' "$out"
+          { echo "#### Triage of forks that need manual work (${{ matrix.ref }})"; echo; printf '%s\n' "$out"; echo; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Summarize
         if: always()
         run: |
