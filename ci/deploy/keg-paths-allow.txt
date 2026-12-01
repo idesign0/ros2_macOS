@@ -93,3 +93,9 @@ runner-bin *
 sdk-bin lib/libqpOASES.a
 sdk-bin lib/libsick_scan_xd_lib.a
 sdk-bin opt/zenoh_cpp_vendor/lib/libzenohc.a
+
+# gz-rendering's classic ogre (Ogre 1.9) engine, built now that osrf/simulation is trusted: Ogre
+# 1.9 headers compile their Homebrew Cellar paths in as __FILE__ strings (OgreAnimable.h ...),
+# which nothing looks up. The pattern does not match the ogre2 engine (libgz-rendering8-ogre2).
+cellar-bin lib/libgz-rendering8-ogre.*
+cellar-bin lib/gz-rendering-8/engine-plugins/libgz-rendering8-ogre.*

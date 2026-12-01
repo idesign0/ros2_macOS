@@ -767,12 +767,18 @@ def stage_ogre_runtime(tree, vendor_abs, cl):
     OGRE2_RESOURCE_PATH at it."""
     roots = {os.path.dirname(os.path.dirname(os.path.realpath(p))) for p in cl
              if re.search(r"/libOgreMain\.2\.\d+\.\d+\.dylib$", p) and os.path.exists(p)}
+    # A later packaging pass sees libOgreMain at its vendored copy, not Homebrew's. The plugins
+    # were staged by the first pass; keep their OGRE2_RESOURCE_PATH, or the env hook is rewritten
+    # without it (humble smoke 46682779809).
+    staged = sorted(glob.glob(os.path.join(vendor_abs, "OGRE-2.*", "OGRE")))
+    already = ({"files": [], "env": {"OGRE2_RESOURCE_PATH": os.path.relpath(staged[0], tree)}}
+               if len(staged) == 1 else None)
     if len(roots) != 1:
-        return None
+        return already
     root = roots.pop()
     srcs = sorted(glob.glob(os.path.join(root, "lib", "OGRE-2.*", "OGRE")))
     if len(srcs) != 1:
-        return None
+        return already
     src = srcs[0]
     dst = os.path.join(vendor_abs, os.path.relpath(src, os.path.join(root, "lib")))
     os.makedirs(dst, exist_ok=True)
