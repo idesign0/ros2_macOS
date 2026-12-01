@@ -405,7 +405,7 @@
 [submodule "moveit/OctoMap/octomap"]
 	path = moveit/OctoMap/octomap
 	url = https://github.com/OctoMap/octomap.git
-	branch = v1.9.8
+	branch = v2.0.1
 [submodule "moveit/OctoMap/octomap_msgs"]
 	path = moveit/OctoMap/octomap_msgs
 	url = https://github.com/OctoMap/octomap_msgs.git
@@ -481,7 +481,7 @@
 [submodule "ros-planning/dependencies/vision_opencv"]
 	path = ros-planning/dependencies/vision_opencv
 	url = https://github.com/idesign0/id_vision_opencv.git
-	branch = rolling
+	branch = jazzy
 [submodule "ros-planning/dependencies/angles"]
 	path = ros-planning/dependencies/angles
 	url = https://github.com/ros/angles
