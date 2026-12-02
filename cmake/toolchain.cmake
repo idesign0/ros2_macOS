@@ -126,6 +126,14 @@ set(Python_FIND_STRATEGY "LOCATION" CACHE STRING "" FORCE)
 # Optional: if you want CMake to locate headers & libs too
 set(PYTHON_LIBRARY "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/lib/libpython3.11.dylib" CACHE FILEPATH "Python 3.11 library" FORCE)
 set(PYTHON_INCLUDE_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/include/python3.11" CACHE PATH "Python 3.11 include dir" FORCE)
+# FindPython's Development search does not follow Python3_ROOT_DIR / the pinned interpreter:
+# it took the python.org 3.11.9 framework locally and, with none on the runner, brew's default
+# /opt/homebrew/Frameworks/Python.framework (3.15) -- lanelet2 and autoware_lanelet2_extension
+# linked libpython3.15 beside boost_python311 (kilted-python 46499867959). Pin the artifacts.
+set(Python3_LIBRARY "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/lib/libpython3.11.dylib" CACHE FILEPATH "" FORCE)
+set(Python3_INCLUDE_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/include/python3.11" CACHE PATH "" FORCE)
+set(Python_LIBRARY "${Python3_LIBRARY}" CACHE FILEPATH "" FORCE)
+set(Python_INCLUDE_DIR "${Python3_INCLUDE_DIR}" CACHE PATH "" FORCE)
 
 # Check the package/project name
 if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers)$")
