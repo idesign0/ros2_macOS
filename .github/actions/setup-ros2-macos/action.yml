@@ -752,13 +752,7 @@ runs:
           --config-settings="--global-option=build_ext" \
           --config-settings="--global-option=-I$(brew --prefix graphviz)/include/" \
           --config-settings="--global-option=-L$(brew --prefix graphviz)/lib/" \
-          argcomplete future catkin_pkg colcon-common-extensions coverage \
-          cryptography empy==3.3.4 flake8 flake8-blind-except==0.1.1 flake8-builtins \
-          flake8-class-newline flake8-comprehensions flake8-deprecated \
-          flake8-docstrings flake8-import-order flake8-quotes \
-          importlib-metadata lark==1.1.1 lxml matplotlib mock mypy==0.931 netifaces \
-          nose pep8 psutil pydocstyle pydot pygraphviz pyparsing==2.4.7 \
-          pytest-mock rosdep rosdistro setuptools==59.6.0 vcstool typeguard jinja2 fiona pyproj rtree shapely requests
+          -r "ci/distro/pip-${PYTHON_VERSION}.txt"
 
     - name: Setup build environment
       shell: bash
@@ -790,5 +784,8 @@ runs:
             echo 'install_scripts = $base/bin'
             echo 'install_headers = $base/include/python$py_version_short/$dist_name'
           } > "$HOME/.pydistutils.cfg"
-          echo "setuptools installs pinned to ${ROS2_PREFIX} via ~/.pydistutils.cfg"
+          # setuptools >= 60 (required from Python 3.12 on: no stdlib distutils) ignores
+          # ~/.pydistutils.cfg and reads this variable instead.
+          echo "DIST_EXTRA_CONFIG=$HOME/.pydistutils.cfg" >> $GITHUB_ENV
+          echo "setuptools installs pinned to ${ROS2_PREFIX} (~/.pydistutils.cfg, DIST_EXTRA_CONFIG)"
         fi
