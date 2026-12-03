@@ -93,3 +93,11 @@ runner-bin *
 sdk-bin lib/libqpOASES.a
 sdk-bin lib/libsick_scan_xd_lib.a
 sdk-bin opt/zenoh_cpp_vendor/lib/libzenohc.a
+
+# The python branches also flag Homebrew Pythons other than 3.11. Two such references are text
+# nothing resolves (kilted-python smoke 46908123382):
+# - opencv compiles its build configuration, including the Python it was built against
+#   (python@3.14), into getBuildInformation(); it is printed, never loaded.
+python-bin vendor/lib/libopencv_*
+# - openvino's own Python venv (libexec/pyvenv.cfg -> python@3.15); nothing in the keg runs it.
+python vendor/opt/openvino/libexec/pyvenv.cfg
