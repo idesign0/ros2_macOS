@@ -754,6 +754,29 @@ def stage_gm_runtime(tree, vendor_abs, cl, install_prefix):
     return {"files": files, "env": env}
 
 
+def unhook_brew_ogre_plugin_dir(files):
+    """gz-rendering's ogre2 engine compiles in Homebrew's plugin dir as OGRE2_RESOURCE_PATH
+    and loads RenderSystem_* from EVERY plugin dir that exists, the env one and that one.
+    On a Mac with brew ogre2.3 installed, Homebrew's RenderSystem_GL3Plus then pulls in a
+    second libOgreMain next to the keg's and gz segfaults in Root::installPlugin (humble
+    26.12.02.5). Overwrite the compiled-in dir, same length, with one that cannot exist."""
+    olds = [f"{HB}/ogre2.3/lib/OGRE-2.3/OGRE".encode()]
+    patched = []
+    for p in files:
+        try:
+            b = open(p, "rb").read()
+        except OSError:
+            continue
+        n = b
+        for o in olds:
+            n = n.replace(o + b"\0", o[:-4] + b"NONE\0")
+        if n != b:
+            os.chmod(p, os.stat(p).st_mode | 0o200)
+            open(p, "wb").write(n)
+            patched.append(p)
+    return patched
+
+
 def stage_ogre_runtime(tree, vendor_abs, cl):
     """OGRE 2 loads its render systems (RenderSystem_Metal / GL3Plus / NULL) and
     Plugin_ParticleFX by dlopen from a plugin directory, so -- like the Qt plugins and the
@@ -865,6 +888,8 @@ def main():
         cl |= closure(og["files"], resolve_rpaths=True)
         print(f"  ogre2 plugins staged : {len(og['files'])} render-system/plugin modules; "
               + ", ".join(f"{k}={v}" for k, v in sorted(og["env"].items())), flush=True)
+    unhooked = unhook_brew_ogre_plugin_dir([p for p in files if "gz-rendering" in p and "ogre2" in p])
+    print(f"  brew ogre plugin dir : unhooked in {len(unhooked)} gz ogre2 engine file(s)", flush=True)
     present = sorted(p for p in cl if os.path.exists(p))
     missing = sorted(p for p in cl if not os.path.exists(p))
     print(f"  closure              : {len(cl)} dylibs "
