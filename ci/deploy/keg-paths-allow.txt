@@ -82,3 +82,11 @@ kegref vendor/opt/boost-1.89/lib/cmake/boost_python314-1.89.0/boost_python314-co
 # in by sqltypes.h), the library's own default tool dir. Seen in brew-install-test 45177269583.
 kegref vendor/opt/libxml2/lib/cmake/libxml2/libxml2-config.cmake
 kegref vendor/opt/unixodbc/include/unixODBC/unixodbc_conf.h
+
+# The python branches also flag Homebrew Pythons other than 3.11. Two such references are text
+# nothing resolves (kilted-python smoke 46908123382):
+# - opencv compiles its build configuration, including the Python it was built against
+#   (python@3.14), into getBuildInformation(); it is printed, never loaded.
+python-bin vendor/lib/libopencv_*
+# - openvino's own Python venv (libexec/pyvenv.cfg -> python@3.15); nothing in the keg runs it.
+python vendor/opt/openvino/libexec/pyvenv.cfg
