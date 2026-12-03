@@ -192,9 +192,23 @@ def walk_macho(tree):
 # (lely, gtsam, the mola CLIs). Set once in main(); every caller of refs_of() skips them.
 SELF_PREFIXES = ()
 
+# Formulae the keg depends on at run time instead of bundling. python@3.11 is the interpreter
+# every rclpy / rosidl_generator_py module was built for: a bundled copy is a second
+# libpython in the user's interpreter process (kilted-python 46499867959 vendored it and
+# linked 278 modules to the copy). References stay absolute, on the version-free opt path.
+RUNTIME_KEGS = ("python@3.11",)
+RUNTIME_CELLAR = re.compile(
+    r"/opt/homebrew/Cellar/(?P<f>" + "|".join(re.escape(k) for k in RUNTIME_KEGS) + r")/[^/\s]+/")
+
+
+def to_runtime_opt(ref):
+    """/opt/homebrew/Cellar/python@3.11/3.11.18/x -> /opt/homebrew/opt/python@3.11/x"""
+    return RUNTIME_CELLAR.sub(lambda m: f"{HB}/{m.group('f')}/", ref)
+
 
 def _not_self(ref):
-    return not any(ref == p or ref.startswith(p + "/") for p in SELF_PREFIXES)
+    return (not any(ref == p or ref.startswith(p + "/") for p in SELF_PREFIXES)
+            and keg_of(ref) not in RUNTIME_KEGS)
 
 
 def refs_of(paths):
@@ -278,7 +292,7 @@ def rpath_refs(path):
     because @loader_path now points somewhere else. That was 20 regressions out of 102
     dylibs that had loaded before packaging (libgeos_c -> @rpath/libgeos.3.15.0.dylib).
     So resolve them here and pull the real files into the closure too."""
-    return set(rpath_deps(path).values())
+    return {q for q in rpath_deps(path).values() if keg_of(q) not in RUNTIME_KEGS}
 
 
 _GONE = {}
@@ -1150,7 +1164,9 @@ def main():
             # by MAGIC, not is_macho(): that one calls every extensionless executable a
             # binary, which would skip bin/ entry-point scripts. A NUL byte also rules out
             # every mach-o and every other binary format -- never length-change those.
-            if raw[:4] in MACHO_MAGIC or b"\0" in raw or not any(o.encode() in raw for o in olds):
+            if raw[:4] in MACHO_MAGIC or b"\0" in raw or not (
+                    any(o.encode() in raw for o in olds)
+                    or any(f"{CELLAR}/{k}/".encode() in raw for k in RUNTIME_KEGS)):
                 continue
             try:
                 txt = raw.decode("utf-8")
@@ -1158,6 +1174,10 @@ def main():
                 continue            # not text: never length-change binary data
             for o in olds:
                 txt = txt.replace(o, a.install_prefix)
+            # setuptools writes sys.executable into every entry point, and Homebrew's
+            # python reports its versioned Cellar path; that path is gone after the next
+            # patch upgrade (bin/ros2 named Cellar/python@3.11/3.11.18 on a 3.11.15 host).
+            txt = to_runtime_opt(txt)
             st = os.stat(f)
             io.open(f, "w", encoding="utf-8", newline="").write(txt)
             os.chmod(f, st.st_mode)
@@ -1169,6 +1189,9 @@ def main():
         for c, q in load_paths(p):
             o = next((o for o in olds if q == o or q.startswith(o + "/")), None)
             if not o:
+                if c != "LC_ID_DYLIB" and to_runtime_opt(q) != q:
+                    cmd += (["-rpath", q, to_runtime_opt(q)] if c == "LC_RPATH"
+                            else ["-change", q, to_runtime_opt(q)])
                 continue
             new = a.install_prefix + q[len(o):]
             if c == "LC_ID_DYLIB":
