@@ -47,7 +47,7 @@ Usage:
   package_tree.py <tree> --install-prefix ... --allow-missing          # local only
   package_tree.py <tree> --install-prefix ... --verify-only
 """
-import argparse, collections, io, json, os, re, shutil, subprocess, sys
+import argparse, collections, concurrent.futures, io, json, os, re, shutil, subprocess, sys, threading
 
 HB = "/opt/homebrew/opt"
 # A reference is either a plain dylib/so, or a binary INSIDE a .framework bundle. Qt is
@@ -130,8 +130,49 @@ def vendor_unit(p):
     return ("fw", os.path.realpath(f[0])) if f else ("lib", os.path.realpath(p))
 
 
+# otool output is cached per (command, file signature). Every phase below re-reads the load
+# commands of the same ~8000 files; install_name_tool and codesign rewrite a file, which
+# changes its signature, so a cached answer is never served for a file that has changed since.
+_OTOOL = {}
+_OTOOL_LOCK = threading.Lock()
+JOBS = max(2, os.cpu_count() or 2)
+
+
+def _sig(path):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
 def run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True)
+    if cmd[0] != "otool":
+        return subprocess.run(cmd, capture_output=True, text=True)
+    key = (tuple(cmd), tuple(_sig(a) for a in cmd[1:] if not a.startswith("-")))
+    with _OTOOL_LOCK:
+        hit = _OTOOL.get(key)
+    if hit is not None:
+        return hit
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    with _OTOOL_LOCK:
+        _OTOOL[key] = r
+    return r
+
+
+def pmap(fn, items):
+    """fn over items on JOBS threads (each call spawns a subprocess), results in order."""
+    items = list(items)
+    if len(items) < 8:
+        return [fn(x) for x in items]
+    with concurrent.futures.ThreadPoolExecutor(JOBS) as ex:
+        return list(ex.map(fn, items))
+
+
+def prefetch(paths):
+    """Warm the otool cache for paths in parallel; the sequential phase that follows then
+    reads every unchanged file from memory."""
+    pmap(lambda q: (run(["otool", "-l", q]), run(["otool", "-L", q])), paths)
 
 
 # Linkable mach-o file types: MH_EXECUTE, MH_DYLIB, MH_BUNDLE. Objects (.o) and dSYM
@@ -214,9 +255,9 @@ def _not_self(ref):
 def refs_of(paths):
     """path -> set of /opt/homebrew/{opt,Cellar}/... references, excluding the keg itself."""
     out = {}
-    for i in range(0, len(paths), 150):
-        batch = paths[i:i + 150]
-        r = run(["otool", "-L", *batch])
+    batches = [paths[i:i + 150] for i in range(0, len(paths), 150)]
+    results = pmap(lambda b: run(["otool", "-L", *b]), batches)
+    for batch, r in zip(batches, results):
         cur = None
         for line in r.stdout.splitlines():
             if not line.startswith("\t") and line.rstrip(":") in batch:
@@ -784,6 +825,10 @@ def main():
                     help="tolerate every missing ref, including an absent formula "
                          "(LOCAL EXPERIMENTS ONLY -- implies --tolerate-stale-input)")
     ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--only", action="append", default=[],
+                    help="process only the mach-o files under this tree-relative dir "
+                         "(repeatable). For the second pass after devfiles.py stage (--only "
+                         "vendor: it also finishes framework bundles copied by pass 1).")
     ap.add_argument("--build-prefix", action="append", default=[],
                     help="an absolute path the tree was built at, to relocate to "
                          "--install-prefix. Normally auto-detected from the tree's ament "
@@ -797,8 +842,15 @@ def main():
     SELF_PREFIXES = (os.path.normpath(a.install_prefix),)
     rpath_installed = os.path.join(a.install_prefix, a.vendor_subdir)
 
-    files = walk_macho(tree)
-    print(f"  mach-o files in tree : {len(files)}", flush=True)
+    if a.only:
+        roots = [os.path.join(tree, d.strip("/")) for d in a.only]
+        files = [p for r in roots if os.path.isdir(r) for p in walk_macho(r)]
+        print(f"  mach-o files in tree : {len(files)} (only under {', '.join(a.only)})", flush=True)
+    else:
+        roots = [tree]
+        files = walk_macho(tree)
+        print(f"  mach-o files in tree : {len(files)}", flush=True)
+    prefetch(files)
     # Executables that lost their mode on the way through CI artifacts: `ros2 run`
     # lists only X_OK files, and a user without Homebrew's cleaner cannot exec them.
     noexec = [p for p in files if macho_type(p) == MH_EXECUTE and not os.access(p, os.X_OK)]
@@ -1149,7 +1201,7 @@ def main():
             if os.path.normpath(b) != os.path.normpath(a.install_prefix)]
     vendor_root = os.path.join(tree, a.vendor_subdir.split("/")[0])
     text_fixed = 0
-    for root, dirs, names in os.walk(tree):
+    for root, dirs, names in (w for r in roots for w in os.walk(r)):
         if os.path.abspath(root).startswith(os.path.abspath(vendor_root)):
             dirs[:] = []
             continue
@@ -1183,6 +1235,7 @@ def main():
             os.chmod(f, st.st_mode)
             text_fixed += 1
     macho_fixed, macho_failed = 0, []
+    prefetch(files)
     for p in files:
         cmd = ["install_name_tool"]
         have_rp = {q for c, q in load_paths(p) if c == "LC_RPATH"}
@@ -1236,6 +1289,7 @@ def main():
                 f = os.path.join(root, n)
                 by_name.setdefault(n, {}).setdefault(os.path.realpath(f), f)
     ws_fixed, ws_failed = 0, []
+    prefetch(files)
     for p in files:
         cmd = ["install_name_tool"]
         for c, q in load_paths(p):
@@ -1266,6 +1320,7 @@ def main():
 
     # ---- 2. rewrite every reference, in the tree AND in the vendored copies
     targets = files + vendored
+    prefetch(targets)
     allrefs = refs_of(targets)
     changed = 0
     unwritable = []
@@ -1352,12 +1407,12 @@ def main():
             print(f"     {p[len(tree)+1:]}  {k} <- {', '.join(scopes)}")
 
     # ---- 3. absolute rpath to the vendor dir, for everything
-    added = 0
-    for p in targets:
+    prefetch(targets)
+    def _add_rpath(p):
         if has_rpath(p, rpath_installed):
-            continue
-        if run(["install_name_tool", "-add_rpath", rpath_installed, p]).returncode == 0:
-            added += 1
+            return False
+        return run(["install_name_tool", "-add_rpath", rpath_installed, p]).returncode == 0
+    added = sum(pmap(_add_rpath, targets))
     print(f"  vendor rpath added   : {added} files", flush=True)
 
     # ---- 4. absolute rpaths for every in-tree lib dir a file actually needs.
@@ -1433,7 +1488,7 @@ def main():
     # A prefix-map only renames paths in the CONSUMER's own debug info, so dropping it
     # changes nothing for anyone compiling against the keg.
     scrubbed = 0
-    for root, dirs, names in os.walk(tree):
+    for root, dirs, names in (w for r in roots for w in os.walk(r)):
         for n in names:
             if not n.endswith((".pc", ".cmake")):
                 continue
@@ -1455,8 +1510,7 @@ def main():
     print(f"  prefix-map flags     : dropped from {scrubbed} installed config(s)", flush=True)
 
     # ---- 5. re-sign everything we touched
-    for p in targets:
-        resign(p)
+    pmap(resign, targets)
     print(f"  re-signed            : {len(targets)} files", flush=True)
 
     # ---- 6. verify
@@ -1490,7 +1544,7 @@ def main():
         sys.exit(1)
     if ws:
         left = collections.Counter()
-        for root, dirs, names in os.walk(tree):
+        for root, dirs, names in (w for r in roots for w in os.walk(r)):
             if os.path.abspath(root).startswith(os.path.abspath(vendor_root)):
                 dirs[:] = []
                 continue

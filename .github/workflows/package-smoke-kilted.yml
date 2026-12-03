@@ -63,6 +63,13 @@ on:
           not touched.
         type: boolean
         default: false
+      promote:
+        description: >
+          After publishing, brew-install-test.yml always runs on the tap's next branch. With
+          promote, a pass there also copies this distro's formula to the tap's main and marks
+          the release final. The layered build's release job sets it.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -70,7 +77,7 @@ permissions:
 # Lifted verbatim from macos-kilted-layered.yml. The setup action REQUIRES gz-version and
 # brew-base-formulae, and BREW_BASE differs per distro (kilted is ionic; humble has no
 # `eigen`), so a single shared smoke workflow taking distro as an input would silently pass
-# the wrong formula set. One file per distro, each on its own -new ref, cannot mismatch.
+# the wrong formula set. One file per distro, each on its own branch, cannot mismatch.
 env:
   CI_BUILD: "TRUE"
   # ExternalProject vendors (e.g. clips_vendor) run `git apply` inside their build dir.
@@ -91,7 +98,10 @@ jobs:
     # 180 was too tight once a slower runner turned up: run 42378019095 spent 74 min in
     # setup and 75 min packaging, leaving 31 of 180. Same shape as the 6h cap that killed
     # humble base-1 -- give it room rather than lose a 2.5h run to arithmetic.
-    timeout-minutes: 300
+    timeout-minutes: 360
+    outputs:
+      packaged: ${{ steps.pack.outcome == 'success' }}
+      publishable: ${{ steps.gate.outputs.publishable }}
     env:
       GH_TOKEN: ${{ secrets.CATS_DEPLOY_TOKEN }}
     steps:
@@ -149,6 +159,11 @@ jobs:
           chmod -R +x install/bin 2>/dev/null || true
           echo "packages: $(ls install/share | wc -l | tr -d ' ')"
           du -sh install
+          # ci-install-prefix: the tree was built INTO /opt/homebrew/opt/ros2-kilted, so its
+          # libraries find each other there. Same symlink the build jobs used.
+          sudo mkdir -p /opt/homebrew/opt
+          sudo rm -rf "/opt/homebrew/opt/ros2-kilted"
+          sudo ln -sfn "$PWD/install" "/opt/homebrew/opt/ros2-kilted"
 
       - name: Load-test a sample BEFORE packaging
         run: |
@@ -223,11 +238,17 @@ jobs:
               --tolerate-stale-input --step stage && \
             python3 -I ci/deploy/package_tree.py install \
               --install-prefix "/opt/homebrew/opt/ros2-kilted" \
-              --tolerate-stale-input && \
+              --tolerate-stale-input --only vendor && \
             python3 -I ci/deploy/devfiles.py install \
               --install-prefix "/opt/homebrew/opt/ros2-kilted" --step link
             rc=$?
             echo "devfiles exit=$rc  ($(du -sh install/vendor/opt 2>/dev/null | awk '{print $1}') in vendor/opt)"
+          fi
+          # Third-party paths: Cellar/SDK/build-sandbox paths in text files, @rpath loads
+          # that resolve to nothing in the keg, dSYM bundles.
+          if [ "$rc" = 0 ] && [ -f ci/deploy/keg_hygiene.py ]; then
+            python3 -I ci/deploy/keg_hygiene.py install --prefix "/opt/homebrew/opt/ros2-kilted"
+            rc=$?
           fi
           if [ -d install/vendor/lib ]; then
             echo "vendored: $(find install/vendor/lib -maxdepth 2 \( -name '*.dylib' -o -name '*.framework' \) | wc -l | tr -d ' ') libs, $(du -sh install/vendor/lib | awk '{print $1}')"
@@ -238,8 +259,9 @@ jobs:
         id: loadafter
         run: |
           set -uo pipefail
-          # The tree now expects its vendor dir at the INSTALLED path, so make that path exist.
-          # The whole relocated tree must sit at the install prefix (opt/gz_*_vendor, gz ruby cmd files).
+          # The tree is now relocated to the INSTALLED path (vendor/, opt/gz_*_vendor, gz ruby
+          # cmd files, ...), so the whole tree must sit there -- linking vendor/ alone left
+          # `gz sim` unable to load opt/gz_sim_vendor/lib/ruby/gz/cmdsim*.
           sudo mkdir -p /opt/homebrew/opt
           sudo rm -rf "/opt/homebrew/opt/ros2-kilted"
           sudo ln -sfn "$PWD/install" "/opt/homebrew/opt/ros2-kilted"
@@ -321,18 +343,6 @@ jobs:
           fi
           echo "no regressions"
 
-      - name: Overlay probe -- find_package() every package from a fresh overlay
-        id: overlay
-        # Report-only until a clean CI pass sets the baseline; then drop continue-on-error.
-        if: ${{ !cancelled() && steps.package.conclusion == 'success' && hashFiles('ci/deploy/overlay_probe.py') != '' }}
-        continue-on-error: true
-        run: |
-          set -uo pipefail
-          allow=ci/deploy/overlay_allow.txt
-          env -i HOME="$HOME" PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" bash -c \
-            ". /opt/homebrew/opt/ros2-kilted/setup.bash && python3 -I ci/deploy/overlay_probe.py \
-               /opt/homebrew/opt/ros2-kilted --jobs 3 --allow $allow --out report"
-
       - name: What still loads from Homebrew at runtime (the dlopen gap)
         if: always()
         run: |
@@ -366,13 +376,31 @@ jobs:
         # The checks live in ci/deploy/functional_smoke.sh (from inputs.ref) so that
         # brew-install-test.yml runs exactly the same ones against a `brew install`ed keg.
         run: bash ci/deploy/functional_smoke.sh install
+      - name: Every path in the keg points inside the keg or at the system
+        id: paths
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          # No /Users/runner, build sandbox, Cellar or versioned-SDK path in any file, every
+          # <prefix>/... reference exists, every @rpath load resolves inside the keg.
+          if [ ! -f ci/deploy/check_keg_paths.py ]; then
+            echo "::error::ci/deploy/check_keg_paths.py missing on this ref -- cannot prove the keg is relocatable"
+            exit 1
+          fi
+          # `brew install` deletes empty directories from the keg (Homebrew's cleaner), so a
+          # reference to one passes here but fails brew-install-test.yml (jazzy 26.11.23.13:
+          # libxml2/unixodbc bin/). Delete them first, so this gate sees what users get.
+          n=$(find install/ -mindepth 1 -depth -type d -empty -print -delete | wc -l | tr -d ' ')
+          echo "empty directories removed, as brew install would: $n"
+          python3 -I ci/deploy/check_keg_paths.py install --prefix "/opt/homebrew/opt/ros2-kilted" \
+            --allow ci/deploy/keg-paths-allow.txt --report /tmp/keg_paths.txt
+
       - name: Upload the packaged tree and the report
         if: always()
         run: |
           mkdir -p report
           cp /tmp/sample.txt /tmp/failed_before.txt /tmp/failed_after.txt /tmp/regressions.txt \
              /tmp/why_before.txt /tmp/why_after.txt \
-             /tmp/dyld_formulae.txt report/ 2>/dev/null || true
+             /tmp/dyld_formulae.txt /tmp/keg_paths.txt report/ 2>/dev/null || true
           ls -la report | sed 's/^/  /'
       - uses: actions/upload-artifact@v4
         if: always()
@@ -381,26 +409,143 @@ jobs:
           path: report
           retention-days: 7
 
-      - name: Publish the TESTED tree as a pre-release, and point the tap's next branch at it
-        # Only the tree this run just packaged AND passed every check on is published, and
-        # only as a PRE-release behind the tap's `next` branch. Promoting it to main is a
-        # separate, deliberate step.
-        if: ${{ inputs.publish && steps.package.outcome == 'success' && steps.loadafter.outcome == 'success' && steps.functional.outcome == 'success' }}
-        env:
-          TAP: idesign0/homebrew-ros2
-          DISTRO: kilted
+      - name: Gate for the publish job
+        id: gate
+        if: always()
+        run: |
+          ok=false
+          if [ "${{ steps.package.outcome }}" = success ] && [ "${{ steps.loadafter.outcome }}" = success ] \
+             && [ "${{ steps.functional.outcome }}" = success ] && [ "${{ steps.paths.outcome }}" = success ]; then
+            if [ -s /tmp/dyld_formulae.txt ]; then
+              echo "::error::Homebrew formulae still load at run time -- not publishable:"
+              cat /tmp/dyld_formulae.txt
+            else
+              ok=true
+            fi
+          fi
+          echo "publishable=$ok" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Pack the packaged tree for the overlay and publish jobs
+        id: pack
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           set -euo pipefail
-          if [ -s /tmp/dyld_formulae.txt ]; then
-            echo "::error::Homebrew formulae still load at run time -- not publishing:"
-            cat /tmp/dyld_formulae.txt
-            exit 1
+          command -v zstd >/dev/null || brew install zstd
+          # __pycache__ is written by the checks' own python runs, not the build.
+          tar --exclude '__pycache__' -cf - install | zstd -T0 -3 -q -o packaged-kilted.tar.zst
+          echo "packed: $(( $(stat -f %z packaged-kilted.tar.zst) / 1048576 )) MB"
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.pack.outcome == 'success' }}
+        with:
+          name: packaged-kilted
+          path: packaged-kilted.tar.zst
+          retention-days: 3
+          compression-level: 0
+
+  # Report-only, on its own runner and in parallel with publish: in one job it took 75 min
+  # of the 6 h the compression needed (run 43828719339).
+  overlay:
+    needs: package
+    if: ${{ !cancelled() && needs.package.outputs.packaged == 'true' }}
+    runs-on: macos-26
+    timeout-minutes: 360
+    continue-on-error: true
+    env:
+      GH_TOKEN: ${{ secrets.CATS_DEPLOY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          ref: ${{ inputs.ref }}
+      # Pin homebrew-core to the commit the BUILD run used (its ci/homebrew-core.sha), the
+      # same pin every job of that run had. Unpinned, this job resolved formulae against
+      # today's tap: kilted smoke 45655388966 installed octomap 2.0.0 / gpsd 3.28 while the
+      # tree linked octomap 1.10.1 / gpsd 3.27.5, so the packager could not vendor them and
+      # the DART physics plugin could not load. Empty -> unpinned, as before.
+      - name: Homebrew pin of the build run
+        id: brewcore
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/${{ inputs.run_id }}" --jq .head_sha 2>/dev/null || true)
+          pin=""
+          if [ -n "$sha" ]; then
+            pin=$(gh api -H "Accept: application/vnd.github.raw" \
+                    "repos/$GITHUB_REPOSITORY/contents/ci/homebrew-core.sha?ref=$sha" 2>/dev/null \
+                  | grep -oE '^[0-9a-f]{40}' | head -1 || true)
           fi
+          if [ -n "$pin" ]; then
+            echo "homebrew-core pinned to $pin (ci/homebrew-core.sha at build commit $sha)"
+          else
+            echo "::warning::no homebrew-core pin found for build run ${{ inputs.run_id }} (commit ${sha:-?}); running unpinned"
+          fi
+          echo "sha=$pin" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/setup-ros2-macos
+        with:
+          brew-core-sha: ${{ steps.brewcore.outputs.sha }}
+          deploy-token: ${{ secrets.CATS_DEPLOY_TOKEN }}
+          gz-version: ${{ env.GZ_VERSION }}
+          brew-base-formulae: ${{ env.BREW_BASE }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: packaged-kilted
+      - name: Place the packaged tree at its installed path
+        run: |
+          set -euo pipefail
+          command -v zstd >/dev/null || brew install zstd
+          zstd -dc packaged-kilted.tar.zst | tar -xf -
+          rm -f packaged-kilted.tar.zst
+          sudo mkdir -p /opt/homebrew/opt
+          sudo rm -rf "/opt/homebrew/opt/ros2-kilted"
+          sudo ln -sfn "$PWD/install" "/opt/homebrew/opt/ros2-kilted"
+      - name: Overlay probe -- find_package() every package from a fresh overlay
+        if: ${{ hashFiles('ci/deploy/overlay_probe.py') != '' }}
+        timeout-minutes: 300
+        run: |
+          set -uo pipefail
+          allow=ci/deploy/overlay_allow.txt
+          env -i HOME="$HOME" PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" bash -c \
+            ". /opt/homebrew/opt/ros2-kilted/setup.bash && python3 -I ci/deploy/overlay_probe.py \
+               /opt/homebrew/opt/ros2-kilted --jobs 3 --allow $allow --out report"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overlay-probe-kilted
+          path: report
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Only the tree the package job packaged AND passed every check on is published, and only
+  # as a PRE-release behind the tap's `next` branch; promoting it to main is a separate step.
+  # No ROS setup here: download, recompress, release.
+  publish:
+    needs: package
+    if: ${{ inputs.publish && needs.package.outputs.publishable == 'true' }}
+    runs-on: macos-26
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ secrets.CATS_DEPLOY_TOKEN }}
+      TAP: idesign0/homebrew-ros2
+      DISTRO: kilted
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packaged-kilted
+      - name: Publish the TESTED tree as a pre-release, and point the tap's next branch at it
+        id: pub
+        run: |
+          set -euo pipefail
           VER="$(date -u +%y.%m.%d).${{ github.run_number }}"
           TAG="${DISTRO}-${VER}"
-          ARCH="ros2-${DISTRO}-macos-${VER}.tar.gz"
-          # __pycache__ is written by the functional checks' own python runs, not the build.
-          tar --exclude '__pycache__' -cf - install | gzip -6 > "$ARCH"
+          ARCH="ros2-${DISTRO}-macos-${VER}.tar.xz"
+          # xz, not gzip: the full jazzy tree is 2624 MB as .tar.gz, over the 2 GiB asset limit.
+          # xz -9 took kilted 1902 -> 1212 MB in 10.5 min on 8 cores (-9e: 1194 MB in 87 min).
+          command -v xz >/dev/null || brew install xz
+          command -v zstd >/dev/null || brew install zstd
+          # The package job's tar stream (zstd), recompressed without unpacking. Own job, own
+          # 6 h: in run 43828719339 xz -9 was still running when the single job hit 6 h.
+          # --memlimit-compress lets -T0 use every core (the default limit allowed ~2 at -9).
+          t0=$(date +%s)
+          zstd -dc "packaged-kilted.tar.zst" | xz -T0 --memlimit-compress=80% -9 > "$ARCH"
+          echo "xz: $(( $(date +%s) - t0 )) s"
           SHA=$(shasum -a 256 "$ARCH" | awk '{print $1}')
           SIZE=$(stat -f %z "$ARCH")
           echo "archive: $ARCH  $((SIZE / 1048576)) MB  sha256 $SHA"
@@ -417,10 +562,20 @@ jobs:
           git -c http.extraheader="$AUTH" clone -q --branch next "https://github.com/$TAP.git" tap
           cd tap
           F="Formula/ros2-${DISTRO}.rb"
-          sed -i '' -E "s/^  version \".*\"/  version \"${VER}\"/; s/^  sha256 \".*\"/  sha256 \"${SHA}\"/" "$F"
-          grep -nE '^  (version|sha256) ' "$F"
+          sed -i '' -E "s/^  version \".*\"/  version \"${VER}\"/; s/^  sha256 \".*\"/  sha256 \"${SHA}\"/; s/\.tar\.gz\"$/.tar.xz\"/" "$F"
+          grep -nE '^  (version|sha256|url) ' "$F"
           git -c user.name="github-actions[bot]" \
               -c user.email="github-actions[bot]@users.noreply.github.com" \
               commit -qam "ros2-${DISTRO} ${VER} (pre-release) from package-smoke run ${{ github.run_id }}"
           git -c http.extraheader="$AUTH" push -q origin next
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
           echo "::notice::published $TAG to $TAP (pre-release) and the tap's next branch"
+      # Release chain, step 2 of 3: install what was just published, on a clean runner.
+      - name: Start brew-install-test.yml on the tap's next branch
+        run: |
+          set -euo pipefail
+          gh workflow run brew-install-test.yml -R "$GITHUB_REPOSITORY" \
+            --ref "${{ github.event.repository.default_branch }}" \
+            -f distro="$DISTRO" -f tap_branch=next \
+            -f expect_version="${{ steps.pub.outputs.ver }}" -f promote=${{ inputs.promote }}
+          echo "::notice::brew-install-test started for $DISTRO ${{ steps.pub.outputs.ver }} (promote=${{ inputs.promote }})"
