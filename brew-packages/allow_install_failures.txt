@@ -16,3 +16,11 @@ ogre2.2
 osrf/simulation/tinyxml1
 ros2-jazzy
 sdformat14
+#
+# Homebrew 7.0.18 now refuses to install DISABLED formulae; these three had read as disabled for
+# months but still installed. Every domain job of kilted-python 46910166810 (2026-12-02) failed in
+# setup with "boost@1.85 has been disabled because it is a versioned formula!" (and the same for
+# the other two). Each is deterministic on every distro: brew rejects the name before fetching.
+boost@1.85
+postgresql@14
+websocketpp
