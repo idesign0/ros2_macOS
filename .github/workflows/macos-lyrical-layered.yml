@@ -1,0 +1,25 @@
+name: macOS ROS 2 Lyrical — Layered Matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: Comma-separated subset of ci/shards/_domains.txt; empty = all.
+        required: false
+        default: ''
+      release:
+        description: When everything is green, start the release chain. Off until the first good build.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/layered-common.yml
+    with:
+      distro: lyrical
+      domains: ${{ inputs.domains }}
+      release: ${{ inputs.release }}
+    secrets: inherit

@@ -1,0 +1,21 @@
+name: macOS ROS 2 Rolling — Layered Matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: Comma-separated subset of ci/shards/_domains.txt; empty = all.
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/layered-common.yml
+    with:
+      distro: rolling
+      domains: ${{ inputs.domains }}
+      release: false
+    secrets: inherit
