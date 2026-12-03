@@ -56,6 +56,18 @@ ABS = re.compile(r"(?:(?<=-[LIF])|(?<![\w.$}/@-]))(/(?:opt/homebrew|Users/runner
 BARE = re.compile(r"(?<=[\"\s;=])/opt/homebrew(?=[\"\s;)])")
 
 
+def python_root(shebang):
+    """Framework version dir of the interpreter in a #! line, or None. Homebrew's is
+    /opt/homebrew/opt/python@X.Y/bin/pythonX.Y: the framework is below the same keg, on the
+    version-free opt path."""
+    m = re.match(r"#!\s*(\S*/Python\.framework/Versions/[0-9.]+)/bin/python", shebang)
+    if m:
+        return re.sub(r"^/opt/homebrew/Cellar/(python@[0-9.]+)/[^/]+/", r"/opt/homebrew/opt/\1/", m.group(1))
+    m = re.match(r"#!\s*/opt/homebrew/(?:opt|Cellar)/python@([0-9.]+)/(?:[^/\s]+/)?bin/python", shebang)
+    return (f"/opt/homebrew/opt/python@{m.group(1)}/Frameworks/Python.framework/Versions/{m.group(1)}"
+            if m else None)
+
+
 def is_macho(p):
     try:
         with open(p, "rb") as fh:
@@ -1401,13 +1413,12 @@ def link(a, tree):
         sheb = open(os.path.join(tree, "bin", "ros2")).readline()
         # any framework layout, not just python.org's: the build now runs on Homebrew
         # python@3.11, whose framework lives under its own opt prefix
-        m = re.match(r"#!\s*(\S*/Python\.framework/Versions/[0-9.]+)/bin/python",
-                     sheb)
-        if m:
+        root = python_root(sheb)
+        if root:
             # Python3_ROOT is what FindPython3 reads from the environment (CMP0074);
             # Python3_ROOT_DIR only as a CMake variable, kept for scripts that pass it on
-            lines.append(f"set-if-unset;Python3_ROOT;{m.group(1)}")
-            lines.append(f"set-if-unset;Python3_ROOT_DIR;{m.group(1)}")
+            lines.append(f"set-if-unset;Python3_ROOT;{root}")
+            lines.append(f"set-if-unset;Python3_ROOT_DIR;{root}")
     except OSError:
         pass
     io.open(os.path.join(dd, "package.dsv"), "w").write("\n".join(lines) + "\n")
