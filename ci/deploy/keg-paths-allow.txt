@@ -99,3 +99,11 @@ sdk-bin opt/zenoh_cpp_vendor/lib/libzenohc.a
 # which nothing looks up. The pattern does not match the ogre2 engine (libgz-rendering8-ogre2).
 cellar-bin lib/libgz-rendering8-ogre.*
 cellar-bin lib/gz-rendering-8/engine-plugins/libgz-rendering8-ogre.*
+
+# The python branches also flag Homebrew Pythons other than 3.11. Two such references are text
+# nothing resolves (kilted-python smoke 46908123382):
+# - opencv compiles its build configuration, including the Python it was built against
+#   (python@3.14), into getBuildInformation(); it is printed, never loaded.
+python-bin vendor/lib/libopencv_*
+# - openvino's own Python venv (libexec/pyvenv.cfg -> python@3.15); nothing in the keg runs it.
+python vendor/opt/openvino/libexec/pyvenv.cfg
