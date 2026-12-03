@@ -290,7 +290,8 @@ else
   note "ogre2 engine: ${OG#$PREFIX/}"
   RS=""
   IFS=: read -r -a _ogp <<< "${OGRE2_RESOURCE_PATH:-}"
-  for d in "${_ogp[@]}"; do [ -n "$d" ] && [ -e "$d/RenderSystem_Metal.dylib" ] && { RS="$d"; break; }; done
+  # ${a[@]+...}: under set -u, bash 3.2 treats an empty array as unbound.
+  for d in ${_ogp[@]+"${_ogp[@]}"}; do [ -n "$d" ] && [ -e "$d/RenderSystem_Metal.dylib" ] && { RS="$d"; break; }; done
   if [ -n "$RS" ]; then note "OGRE2_RESOURCE_PATH holds RenderSystem_Metal: ${RS#$PREFIX/}"
   else bad "OGRE2_RESOURCE_PATH ('${OGRE2_RESOURCE_PATH:-}') has no RenderSystem_Metal.dylib"; fi
   if python3 -c 'import ctypes,sys; ctypes.CDLL(sys.argv[1])' "$OG" 2>"$L/ogre2_dlopen.txt"; then

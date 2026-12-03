@@ -47,7 +47,7 @@ Usage:
   package_tree.py <tree> --install-prefix ... --allow-missing          # local only
   package_tree.py <tree> --install-prefix ... --verify-only
 """
-import argparse, collections, concurrent.futures, io, json, os, re, shutil, subprocess, sys, threading
+import argparse, collections, concurrent.futures, glob, io, json, os, re, shutil, subprocess, sys, threading
 
 HB = "/opt/homebrew/opt"
 # A reference is either a plain dylib/so, or a binary INSIDE a .framework bundle. Qt is
@@ -237,13 +237,23 @@ SELF_PREFIXES = ()
 # every rclpy / rosidl_generator_py module was built for: a bundled copy is a second
 # libpython in the user's interpreter process (kilted-python 46499867959 vendored it and
 # linked 278 modules to the copy). References stay absolute, on the version-free opt path.
-RUNTIME_KEGS = ("python@3.11",)
-RUNTIME_CELLAR = re.compile(
-    r"/opt/homebrew/Cellar/(?P<f>" + "|".join(re.escape(k) for k in RUNTIME_KEGS) + r")/[^/\s]+/")
+# Set from --runtime-keg; empty = bundle everything (the python.org framework distros).
+RUNTIME_KEGS = ()
+RUNTIME_CELLAR = None
+
+
+def set_runtime_kegs(names):
+    global RUNTIME_KEGS, RUNTIME_CELLAR
+    RUNTIME_KEGS = tuple(names)
+    RUNTIME_CELLAR = re.compile(
+        r"/opt/homebrew/Cellar/(?P<f>" + "|".join(re.escape(k) for k in RUNTIME_KEGS)
+        + r")/[^/\s]+/") if RUNTIME_KEGS else None
 
 
 def to_runtime_opt(ref):
     """/opt/homebrew/Cellar/python@3.11/3.11.18/x -> /opt/homebrew/opt/python@3.11/x"""
+    if RUNTIME_CELLAR is None:
+        return ref
     return RUNTIME_CELLAR.sub(lambda m: f"{HB}/{m.group('f')}/", ref)
 
 
@@ -808,6 +818,72 @@ def stage_gm_runtime(tree, vendor_abs, cl, install_prefix):
     return {"files": files, "env": env}
 
 
+def unhook_brew_ogre_plugin_dir(files):
+    """gz-rendering's ogre2 engine compiles in Homebrew's plugin dir as OGRE2_RESOURCE_PATH
+    and loads RenderSystem_* from EVERY plugin dir that exists, the env one and that one.
+    On a Mac with brew ogre2.3 installed, Homebrew's RenderSystem_GL3Plus then pulls in a
+    second libOgreMain next to the keg's and gz segfaults in Root::installPlugin (humble
+    26.12.02.5). Overwrite the compiled-in dir, same length, with one that cannot exist."""
+    olds = [f"{HB}/ogre2.3/lib/OGRE-2.3/OGRE".encode()]
+    patched = []
+    for p in files:
+        try:
+            b = open(p, "rb").read()
+        except OSError:
+            continue
+        n = b
+        for o in olds:
+            n = n.replace(o + b"\0", o[:-4] + b"NONE\0")
+        if n != b:
+            os.chmod(p, os.stat(p).st_mode | 0o200)
+            open(p, "wb").write(n)
+            patched.append(p)
+    return patched
+
+
+def stage_ogre_runtime(tree, vendor_abs, cl):
+    """OGRE 2 loads its render systems (RenderSystem_Metal / GL3Plus / NULL) and
+    Plugin_ParticleFX by dlopen from a plugin directory, so -- like the Qt plugins and the
+    GraphicsMagick coders -- none of them is in the link closure. gz-rendering's ogre2 engine
+    looks for them in OGRE2_RESOURCE_PATH (a compiled-in Homebrew path when unset). Humble
+    builds gz from gz-macOS against Homebrew ogre2.3, whose plugins live in
+    lib/OGRE-2.3/OGRE; without them the gz GUI and every camera/gpu_lidar sensor fail to
+    create a render engine (jazzy/kilted ship OGRE-Next through gz_ogre_next_vendor
+    instead, which sets the variable itself). Copy that directory next to the vendored
+    libOgreMain, relink its plugins through the second pass, and point
+    OGRE2_RESOURCE_PATH at it."""
+    roots = {os.path.dirname(os.path.dirname(os.path.realpath(p))) for p in cl
+             if re.search(r"/libOgreMain\.2\.\d+\.\d+\.dylib$", p) and os.path.exists(p)}
+    # A later packaging pass sees libOgreMain at its vendored copy, not Homebrew's. The plugins
+    # were staged by the first pass; keep their OGRE2_RESOURCE_PATH, or the env hook is rewritten
+    # without it (humble smoke 46682779809).
+    staged = sorted(glob.glob(os.path.join(vendor_abs, "OGRE-2.*", "OGRE")))
+    already = ({"files": [], "env": {"OGRE2_RESOURCE_PATH": os.path.relpath(staged[0], tree)}}
+               if len(staged) == 1 else None)
+    if len(roots) != 1:
+        return already
+    root = roots.pop()
+    srcs = sorted(glob.glob(os.path.join(root, "lib", "OGRE-2.*", "OGRE")))
+    if len(srcs) != 1:
+        return already
+    src = srcs[0]
+    dst = os.path.join(vendor_abs, os.path.relpath(src, os.path.join(root, "lib")))
+    os.makedirs(dst, exist_ok=True)
+    files = []
+    for n in sorted(os.listdir(src)):
+        s_p, d_p = os.path.join(src, n), os.path.join(dst, n)
+        if os.path.lexists(d_p):
+            continue
+        if os.path.islink(s_p):
+            os.symlink(os.readlink(s_p), d_p)       # Plugin.dylib -> Plugin.2.3.3.dylib
+        elif os.path.isfile(s_p):
+            shutil.copy2(s_p, d_p)
+            os.chmod(d_p, os.stat(d_p).st_mode | 0o200)
+            if is_macho(d_p):
+                files.append(d_p)
+    return {"files": files, "env": {"OGRE2_RESOURCE_PATH": os.path.relpath(dst, tree)}}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tree")
@@ -834,7 +910,11 @@ def main():
                          "--install-prefix. Normally auto-detected from the tree's ament "
                          "local_setup.sh; repeatable. For packaging a tree away from the "
                          "machine that built it.")
+    ap.add_argument("--runtime-keg", action="append", default=[],
+                    help="Homebrew formula the keg depends on at run time instead of bundling "
+                         "it, e.g. python@3.11 (repeatable)")
     a = ap.parse_args()
+    set_runtime_kegs(a.runtime_keg)
 
     tree = a.tree.rstrip("/")
     vendor_abs = os.path.join(tree, a.vendor_subdir)
@@ -881,6 +961,14 @@ def main():
         cl |= closure(gm["files"], resolve_rpaths=True)
         print(f"  graphicsmagick staged: {len(gm['files'])} coder/filter modules + config; "
               + ", ".join(f"{k}={v}" for k, v in sorted(gm["env"].items())), flush=True)
+    og = stage_ogre_runtime(tree, vendor_abs, cl)
+    if og:
+        files += og["files"]
+        cl |= closure(og["files"], resolve_rpaths=True)
+        print(f"  ogre2 plugins staged : {len(og['files'])} render-system/plugin modules; "
+              + ", ".join(f"{k}={v}" for k, v in sorted(og["env"].items())), flush=True)
+    unhooked = unhook_brew_ogre_plugin_dir([p for p in files if "gz-rendering" in p and "ogre2" in p])
+    print(f"  brew ogre plugin dir : unhooked in {len(unhooked)} gz ogre2 engine file(s)", flush=True)
     present = sorted(p for p in cl if os.path.exists(p))
     missing = sorted(p for p in cl if not os.path.exists(p))
     print(f"  closure              : {len(cl)} dylibs "
@@ -1263,7 +1351,7 @@ def main():
     print(f"  relocated            : {' | '.join(olds) or '(none)'} -> {a.install_prefix}")
     print(f"                         {text_fixed} text files, {macho_fixed} mach-o files",
           flush=True)
-    envs = write_install_prefix_env(tree, gm["env"] if gm else None)
+    envs = write_install_prefix_env(tree, {**(gm["env"] if gm else {}), **(og["env"] if og else {})})
     if envs:
         print(f"  gz install prefixes  : {len(envs)} via share/{ENV_PKG}: "
               + ", ".join(f"{k}={v or '.'}" for k, v in sorted(envs.items())))

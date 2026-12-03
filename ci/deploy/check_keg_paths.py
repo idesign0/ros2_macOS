@@ -12,7 +12,7 @@ Checks, over EVERY regular file (text and Mach-O alike):
            /tmp/<name> is a runtime default the program really uses, not a leak)
   cellar   /opt/homebrew/Cellar/...       versioned keg paths; stale after any upgrade
   sdk      a VERSIONED SDK (MacOSX26.sdk) or /Applications/Xcode*   machine-specific
-  python   a python.org framework other than 3.11 (the formula's documented requirement)
+  python   a Python other than the keg's own (--python)
   kegref   <prefix>/... that does not exist in the keg (text files only)
 A hit inside a binary (compiled-in string, static archive) is reported as <category>-bin:
 a config is wrong if it names the build machine; a compiled-in string is only wrong if the
@@ -22,7 +22,7 @@ section -- is not reported at all: see debug_ranges(). That is where the linker'
 keeps each .o's absolute path, nothing resolves a path from there, and `strip -S` removes
 it; it was 21 of the 36 findings on kilted 46119747309 and recurs in every C++ package.
 and for Mach-O load commands:
-  load     absolute load path outside the keg, the system and python.org 3.11
+  load     absolute load path outside the keg, the system and the keg's Python
   rpath    @rpath/@loader_path/@executable_path load that resolves to nothing in the keg
   mixed    vendor/opt/<f>/... linked to a bundled file the manifest records as ANOTHER
            formula's (same name, different library: boost-1.89 vs boost, qt@5 vs Qt6)
@@ -42,22 +42,33 @@ ap.add_argument("tree")
 ap.add_argument("--prefix", required=True)
 ap.add_argument("--allow")
 ap.add_argument("--report")
+ap.add_argument("--python", default="framework:3.11", metavar="framework:X.Y|brew:X.Y",
+                help="the one Python this keg runs on: python.org's framework build or "
+                     "Homebrew's python@X.Y. Any other is reported.")
 a = ap.parse_args()
+py_kind, _, py_ver = a.python.partition(":")
+if py_kind not in ("framework", "brew") or not re.fullmatch(r"3\.\d+", py_ver):
+    ap.error("--python must be framework:X.Y or brew:X.Y")
 tree = os.path.realpath(a.tree)
 prefix = a.prefix.rstrip("/")
 
 MAGIC = {b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"}
 END = rb"[^\s\"'`;:,()<>\[\]{}|\\\x00-\x1f\x7f-\xff]*"
+_fw, _v = rb"/Library/Frameworks/Python\.framework/Versions/", re.escape(py_ver).encode()
+if py_kind == "framework":
+    python_re = re.compile(_fw + rb"(?!" + _v + rb"\b)\d+\.\d+" + END)
+    PY_DIR = f"/Library/Frameworks/Python.framework/Versions/{py_ver}/"
+else:
+    python_re = re.compile(_fw + rb"\d+\.\d+|/opt/homebrew/opt/python@(?!" + _v + rb"\b)3\.\d+" + END)
+    PY_DIR = f"/opt/homebrew/opt/python@{py_ver}/"
 PATTERNS = {
     "runner": re.compile(rb"/Users/runner/" + END),
     "tmp": re.compile(rb"(?:/private/tmp/|/private/var/folders/|/tmp/buildd/)" + END),
     "cellar": re.compile(rb"/opt/homebrew/Cellar/" + END),
     "sdk": re.compile(rb"(?:/[\w./-]*/SDKs/MacOSX\d[\d.]*\.sdk|/Applications/Xcode[\w.-]*\.app)" + END),
-    "python": re.compile(rb"/Library/Frameworks/Python\.framework/Versions/\d+\.\d+"
-                           rb"|/opt/homebrew/opt/python@(?!3\.11\b)3\.\d+" + END),
+    "python": python_re,
     "kegref": re.compile(re.escape(prefix.encode()) + rb"(?:/" + END + rb")?"),
 }
-PY311 = "/opt/homebrew/opt/python@3.11/"
 
 allow = []
 if a.allow:
@@ -191,7 +202,7 @@ for i in range(0, len(machos), 200):
         ldir = prefix + "/" + os.path.dirname(rel) if os.path.dirname(rel) else prefix
         rps = [r.replace("@loader_path", ldir).replace("@executable_path", ldir) for r in rpaths]
         for p in loads:
-            if p.startswith(("/usr/lib/", "/System/")) or p.startswith(PY311):
+            if p.startswith(("/usr/lib/", "/System/")) or p.startswith(PY_DIR):
                 continue
             if p.startswith("/"):
                 if in_keg(p) is not True:
@@ -206,7 +217,7 @@ for i in range(0, len(machos), 200):
             ok = False
             for c in cands:
                 c = os.path.normpath(c)
-                if in_keg(c) or c.startswith(("/usr/lib/", "/System/")) or c.startswith(PY311):
+                if in_keg(c) or c.startswith(("/usr/lib/", "/System/")) or c.startswith(PY_DIR):
                     ok = True; break
             if not ok:
                 add("rpath", p, rel)
