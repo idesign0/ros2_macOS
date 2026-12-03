@@ -86,6 +86,7 @@ endif()
 set(BUILD_TESTING OFF CACHE BOOL "Disable building tests" FORCE)
 set(BUILD_UNIT_TESTS OFF CACHE BOOL "Disable building tests" FORCE)
 set(BUILD_TESTS OFF CACHE BOOL "Disable building tests" FORCE)
+set(BUILD_OCTOVIS_SUBPROJECT OFF CACHE BOOL "Disable building octovis" FORCE)
 
 # Make sure all workspace-installed packages are visible.
 # ci-install-prefix: CI builds INTO the formula's prefix, /opt/homebrew/opt/ros2-<distro>
