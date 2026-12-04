@@ -12,8 +12,34 @@ ROOT="${1:-.}"
 # BSD (macOS) vs GNU sed in-place flag
 if sed --version >/dev/null 2>&1; then SEDI=(-i); else SEDI=(-i ''); fi
 
+# --- ci-fast-scan: whole-tree scans skip what is never patched ---
+# Every lookup below used to walk ALL of $ROOT, including .git/modules (the git data of
+# every submodule: 16 GB on a humble checkout) and, on lyrical, Boost's 170-repo source.
+# ~130 such scans made this script take 57 + 64 min on the lyrical gz job (47368638448)
+# vs 15 + 14 min on kilted. _rfind / _rgrep prune exactly those trees and nothing else:
+# .git dirs, the workspace build/install/log dirs, and boost_vendor (built from pristine
+# boostorg sources, never patched here). Same expressions, same output order otherwise.
+_rfind() {
+  find "$ROOT" \( -name .git -o -path "$ROOT/build" -o -path "$ROOT/install" -o -path "$ROOT/log" \
+                -o -path "$ROOT/ros-commondep/boost_vendor" \) -prune -o \( "$@" \) -print
+}
+_rgrep() {
+  grep --exclude-dir=.git --exclude-dir=boost_vendor "$@"
+}
+
+# Directory index for _pkg_dir/_pkg_cml: the same `find` they ran on every call (82 calls,
+# 153 s of a 346 s run), done once, in find's order, so "the first match" is unchanged.
+# Built once, here in the main shell: lookups run inside $(...) subshells, where a lazily
+# built index would be thrown away after every call. Directories the script creates later
+# are not package roots it looks up.
+_CI_DIR_INDEX="$(mktemp "${TMPDIR:-/tmp}/ci-dirs.XXXXXX")"
+trap 'rm -f "$_CI_DIR_INDEX"' EXIT
+_rfind -type d -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null > "$_CI_DIR_INDEX"
+_ci_dirs() {
+  awk -v n="$1" -F/ '$NF == n' "$_CI_DIR_INDEX"
+}
 _pkg_dir() {
-  find "$ROOT" -type d -name "$1" -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1
+  _ci_dirs "$1" | head -1
 }
 
 # Like _pkg_dir, but returns the CMakeLists.txt of the package named $1 -- skipping
@@ -25,7 +51,7 @@ _pkg_cml() {
   while read -r d; do
     [ -f "$d/CMakeLists.txt" ] && { echo "$d/CMakeLists.txt"; return 0; }
   done <<EOF
-$(find "$ROOT" -type d -name "$1" -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null)
+$(_ci_dirs "$1")
 EOF
   return 0
 }
@@ -166,7 +192,7 @@ fi
 # aborts "Target links to dynamixel_workbench_toolbox::... which is not a target". Synthesize the
 # imported target from the ament-exported vars (INCLUDE_DIRS/LIBRARIES). Cmake-configure-tested:
 # the INTERFACE IMPORTED target links cleanly. (kilted+jazzy; absent on humble.)
-f="$(find "$ROOT" -path '*/dynamixel_hardware/dynamixel_hardware/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+f="$(_rfind -path '*/dynamixel_hardware/dynamixel_hardware/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$f" ] && [ -f "$f" ] && ! grep -q 'ci-dxl-toolbox-target' "$f"; then
   perl -0pi -e 's{(\nfind_package\(dynamixel_workbench_toolbox REQUIRED\))}{$1\nif(NOT TARGET dynamixel_workbench_toolbox::dynamixel_workbench_toolbox)  # ci-dxl-toolbox-target\n  add_library(dynamixel_workbench_toolbox::dynamixel_workbench_toolbox INTERFACE IMPORTED)\n  set_target_properties(dynamixel_workbench_toolbox::dynamixel_workbench_toolbox PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "\$\{dynamixel_workbench_toolbox_INCLUDE_DIRS\}" INTERFACE_LINK_LIBRARIES "\$\{dynamixel_workbench_toolbox_LIBRARIES\}")\nendif()}' "$f"
   echo "  dynamixel_hardware: synthesized dynamixel_workbench_toolbox:: imported target"
@@ -176,7 +202,7 @@ fi
 # pulled in that way -> "implicit instantiation of undefined template 'std::basic_string<char>'"
 # (socket_exception.h first, then data_receiver.h, msg_utils.h). Add an explicit <string> include
 # to every rc_dynamics_api TU that needs one, after its first #include (or the include-guard #define).
-rcd="$(find "$ROOT" -type d -path '*rc_dynamics_api/rc_dynamics_api' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+rcd="$(_rfind -type d -path '*rc_dynamics_api/rc_dynamics_api' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$rcd" ]; then
   # only rc_dynamics_api's OWN sources — NOT the bundled opt/{protobuf,cpr,googletest} third-party.
   for f in $(grep -rlE 'std::(string|stringstream|to_string|ostringstream|istringstream)' "$rcd" --include='*.h' --include='*.hpp' --include='*.cc' --include='*.cpp' 2>/dev/null | grep -v '/opt/'); do
@@ -196,7 +222,7 @@ fi
 # include resolves to an OLDER protobuf than the protoc found on PATH, so the generated frame.pb.h's
 # #include <google/protobuf/runtime_version.h> is not found. Pin PROTOBUF_INCLUDE_DIR + LIBRARY to
 # the protoc's own prefix (the workspace protobuf that gz uses) so they always match.
-_fpb="$(find "$ROOT" -path '*rc_dynamics_api/cmake/Modules/FindProtocolBuffers.cmake' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+_fpb="$(_rfind -path '*rc_dynamics_api/cmake/Modules/FindProtocolBuffers.cmake' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$_fpb" ] && [ -f "$_fpb" ] && ! grep -q 'ci-rcdyn-protoc-match' "$_fpb"; then
   perl -0pi -e 's{(FIND_PROGRAM\(PROTOBUF_PROTOC_EXECUTABLE NAMES protoc\n             HINTS "\$\{PROTOBUF_ROOT\}/bin"\n             DOC "The Google Protocol Buffers Compiler"\n\)\n)}{$1\n# ci-rcdyn-protoc-match: keep PROTOBUF_INCLUDE_DIR/LIBRARY matched to the protoc that generated\n# the .pb.h (the workspace protobuf), not an older service.h-having protobuf FIND_PATH may pick.\nIF(PROTOBUF_PROTOC_EXECUTABLE)\n  GET_FILENAME_COMPONENT(_ci_pb_bin "\$\{PROTOBUF_PROTOC_EXECUTABLE\}" DIRECTORY)\n  GET_FILENAME_COMPONENT(_ci_pb_root "\$\{_ci_pb_bin\}" DIRECTORY)\n  IF(EXISTS "\$\{_ci_pb_root\}/include/google/protobuf/descriptor.pb.h")\n    SET(PROTOBUF_INCLUDE_DIR "\$\{_ci_pb_root\}/include" CACHE PATH "" FORCE)\n    FILE(GLOB _ci_pb_lib "\$\{_ci_pb_root\}/lib/libprotobuf.dylib" "\$\{_ci_pb_root\}/lib/libprotobuf.a")\n    IF(_ci_pb_lib)\n      LIST(GET _ci_pb_lib 0 _ci_pb_lib0)\n      SET(PROTOBUF_LIBRARY "\$\{_ci_pb_lib0\}" CACHE FILEPATH "" FORCE)\n    ENDIF()\n  ENDIF()\nENDIF()\n}' "$_fpb"
   echo "  rc_dynamics_api: FindProtocolBuffers pin include+lib to protoc prefix (workspace protobuf)"
@@ -208,7 +234,7 @@ fi
 # landed in 0.3.35); it is API-compatible and cargo pulls compatible time-macros/deranged.
 # Best-effort: needs cargo on PATH (present on the runner during the Rust build). Guarded so a
 # failure cannot abort setup, and only runs when the vulnerable version is actually locked.
-zbd="$(find "$ROOT" -type d -path '*/middleware/zenoh_bridge_dds' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+zbd="$(_rfind -type d -path '*/middleware/zenoh_bridge_dds' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$zbd" ] && [ -f "$zbd/Cargo.lock" ] && grep -q '^version = "0.3.28"' "$zbd/Cargo.lock" && command -v cargo >/dev/null 2>&1; then
   if ( cd "$zbd" && cargo update -p time@0.3.28 --precise 0.3.36 ) >/dev/null 2>&1; then
     echo "  zenoh_bridge_dds: bumped locked time 0.3.28 -> 0.3.36 (rustc>=1.80 compat)"
@@ -223,7 +249,7 @@ fi
 # on a tf2_ros change). Call the explicit-interfaces ctor instead (BufferCore& + the 4 interface
 # SharedPtrs, which fuse_core::NodeInterfaces exposes as getters). API-verified against the
 # in-tree tf2_ros transform_listener.hpp explicit-interfaces ctor. (kilted+jazzy.)
-for f in $(grep -rlE 'make_unique<tf2_ros::TransformListener>' "$ROOT" --include='*.cpp' 2>/dev/null | grep -E '/fuse'); do
+for f in $(_rgrep -rlE 'make_unique<tf2_ros::TransformListener>' "$ROOT" --include='*.cpp' 2>/dev/null | grep -E '/fuse'); do
   { [ -f "$f" ] && ! grep -q 'ci-fuse-tf-interfaces' "$f"; } || continue
   perl -0pi -e 's~(\n[ \t]*tf_listener_ = std::make_unique<tf2_ros::TransformListener>\()\n[ \t]*\*tf_buffer_,\n[ \t]*interfaces_\n([ \t]*\);)~${1}  // ci-fuse-tf-interfaces: installed tf2_ros TransformListener template ctor does node->\n        // get_node_*_interface() (expects a Node pointer); pass the interfaces explicitly instead.\n        *tf_buffer_,\n        interfaces_.get_node_base_interface(),\n        interfaces_.get_node_logging_interface(),\n        interfaces_.get_node_parameters_interface(),\n        interfaces_.get_node_topics_interface()\n${2}~' "$f"
   grep -q 'ci-fuse-tf-interfaces' "$f" && echo "  fuse: TransformListener -> explicit node interfaces in ${f#$ROOT/}"
@@ -237,7 +263,7 @@ done
 # first header in the TU (node_model_type.cpp). Move the two defs to the end of node_model_type.hpp
 # (after model::SubTree is complete), inside namespace core. Verified with an isolated repro:
 # def-before-complete reproduces the exact error; def-after-complete compiles clean. (kilted+jazzy.)
-aad="$(find "$ROOT" -type d -path '*auto_apms_behavior_tree_core/include/auto_apms_behavior_tree_core' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+aad="$(_rfind -type d -path '*auto_apms_behavior_tree_core/include/auto_apms_behavior_tree_core' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$aad" ] && [ -f "$aad/tree/tree_document.hpp" ] && [ -f "$aad/node/node_model_type.hpp" ] && ! grep -q 'ci-autoapms-subtree-defs' "$aad/tree/tree_document.hpp"; then
   perl -0pi -e 's~\ntemplate <class T>\ninline typename std::enable_if_t<std::is_same_v<model::SubTree, T>, model::SubTree>\nTreeDocument::NodeElement::insertNode\(const std::string & tree_name, const NodeElement \* before_this\)\n\{\n  return insertSubTreeNode\(tree_name, before_this\);\n\}\n\ntemplate <class T>\ninline typename std::enable_if_t<std::is_same_v<model::SubTree, T>, model::SubTree>\nTreeDocument::NodeElement::insertNode\(const TreeElement & tree, const NodeElement \* before_this\)\n\{\n  return insertSubTreeNode\(tree, before_this\);\n\}\n~\n// ci-autoapms-subtree-defs: the two SubTree insertNode() defs were moved to the end of\n// node_model_type.hpp (after model::SubTree is complete).\n~' "$aad/tree/tree_document.hpp"
   perl -0pi -e 's~(\n\}  // namespace model\n)(\}  // namespace auto_apms_behavior_tree)~${1}\nnamespace core  // ci-autoapms-subtree-defs: SubTree insertNode() defs moved here from tree_document.hpp\n\{                 // (insertSubTreeNode returns model::SubTree by value; clang needs it complete at parse)\ntemplate <class T>\ninline typename std::enable_if_t<std::is_same_v<model::SubTree, T>, model::SubTree>\nTreeDocument::NodeElement::insertNode(const std::string \& tree_name, const NodeElement * before_this)\n\{\n  return insertSubTreeNode(tree_name, before_this);\n\}\n\ntemplate <class T>\ninline typename std::enable_if_t<std::is_same_v<model::SubTree, T>, model::SubTree>\nTreeDocument::NodeElement::insertNode(const TreeElement \& tree, const NodeElement * before_this)\n\{\n  return insertSubTreeNode(tree, before_this);\n\}\n\}  // namespace core\n${2}~' "$aad/node/node_model_type.hpp"
@@ -344,7 +370,7 @@ fi
 # <pcl/registration/transforms.h>, a forwarding header removed in PCL >= 1.13 (the functions moved
 # to <pcl/common/transforms.h> long ago). brew ships PCL 1.15 -> "fatal error:
 # 'pcl/registration/transforms.h' file not found". Repoint the include. Idempotent. ---
-for _f in $(grep -rlE 'pcl/registration/transforms\.h' "$ROOT" --include='*.h' --include='*.hpp' 2>/dev/null | grep -i 'adi_3dtof' | grep -v '/build/'); do
+for _f in $(_rgrep -rlE 'pcl/registration/transforms\.h' "$ROOT" --include='*.h' --include='*.hpp' 2>/dev/null | grep -i 'adi_3dtof' | grep -v '/build/'); do
   sed "${SEDI[@]}" -e 's#pcl/registration/transforms\.h#pcl/common/transforms.h#g' "$_f"
   echo "  adi_3dtof_image_stitching: pcl/registration/transforms.h -> pcl/common/transforms.h in ${_f#$ROOT/}"
 done
@@ -367,7 +393,7 @@ done
 #
 # The <unistd.h> anchor is checked explicitly and warns when absent, so a future file that calls
 # pipe2() without it is loud rather than quietly unpatched. Idempotent (ci-pipe2).
-for f in $(grep -rlE '\bpipe2\(' "$ROOT" --include='*.cpp' --include='*.cc' --include='*.hpp' 2>/dev/null | grep -v '/build/'); do
+for f in $(_rgrep -rlE '\bpipe2\(' "$ROOT" --include='*.cpp' --include='*.cc' --include='*.hpp' 2>/dev/null | grep -v '/build/'); do
   grep -q 'ci-pipe2' "$f" && continue
   grep -q '#include <unistd\.h>' "$f" || { echo "  ::warning::pipe2() call without an <unistd.h> anchor, NOT patched: ${f#$ROOT/}"; continue; }
   perl -0pi -e 's~\bpipe2\(~ci_pipe2(~g' "$f"
@@ -384,7 +410,7 @@ done
 # knowable, and idempotent via the ci-mkdtemp marker. Only files that actually CALL mkdtemp and
 # genuinely lack the header are touched; the <cstdlib>/<stdlib.h> include is the anchor, and a
 # caller with no anchor at all warns instead of being silently skipped.
-for f in $(grep -rlE '\bmkdtemp\(' "$ROOT" --include='*.cpp' --include='*.cc' --include='*.cxx' --include='*.hpp' 2>/dev/null | grep -v '/build/'); do
+for f in $(_rgrep -rlE '\bmkdtemp\(' "$ROOT" --include='*.cpp' --include='*.cc' --include='*.cxx' --include='*.hpp' 2>/dev/null | grep -v '/build/'); do
   grep -q 'ci-mkdtemp' "$f" && continue
   grep -qE '#include <unistd\.h>' "$f" && continue   # already correct
   if grep -qE '#include <cstdlib>' "$f"; then
@@ -403,7 +429,7 @@ done
 # set_property(... CXX_STANDARD ${CMAKE_CXX_STANDARD}) pins the target to 17 -> pqxx/types.hxx
 # "no type named 'source_location' in namespace 'std'". Force the target(s) that pull libpqxx to
 # C++20. Idempotent (ci-cx-cxx20). ---
-for f in $(grep -rlE 'pkg_check_modules\(LIBPQXX' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
+for f in $(_rgrep -rlE 'pkg_check_modules\(LIBPQXX' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
   grep -q 'ci-cx-cxx20' "$f" && continue
   perl -0pi -e 's~set_property\(TARGET \$\{PROJECT_NAME\} PROPERTY CXX_STANDARD \$\{CMAKE_CXX_STANDARD\}\)~set_property(TARGET \${PROJECT_NAME} PROPERTY CXX_STANDARD 20)  # ci-cx-cxx20: brew libpqxx headers need std::source_location (C++20); toolchain forces 17~' "$f"
   echo "  cx pqxx plugin: force target CXX_STANDARD 20 (libpqxx source_location) in ${f#$ROOT/}"
@@ -416,7 +442,7 @@ done
 # -- do NOT get it, giving "fatal error: 'google/protobuf/runtime_version.h' file not found". Add
 # ${PROTOBUF_INCLUDE_DIR} (a global FIND_PATH cache var) to their include_directories line too.
 # Idempotent (ci-rcdyn-protobuf-inc). ---
-for f in $(grep -rlE 'include_directories\(BEFORE \$\{CMAKE_CURRENT_BINARY_DIR\}/\.\./rc_dynamics_api\) # generated protobuf headers' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
+for f in $(_rgrep -rlE 'include_directories\(BEFORE \$\{CMAKE_CURRENT_BINARY_DIR\}/\.\./rc_dynamics_api\) # generated protobuf headers' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
   grep -q 'ci-rcdyn-protobuf-inc' "$f" && continue
   perl -0pi -e 's~include_directories\(BEFORE \$\{CMAKE_CURRENT_BINARY_DIR\}/\.\./rc_dynamics_api\) # generated protobuf headers~include_directories(BEFORE \${CMAKE_CURRENT_BINARY_DIR}/../rc_dynamics_api \${PROTOBUF_INCLUDE_DIR}) # ci-rcdyn-protobuf-inc: gencode #includes google/protobuf/runtime_version.h (protobuf v26+); tools/examples need the protobuf include dir too~g' "$f"
   echo "  rc_dynamics_api: add \${PROTOBUF_INCLUDE_DIR} to tools/examples include dirs (runtime_version.h) in ${f#$ROOT/}"
@@ -431,7 +457,7 @@ done
 # (Protobuf) already populated Protobuf_INCLUDE_DIRS with the workspace protobuf include; uncomment
 # the line so the target (SYSTEM PUBLIC) exports it to the gencode and to consumers of the .pb.h.
 # Idempotent: the leading # is gone after the rewrite (ci-mvsim-protobuf-inc). ---
-for f in $(grep -rlF '#$<BUILD_INTERFACE:${Protobuf_INCLUDE_DIRS}>' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
+for f in $(_rgrep -rlF '#$<BUILD_INTERFACE:${Protobuf_INCLUDE_DIRS}>' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
   perl -0pi -e 's~#\$<BUILD_INTERFACE:\$\{Protobuf_INCLUDE_DIRS\}>~\$<BUILD_INTERFACE:\${Protobuf_INCLUDE_DIRS}>  # ci-mvsim-protobuf-inc: uncommented so gencode finds google/protobuf/runtime_version.h~g' "$f"
   echo "  mvsim: uncomment \${Protobuf_INCLUDE_DIRS} in mvsim_msgs include dirs (runtime_version.h) in ${f#$ROOT/}"
 done
@@ -443,7 +469,7 @@ done
 # INTERFACE_INCLUDE_DIRECTORIES points at the brew include (msgpack-cxx is added to BREW_BASE for the
 # distros that carry nao_lola). Keep the original submodule include too, so a populated submodule
 # still works. Idempotent (ci-nao-msgpack). ---
-for f in $(grep -rlF 'external/msgpack-c/include' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
+for f in $(_rgrep -rlF 'external/msgpack-c/include' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
   grep -q 'ci-nao-msgpack' "$f" && continue
   perl -0pi -e 's~include_directories\(\n  include\n  external/msgpack-c/include\n\)~include_directories(\n  include\n  external/msgpack-c/include\n)\n# ci-nao-msgpack: nested submodule external/msgpack-c is not recursed in CI; use brew msgpack-cxx.\nfind_package(msgpack-cxx QUIET)\nif(TARGET msgpack-cxx)\n  get_target_property(_ci_msgpack_inc msgpack-cxx INTERFACE_INCLUDE_DIRECTORIES)\n  include_directories(\${_ci_msgpack_inc})\nendif()~g' "$f"
   echo "  nao_lola: brew msgpack-cxx include fallback (nested submodule not in CI) in ${f#$ROOT/}"
@@ -455,7 +481,7 @@ done
 # Inject an equivalent __APPLE__ shim right after <sys/socket.h> (which supplies struct msghdr /
 # recvmsg): define struct mmsghdr and a static recvmmsg() that loops recvmsg(), matching the 5-arg
 # call recvmmsg(fd, msgs, VLEN, MSG_DONTWAIT, NULL). Idempotent (ci-rslidar-mmsghdr). ---
-for f in $(grep -rlE '\brecvmmsg\(' "$ROOT" --include=input_sock_select.hpp 2>/dev/null | grep -E 'rs_driver/driver/input/unix/'); do
+for f in $(_rgrep -rlE '\brecvmmsg\(' "$ROOT" --include=input_sock_select.hpp 2>/dev/null | grep -E 'rs_driver/driver/input/unix/'); do
   grep -q 'ci-rslidar-mmsghdr' "$f" && continue
   RS_MMSGHDR_SHIM=$(cat <<'EOSHIM'
 #ifdef __APPLE__  // ci-rslidar-mmsghdr: macOS/BSD libc has no recvmmsg()/struct mmsghdr; provide a shim
@@ -498,7 +524,7 @@ done
 # typesupport is undefined:
 #   "rosidl...get_service_type_support_handle<std_srvs::srv::Empty>()", referenced from: ...
 # Add the missing ${std_srvs_TARGETS} to the link line. Idempotent (ci-easynav-stdsrvs). ---
-for f in $(grep -rlF 'target_link_libraries(fusion_localizer' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
+for f in $(_rgrep -rlF 'target_link_libraries(fusion_localizer' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
   grep -q 'ci-easynav-stdsrvs' "$f" && continue
   perl -0pi -e 's~(target_link_libraries\(fusion_localizer\n)~$1  \${std_srvs_TARGETS}  # ci-easynav-stdsrvs: macOS needs std_srvs typesupport linked explicitly (no transitive linking)\n~' "$f"
   echo "  easynav_fusion_localizer: link \${std_srvs_TARGETS} (std_srvs::srv::Empty typesupport) in ${f#$ROOT/}"
@@ -512,7 +538,7 @@ done
 # link_directories()/include_directories() (guarded by APPLE + EXISTS) makes the bare -lreadline and
 # the header resolve for every target defined afterwards. readline is added to BREW_BASE for all
 # three distros. Idempotent (ci-plansys-readline). ---
-for f in $(grep -rlF 'project(plansys2_terminal)' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
+for f in $(_rgrep -rlF 'project(plansys2_terminal)' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
   grep -q 'ci-plansys-readline' "$f" && continue
   perl -0pi -e 's~(project\(plansys2_terminal\)\n)~$1# ci-plansys-readline: brew readline is keg-only (not in /opt/homebrew); expose its real prefix so\n# the bare `readline` link target and <readline/readline.h> resolve on macOS.\nif(APPLE AND EXISTS "/opt/homebrew/opt/readline/lib")\n  link_directories(/opt/homebrew/opt/readline/lib)\n  include_directories(/opt/homebrew/opt/readline/include)\nendif()\n~' "$f"
   # The `terminal` SHARED library itself calls readline (Terminal.cpp), but readline was linked
@@ -531,7 +557,7 @@ done
 # darwin symbols resolve only at the final executable link. Attach the frameworks to the
 # crazyflieLinkCpp target as PUBLIC, so they propagate transitively through crazyflie_cpp to the
 # executable. Idempotent (ci-crazyflie-frameworks). ---
-for f in $(grep -rlF 'set(CMAKE_MODULE_LINKER_FLAGS "-lobjc -framework IOKit -framework CoreFoundation -framework Security")' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
+for f in $(_rgrep -rlF 'set(CMAKE_MODULE_LINKER_FLAGS "-lobjc -framework IOKit -framework CoreFoundation -framework Security")' "$ROOT" --include=CMakeLists.txt 2>/dev/null); do
   grep -q 'ci-crazyflie-frameworks' "$f" && continue
   # The CMAKE_MODULE_LINKER_FLAGS set() appears in BOTH crazyflie_tools/CMakeLists.txt (where
   # crazyflieLinkCpp is NOT defined) and crazyflie-link-cpp/CMakeLists.txt (where it IS). Only the
@@ -547,7 +573,7 @@ done
 # install_name_tool errors on the duplicate LC_RPATH (@loader_path/..). Drop the redundant install.
 # (Same class as the off_highway install(TARGETS receiver/sender) dedup.) Unblocks the
 # etsi_its_rviz_plugins / roadmap_explorer cascade victims of cloudini_topic_converter.
-f="$(find "$ROOT" -path '*cloudini_ros/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+f="$(_rfind -path '*cloudini_ros/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$f" ] && [ -f "$f" ] && ! grep -q 'ci-cloudini-dup-install' "$f"; then
   perl -0pi -e 's~\ninstall\(TARGETS cloudini_topic_converter\n  RUNTIME DESTINATION lib/cloudini_ros\n\)\n~\n# ci-cloudini-dup-install: redundant install removed (rclcpp_components_register_node EXECUTABLE\n# already installs cloudini_topic_converter; the second install duplicates LC_RPATH on macOS)\n~' "$f"
   echo "  cloudini_ros: dropped redundant install(TARGETS cloudini_topic_converter)"
@@ -557,7 +583,7 @@ fi
 # never present, so it's wrongly defined on humble (rclcpp 16, no MatchedInfo) -> "no type named
 # 'MatchedInfo' in namespace 'rclcpp'". Replace the path check with an rclcpp_VERSION gate
 # (MatchedInfo exists 22.0+; humble=16/iron=21 absent, jazzy=28/kilted=29 present).
-f="$(find "$ROOT" -path '*camera_aravis2/camera_aravis2/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+f="$(_rfind -path '*camera_aravis2/camera_aravis2/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$f" ] && [ -f "$f" ] && ! grep -q 'ci-aravis-matched-version' "$f"; then
   perl -0pi -e 's~if\(NOT \$\{rclcpp_DIR\} MATCHES "\.\*/humble/\.\*" AND NOT \$\{rclcpp_DIR\} MATCHES "\.\*/iron/\.\*"\)~# ci-aravis-matched-version: rclcpp_DIR path check is unreliable with a merged/custom install\n# prefix -> WITH_MATCHED_EVENTS wrongly defined on humble. Gate on rclcpp_VERSION instead\n# (rclcpp::MatchedInfo exists 22.0+; humble=16/iron=21 absent, jazzy=28/kilted=29 present).\nif(rclcpp_VERSION VERSION_GREATER_EQUAL "22.0.0")~' "$f"
   echo "  camera_aravis2: WITH_MATCHED_EVENTS gated on rclcpp_VERSION>=22"
@@ -567,7 +593,7 @@ fi
 # where v is std::vector<bool>, so v[ii] is a vector<bool>::const_reference -- on libc++ that is
 # std::__bit_const_reference, for which yaml-cpp has no YAML::convert<> -> "implicit instantiation
 # of undefined template". Cast the element to bool before push_back.
-f="$(find "$ROOT" -path '*ros2_medkit_serialization*/message_reading_cpp.cpp' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+f="$(_rfind -path '*ros2_medkit_serialization*/message_reading_cpp.cpp' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$f" ] && [ -f "$f" ] && ! grep -q 'ci-medkit-vecbool' "$f"; then
   perl -pi -e 's~array_node\.push_back\(v->operator\[\]\(ii\)\);~array_node.push_back(static_cast<bool>(v->operator[](ii)));  // ci-medkit-vecbool: libc++ bit-reference has no YAML::convert~' "$f"
   echo "  ros2_medkit_serialization: vector<bool> element -> static_cast<bool> before yaml push_back"
@@ -577,7 +603,7 @@ fi
 # while the deprecated free detectMarkers takes const Ptr<Dictionary>& -> "no viable conversion
 # from const Dictionary to const Ptr<Dictionary>". Switch to the modern cv::aruco::ArucoDetector
 # API. estimatePoseSingleMarkers is unchanged (still available). Compile-tested vs OpenCV 4.13.
-f="$(find "$ROOT" -path '*crane_plus_examples/src/aruco_detection.cpp' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
+f="$(_rfind -path '*crane_plus_examples/src/aruco_detection.cpp' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)"
 if [ -n "$f" ] && [ -f "$f" ] && ! grep -q 'ci-crane-aruco' "$f"; then
   perl -0pi -e 's~(#include "opencv2/aruco.hpp"\n)~${1}#include "opencv2/objdetect/aruco_detector.hpp"  // ci-crane-aruco: modern ArucoDetector API (OpenCV 4.7+)\n~' "$f"
   perl -0pi -e 's~cv::aruco::detectMarkers\(cv_img->image, MARKER_DICT, corners, ids\);~cv::aruco::ArucoDetector _ci_aruco_detector(MARKER_DICT);  // ci-crane-aruco\n      _ci_aruco_detector.detectMarkers(cv_img->image, corners, ids);~' "$f"
@@ -626,7 +652,7 @@ fi
 #     guard is a runtime no-op -> the script stays byte-identical and self-adapts per distro. Skip
 #     files that already carry a yaml-cpp::yaml-cpp fabrication (husarion/medkit above, forks).
 #     Idempotent (ci-yamlcpp-ns-alias). ---
-for _f in $(grep -rlE 'yaml-cpp::yaml-cpp' "$ROOT" --include=CMakeLists.txt 2>/dev/null | grep -vE '/build/|/install/'); do
+for _f in $(_rgrep -rlE 'yaml-cpp::yaml-cpp' "$ROOT" --include=CMakeLists.txt 2>/dev/null | grep -vE '/build/|/install/'); do
   grep -q 'ci-yamlcpp-ns-alias' "$_f" && continue
   grep -q 'add_library(yaml-cpp::yaml-cpp' "$_f" && continue
   # Inject the guard before EACH target_link_libraries whose argument list actually contains
@@ -655,7 +681,7 @@ fi
 #     of "Undefined symbols" at the final plotjuggler link. ToolboxMosaico is an optional data-
 #     service plugin and the only Arrow *Flight* user (DataLoadParquet/ToolboxCSV use Arrow core
 #     only), so disable just this plugin on macOS. Idempotent (ci-drop-mosaico). ---
-for _f in $(find "$ROOT" -path '*plotjuggler_plugins/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
+for _f in $(_rfind -path '*plotjuggler_plugins/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
   grep -q 'ci-drop-mosaico' "$_f" && continue
   grep -q 'add_subdirectory(ToolboxMosaico)' "$_f" || continue
   perl -0pi -e 's{^add_subdirectory\(ToolboxMosaico\)}{# ci-drop-mosaico: ToolboxMosaico/mosaico_sdk links Arrow Flight (brew), whose Flight.pb.cc\n# references modern protobuf symbols absent from the workspace protobuf -> undefined at link.\nif(NOT APPLE)\n  add_subdirectory(ToolboxMosaico)\nendif()}m' "$_f"
@@ -668,7 +694,7 @@ done
 #     Add <fmt/format.h> to every file that uses fmt::format* with only core.h.
 #     Clears control_toolbox (ros2_control root), pick_ik, moveit_task_constructor,
 #     motion_capture_tracking, plotjuggler_ros, the autoware localization cluster, … ---
-for f in $(grep -rlE '#include <fmt/core.h>' "$ROOT" \
+for f in $(_rgrep -rlE '#include <fmt/core.h>' "$ROOT" \
     --include='*.hpp' --include='*.h' --include='*.cpp' --include='*.cc' 2>/dev/null \
     | grep -vE '/build/|/install/|/thirdparty/|/bundled/'); do
   if grep -qE 'fmt::(format|format_to|join|print)' "$f" && ! grep -qF '<fmt/format.h>' "$f"; then
@@ -1120,7 +1146,7 @@ fi
 #     prefix so `-include cassert` stays one adjacent, un-deduplicated fragment (same fix as
 #     the ouster -include cstdint case). Scan ALL package CMakeLists for the pattern (hits
 #     as2_behaviors_swarm_flocking, as2_behaviors_trajectory_generation, ...). No-op if absent. ---
-for _f in $(grep -rlE 'include\$<SEMICOLON>(cassert|assert\.h)' "$ROOT" --include=CMakeLists.txt 2>/dev/null | grep -v '/build/'); do
+for _f in $(_rgrep -rlE 'include\$<SEMICOLON>(cassert|assert\.h)' "$ROOT" --include=CMakeLists.txt 2>/dev/null | grep -v '/build/'); do
   perl -0pi -e 's{-include\$<SEMICOLON>cassert}{SHELL:-include cassert}g; s{-include\$<SEMICOLON>assert\.h}{SHELL:-include assert.h}g' "$_f"
   echo "  aerostack2: -include \$<SEMICOLON> hack -> SHELL:-include in ${_f#$ROOT/}"
 done
@@ -1133,7 +1159,7 @@ done
 #     our GitHub forks), so patch the header in place: <experimental/optional> -> <optional> and
 #     std::experimental::optional -> std::optional. Idempotent (skips once no experimental use
 #     remains). PR-able upstream. ---
-for _f in $(grep -rlE 'experimental/optional|std::experimental::optional' "$ROOT" --include='*.hpp' --include='*.h' 2>/dev/null | grep -i 'point_cloud_msg_wrapper' | grep -v '/build/'); do
+for _f in $(_rgrep -rlE 'experimental/optional|std::experimental::optional' "$ROOT" --include='*.hpp' --include='*.h' 2>/dev/null | grep -i 'point_cloud_msg_wrapper' | grep -v '/build/'); do
   sed "${SEDI[@]}" -e 's#<experimental/optional>#<optional>#g' -e 's#std::experimental::optional#std::optional#g' "$_f"
   echo "  point_cloud_msg_wrapper: <experimental/optional>/std::experimental::optional -> <optional>/std::optional in ${_f#$ROOT/}"
 done
@@ -1377,7 +1403,7 @@ fi
 #     swap the find_package() for that same include directly, bypassing the
 #     provider entirely. Same submodule commit (e9ca7cf) + identical
 #     CMakeLists.txt across all 3 distros -> shared fix. ---
-d="$(find "$ROOT" -maxdepth 4 -type d -path '*/middleware/ecal' -not -path '*/build/*' 2>/dev/null | head -1)"
+d="$(_rfind -maxdepth 4 -type d -path '*/middleware/ecal' -not -path '*/build/*' 2>/dev/null | head -1)"
 if [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ] && grep -q 'find_package(CMakeFunctions REQUIRED)' "$d/CMakeLists.txt"; then
   sed "${SEDI[@]}" 's|find_package(CMakeFunctions REQUIRED)|include(${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/cmakefunctions/cmake_functions/cmake_functions.cmake)|' "$d/CMakeLists.txt"
   echo "  ecal: find_package(CMakeFunctions) -> direct include (dependency provider never activated by colcon)"
@@ -1652,7 +1678,7 @@ fi
 #     Add ${Protobuf_INCLUDE_DIRS} so the resolved protobuf's headers are on the path,
 #     matching the protoc that generated the code. Validated: kuka's FindProtobuf module
 #     resolves Protobuf_INCLUDE_DIRS to a dir containing runtime_version.h. ---
-for _kc in $(find "$ROOT" -path '*kuka_external_control_sdk/iiqka/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _kc in $(_rfind -path '*kuka_external_control_sdk/iiqka/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if ! grep -q 'Protobuf_INCLUDE_DIRS' "$_kc"; then
     perl -0pi -e 's{(target_include_directories\(kuka-iiqka-client-library-protobuf PUBLIC\n\s*"\$<BUILD_INTERFACE:\$\{CMAKE_CURRENT_BINARY_DIR\}>"\n)}{$1  \$\{Protobuf_INCLUDE_DIRS\}\n}' "$_kc"
     echo "  kuka_external_control_sdk: +\${Protobuf_INCLUDE_DIRS} to iiqka protobuf target (runtime_version.h after brew unlink)"
@@ -1773,7 +1799,7 @@ fi
 #       mrpt  MRPT_SOURCE_BASE_DIRECTORY / MRPT_CMAKE_SOURCE_DIR -> install prefix
 #             (MRPT looks for <base>/share/mrpt, which is installed there)
 #       (dart: humble builds no gz_dartsim_vendor; Gazebo uses Homebrew's dartsim)
-for _f in $(find "$ROOT" -path '*/gtsam/gtsam/config.h.in' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _f in $(_rfind -path '*/gtsam/gtsam/config.h.in' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if grep -q '#define GTSAM_SOURCE_TREE_DATASET_DIR "@GTSAM_SOURCE_DIR@' "$_f"; then
     perl -pi -e 's{^#define GTSAM_SOURCE_TREE_DATASET_DIR ".*"$}{#define GTSAM_SOURCE_TREE_DATASET_DIR ""}' "$_f"
     echo "  gtsam: source-tree dataset dir -> \"\" in ${_f#$ROOT/}"
@@ -1816,7 +1842,7 @@ fi
 #     in target_link_libraries(ess_imu_driver2_node ...). macOS has crypt() and the
 #     realtime clock funcs in libSystem (no separate libcrypt/librt) -> "ld: library
 #     'crypt' not found". Strip both standalone link lines (macOS-only CI patch). ---
-for _f in $(find "$ROOT" -path '*ess_imu_driver2/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _f in $(_rfind -path '*ess_imu_driver2/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if grep -qE '^[[:space:]]*crypt[[:space:]]*$' "$_f"; then
     perl -ni -e 'print unless /^\s*(crypt|rt)\s*$/' "$_f"
     echo "  ess_imu_driver2: strip Linux-only crypt/rt link libs in ${_f#$ROOT/}"
@@ -1830,7 +1856,7 @@ done
 #     AppleClang matches -> applied; ublox_dgnss_node LINKER:--allow-multiple-definition
 #     unguarded. (broll's --no-undefined is already NOT-APPLE-guarded -> no-op.) These are
 #     macOS-CI-only strips; the flags stay on Linux/upstream. ---
-for _f in $(find "$ROOT" \( -path '*rosgraph_monitor/CMakeLists.txt' -o -path '*ublox_dgnss_node/CMakeLists.txt' -o -path '*rosbag2_broll/broll/CMakeLists.txt' \) -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _f in $(_rfind \( -path '*rosgraph_monitor/CMakeLists.txt' -o -path '*ublox_dgnss_node/CMakeLists.txt' -o -path '*rosbag2_broll/broll/CMakeLists.txt' \) -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if grep -qE '"-Wl,--no-undefined"|LINKER:--allow-multiple-definition' "$_f"; then
     perl -ni -e 'print unless /"-Wl,--no-undefined"|LINKER:--allow-multiple-definition/' "$_f"
     echo "  strip GNU-ld flag (no-undefined/allow-multiple-definition) in ${_f#$ROOT/}"
@@ -1842,7 +1868,7 @@ done
 #     the header isn't found on macOS (brew puts it under /opt/homebrew/include/aravis-X)
 #     -> "Could NOT find ARAVIS (missing ARAVIS_INCLUDE_DIRS)". Add the brew paths.
 #     Compile-tested locally (aravis 0.8.36): find_package(ARAVIS) FOUND=TRUE. ---
-for _f in $(find "$ROOT" -path '*camera_aravis2/CMakeModules/FindARAVIS.cmake' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _f in $(_rfind -path '*camera_aravis2/CMakeModules/FindARAVIS.cmake' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if ! grep -q 'homebrew/include/aravis' "$_f"; then
     perl -0pi -e 's{(  /usr/include/aravis-\$\{ARAVIS_VERSION\}\n)}{$1  /opt/homebrew/include/aravis-\$\{ARAVIS_VERSION\}\n  /opt/homebrew/opt/aravis/include/aravis-\$\{ARAVIS_VERSION\}\n}' "$_f"
     echo "  camera_aravis2 FindARAVIS: +brew include paths in ${_f#$ROOT/}"
@@ -2097,7 +2123,7 @@ fi
 #     don't need EINTR-retry semantics here; add a local fallback macro that just
 #     evaluates the expression once, matching the class of shim commonly used for
 #     portable code (BSD/macOS libc simply never defines this macro). ---
-for _f in $(find "$ROOT" -path '*rc_dynamics_api/rc_dynamics_api/net_utils.cc' -o -path '*rc_dynamics_api/rc_dynamics_api/data_receiver.h' 2>/dev/null); do
+for _f in $(_rfind -path '*rc_dynamics_api/rc_dynamics_api/net_utils.cc' -o -path '*rc_dynamics_api/rc_dynamics_api/data_receiver.h' 2>/dev/null); do
   if grep -q 'TEMP_FAILURE_RETRY' "$_f" && ! grep -q '#ifndef TEMP_FAILURE_RETRY' "$_f"; then
     perl -0pi -e 's/(#include <unistd\.h>\n)/$1\n#ifndef TEMP_FAILURE_RETRY\n#define TEMP_FAILURE_RETRY(expression) (expression)\n#endif\n/' "$_f"
     echo "  rc_dynamics_api: add TEMP_FAILURE_RETRY fallback macro in ${_f#$ROOT/}"
@@ -2115,7 +2141,7 @@ done
 #     PATH. Its sibling battery_state_rviz_overlay is independent (deps: fmt,
 #     sensor_msgs, rclcpp, rviz_2d_overlay_msgs) and keeps building. humble ships
 #     neither package -> no-op there. ---
-for _f in $(find "$ROOT" -path '*ros_battery_monitoring/battery_state_broadcaster/package.xml' 2>/dev/null); do
+for _f in $(_rfind -path '*ros_battery_monitoring/battery_state_broadcaster/package.xml' 2>/dev/null); do
   _d="$(dirname "$_f")"
   if [ ! -f "$_d/COLCON_IGNORE" ]; then
     touch "$_d/COLCON_IGNORE"
@@ -2133,7 +2159,7 @@ done
 #     "INTERFACE_QT_MAJOR_VERSION property of Qt6::Widgets does not agree ... 5".
 #     Root of the overlay-plugin cascade (etsi_its_rviz_plugins, polygon_rviz_plugins,
 #     rqt_image_overlay, autoware_*_rviz_plugin, hri_rviz). Force Qt5 to match the base. ---
-for _f in $(find "$ROOT" -path '*rviz_2d_overlay_plugins/rviz_2d_overlay_plugins/CMakeLists.txt' 2>/dev/null); do
+for _f in $(_rfind -path '*rviz_2d_overlay_plugins/rviz_2d_overlay_plugins/CMakeLists.txt' 2>/dev/null); do
   if grep -q 'find_package(Qt6 QUIET COMPONENTS Widgets)' "$_f"; then
     perl -0777 -pi -e 's{find_package\(Qt6 QUIET COMPONENTS Widgets\).*?set\(qt_widgets_target Qt6::Widgets\)\n\s*endif\(\)}{# ci: base ROS (rviz_common) is Qt5; the toolchain makes Qt6 findable (for gz),\n# so picking Qt6::Widgets clashes with the Qt5 rviz. Force Qt5 to match the base.\nfind_package(Qt5 REQUIRED COMPONENTS Widgets)\nset(qt_widgets_target Qt5::Widgets)}s' "$_f"
     echo "  rviz_2d_overlay_plugins: force Qt5::Widgets (Qt5 base vs findable Qt6) in ${_f#$ROOT/}"
@@ -2240,7 +2266,7 @@ done
 #     std::map<std::string,...>::operator[] has no viable overload:
 #       error: no viable overloaded operator[] for type 'map_type'
 #     Wrap the key in std::string(...) at the 3 call sites (Frame/Imu/Dynamics). ---
-for _f in $(find "$ROOT" -path '*rc_dynamics_api/rc_dynamics_api/data_receiver.h' 2>/dev/null); do
+for _f in $(_rfind -path '*rc_dynamics_api/rc_dynamics_api/data_receiver.h' 2>/dev/null); do
   if grep -qE '_recv_func_map\[.*::descriptor\(\)->name\(\)\]' "$_f"; then
     perl -pi -e 's{_recv_func_map\[(.*?::descriptor\(\)->name\(\))\]}{_recv_func_map[std::string($1)]}g;' "$_f"
     echo "  rc_dynamics_api: wrap protobuf descriptor()->name() (string_view) in std::string in ${_f#$ROOT/}"
@@ -2255,7 +2281,7 @@ done
 #     std::thread is behaviourally equivalent. Swap jthread->thread and drop the
 #     now-meaningless io_thread_.request_stop() (std::thread has no such member;
 #     io_work_.reset() on the next line is what actually stops the loop). ---
-for _f in $(find "$ROOT" -path '*libmavconn/include/mavconn/io_context_runner.hpp' 2>/dev/null); do
+for _f in $(_rfind -path '*libmavconn/include/mavconn/io_context_runner.hpp' 2>/dev/null); do
   if grep -q 'std::jthread' "$_f"; then
     perl -0pi -e 's{\bstd::jthread\b}{std::thread}g; s{[ \t]*io_thread_\.request_stop\(\);\n}{}g;' "$_f"
     echo "  libmavconn: std::jthread -> std::thread (macOS availability) in ${_f#$ROOT/}"
@@ -2271,7 +2297,7 @@ done
 #     system_clock measures Unix Time (guaranteed C++20; libc++ always has), so it is a
 #     fixed 1420070400 s offset from the system_clock epoch -- behaviourally identical.
 #     Replace the calendar construction with that constant. Idempotent (guard on sys_days). ---
-for _f in $(find "$ROOT" -path '*libmavconn/src/interface.cpp' 2>/dev/null); do
+for _f in $(_rfind -path '*libmavconn/src/interface.cpp' 2>/dev/null); do
   if grep -q 'std::chrono::sys_days' "$_f"; then
     perl -0pi -e 's{constexpr auto mavlink_signing_epoch = std::chrono::sys_days \{std::chrono::year\(2015\) /\s*std::chrono::January / 1\};}{// ci: libc++ lacks the C++20 chrono calendar (sys_days/year/month). The mavlink\n  // signing epoch 2015-01-01T00:00:00Z is a fixed 1420070400 s offset from the\n  // system_clock (Unix) epoch -- behaviourally identical to sys_days\{2015/Jan/1\}.\n  const auto mavlink_signing_epoch =\n    std::chrono::system_clock::time_point\{std::chrono::seconds\{1420070400\}\};}' "$_f"
     echo "  libmavconn: sys_days calendar -> fixed Unix-offset epoch (libc++ no C++20 chrono calendar) in ${_f#$ROOT/}"
@@ -2295,7 +2321,7 @@ done
 #     never noticed). Link ${GeographicLib_LIBRARIES} (brew geographiclib CONFIG sets it to
 #     the GeographicLib::GeographicLib_SHARED target; the module form sets the lib path --
 #     either is linkable). Idempotent (ci-mavros-geographiclib). ---
-for _f in $(find "$ROOT" -path '*mavros_extras/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _f in $(_rfind -path '*mavros_extras/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if grep -q 'GeographicLib::Geocentric\|GeographicLib_INCLUDE_DIRS' "$_f" && ! grep -q 'ci-mavros-geographiclib' "$_f"; then
     perl -0pi -e 's{(target_link_libraries\(mavros_extras_plugins PUBLIC\n)(  \$\{geographic_msgs_TARGETS\}\n)}{$1  # ci-mavros-geographiclib: GeographicLib::Geocentric used in fake_gps.cpp but never linked\n  \$\{GeographicLib_LIBRARIES\}\n$2}' "$_f"
     echo "  mavros_extras: link \${GeographicLib_LIBRARIES} into mavros_extras_plugins in ${_f#$ROOT/}"
@@ -2311,7 +2337,7 @@ done
 #     Python 3 everywhere here (the toolchain pins framework Python 3.11), and the mavlink
 #     generator runs fine under Python 3, so default Py_VERSION to "3". Self-adapting: only files
 #     that still say "2" are touched (humble's newer mavlink already ships "3"). Idempotent. ---
-for _f in $(grep -rlE 'set\(Py_VERSION "2"\)' "$ROOT" --include=CMakeLists.txt 2>/dev/null | grep -v '/build/'); do
+for _f in $(_rgrep -rlE 'set\(Py_VERSION "2"\)' "$ROOT" --include=CMakeLists.txt 2>/dev/null | grep -v '/build/'); do
   sed "${SEDI[@]}" 's/set(Py_VERSION "2")/set(Py_VERSION "3")/' "$_f"
   echo "  mavlink: default Py_VERSION 2 -> 3 (ROS 2 uses Python 3; avoid absent Python2) in ${_f#$ROOT/}"
 done
@@ -2330,11 +2356,11 @@ done
 #     mavlink::common::MAV_PROTOCOL_CAPABILITY -> rewriting would BREAK it -> skip the rewrite.
 # Detect by asking the checked-out mavlink whether standard.xml self-defines the enum.
 # Idempotent (ci-mavros-common). ---
-_mavlink_std_xml=$(find "$ROOT" -path '*mavlink/message_definitions/v1.0/standard.xml' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)
+_mavlink_std_xml=$(_rfind -path '*mavlink/message_definitions/v1.0/standard.xml' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null | head -1)
 if [ -n "$_mavlink_std_xml" ] && grep -q 'enum name="MAV_PROTOCOL_CAPABILITY"' "$_mavlink_std_xml"; then
   echo "  mavros: pinned mavlink standard.xml self-defines MAV_PROTOCOL_CAPABILITY -> keep mavlink::standard:: (skip common rewrite)"
 else
-  for f in $(grep -rlE 'mavlink::standard::' "$ROOT" --include='*.hpp' --include='*.cpp' 2>/dev/null | grep '/mavros/'); do
+  for f in $(_rgrep -rlE 'mavlink::standard::' "$ROOT" --include='*.hpp' --include='*.cpp' 2>/dev/null | grep '/mavros/'); do
     grep -q 'ci-mavros-common' "$f" && continue
     sed "${SEDI[@]}" 's/mavlink::standard::/mavlink::common::/g' "$f"
     printf '\n// ci-mavros-common: standard mavlink dialect absent; symbols used are all common\n' >> "$f"
@@ -2360,7 +2386,7 @@ fi
 #     technique already used for ROS2MedkitCompat above), discovering the real .dylib +
 #     headers via find_library/find_path anchored on yaml-cpp_DIR / YAML_CPP_INCLUDE_DIR.
 #     Idempotent via ci-yaml-cpp-target marker. ---
-for _f in $(find "$ROOT" -path '*autoware*/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _f in $(_rfind -path '*autoware*/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if grep -q 'autoware_package()' "$_f" && grep -q 'YAML_CPP_LIBRARIES' "$_f" && ! grep -q 'ci-yaml-cpp-target' "$_f"; then
     perl -0pi -e 's{(autoware_package\(\)\n)}{$1\n# ci-yaml-cpp-target: yaml-cpp::yaml-cpp is a directory-scoped IMPORTED target that\n# find_package(yaml-cpp) does not recreate at this scope; fabricate it from the\n# vendored yaml_cpp_vendor install so target_link_libraries(... yaml-cpp::yaml-cpp) links.\nif(NOT TARGET yaml-cpp::yaml-cpp)\n  unset(yaml-cpp_FOUND CACHE)\n  unset(yaml-cpp_FOUND)\n  find_package(yaml-cpp QUIET)\nendif()\nif(NOT TARGET yaml-cpp::yaml-cpp)\n  get_filename_component(_ci_ycpp_root "\${yaml-cpp_DIR}" DIRECTORY)\n  get_filename_component(_ci_ycpp_root "\${_ci_ycpp_root}" DIRECTORY)\n  get_filename_component(_ci_ycpp_root "\${_ci_ycpp_root}" DIRECTORY)\n  find_library(_ci_ycppb_lib NAMES yaml-cpp\n    HINTS "\${_ci_ycpp_root}/lib" "\${YAML_CPP_INCLUDE_DIR}/../lib" \${CMAKE_PREFIX_PATH}\n    PATH_SUFFIXES lib)\n  find_path(_ci_ycppb_inc NAMES yaml-cpp/yaml.h\n    HINTS "\${YAML_CPP_INCLUDE_DIR}" "\${_ci_ycpp_root}/include" \${CMAKE_PREFIX_PATH}\n    PATH_SUFFIXES include)\n  if(_ci_ycppb_lib)\n    add_library(yaml-cpp::yaml-cpp UNKNOWN IMPORTED)\n    set_target_properties(yaml-cpp::yaml-cpp PROPERTIES\n      IMPORTED_LOCATION "\${_ci_ycppb_lib}"\n      INTERFACE_INCLUDE_DIRECTORIES "\${_ci_ycppb_inc}")\n    message(STATUS "[ci-yaml-cpp-target] fabricated yaml-cpp::yaml-cpp from \${_ci_ycppb_lib}")\n  else()\n    find_package(yaml-cpp REQUIRED)\n  endif()\nendif()\n}' "$_f"
     echo "  autoware: fabricate yaml-cpp::yaml-cpp target in ${_f#$ROOT/}"
@@ -2377,7 +2403,7 @@ done
 #     function), so ${YAML_CPP_LIBRARIES} (= yaml-cpp::yaml-cpp, set by the vendor config)
 #     resolves to a target visible here -- no fabrication needed. Swap the bare name for
 #     ${YAML_CPP_LIBRARIES}. Idempotent (bare `^  yaml-cpp$` gone after). ---
-for _f in $(find "$ROOT" \( -path '*easynav*maps_manager/CMakeLists.txt' -o -path '*clips_executive/cx_plugins/config_plugin/CMakeLists.txt' \) -not -path '*/build/*' -not -path '*/install/*' -not -path '*/tests/*' 2>/dev/null); do
+for _f in $(_rfind \( -path '*easynav*maps_manager/CMakeLists.txt' -o -path '*clips_executive/cx_plugins/config_plugin/CMakeLists.txt' \) -not -path '*/build/*' -not -path '*/install/*' -not -path '*/tests/*' 2>/dev/null); do
   if grep -qE '^[ \t]*yaml-cpp[ \t]*$' "$_f"; then
     perl -pi -e 's{^[ \t]*yaml-cpp[ \t]*$}{  \$\{YAML_CPP_LIBRARIES\}}g;' "$_f"
     echo "  easynav maps_manager: bare yaml-cpp -> \${YAML_CPP_LIBRARIES} in ${_f#$ROOT/}"
@@ -2432,13 +2458,13 @@ fi
 #     ubx::get_polled_frame" across parameters.cpp / ubx_config_loader.cpp / ublox_dgnss_node.cpp.
 #     Fix the root: mark the header definitions `inline` (correct on every platform, makes the
 #     --allow-multiple-definition workaround unnecessary). Idempotent. ---
-for _hf in $(find "$ROOT" -path '*ublox_dgnss_node/include/*/ubx/ubx_cfg_item_map.hpp' -not -path '*/build/*' 2>/dev/null); do
+for _hf in $(_rfind -path '*ublox_dgnss_node/include/*/ubx/ubx_cfg_item_map.hpp' -not -path '*/build/*' 2>/dev/null); do
   if grep -qE '^ubx_cfg_item_map_t ubxKeyCfgItemMap = \{' "$_hf"; then
     perl -pi -e 's~^ubx_cfg_item_map_t ubxKeyCfgItemMap = \{~inline ubx_cfg_item_map_t ubxKeyCfgItemMap = {~; s~^bool operator<\(const ubx_key_id_t~inline bool operator<(const ubx_key_id_t~;' "$_hf"
     echo "  ublox_dgnss_node: +inline ubxKeyCfgItemMap/operator< (header ODR dup) in ${_hf#$ROOT/}"
   fi
 done
-for _hf in $(find "$ROOT" -path '*ublox_dgnss_node/include/*/ubx/ubx.hpp' -not -path '*/build/*' 2>/dev/null); do
+for _hf in $(_rfind -path '*ublox_dgnss_node/include/*/ubx/ubx.hpp' -not -path '*/build/*' 2>/dev/null); do
   if grep -qE '^std::shared_ptr<FramePolled> get_polled_frame\(' "$_hf"; then
     perl -pi -e 's{^std::shared_ptr<FramePolled> get_polled_frame\(}{inline std::shared_ptr<FramePolled> get_polled_frame(};' "$_hf"
     echo "  ublox_dgnss_node: +inline get_polled_frame (header ODR dup) in ${_hf#$ROOT/}"
@@ -2447,7 +2473,7 @@ done
 # ubx_cfg_item.hpp defines storage_size_bytes() non-inline in the header -> duplicate symbol
 # 'ubx::cfg::storage_size_bytes(unsigned long long)' across parameters.cpp/ubx_config_loader.cpp/
 # ublox_dgnss_node.cpp (macOS ld-prime rejects dups). Add inline.
-for _hf in $(find "$ROOT" -path '*ublox_dgnss_node/include/*/ubx/ubx_cfg_item.hpp' -not -path '*/build/*' 2>/dev/null); do
+for _hf in $(_rfind -path '*ublox_dgnss_node/include/*/ubx/ubx_cfg_item.hpp' -not -path '*/build/*' 2>/dev/null); do
   if grep -qE '^size_t storage_size_bytes\(' "$_hf"; then
     perl -pi -e 's{^size_t storage_size_bytes\(}{inline size_t storage_size_bytes(};' "$_hf"
     echo "  ublox_dgnss_node: +inline storage_size_bytes (header ODR dup) in ${_hf#$ROOT/}"
@@ -2487,7 +2513,7 @@ fi
 #     installed, pid_controller_FOUND is TRUE, the RPS98 clone is skipped, thirdparties/ stays
 #     empty, and pid_speed_controller.hpp's `#include "pid_controller/pid.hpp"` is not found. Force
 #     the vendored-clone branch. Idempotent (ci-as2-pidctrl). ---
-for _f in $(find "$ROOT" -path '*as2_motion_controller/plugins/pid_speed_controller/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
+for _f in $(_rfind -path '*as2_motion_controller/plugins/pid_speed_controller/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
   grep -q 'ci-as2-pidctrl' "$_f" && continue
   grep -qF 'if(${pid_controller_FOUND})' "$_f" || continue
   perl -0pi -e 's{if\(\$\{pid_controller_FOUND\}\)}{if(FALSE)  # ci-as2-pidctrl: ros2_controllers pid_controller shadows the RPS98 header lib; always vendor}' "$_f"
@@ -2540,7 +2566,7 @@ done
 #     toolchain/ament already sets it to 17, so the guard never fires -> compiled at C++17 ->
 #     "no member named 'contains' in std::unordered_map". Force C++20 unconditionally for this
 #     package. Idempotent. ---
-for _f in $(find "$ROOT" -path '*cx_plugins/ros_msgs_plugin/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
+for _f in $(_rfind -path '*cx_plugins/ros_msgs_plugin/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
   if grep -qF 'if(NOT CMAKE_CXX_STANDARD)' "$_f"; then
     perl -0pi -e 's{if\(NOT CMAKE_CXX_STANDARD\)\n  set\(CMAKE_CXX_STANDARD 20\)\nendif\(\)}{set(CMAKE_CXX_STANDARD 20)  # ci: force C++20 (code uses std::unordered_map::contains); global default is 17}' "$_f"
     echo "  cx_ros_msgs_plugin: force CMAKE_CXX_STANDARD 20 (C++20 .contains) in ${_f#$ROOT/}"
@@ -2552,7 +2578,7 @@ done
 #     list_envs callback writes `response->envs` -> "no member named 'envs' in
 #     ListClipsEnvs_Response_". The service lists CLIPS ENVIRONMENTS, so the field should be
 #     `envs`. Rename plugins->envs in this srv only (NOT ListClipsPlugins.srv). Idempotent. ---
-for _f in $(find "$ROOT" -ipath '*cx_msgs/srv/ListClipsEnvs.srv' -not -path '*/build/*' 2>/dev/null); do
+for _f in $(_rfind -ipath '*cx_msgs/srv/ListClipsEnvs.srv' -not -path '*/build/*' 2>/dev/null); do
   if grep -qxF 'string[] plugins' "$_f"; then
     perl -pi -e 's{^string\[\] plugins$}{string[] envs};' "$_f"
     echo "  cx_msgs ListClipsEnvs.srv: Response field plugins -> envs in ${_f#$ROOT/}"
@@ -2567,7 +2593,7 @@ done
 #     for real-time scheduling -> "use of undeclared identifier 'sched_setscheduler'" (Linux
 #     syscall, absent on macOS; pthread scheduling is the macOS equivalent). Guard the RT
 #     setup with __linux__; on macOS the thread still spins, just without SCHED_FIFO. ---
-for _f in $(find "$ROOT" -path '*plansys2_bringup/src/plansys2_node.cpp' 2>/dev/null); do
+for _f in $(_rfind -path '*plansys2_bringup/src/plansys2_node.cpp' 2>/dev/null); do
   if grep -qF 'if (sched_setscheduler(0, SCHED_FIFO, &sch) == -1) {' "$_f"; then
     perl -0pi -e 's{(        if \(sched_setscheduler\(0, SCHED_FIFO, &sch\) == -1\) \{.*?\n        \}\n)}{#if defined(__linux__)\n$1#else\n        (void)sch;  // ci: sched_setscheduler is Linux-only; macOS has no SCHED_FIFO syscall\n#endif\n}s' "$_f"
     echo "  plansys2_bringup: guard sched_setscheduler (__linux__) in ${_f#$ROOT/}"
@@ -2582,7 +2608,7 @@ done
 #     target_link_libraries), NOT an ament package -> ament_target_dependencies() "the passed
 #     package name 'tinyxml2' was not found before". Drop the bare tinyxml2 from the ament list
 #     (it stays linked via tinyxml2::tinyxml2). Idempotent. ---
-for _f in $(find "$ROOT" -path '*multisensor_calibration/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
+for _f in $(_rfind -path '*multisensor_calibration/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
   if grep -qE '^  tinyxml2$' "$_f"; then
     perl -0pi -e 's{^  tinyxml2\n}{}m;' "$_f"
     echo "  multisensor_calibration: drop bare tinyxml2 from ament deps (linked via tinyxml2::tinyxml2) in ${_f#$ROOT/}"
@@ -2594,7 +2620,7 @@ done
 #     PACKAGE names, not the OpenSSL::SSL/Crypto TARGETS (passing those errors "package name
 #     'OpenSSL::SSL' was not found"), so DROP OpenSSL from the ament call and link the imported
 #     targets via target_link_libraries. ament_export_dependencies(OpenSSL) stays for consumers. ---
-for _f in $(find "$ROOT" -path '*rmf_visualization_schedule/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
+for _f in $(_rfind -path '*rmf_visualization_schedule/CMakeLists.txt' -not -path '*/build/*' 2>/dev/null); do
   grep -q 'ci-rmfviz-openssl' "$_f" && continue
   if grep -qzE 'websocketpp\n    OpenSSL\n    Threads' "$_f"; then
     perl -0pi -e 's{\n    OpenSSL\n    Threads\n}{\n    Threads\n}' "$_f"
@@ -2712,7 +2738,7 @@ fi
 #     a glibc _GNU_SOURCE float constant (<math.h>, __USE_GNU). The macOS SDK has no
 #     M_PIf32/M_PIf64 family -> "use of undeclared identifier 'M_PIf32'". The expression
 #     is float arithmetic, so the portable spelling is a cast of M_PI. ---
-for _f in $(grep -rl 'M_PIf32' "$ROOT" --include='*.cpp' --include='*.h' --include='*.hpp' 2>/dev/null | grep -v '/build/' | grep -v '/install/'); do
+for _f in $(_rgrep -rl 'M_PIf32' "$ROOT" --include='*.cpp' --include='*.h' --include='*.hpp' 2>/dev/null | grep -v '/build/' | grep -v '/install/'); do
   sed "${SEDI[@]}" 's/M_PIf32/static_cast<float>(M_PI)/g' "$_f"
   echo "  M_PIf32 -> static_cast<float>(M_PI) (glibc-only macro) in ${_f#$ROOT/}"
 done
@@ -2781,7 +2807,7 @@ fi
 #     "member reference type 'merger_node::MergerNode' is not a pointer". Their PINNED commits use
 #     the pointer form, so this is pure tip drift. Rewrite to the pointer/interface form, which both
 #     the old and new tf2_ros accept. Idempotent (the `*this` spelling is gone afterwards). ---
-for _f in $(grep -rl 'tf2_ros::CreateTimerROS>(\*this)\|tf2_ros::TransformListener>(\*[A-Za-z0-9_]*, \*this)' "$ROOT" \
+for _f in $(_rgrep -rl 'tf2_ros::CreateTimerROS>(\*this)\|tf2_ros::TransformListener>(\*[A-Za-z0-9_]*, \*this)' "$ROOT" \
             --include='*.cpp' --include='*.hpp' 2>/dev/null | grep -v '/build/' | grep -v '/install/'); do
   perl -pi -e 's{tf2_ros::CreateTimerROS>\(\*this\)}{tf2_ros::CreateTimerROS>(this->get_node_base_interface(), this->get_node_timers_interface())}g;' \
             -e 's{(tf2_ros::TransformListener>\(\*[A-Za-z0-9_]+, )\*this\)}{$1this)}g;' "$_f"
@@ -2845,7 +2871,7 @@ fi
 #     unlike a target name. Rewrite it everywhere it is used as a LINK item; several of these sites
 #     were themselves created by the bare-yaml-cpp patches further up, so this closes the class
 #     rather than the instance. Idempotent. ---
-for _f in $(grep -rl 'YAML_CPP_LIBRARIES' "$ROOT" --include=CMakeLists.txt 2>/dev/null \
+for _f in $(_rgrep -rl 'YAML_CPP_LIBRARIES' "$ROOT" --include=CMakeLists.txt 2>/dev/null \
             | grep -v '/build/' | grep -v '/install/'); do
   grep -q 'ci-yamlcpp-linkvar' "$_f" && continue
   if perl -0ne 'exit(!/target_link_libraries\([^)]*\$\{YAML_CPP_LIBRARIES\}/s)' "$_f"; then
@@ -2862,7 +2888,7 @@ done
 # VTK is Qt5). In CI Qt6 is isolated (qtbase unlinked), so nothing else supplies the header:
 #   QVTKOpenGLNativeWidget.h:94:10: fatal error: 'QOpenGLWidget' file not found   (jazzy 44117826051)
 # Request OpenGLWidgets and put it on rtabmap_gui's public link/include. Idempotent (ci-rtabmap-qt6-oglw). ---
-_RT_ROOT=$(find "$ROOT" -path '*/rtabmap/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null \
+_RT_ROOT=$(_rfind -path '*/rtabmap/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null \
            | while read -r _c; do grep -q 'RTABMAP_QT_VERSION' "$_c" && echo "$_c" && break; done)
 if [ -n "${_RT_ROOT:-}" ]; then
   _RT_GUI="$(dirname "$_RT_ROOT")/guilib/src/CMakeLists.txt"
