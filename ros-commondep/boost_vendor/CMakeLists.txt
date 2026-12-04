@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(boost_vendor NONE)
 
 # Boost source: the boostorg/boost superproject submodule (bump its tag to update Boost).
-set(BOOST_VENDOR_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../boost" CACHE PATH "boostorg/boost checkout")
+set(BOOST_VENDOR_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/boost" CACHE PATH "boostorg/boost checkout (submodule inside this package, so colcon never sees Boost's own CMakeLists as a package)")
 # Boost.Python is built once per version: the distro's PYTHON_VERSION plus any extras
 # (ci/distro/<distro>.env BOOST_PYTHON_VERSIONS, e.g. "3.11 3.13" for libfranka's 313).
 if(DEFINED ENV{BOOST_PYTHON_VERSIONS} AND NOT "$ENV{BOOST_PYTHON_VERSIONS}" STREQUAL "")

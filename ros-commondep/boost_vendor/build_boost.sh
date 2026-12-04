@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build_boost.sh <boost source> <prefix> <work dir> [python versions...]
 #
-# Builds the workspace Boost from the boostorg/boost superproject (the ros-commondep/boost
+# Builds the workspace Boost from the boostorg/boost superproject (the ros-commondep/boost_vendor/boost
 # submodule, all library submodules checked out) into <prefix>, the same way the tree that
 # used to be committed as ros-commondep/boost-1.89 was made:
 #

@@ -365,6 +365,27 @@ jobs:
             exit 1
           }
           echo "colcon OK: $COLCON ($PY)"
+      - name: Build boost_vendor (workspace Boost from the boostorg/boost submodule)
+        # Before every other base package, and in its own colcon run: packages name Boost by its
+        # rosdep key, not boost_vendor, so colcon cannot order them after it. It installs into
+        # $ROS2_PREFIX/opt/boost-1.89 (the toolchain's BOOST_ROOT once present) and travels to
+        # base-2a/2b and the domains inside install/, like every other base package. A failure
+        # here ends the job: every Boost consumer after it would fail anyway.
+        # Branches without ros-commondep/boost_vendor keep the prebuilt ros-commondep/boost-1.89.
+        if: hashFiles('ros-commondep/boost_vendor/package.xml') != ''
+        run: |
+          mkdir -p install && ln -sfn "$GITHUB_WORKSPACE/install" "$ROS2_PREFIX"
+          test -f ros-commondep/boost_vendor/boost/bootstrap.sh \
+            || { echo "::error::ros-commondep/boost_vendor/boost (boostorg/boost submodule) is not checked out"; exit 1; }
+          echo "Boost source: $(git -C ros-commondep/boost_vendor/boost describe --tags --always)  Python: ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}"
+          for v in ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}; do
+            [ -x "/opt/homebrew/opt/python@$v/bin/python$v" ] || brew install "python@$v"
+          done
+          colcon build --install-base "$ROS2_PREFIX" --packages-select boost_vendor --merge-install \
+            --event-handlers console_direct+ 2>&1 | tee build_boost.log
+          test -f "$ROS2_PREFIX/opt/boost-1.89/lib/cmake/Boost-1.89.0/BoostConfig.cmake" \
+            || { echo "::error::boost_vendor did not install Boost"; exit 1; }
+          echo "boost_vendor: $(ls "$ROS2_PREFIX"/opt/boost-1.89/lib/*.dylib | wc -l | tr -d ' ') dylibs, $(ls "$ROS2_PREFIX"/opt/boost-1.89/lib/*.a | wc -l | tr -d ' ') archives"
       - name: Build base-1 (foundation)
         continue-on-error: true
         run: |

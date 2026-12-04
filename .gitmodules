@@ -2149,3 +2149,7 @@
 	path = ros-planning/kairos
 	url = https://github.com/PlanSys2/kairos.git
 	branch = main
+[submodule "ros-commondep/boost_vendor/boost"]
+	path = ros-commondep/boost_vendor/boost
+	url = https://github.com/boostorg/boost.git
+	branch = boost-1.89.0

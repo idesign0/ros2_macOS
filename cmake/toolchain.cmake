@@ -196,7 +196,14 @@ else()
     message(STATUS "Using custom CMake Boost for ${CMAKE_PROJECT_NAME}")
 
     # Path to your custom Boost installation
-    WORKSPACE_PATH(BOOST_ROOT "ros-commondep/boost-1.89")
+    # boost_vendor (ros-commondep/boost_vendor) builds Boost from the boostorg/boost
+    # submodule straight into the install prefix: use it once it is installed. Without it
+    # (branches that still carry the prebuilt tree), the committed ros-commondep/boost-1.89.
+    if(EXISTS "${ROS_WORKSPACE_INSTALL}/opt/boost-1.89/lib/cmake/Boost-1.89.0/BoostConfig.cmake")
+      set(BOOST_ROOT "${ROS_WORKSPACE_INSTALL}/opt/boost-1.89")
+    else()
+      WORKSPACE_PATH(BOOST_ROOT "ros-commondep/boost-1.89")
+    endif()
     set(BOOST_INCLUDEDIR "${BOOST_ROOT}/include" CACHE PATH "Boost include")
     set(BOOST_LIBRARYDIR "${BOOST_ROOT}/lib" CACHE PATH "Boost lib")
 
