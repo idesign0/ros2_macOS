@@ -3,7 +3,7 @@
 #
 # THIS FILE LIVES ON THE DEFAULT BRANCH ON PURPOSE.
 #   GitHub only fires `schedule` from the default branch, and only lists workflows
-#   present on it for workflow_dispatch. A copy on humble-new/jazzy-new/kilted-new
+#   present on it for workflow_dispatch. A copy on humble-devel/jazzy-devel/kilted-devel
 #   would never run. Each matrix leg therefore checks out its own distro branch and
 #   runs the scripts from THAT checkout, so the code here stays generic.
 #
@@ -125,13 +125,13 @@ jobs:
         env:
           DISTRO: ${{ inputs.distro || 'all' }}
         run: |
-          # Every superproject branch is covered, main AND -new, because each has its own
+          # Every superproject branch is covered, main AND -devel, because each has its own
           # .gitmodules and therefore its own set of forks and fork branches. Updating only
           # one set would leave the other building stale forks -- which is how this started:
           # id_rmw never picked up upstream and the main branches failed on it.
-          h='{"distro":"humble","ref":"humble"},{"distro":"humble","ref":"humble-new"}'
-          j='{"distro":"jazzy","ref":"jazzy"},{"distro":"jazzy","ref":"jazzy-new"}'
-          k='{"distro":"kilted","ref":"kilted"},{"distro":"kilted","ref":"kilted-new"}'
+          h='{"distro":"humble","ref":"humble"},{"distro":"humble","ref":"humble-devel"}'
+          j='{"distro":"jazzy","ref":"jazzy"},{"distro":"jazzy","ref":"jazzy-devel"}'
+          k='{"distro":"kilted","ref":"kilted"},{"distro":"kilted","ref":"kilted-devel"}'
           case "$DISTRO" in
             humble) m="{\"include\":[$h]}" ;;
             jazzy)  m="{\"include\":[$j]}" ;;
