@@ -60,7 +60,7 @@ on:
         description: "Which distro to process"
         type: choice
         default: all
-        options: [all, humble, jazzy, kilted]
+        options: [all, humble, jazzy, kilted, lyrical]
       force:
         description: "Run even while a build is active (normally it stands down)"
         type: boolean
@@ -132,11 +132,14 @@ jobs:
           h='{"distro":"humble","ref":"humble"},{"distro":"humble","ref":"humble-devel"}'
           j='{"distro":"jazzy","ref":"jazzy"},{"distro":"jazzy","ref":"jazzy-devel"}'
           k='{"distro":"kilted","ref":"kilted"},{"distro":"kilted","ref":"kilted-devel"}'
+          # lyrical: one branch so far (rolling will get its own once it has a .gitmodules)
+          l='{"distro":"lyrical","ref":"lyrical"}'
           case "$DISTRO" in
             humble) m="{\"include\":[$h]}" ;;
             jazzy)  m="{\"include\":[$j]}" ;;
             kilted) m="{\"include\":[$k]}" ;;
-            all|"") m="{\"include\":[$h,$j,$k]}" ;;
+            lyrical) m="{\"include\":[$l]}" ;;
+            all|"") m="{\"include\":[$h,$j,$k,$l]}" ;;
             *) echo "::error::unknown distro: $DISTRO"; exit 1 ;;
           esac
           echo "matrix=$m" >> "$GITHUB_OUTPUT"
