@@ -1,10 +1,10 @@
 # ROS 2 macOS CI — autofix status
 
-_updated **2026-12-04 09:16 UTC** · refreshed every autofix cycle_
+_updated **2026-12-04 10:16 UTC** · refreshed every autofix cycle_
 
 ## 🔧 What the autofixer is doing
 
-> **💤 idle — all completed shards drained, waiting for more to finish — 2026-12-04 09:16 UTC**
+> **💤 idle — all completed shards drained, waiting for more to finish — 2026-12-04 10:16 UTC**
 
 > ⚠️ **Self-check: parity drift detected** in `ci/patches/apply_source_patches.sh` `ci/skip-list.txt` — should be byte-identical across the 3 distros. Needs a look.
 
@@ -23,14 +23,14 @@ _updated **2026-12-04 09:16 UTC** · refreshed every autofix cycle_
 
 ### Recent `[auto]` commits (humble tree)
 ```
-f9ff8952 ci(humble): sync_tooling_msgs — protobuf Module->CONFIG mode + Abseil link [auto] [skip ci]
-93606a87 ci(humble): autoware_test_utils — bare yaml-cpp linker name (x2) [auto] [skip ci]
-d9ce15e6 ci(humble): autoware_map_projection_loader — bare yaml-cpp linker name [auto] [skip ci]
-21bc2852 ci(humble): autoware_downsample_filters — add tl_expected/expected.hpp include shim [auto] [skip ci]
-67f8012f ci(humble): fmilibrary_vendor — fix CMP0026 fallout (tests/doxygen/expatex/implicit-decl) + .so->dylib [auto] [skip ci]
-47aab403 ci(humble): rmf_traffic_ros2 - bare yaml-cpp target_link_libraries link fix [auto] [skip ci]
-f7a6b8fb ci(DISTRO): skip-list += husarion_asset_server, kortex_api [auto] [skip ci]
-85c4cd2d ci(humble): boost_plugin_loader, as2_platform_crazyflie, libmavconn, ros2_medkit_serialization, om_gravity/spring_actuator_controller — 5 new-root fixes [auto] [skip ci]
+f9ff8952a ci(humble): sync_tooling_msgs — protobuf Module->CONFIG mode + Abseil link [auto] [skip ci]
+93606a877 ci(humble): autoware_test_utils — bare yaml-cpp linker name (x2) [auto] [skip ci]
+d9ce15e67 ci(humble): autoware_map_projection_loader — bare yaml-cpp linker name [auto] [skip ci]
+21bc2852d ci(humble): autoware_downsample_filters — add tl_expected/expected.hpp include shim [auto] [skip ci]
+67f8012ff ci(humble): fmilibrary_vendor — fix CMP0026 fallout (tests/doxygen/expatex/implicit-decl) + .so->dylib [auto] [skip ci]
+47aab403c ci(humble): rmf_traffic_ros2 - bare yaml-cpp target_link_libraries link fix [auto] [skip ci]
+f7a6b8fbf ci(DISTRO): skip-list += husarion_asset_server, kortex_api [auto] [skip ci]
+85c4cd2df ci(humble): boost_plugin_loader, as2_platform_crazyflie, libmavconn, ros2_medkit_serialization, om_gravity/spring_actuator_controller — 5 new-root fixes [auto] [skip ci]
 ```
 
 ### Latest cycle detail
