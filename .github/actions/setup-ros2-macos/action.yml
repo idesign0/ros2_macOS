@@ -746,7 +746,14 @@ runs:
         which python3
         python3 --version
         echo "/opt/homebrew/opt/$PY/libexec/bin" >> $GITHUB_PATH
-        python3 -m pip install --upgrade pip --break-system-packages
+        # Homebrew's python@X ships pip without pip's RECORD file, so pip cannot replace itself:
+        # "Cannot uninstall pip 26.2.2 ... no RECORD file ... installed by brew" ended the
+        # lyrical gz job (47368638448) here. Homebrew upgrades that pip with the formula; only a
+        # python.org framework needs the self-upgrade.
+        if [ "${PYTHON_KIND:-framework}" != "brew" ]; then
+          python3 -m pip install --upgrade pip --break-system-packages
+        fi
+        python3 -m pip --version
         python3 -m pip install -U \
           --break-system-packages \
           --config-settings="--global-option=build_ext" \
