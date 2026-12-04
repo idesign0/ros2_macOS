@@ -1,17 +1,9 @@
-FAIL library missing: libboost_numpy313.a
-FAIL library missing: libboost_numpy313.dylib
-FAIL library missing: libboost_python313.a
-FAIL library missing: libboost_python313.dylib
-libraries: 84 in reference, 80 present, 10 extra (libboost_math_c99.a, libboost_math_c99f.a, libboost_math_c99l.a, libboost_math_tr1.a, libboost_math_tr1f.a, libboost_math_tr1l.a, libboost_numpy314.a, libboost_numpy314.dylib, libboost_python314.a, libboost_python314.dylib)
-symbols/install names: compared 80 libraries
+libraries: 84 in reference, 84 present, 10 extra (libboost_math_c99.a, libboost_math_c99f.a, libboost_math_c99l.a, libboost_math_tr1.a, libboost_math_tr1f.a, libboost_math_tr1l.a, libboost_numpy314.a, libboost_numpy314.dylib, libboost_python314.a, libboost_python314.dylib)
+symbols/install names: compared 84 libraries
 header differs (known, reference snapshot): boost/charconv/detail/config.hpp
 headers: 15964 in reference, 15963 byte-identical, 0 extra
-FAIL cmake file missing: lib/cmake/boost_numpy-1.89.0/libboost_numpy-variant-shared-py3.13.cmake
-FAIL cmake file missing: lib/cmake/boost_numpy-1.89.0/libboost_numpy-variant-static-py3.13.cmake
-FAIL cmake file missing: lib/cmake/boost_python-1.89.0/libboost_python-variant-shared-py3.13.cmake
-FAIL cmake file missing: lib/cmake/boost_python-1.89.0/libboost_python-variant-static-py3.13.cmake
 FAIL cmake file differs: lib/cmake/boost_numpy314-1.89.0/boost_numpy314-config.cmake
 FAIL cmake file differs: lib/cmake/boost_python314-1.89.0/boost_python314-config.cmake
 cmake: 677 files in reference, 41 extra
 share: 156 files in reference
-RESULT: 10 problem(s)
+RESULT: 2 problem(s)
