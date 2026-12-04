@@ -241,8 +241,8 @@ set(ENV{PKG_CONFIG_PATH} "/opt/homebrew/lib/pkgconfig:/opt/homebrew/opt/libpqxx/
 set(CMAKE_SKIP_RPATH FALSE)
 set(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE)
 if(IS_CI)
-    # CI: boost will be copied into install/lib, so @loader_path/../lib covers it.
-    # Don't add absolute runner paths to install rpath.
+    # CI: don't add absolute runner paths to install rpath (packaging vendors what lives
+    # outside the prefix, e.g. the prebuilt boost-1.89, and adds the rpaths it needs).
     set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
     set(CMAKE_BUILD_RPATH "@loader_path/../lib;${BOOST_LIBRARYDIR}")
     set(CMAKE_INSTALL_RPATH
@@ -252,6 +252,15 @@ if(IS_CI)
         "@loader_path/../../.."     # lib/python3.X/site-packages/pkg/libfoo.dylib
         "@loader_path/../../../.."  # lib/sub/plugins/gui/GzSim/libfoo.dylib
     )
+    # boost_vendor installs Boost INSIDE the prefix (opt/boost-1.89/lib), which none of the
+    # @loader_path entries reaches and packaging no longer vendors (it is not outside the tree).
+    # Its lib dir is already the final, installed path (/opt/homebrew/opt/ros2-<distro>/...), so
+    # it is not a runner path: add it. The prebuilt tree (outside the prefix) keeps the old rule.
+    string(FIND "${BOOST_LIBRARYDIR}" "${ROS_WORKSPACE_INSTALL}/" _ci_boost_in_prefix)
+    if(_ci_boost_in_prefix EQUAL 0)
+      list(APPEND CMAKE_INSTALL_RPATH "${BOOST_LIBRARYDIR}")
+    endif()
+    unset(_ci_boost_in_prefix)
 else()
     # Local: boost lives outside install/, so embed its path explicitly.
     set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
