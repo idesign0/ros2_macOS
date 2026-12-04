@@ -1165,11 +1165,13 @@ done
 #     derives the component from find_package(Python3), which resolves the runner's
 #     newest Python (3.14) -> boost_python314, absent from the vendored boost-1.89
 #     (ships python311/313, built against the toolchain Python 3.11). Pin to 311 when
-#     the vendored 311 lib is present. Fixes lanelet2_python, libfranka, etc. ---
+#     the vendored 311 lib is present. Fixes lanelet2_python, libfranka, etc.
+#     The version is the distro's PYTHON_VERSION (ci/distro/<distro>.env; 3.11 if unset). ---
+_ci_pyv="${PYTHON_VERSION:-3.11}"; _ci_pyn="${_ci_pyv//./}"
 d="$(_pkg_dir mrt_cmake_modules)"
-if [ -n "$d" ] && [ -f "$d/cmake/Modules/FindBoostPython.cmake" ] && ! grep -q 'ci-pin-python311' "$d/cmake/Modules/FindBoostPython.cmake"; then
-  perl -0pi -e 's{(\n[ \t]*find_package\(Boost COMPONENTS python\$\{_python_version\} numpy\$\{_python_version\}\))}{\n    # ci-pin-python311: vendored boost-1.89 ships python311/313 (built vs Python 3.11);\n    # find_package(Python3) may resolve 3.14 -> boost_python314 which does not exist.\n    if(DEFINED BOOST_LIBRARYDIR AND EXISTS "\$\{BOOST_LIBRARYDIR\}/libboost_python311.dylib")\n      set(_python_version 311)\n    endif()$1}' "$d/cmake/Modules/FindBoostPython.cmake"
-  echo "  mrt_cmake_modules FindBoostPython: pin python component -> 311 (vendored boost)"
+if [ -n "$d" ] && [ -f "$d/cmake/Modules/FindBoostPython.cmake" ] && ! grep -q "ci-pin-python${_ci_pyn}" "$d/cmake/Modules/FindBoostPython.cmake"; then
+  CI_PYN="$_ci_pyn" CI_PYV="$_ci_pyv" perl -0pi -e 'my ($n,$v)=@ENV{qw(CI_PYN CI_PYV)}; s{(\n[ \t]*find_package\(Boost COMPONENTS python\$\{_python_version\} numpy\$\{_python_version\}\))}{\n    # ci-pin-python$n: vendored boost-1.89 ships python311/313 (built vs Python $v);\n    # find_package(Python3) may resolve 3.14 -> boost_python314 which does not exist.\n    if(DEFINED BOOST_LIBRARYDIR AND EXISTS "\$\{BOOST_LIBRARYDIR\}/libboost_python$n.dylib")\n      set(_python_version $n)\n    endif()$1}' "$d/cmake/Modules/FindBoostPython.cmake"
+  echo "  mrt_cmake_modules FindBoostPython: pin python component -> ${_ci_pyn} (vendored boost)"
 fi
 
 # --- Lane 2: websocketpp 0.8.2 (brew, header-only) vs Boost 1.87+ removed APIs.
@@ -1722,18 +1724,19 @@ fi
 #     load on a Mac with only the 3.11 everything else uses (kilted 26.11.15.20). Ask for 3.11. ---
 _f="$(_pkg_dir webots_ros2_driver)"
 _f="${_f:-/nonexistent}/CMakeLists.txt"
-if [ -f "$_f" ] && ! grep -q 'ci-macos-python311' "$_f"; then
-  python3 - "$_f" <<'PYEOF'
+_ci_pyv="${PYTHON_VERSION:-3.11}"; _ci_pyn="${_ci_pyv//./}"
+if [ -f "$_f" ] && ! grep -q "ci-macos-python${_ci_pyn}" "$_f"; then
+  python3 - "$_f" "$_ci_pyv" <<'PYEOF'
 import re, sys
-p = sys.argv[1]
+p, v = sys.argv[1], sys.argv[2]
 s = open(p).read()
 s, n = re.subn(r"find_package\(Python 3\.\d+ EXACT REQUIRED COMPONENTS Development\)",
-               "find_package(Python 3.11 EXACT REQUIRED COMPONENTS Development)", s)
+               "find_package(Python %s EXACT REQUIRED COMPONENTS Development)" % v, s)
 if n:
-    open(p, "w").write("# ci-macos-python311\n" + s)
+    open(p, "w").write("# ci-macos-python%s\n" % v.replace(".", "") + s)
 PYEOF
-  if [ $? -ne 0 ] || ! grep -q 'ci-macos-python311' "$_f"; then
-    echo "::error::webots_ros2_driver: Python 3.11 patch did not apply"
+  if [ $? -ne 0 ] || ! grep -q "ci-macos-python${_ci_pyn}" "$_f"; then
+    echo "::error::webots_ros2_driver: Python ${_ci_pyv} patch did not apply"
   fi
 fi
 

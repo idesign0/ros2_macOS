@@ -9,11 +9,34 @@ else()
     message(STATUS "Local environment detected")
 endif()
 
+# --- ci-distro-settings: what differs between distros ---
+# The layered workflow exports ci/distro/<distro>.env into every build step's environment
+# (DISTRO, PYTHON_VERSION, QT_MAJOR, CXX_STANDARD). The defaults are the values this file
+# hard-coded before (kilted, Homebrew python@3.11, Qt 5, C++17), so a build without the
+# settings -- local, or a branch whose .env lacks a key -- configures exactly as before.
+macro(_ci_setting var env default)
+  if(DEFINED ENV{${env}} AND NOT "$ENV{${env}}" STREQUAL "")
+    set(${var} "$ENV{${env}}")
+  else()
+    set(${var} "${default}")
+  endif()
+endmacro()
+_ci_setting(CI_DISTRO       DISTRO         "kilted")
+_ci_setting(CI_PY_VER       PYTHON_VERSION "3.11")
+_ci_setting(CI_QT_MAJOR     QT_MAJOR       "5")
+_ci_setting(CI_CXX_STANDARD CXX_STANDARD   "17")
+string(REPLACE "." "" CI_PY_NODOT "${CI_PY_VER}")                   # 3.11 -> 311 (boost_python311)
+set(CI_PY_ROOT "/opt/homebrew/opt/python@${CI_PY_VER}/Frameworks/Python.framework/Versions/${CI_PY_VER}")
+set(CI_PY_EXE  "/opt/homebrew/opt/python@${CI_PY_VER}/bin/python${CI_PY_VER}")
+if(NOT CI_QT_MAJOR MATCHES "^[56]$")
+  message(FATAL_ERROR "ci-distro-settings: QT_MAJOR must be 5 or 6, got '${CI_QT_MAJOR}'")
+endif()
+
 # --- Set workspace root ---
 if(IS_CI)
     set(WORKSPACE_ROOT "$ENV{GITHUB_WORKSPACE}")
 else()
-    set(WORKSPACE_ROOT "$ENV{HOME}/kilted-ros2")
+    set(WORKSPACE_ROOT "$ENV{HOME}/${CI_DISTRO}-ros2")
 endif()
 
 # --- Helper macro for src/ paths ---
@@ -28,7 +51,7 @@ macro(WORKSPACE_PATH result_path relative_path)
 endmacro()
 
 # Set C++ standard
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD ${CI_CXX_STANDARD})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type" FORCE)
@@ -107,31 +130,31 @@ list(APPEND CMAKE_PREFIX_PATH "${ROS_WORKSPACE_INSTALL}")
 # found by CMake's default search. Bridge via cmake/Modules/Findtl_expected.cmake.
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/Modules")
 
-# --- Force Homebrew python@3.11 (was the python.org framework) ---
-# The interpreter is the VERSIONED name: brew's framework bin has python3.11 only.
-set(PYTHON_EXECUTABLE "/opt/homebrew/opt/python@3.11/bin/python3.11" CACHE FILEPATH "Python 3.11 interpreter" FORCE)
-set(Python3_EXECUTABLE "/opt/homebrew/opt/python@3.11/bin/python3.11" CACHE FILEPATH "Python 3.11 executable" FORCE)
-set(Python3_ROOT_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11" CACHE PATH "Python3 root directory" FORCE)
-# Make find_package(Python3) honor the forced 3.11 executable/root instead of
-# picking the runner newest (3.14). mrt FindBoostPython uses find_package(Python3).
+# --- Force Homebrew python@${CI_PY_VER} (was the python.org framework) ---
+# The interpreter is the VERSIONED name: brew's framework bin has python3.X only.
+set(PYTHON_EXECUTABLE "${CI_PY_EXE}" CACHE FILEPATH "Python ${CI_PY_VER} interpreter" FORCE)
+set(Python3_EXECUTABLE "${CI_PY_EXE}" CACHE FILEPATH "Python ${CI_PY_VER} executable" FORCE)
+set(Python3_ROOT_DIR "${CI_PY_ROOT}" CACHE PATH "Python3 root directory" FORCE)
+# Make find_package(Python3) honor the forced executable/root instead of
+# picking the runner newest. mrt FindBoostPython uses find_package(Python3).
 set(Python3_FIND_STRATEGY LOCATION CACHE STRING "" FORCE)
 set(Python3_FIND_UNVERSIONED_NAMES FIRST CACHE STRING "" FORCE)
 # --- versionless FindPython pin: find_package(Python)/mrt AutoDeps derive the Boost
-#     python component from THIS; pin to 3.11 so consumers request boost_python311
-#     (present in the vendored boost-1.89), not boost_python314 (runner default). ---
-set(Python_EXECUTABLE "/opt/homebrew/opt/python@3.11/bin/python3.11" CACHE FILEPATH "Python 3.11 (versionless)" FORCE)
-set(Python_ROOT_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11" CACHE PATH "Python 3.11 root (versionless)" FORCE)
+#     python component from THIS; pin it so consumers request boost_python${CI_PY_NODOT}
+#     (present in the vendored boost-1.89), not the runner default's. ---
+set(Python_EXECUTABLE "${CI_PY_EXE}" CACHE FILEPATH "Python ${CI_PY_VER} (versionless)" FORCE)
+set(Python_ROOT_DIR "${CI_PY_ROOT}" CACHE PATH "Python ${CI_PY_VER} root (versionless)" FORCE)
 set(Python_FIND_STRATEGY "LOCATION" CACHE STRING "" FORCE)
 
 # Optional: if you want CMake to locate headers & libs too
-set(PYTHON_LIBRARY "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/lib/libpython3.11.dylib" CACHE FILEPATH "Python 3.11 library" FORCE)
-set(PYTHON_INCLUDE_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/include/python3.11" CACHE PATH "Python 3.11 include dir" FORCE)
+set(PYTHON_LIBRARY "${CI_PY_ROOT}/lib/libpython${CI_PY_VER}.dylib" CACHE FILEPATH "Python ${CI_PY_VER} library" FORCE)
+set(PYTHON_INCLUDE_DIR "${CI_PY_ROOT}/include/python${CI_PY_VER}" CACHE PATH "Python ${CI_PY_VER} include dir" FORCE)
 # FindPython's Development search does not follow Python3_ROOT_DIR / the pinned interpreter:
 # it took the python.org 3.11.9 framework locally and, with none on the runner, brew's default
 # /opt/homebrew/Frameworks/Python.framework (3.15) -- lanelet2 and autoware_lanelet2_extension
 # linked libpython3.15 beside boost_python311 (kilted-python 46499867959). Pin the artifacts.
-set(Python3_LIBRARY "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/lib/libpython3.11.dylib" CACHE FILEPATH "" FORCE)
-set(Python3_INCLUDE_DIR "/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/include/python3.11" CACHE PATH "" FORCE)
+set(Python3_LIBRARY "${CI_PY_ROOT}/lib/libpython${CI_PY_VER}.dylib" CACHE FILEPATH "" FORCE)
+set(Python3_INCLUDE_DIR "${CI_PY_ROOT}/include/python${CI_PY_VER}" CACHE PATH "" FORCE)
 set(Python_LIBRARY "${Python3_LIBRARY}" CACHE FILEPATH "" FORCE)
 set(Python_INCLUDE_DIR "${Python3_INCLUDE_DIR}" CACHE PATH "" FORCE)
 
@@ -192,7 +215,7 @@ else()
     link_directories(${BOOST_LIBRARYDIR})
 
     # Python-specific paths
-    set(Boost_PYTHON_LIBRARY "${BOOST_LIBRARYDIR}/libboost_python311.dylib" CACHE FILEPATH "Boost Python library")
+    set(Boost_PYTHON_LIBRARY "${BOOST_LIBRARYDIR}/libboost_python${CI_PY_NODOT}.dylib" CACHE FILEPATH "Boost Python library")
     set(Boost_PYTHON_INCLUDE_DIR "${BOOST_INCLUDEDIR}" CACHE PATH "Boost Python include dir")
 endif()
 
@@ -219,7 +242,7 @@ if(IS_CI)
         "@loader_path/../lib"       # lib/libfoo.dylib
         "@loader_path/.."           # lib/sub/libfoo.dylib
         "@loader_path/../.."        # lib/sub/plugins/libfoo.dylib
-        "@loader_path/../../.."     # lib/python3.11/site-packages/pkg/libfoo.dylib
+        "@loader_path/../../.."     # lib/python3.X/site-packages/pkg/libfoo.dylib
         "@loader_path/../../../.."  # lib/sub/plugins/gui/GzSim/libfoo.dylib
     )
 else()
@@ -422,8 +445,8 @@ set(CMAKE_PREFIX_PATH
 set(PCL_ALL_IN_ONE_INSTALLER OFF CACHE BOOL "Disable bundled Boost" FORCE)
 set(ROS_EDITION "ROS2" CACHE STRING "ROS edition")
 set(ROS_VERSION "2" CACHE STRING "ROS Version")
-set(KILTED_ROS "kilted" CACHE STRING "ROS 2 kilted")
-set(ROS_DISTRO "kilted" CACHE STRING "ROS 2 Distro")
+set(KILTED_ROS "${CI_DISTRO}" CACHE STRING "ROS 2 ${CI_DISTRO}")
+set(ROS_DISTRO "${CI_DISTRO}" CACHE STRING "ROS 2 Distro")
 # webots_ros2_driver: runners have no Webots.app, so let it download one
 set(WEBOTS_DOWNLOAD ON CACHE BOOL "webots_ros2_driver: download Webots.app if missing")
 
@@ -484,7 +507,7 @@ endif()
 # for just these two so their whole configure resolves to Qt5. Scoped per-project, so
 # the genuine Qt6 consumers (rviz_satellite, rviz_visual_tools, gz_gui_vendor) are
 # unaffected. CMAKE_DISABLE_FIND_PACKAGE_Qt6 overrides the Qt6_DIR cache var above.
-if("${CMAKE_PROJECT_NAME}" MATCHES "^(navmap_rviz_plugin|rtabmap_rviz_plugins|multisensor_calibration|extrinsic_camera_lidar_calibration)$")
+if(CI_QT_MAJOR STREQUAL "5" AND "${CMAKE_PROJECT_NAME}" MATCHES "^(navmap_rviz_plugin|rtabmap_rviz_plugins|multisensor_calibration|extrinsic_camera_lidar_calibration)$")
   set(CMAKE_DISABLE_FIND_PACKAGE_Qt6 ON CACHE BOOL "" FORCE)
 endif()
 
@@ -498,10 +521,20 @@ endif()
 # find resolves to Qt5 (matching the base). Qt6 stays reachable for anything that does an
 # explicit find_package(Qt6) via the Qt6_DIR cache var set above. Verified: with Qt5-only
 # path + Qt6_DIR set, find_package(QT NAMES Qt6 Qt5) -> Qt5, and find_package(Qt6) -> FOUND.
+# QT_MAJOR=6 (Lyrical/Rolling: the whole stack is Qt 6): no Qt5 at all -- not on the prefix
+# path, not via Qt5_DIR -- so find_package(QT NAMES Qt6 Qt5) can only resolve to Qt6, and
+# Qt6 tools come first on PATH.
+if(CI_QT_MAJOR STREQUAL "6")
+  unset(Qt5_DIR CACHE)
+  set(CMAKE_DISABLE_FIND_PACKAGE_Qt5 ON CACHE BOOL "Qt 6 distro" FORCE)
+  set(CMAKE_PREFIX_PATH "${QT6_PREFIX};${QT_ADDITIONAL_PACKAGES_PREFIX_PATH};${CMAKE_PREFIX_PATH}" CACHE PATH "Qt CMake paths" FORCE)
+  set(ENV{PATH} "${QT6_PREFIX}/bin:${QT6_PREFIX}/share/qt/libexec:$ENV{PATH}")
+else()
 set(CMAKE_PREFIX_PATH "${QT5_PREFIX}/lib/cmake;${CMAKE_PREFIX_PATH}" CACHE PATH "Qt CMake paths" FORCE)
 
 # Add Qt5 and Qt6 binaries to PATH (for moc, uic, rcc)
 set(ENV{PATH} "${QT5_PREFIX}/bin:${QT6_PREFIX}/bin:$ENV{PATH}")  # Qt5 tools (moc/uic) first to match
+endif()
 
 # Tell CMake to look for frameworks last (helps prevent conflicts)
 set(CMAKE_FIND_FRAMEWORK LAST)
