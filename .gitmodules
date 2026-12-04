@@ -1,755 +1,31 @@
-[submodule "ros-planning/navigation2_dynamic"]
-	path = ros-planning/navigation2_dynamic
-	url = https://github.com/ros-navigation/navigation2_dynamic.git
-	branch = master
-[submodule "ros-planning/navigation2_auxiliary"]
-	path = ros-planning/navigation2_auxiliary
-	url = https://github.com/ros-navigation/navigation2_auxiliary.git
-	branch = main
-[submodule "ros-planning/dependencies/ceres-solver"]
-	path = ros-planning/dependencies/ceres-solver
-	url = https://github.com/idesign0/id_ceres-solver-main
-	branch = 2.2.0
-[submodule "ros-planning/dependencies/robot_localization"]
-	path = ros-planning/dependencies/robot_localization
-	url = https://github.com/cra-ros-pkg/robot_localization.git
-	branch = kilted-devel
-[submodule "ros-planning/dependencies/ROBOTIS-GIT/DynamixelSDK"]
-	path = ros-planning/dependencies/ROBOTIS-GIT/DynamixelSDK
-	url = https://github.com/ROBOTIS-GIT/DynamixelSDK.git
-	branch = humble
-[submodule "ros-planning/dependencies/geographiclib"]
-	path = ros-planning/dependencies/geographiclib
-	url = https://github.com/geographiclib/geographiclib.git
-	branch = main
-[submodule "ros-planning/navigation_msgs"]
-	path = ros-planning/navigation_msgs
-	url = https://github.com/ros-planning/navigation_msgs.git
-	branch = kilted
-[submodule "ros-planning/slam_toolbox"]
-	path = ros-planning/slam_toolbox
-	url = https://github.com/idesign0/id_slam_toolbox.git
-	branch = kilted
-[submodule "osrf/osrf_pycommon"]
-	path = osrf/osrf_pycommon
-	url = https://github.com/osrf/osrf_pycommon.git
-	branch = master
-[submodule "osrf/osrf_testing_tools_cpp"]
-	path = osrf/osrf_testing_tools_cpp
-	url = https://github.com/osrf/osrf_testing_tools_cpp.git
-	branch = kilted
-[submodule "ros/eigen_stl_containers"]
-	path = ros/eigen_stl_containers
-	url = https://github.com/ros/eigen_stl_containers.git
-	branch = ros2
-[submodule "ros/ros_tutorials"]
-	path = ros/ros_tutorials
-	url = https://github.com/ros/ros_tutorials.git
-	branch = kilted
-[submodule "ros/bond_core"]
-	path = ros/bond_core
-	url = https://github.com/ros/bond_core.git
-	branch = ros2
-[submodule "ros/resource_retriever"]
-	path = ros/resource_retriever
-	url = https://github.com/ros/resource_retriever.git
-	branch = kilted
-[submodule "ros/kdl_parser"]
-	path = ros/kdl_parser
-	url = https://github.com/ros/kdl_parser.git
-	branch = kilted
-[submodule "ros/pluginlib"]
-	path = ros/pluginlib
-	url = https://github.com/ros/pluginlib.git
-	branch = kilted
-[submodule "ros/urdfdom_headers"]
-	path = ros/urdfdom_headers
-	url = https://github.com/ros/urdfdom_headers.git
-	branch = kilted
-[submodule "ros/backward_ros"]
-	path = ros/backward_ros
-	url = https://github.com/idesign0/id_backward_ros-release
-	branch = release/humble/1.0.8-2-fix
-[submodule "ros/urdfdom"]
-	path = ros/urdfdom
-	url = https://github.com/ros/urdfdom.git
-	branch = kilted
-[submodule "ros/xacro"]
-	path = ros/xacro
-	url = https://github.com/ros/xacro.git
-	branch = ros2
-[submodule "ros/ros-geographic-info/geographic_info"]
-	path = ros/ros-geographic-info/geographic_info
-	url = https://github.com/ros-geographic-info/geographic_info.git
-	branch = ros2
-[submodule "ros/robot_state_publisher"]
-	path = ros/robot_state_publisher
-	url = https://github.com/ros/robot_state_publisher.git
-	branch = kilted
-[submodule "ros/diagnostics"]
-	path = ros/diagnostics
-	url = https://github.com/ros/diagnostics.git
-	branch = ros2
-[submodule "ros/ros_environment"]
-	path = ros/ros_environment
-	url = https://github.com/ros/ros_environment.git
-	branch = kilted
-[submodule "ros/class_loader"]
-	path = ros/class_loader
-	url = https://github.com/ros/class_loader.git
-	branch = kilted
-[submodule "ros-perception/laser_geometry"]
-	path = ros-perception/laser_geometry
-	url = https://github.com/ros-perception/laser_geometry.git
-	branch = kilted
-[submodule "ros-perception/wg-perception/object_recognition_msgs"]
-	path = ros-perception/wg-perception/object_recognition_msgs
-	url = https://github.com/wg-perception/object_recognition_msgs.git
-	branch = ros2
-[submodule "ros-perception/vision_msgs"]
-	path = ros-perception/vision_msgs
-	url = https://github.com/ros-perception/vision_msgs.git
-	branch = kilted
-[submodule "ros-perception/image_common"]
-	path = ros-perception/image_common
-	url = https://github.com/ros-perception/image_common.git
-	branch = kilted
-[submodule "gazebo-release/gz_cmake2_vendor"]
-	path = gazebo-release/gz_cmake2_vendor
-	url = https://github.com/gazebo-release/gz_cmake2_vendor.git
-	branch = humble
-[submodule "gazebo-release/gz_math6_vendor"]
-	path = gazebo-release/gz_math6_vendor
-	url = https://github.com/gazebo-release/gz_math6_vendor.git
-	branch = humble
-[submodule "ros2_control/filters"]
-	path = ros2_control/filters
-	url = https://github.com/ros/filters.git
-	branch = ros2
-[submodule "ros2_control/ros2_control_cmake"]
-	path = ros2_control/ros2_control_cmake
-	url = https://github.com/idesign0/id_ros2_control_cmake.git
-	branch = master
-[submodule "ros2_control/ros2_control"]
-	path = ros2_control/ros2_control
-	url = https://github.com/idesign0/id_ros2_control.git
-	branch = kilted
-[submodule "ros2_control/ros2_controllers"]
-	path = ros2_control/ros2_controllers
-	url = https://github.com/ros-controls/ros2_controllers.git
-	branch = kilted
-[submodule "ros2_control/realtime_tools"]
-	path = ros2_control/realtime_tools
-	url = https://github.com/idesign0/id_realtime_tools.git
-	branch = kilted
-[submodule "ros2_control/control_msgs"]
-	path = ros2_control/control_msgs
-	url = https://github.com/ros-controls/control_msgs.git
-	branch = kilted
-[submodule "ros2_control/control_toolbox"]
-	path = ros2_control/control_toolbox
-	url = https://github.com/idesign0/id_control_toolbox.git
-	branch = kilted
-[submodule "ros2_control/kinematics_interface"]
-	path = ros2_control/kinematics_interface
-	url = https://github.com/ros-controls/kinematics_interface.git
-	branch = master
-[submodule "ros-tooling/libstatistics_collector"]
-	path = ros-tooling/libstatistics_collector
-	url = https://github.com/ros-tooling/libstatistics_collector.git
-	branch = kilted
-[submodule "ros-tooling/keyboard_handler"]
-	path = ros-tooling/keyboard_handler
-	url = https://github.com/ros-tooling/keyboard_handler.git
-	branch = kilted
-[submodule "ros2/rclcpp"]
-	path = ros2/rclcpp
-	url = https://github.com/ros2/rclcpp.git
-	branch = kilted
-[submodule "ros2/rcl"]
-	path = ros2/rcl
-	url = https://github.com/ros2/rcl.git
-	branch = kilted
-[submodule "ros2/ament_cmake_ros"]
-	path = ros2/ament_cmake_ros
-	url = https://github.com/ros2/ament_cmake_ros.git
-	branch = kilted
-[submodule "ros2/rmw_dds_common"]
-	path = ros2/rmw_dds_common
-	url = https://github.com/ros2/rmw_dds_common.git
-	branch = kilted
-[submodule "ros2/example_interfaces"]
-	path = ros2/example_interfaces
-	url = https://github.com/ros2/example_interfaces.git
-	branch = kilted
-[submodule "ros2/tinyxml_vendor"]
-	path = ros2/tinyxml_vendor
-	url = https://github.com/ros2/tinyxml_vendor.git
+[submodule "_disabled/rosidlcpp"]
+	path = _disabled/rosidlcpp
+	url = https://github.com/Tonywelte/rosidlcpp.git
 	branch = rolling
-[submodule "ros2/rcutils"]
-	path = ros2/rcutils
-	url = https://github.com/ros2/rcutils.git
-	branch = kilted
-[submodule "ros2/message_filters"]
-	path = ros2/message_filters
-	url = https://github.com/ros2/message_filters.git
-	branch = kilted
-[submodule "ros2/rclpy"]
-	path = ros2/rclpy
-	url = https://github.com/ros2/rclpy.git
-	branch = kilted
-[submodule "ros2/urdf"]
-	path = ros2/urdf
-	url = https://github.com/ros2/urdf.git
-	branch = kilted
-[submodule "ros2/launch"]
-	path = ros2/launch
-	url = https://github.com/ros2/launch.git
-	branch = kilted
-[submodule "ros2/performance_test_fixture"]
-	path = ros2/performance_test_fixture
-	url = https://github.com/ros2/performance_test_fixture.git
-	branch = kilted
-[submodule "ros2/rosidl_dds"]
-	path = ros2/rosidl_dds
-	url = https://github.com/ros2/rosidl_dds.git
-	branch = kilted
-[submodule "ros2/launch_ros"]
-	path = ros2/launch_ros
-	url = https://github.com/ros2/launch_ros.git
-	branch = kilted
-[submodule "ros2/console_bridge_vendor"]
-	path = ros2/console_bridge_vendor
-	url = https://github.com/ros2/console_bridge_vendor.git
-	branch = kilted
-[submodule "ros2/tlsf"]
-	path = ros2/tlsf
-	url = https://github.com/ros2/tlsf.git
-	branch = kilted
-[submodule "ros2/rmw"]
-	path = ros2/rmw
-	url = https://github.com/idesign0/id_rmw.git
-	branch = kilted
-[submodule "ros2/rosidl_typesupport_fastrtps"]
-	path = ros2/rosidl_typesupport_fastrtps
-	url = https://github.com/ros2/rosidl_typesupport_fastrtps.git
-	branch = kilted
-[submodule "ros2/rosidl_defaults"]
-	path = ros2/rosidl_defaults
-	url = https://github.com/ros2/rosidl_defaults.git
-	branch = kilted
-[submodule "ros2/mimick_vendor"]
-	path = ros2/mimick_vendor
-	url = https://github.com/ros2/mimick_vendor.git
-	branch = kilted
-[submodule "ros2/rosidl_typesupport"]
-	path = ros2/rosidl_typesupport
-	url = https://github.com/ros2/rosidl_typesupport.git
-	branch = kilted
-[submodule "ros2/ros_testing"]
-	path = ros2/ros_testing
-	url = https://github.com/ros2/ros_testing.git
-	branch = kilted
-[submodule "ros2/eigen3_cmake_module"]
-	path = ros2/eigen3_cmake_module
-	url = https://github.com/ros2/eigen3_cmake_module.git
-	branch = kilted
-[submodule "ros2/common_interfaces"]
-	path = ros2/common_interfaces
-	url = https://github.com/ros2/common_interfaces.git
-	branch = kilted
-[submodule "ros2/rmw_fastrtps"]
-	path = ros2/rmw_fastrtps
-	url = https://github.com/ros2/rmw_fastrtps.git
-	branch = kilted
-[submodule "ros2/ros2cli_common_extensions"]
-	path = ros2/ros2cli_common_extensions
-	url = https://github.com/ros2/ros2cli_common_extensions.git
-	branch = kilted
-[submodule "ros2/rmw_implementation"]
-	path = ros2/rmw_implementation
-	url = https://github.com/ros2/rmw_implementation.git
-	branch = kilted
-[submodule "ros2/examples"]
-	path = ros2/examples
-	url = https://github.com/ros2/examples.git
-	branch = kilted
-[submodule "ros2/tinyxml2_vendor"]
-	path = ros2/tinyxml2_vendor
-	url = https://github.com/ros2/tinyxml2_vendor.git
-	branch = kilted
-[submodule "ros2/rosidl"]
-	path = ros2/rosidl
-	url = https://github.com/ros2/rosidl.git
-	branch = kilted
-[submodule "ros2/geometry2"]
-	path = ros2/geometry2
-	url = https://github.com/idesign0/id_geometry2
-	branch = kilted
-[submodule "ros2/rcl_interfaces"]
-	path = ros2/rcl_interfaces
-	url = https://github.com/ros2/rcl_interfaces.git
-	branch = kilted
-[submodule "ros2/ros2cli"]
-	path = ros2/ros2cli
-	url = https://github.com/ros2/ros2cli.git
-	branch = kilted
-[submodule "ros2/rosbag2"]
-	path = ros2/rosbag2
-	url = https://github.com/ros2/rosbag2.git
-	branch = kilted
-[submodule "ros2/sros2"]
-	path = ros2/sros2
-	url = https://github.com/ros2/sros2.git
-	branch = kilted
-[submodule "ros2/realtime_support"]
-	path = ros2/realtime_support
-	url = https://github.com/ros2/realtime_support.git
-	branch = kilted
-[submodule "ros2/spdlog_vendor"]
-	path = ros2/spdlog_vendor
-	url = https://github.com/ros2/spdlog_vendor.git
-	branch = kilted
-[submodule "ros2/rmw_cyclonedds"]
-	path = ros2/rmw_cyclonedds
-	url = https://github.com/ros2/rmw_cyclonedds.git
-	branch = kilted
-[submodule "ros2/rviz"]
-	path = ros2/rviz
-	url = https://github.com/idesign0/id_rviz.git
-	branch = kilted
-[submodule "ros2/system_tests"]
-	path = ros2/system_tests
-	url = https://github.com/ros2/system_tests.git
-	branch = kilted
-[submodule "ros2/rpyutils"]
-	path = ros2/rpyutils
-	url = https://github.com/ros2/rpyutils.git
-	branch = kilted
-[submodule "ros2/test_interface_files"]
-	path = ros2/test_interface_files
-	url = https://github.com/ros2/test_interface_files.git
-	branch = kilted
-[submodule "ros2/rcpputils"]
-	path = ros2/rcpputils
-	url = https://github.com/ros2/rcpputils.git
-	branch = kilted
-[submodule "ros2/yaml_cpp_vendor"]
-	path = ros2/yaml_cpp_vendor
-	url = https://github.com/idesign0/id_yaml_cpp_vendor.git
-	branch = kilted
-[submodule "ros2/rcl_logging"]
-	path = ros2/rcl_logging
-	url = https://github.com/ros2/rcl_logging.git
-	branch = kilted
-[submodule "ros2/python_cmake_module"]
-	path = ros2/python_cmake_module
-	url = https://github.com/ros2/python_cmake_module.git
-	branch = rolling
-[submodule "ros2/ros2_tracing"]
-	path = ros2/ros2_tracing
-	url = https://github.com/ros2/ros2_tracing.git
-	branch = kilted
-[submodule "ros2/rosidl_runtime_py"]
-	path = ros2/rosidl_runtime_py
-	url = https://github.com/ros2/rosidl_runtime_py.git
-	branch = kilted
-[submodule "ros2/libyaml_vendor"]
-	path = ros2/libyaml_vendor
-	url = https://github.com/ros2/libyaml_vendor.git
-	branch = kilted
-[submodule "ros2/unique_identifier_msgs"]
-	path = ros2/unique_identifier_msgs
-	url = https://github.com/ros2/unique_identifier_msgs.git
-	branch = kilted
-[submodule "ros2/demos"]
-	path = ros2/demos
-	url = https://github.com/ros2/demos.git
-	branch = kilted
-[submodule "ros2/rosidl_python"]
-	path = ros2/rosidl_python
-	url = https://github.com/ros2/rosidl_python.git
-	branch = kilted
-[submodule "ros2/rmw_connextdds"]
-	path = ros2/rmw_connextdds
-	url = https://github.com/ros2/rmw_connextdds.git
-	branch = kilted
-[submodule "eclipse-iceoryx/iceoryx"]
-	path = eclipse-iceoryx/iceoryx
-	url = https://github.com/eclipse-iceoryx/iceoryx.git
-	branch = release_2.0
-[submodule "eclipse-cyclonedds/cyclonedds"]
-	path = eclipse-cyclonedds/cyclonedds
-	url = https://github.com/eclipse-cyclonedds/cyclonedds.git
-	branch = releases/0.10.x
-[submodule "gzsim/ros_gz"]
-	path = gzsim/ros_gz
-	url = https://github.com/gazebosim/ros_gz.git
-	branch = kilted
-[submodule "gzsim/gps_umd"]
-	path = gzsim/gps_umd
-	url = https://github.com/idesign0/id_gps_umd.git
-	branch = ros2-devel
-[submodule "gzsim/gz_ros2_control"]
-	path = gzsim/gz_ros2_control
-	url = https://github.com/idesign0/id_gz_ros2_control.git
-	branch = kilted
-[submodule "gzsim/actuator_msgs"]
-	path = gzsim/actuator_msgs
-	url = https://github.com/rudislabs/actuator_msgs.git
+[submodule "aerial/ardrone_ros"]
+	path = aerial/ardrone_ros
+	url = https://github.com/vtalpaert/ardrone-ros2.git
 	branch = main
-[submodule "moveit/moveit2"]
-	path = moveit/moveit2
-	url = https://github.com/idesign0/id_moveit2.git
-	branch = kilted
-[submodule "moveit/OctoMap/octomap"]
-	path = moveit/OctoMap/octomap
-	url = https://github.com/OctoMap/octomap.git
-	branch = v2.0.1
-[submodule "moveit/OctoMap/octomap_msgs"]
-	path = moveit/OctoMap/octomap_msgs
-	url = https://github.com/OctoMap/octomap_msgs.git
-	branch = ros2
-[submodule "moveit/pantor/ruckig"]
-	path = moveit/pantor/ruckig
-	url = https://github.com/pantor/ruckig.git
-	branch = v0.15.3
-[submodule "moveit/random_numbers"]
-	path = moveit/random_numbers
-	url = https://github.com/moveit/random_numbers.git
-	branch = ros2
-[submodule "moveit/moveit_task_constructor"]
-	path = moveit/moveit_task_constructor
-	url = https://github.com/idesign0/id_moveit_task_constructor.git
-	branch = ros2
-[submodule "moveit/geometric_shapes"]
-	path = moveit/geometric_shapes
-	url = https://github.com/idesign0/id_geometric_shapes.git
-	branch = ros2
-[submodule "moveit/srdfdom"]
-	path = moveit/srdfdom
-	url = https://github.com/moveit/srdfdom.git
-	branch = ros2
-[submodule "moveit/warehouse_ros"]
-	path = moveit/warehouse_ros
-	url = https://github.com/moveit/warehouse_ros.git
-	branch = ros2
-[submodule "moveit/moveit_visual_tools"]
-	path = moveit/moveit_visual_tools
-	url = https://github.com/moveit/moveit_visual_tools.git
-	branch = ros2
-[submodule "moveit/moveit_resources"]
-	path = moveit/moveit_resources
-	url = https://github.com/moveit/moveit_resources.git
-	branch = ros2
-[submodule "moveit/py_binding_tools"]
-	path = moveit/py_binding_tools
-	url = https://github.com/moveit/py_binding_tools.git
-	branch = ros2
-[submodule "moveit/moveit_msgs"]
-	path = moveit/moveit_msgs
-	url = https://github.com/moveit/moveit_msgs.git
-	branch = ros2
-[submodule "moveit/PickNickRobotics/rviz_visual_tools"]
-	path = moveit/PickNickRobotics/rviz_visual_tools
-	url = https://github.com/PickNikRobotics/rviz_visual_tools
-	branch = ros2
-[submodule "moveit/PickNickRobotics/launch_param_builder"]
-	path = moveit/PickNickRobotics/launch_param_builder
-	url = https://github.com/PickNikRobotics/launch_param_builder.git
+[submodule "aerial/crazyswarm2"]
+	path = aerial/crazyswarm2
+	url = https://github.com/IMRCLab/crazyswarm2.git
 	branch = main
-[submodule "moveit/PickNickRobotics/graph_msgs"]
-	path = moveit/PickNickRobotics/graph_msgs
-	url = https://github.com/PickNikRobotics/graph_msgs.git
+[submodule "aerial/mavlink"]
+	path = aerial/mavlink
+	url = https://github.com/mavlink/mavlink-gbp-release.git
+	branch = release/rolling/mavlink
+[submodule "aerial/mavros"]
+	path = aerial/mavros
+	url = https://github.com/idesign0/id_mavros.git
 	branch = ros2
-[submodule "eProsima/foonathan_memory_vendor"]
-	path = eProsima/foonathan_memory_vendor
-	url = https://github.com/eProsima/foonathan_memory_vendor.git
+[submodule "aerial/tobas"]
+	path = aerial/tobas
+	url = https://github.com/TobasFlightControl/tobas.git
+	branch = lyrical
+[submodule "aerial/webots_ros2"]
+	path = aerial/webots_ros2
+	url = https://github.com/idesign0/id_webots_ros2.git
 	branch = master
-[submodule "eProsima/Fast-CDR"]
-	path = eProsima/Fast-CDR
-	url = https://github.com/eProsima/Fast-CDR.git
-	branch = 2.3.x
-[submodule "eProsima/Fast-DDS"]
-	path = eProsima/Fast-DDS
-	url = https://github.com/idesign0/id_Fast-DDS.git
-	branch = 3.2.x
-[submodule "ros-planning/navigation2"]
-	path = ros-planning/navigation2
-	url = https://github.com/idesign0/id_navigation2.git
-	branch = kilted
-[submodule "ros-planning/dependencies/vision_opencv"]
-	path = ros-planning/dependencies/vision_opencv
-	url = https://github.com/idesign0/id_vision_opencv.git
-	branch = kilted
-[submodule "ros-planning/dependencies/angles"]
-	path = ros-planning/dependencies/angles
-	url = https://github.com/ros/angles
-	branch = ros2
-[submodule "ros-planning/dependencies/xtensor"]
-	path = ros-planning/dependencies/xtensor
-	url = https://github.com/xtensor-stack/xtensor.git
-	branch = 0.25.0
-[submodule "ros-planning/dependencies/xtl"]
-	path = ros-planning/dependencies/xtl
-	url = https://github.com/xtensor-stack/xtl.git
-	branch = 0.7.5
-[submodule "ros-planning/dependencies/PickNickRobotics/generate_parameter_library"]
-	path = ros-planning/dependencies/PickNickRobotics/generate_parameter_library
-	url = https://github.com/idesign0/id_generate_parameter_library.git
-	branch = main
-[submodule "ros-planning/dependencies/rsl"]
-	path = ros-planning/dependencies/rsl
-	url = https://github.com/ros2-gbp/rsl-release.git
-	branch = release/kilted/rsl
-[submodule "ros-planning/dependencies/PickNickRobotics/cpp_polyfills"]
-	path = ros-planning/dependencies/PickNickRobotics/cpp_polyfills
-	url = https://github.com/PickNikRobotics/cpp_polyfills.git
-	branch = main
-[submodule "ros-perception/perception_pcl"]
-	path = ros-perception/perception_pcl
-	url = https://github.com/ros-perception/perception_pcl.git
-	branch = ros2
-[submodule "ros-perception/pcl_msgs"]
-	path = ros-perception/pcl_msgs
-	url = https://github.com/ros-perception/pcl_msgs.git
-	branch = ros2
-[submodule "ros-planning/spatio_temporal_voxel_layer"]
-	path = ros-planning/spatio_temporal_voxel_layer
-	url = https://github.com/idesign0/spatio_temporal_voxel_layer.git
-	branch = kilted
-[submodule "ament/ament_cmake"]
-	path = ament/ament_cmake
-	url = https://github.com/ament/ament_cmake.git
-	branch = kilted
-[submodule "ament/ament_index"]
-	path = ament/ament_index
-	url = https://github.com/ament/ament_index.git
-	branch = kilted
-[submodule "ament/ament_lint"]
-	path = ament/ament_lint
-	url = https://github.com/ament/ament_lint.git
-	branch = kilted
-[submodule "ament/ament_package"]
-	path = ament/ament_package
-	url = https://github.com/ament/ament_package.git
-	branch = kilted
-[submodule "ament/google_benchmark_vendor"]
-	path = ament/google_benchmark_vendor
-	url = https://github.com/ament/google_benchmark_vendor.git
-	branch = kilted
-[submodule "ament/googletest"]
-	path = ament/googletest
-	url = https://github.com/ament/googletest.git
-	branch = kilted
-[submodule "gazebo-release/gz_cmake_vendor"]
-	path = gazebo-release/gz_cmake_vendor
-	url = https://github.com/gazebo-release/gz_cmake_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_math_vendor"]
-	path = gazebo-release/gz_math_vendor
-	url = https://github.com/idesign0/id_gz_math_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_utils_vendor"]
-	path = gazebo-release/gz_utils_vendor
-	url = https://github.com/gazebo-release/gz_utils_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_common_vendor"]
-	path = gazebo-release/gz_common_vendor
-	url = https://github.com/gazebo-release/gz_common_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_fuel_tools_vendor"]
-	path = gazebo-release/gz_fuel_tools_vendor
-	url = https://github.com/gazebo-release/gz_fuel_tools_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_gui_vendor"]
-	path = gazebo-release/gz_gui_vendor
-	url = https://github.com/gazebo-release/gz_gui_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_launch_vendor"]
-	path = gazebo-release/gz_launch_vendor
-	url = https://github.com/gazebo-release/gz_launch_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_msgs_vendor"]
-	path = gazebo-release/gz_msgs_vendor
-	url = https://github.com/gazebo-release/gz_msgs_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_physics_vendor"]
-	path = gazebo-release/gz_physics_vendor
-	url = https://github.com/gazebo-release/gz_physics_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_plugin_vendor"]
-	path = gazebo-release/gz_plugin_vendor
-	url = https://github.com/gazebo-release/gz_plugin_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_rendering_vendor"]
-	path = gazebo-release/gz_rendering_vendor
-	url = https://github.com/gazebo-release/gz_rendering_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_sensors_vendor"]
-	path = gazebo-release/gz_sensors_vendor
-	url = https://github.com/gazebo-release/gz_sensors_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_sim_vendor"]
-	path = gazebo-release/gz_sim_vendor
-	url = https://github.com/gazebo-release/gz_sim_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_tools_vendor"]
-	path = gazebo-release/gz_tools_vendor
-	url = https://github.com/gazebo-release/gz_tools_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_transport_vendor"]
-	path = gazebo-release/gz_transport_vendor
-	url = https://github.com/gazebo-release/gz_transport_vendor.git
-	branch = kilted
-[submodule "gazebo-release/sdformat_vendor"]
-	path = gazebo-release/sdformat_vendor
-	url = https://github.com/gazebo-release/sdformat_vendor.git
-	branch = kilted
-[submodule "gazebo-release/gz_ogre_next_vendor"]
-	path = gazebo-release/gz_ogre_next_vendor
-	url = https://github.com/idesign0/id_gz_ogre_next_vendor.git
-	branch = kilted
-[submodule "ros-visualization/interactive_markers"]
-	path = ros-visualization/interactive_markers
-	url = https://github.com/ros-visualization/interactive_markers.git
-	branch = kilted
-[submodule "ros-visualization/python_qt_binding"]
-	path = ros-visualization/python_qt_binding
-	url = https://github.com/idesign0/id_python_qt_binding.git
-	branch = kilted
-[submodule "ros-visualization/qt_gui_core"]
-	path = ros-visualization/qt_gui_core
-	url = https://github.com/ros-visualization/qt_gui_core.git
-	branch = kilted
-[submodule "ros-visualization/rqt"]
-	path = ros-visualization/rqt
-	url = https://github.com/ros-visualization/rqt.git
-	branch = kilted
-[submodule "ros-visualization/rqt_action"]
-	path = ros-visualization/rqt_action
-	url = https://github.com/ros-visualization/rqt_action.git
-	branch = kilted
-[submodule "ros-visualization/rqt_bag"]
-	path = ros-visualization/rqt_bag
-	url = https://github.com/ros-visualization/rqt_bag.git
-	branch = kilted
-[submodule "ros-visualization/rqt_console"]
-	path = ros-visualization/rqt_console
-	url = https://github.com/ros-visualization/rqt_console.git
-	branch = kilted
-[submodule "ros-visualization/rqt_graph"]
-	path = ros-visualization/rqt_graph
-	url = https://github.com/ros-visualization/rqt_graph.git
-	branch = kilted
-[submodule "ros-visualization/rqt_msg"]
-	path = ros-visualization/rqt_msg
-	url = https://github.com/ros-visualization/rqt_msg.git
-	branch = kilted
-[submodule "ros-visualization/rqt_py_console"]
-	path = ros-visualization/rqt_py_console
-	url = https://github.com/ros-visualization/rqt_py_console.git
-	branch = kilted
-[submodule "ros-visualization/rqt_reconfigure"]
-	path = ros-visualization/rqt_reconfigure
-	url = https://github.com/ros-visualization/rqt_reconfigure.git
-	branch = kilted
-[submodule "ros-visualization/rqt_service_caller"]
-	path = ros-visualization/rqt_service_caller
-	url = https://github.com/ros-visualization/rqt_service_caller.git
-	branch = kilted
-[submodule "ros-visualization/rqt_shell"]
-	path = ros-visualization/rqt_shell
-	url = https://github.com/ros-visualization/rqt_shell.git
-	branch = kilted
-[submodule "ros-visualization/rqt_srv"]
-	path = ros-visualization/rqt_srv
-	url = https://github.com/ros-visualization/rqt_srv.git
-	branch = kilted
-[submodule "ros-visualization/rqt_topic"]
-	path = ros-visualization/rqt_topic
-	url = https://github.com/ros-visualization/rqt_topic.git
-	branch = kilted
-[submodule "ros-visualization/tango_icons_vendor"]
-	path = ros-visualization/tango_icons_vendor
-	url = https://github.com/ros-visualization/tango_icons_vendor.git
-	branch = kilted
-[submodule "ros2/rosidl_core"]
-	path = ros2/rosidl_core
-	url = https://github.com/ros2/rosidl_core
-	branch = kilted
-[submodule "ros2/rosidl_dynamic_typesupport"]
-	path = ros2/rosidl_dynamic_typesupport
-	url = https://github.com/ros2/rosidl_dynamic_typesupport.git
-	branch = kilted
-[submodule "gazebo-release/gz_dartsim_vendor"]
-	path = gazebo-release/gz_dartsim_vendor
-	url = https://github.com/idesign0/id_gz_dartsim_vendor.git
-	branch = rolling
-[submodule "ros2/rosidl_dynamic_typesupport_fastrtps"]
-	path = ros2/rosidl_dynamic_typesupport_fastrtps
-	url = https://github.com/ros2/rosidl_dynamic_typesupport_fastrtps
-	branch = kilted
-[submodule "ros2_control/dependencies/pal_statistics"]
-	path = ros2_control/dependencies/pal_statistics
-	url = https://github.com/pal-robotics/pal_statistics.git
-	branch = humble-devel
-[submodule "ros-perception/point_cloud_transport"]
-	path = ros-perception/point_cloud_transport
-	url = https://github.com/ros-perception/point_cloud_transport.git
-	branch = kilted
-[submodule "ros-simulation/simulation_interfaces"]
-	path = ros-simulation/simulation_interfaces
-	url = https://github.com/ros-simulation/simulation_interfaces.git
-	branch = kilted
-[submodule "ros-planning/dependencies/BehaviorTree.CPP"]
-	path = ros-planning/dependencies/BehaviorTree.CPP
-	url = https://github.com/BehaviorTree/BehaviorTree.CPP.git
-	branch = master
-[submodule "ros2/orocos_kdl_vendor"]
-	path = ros2/orocos_kdl_vendor
-	url = https://github.com/ros2/orocos_kdl_vendor.git
-	branch = kilted
-[submodule "moveit/dependencies/ros-industrial/stomp"]
-	path = moveit/dependencies/ros-industrial/stomp
-	url = https://github.com/ros-industrial/stomp.git
-	branch = main
-[submodule "moveit/dependencies/ros-industrial/ros_industrial_cmake_boilerplate"]
-	path = moveit/dependencies/ros-industrial/ros_industrial_cmake_boilerplate
-	url = https://github.com/ros-industrial/ros_industrial_cmake_boilerplate.git
-	branch = master
-[submodule "ros2/joint_state_publisher"]
-	path = ros2/joint_state_publisher
-	url = https://github.com/ros/joint_state_publisher.git
-	branch = ros2
-[submodule "moveit/dependencies/osqp_vendor"]
-	path = moveit/dependencies/osqp_vendor
-	url = https://github.com/tier4/osqp_vendor.git
-	branch = main
-[submodule "ros2/pybind11_vendor"]
-	path = ros2/pybind11_vendor
-	url = https://github.com/ros2/pybind11_vendor.git
-	branch = kilted
-[submodule "ros/backward-cpp"]
-	path = ros/backward-cpp
-	url = https://github.com/bombela/backward-cpp.git
-	branch = master
-[submodule "ros-drivers/ackermann_msgs"]
-	path = ros-drivers/ackermann_msgs
-	url = https://github.com/ros-drivers/ackermann_msgs.git
-	branch = ros2
-[submodule "gzsim/dependencies/marine_msgs"]
-	path = gzsim/dependencies/marine_msgs
-	url = https://github.com/apl-ocean-engineering/marine_msgs.git
-	branch = ros2
-[submodule "autonomous_driving/acado_vendor"]
-	path = autonomous_driving/acado_vendor
-	url = https://gitlab.com/autowarefoundation/autoware.auto/acado_vendor.git
-	branch = main
-[submodule "ros2/interfaces/ackermann_nlmpc"]
-	path = ros2/interfaces/ackermann_nlmpc
-	url = https://git.ime.uni-luebeck.de/public-projects/asl/ackermann_nlmpc.git
-	branch = main
 [submodule "ament/ads_vendor"]
 	path = ament/ads_vendor
 	url = https://github.com/b-robotized/ads_vendor.git
@@ -762,22 +38,1266 @@
 	path = ament/ament_black
 	url = https://github.com/botsandus/ament_black.git
 	branch = main
-[submodule "fleet/ament_cmake_catch2"]
-	path = fleet/ament_cmake_catch2
-	url = https://github.com/open-rmf/ament_cmake_catch2.git
-	branch = kilted
+[submodule "ament/ament_cmake"]
+	path = ament/ament_cmake
+	url = https://github.com/ament/ament_cmake.git
+	branch = lyrical
 [submodule "ament/ament_download"]
 	path = ament/ament_download
 	url = https://github.com/samsung-ros/ament_download.git
 	branch = ros2
-[submodule "ament/ament_nodl"]
-	path = ament/ament_nodl
-	url = https://github.com/ubuntu-robotics/ament_nodl.git
-	branch = master
+[submodule "ament/ament_index"]
+	path = ament/ament_index
+	url = https://github.com/ament/ament_index.git
+	branch = lyrical
+[submodule "ament/ament_lint"]
+	path = ament/ament_lint
+	url = https://github.com/ament/ament_lint.git
+	branch = lyrical
+[submodule "ament/ament_package"]
+	path = ament/ament_package
+	url = https://github.com/ament/ament_package.git
+	branch = lyrical
 [submodule "ament/ament_vitis"]
 	path = ament/ament_vitis
 	url = https://github.com/ros-acceleration/ament_vitis.git
 	branch = rolling
+[submodule "ament/aws_sdk_cpp_vendor"]
+	path = ament/aws_sdk_cpp_vendor
+	url = https://github.com/wep21/aws_sdk_cpp_vendor.git
+	branch = main
+[submodule "ament/boost_plugin_loader"]
+	path = ament/boost_plugin_loader
+	url = https://github.com/tesseract-robotics/boost_plugin_loader.git
+	branch = main
+[submodule "ament/boost_sml_vendor"]
+	path = ament/boost_sml_vendor
+	url = https://github.com/nobleo/boost_sml_vendor.git
+	branch = main
+[submodule "ament/canboat_vendor"]
+	path = ament/canboat_vendor
+	url = https://github.com/robotic-esp/canboat_vendor.git
+	branch = master
+[submodule "ament/catch_ros2"]
+	path = ament/catch_ros2
+	url = https://github.com/ngmor/catch_ros2.git
+	branch = rolling
+[submodule "ament/clips_vendor"]
+	path = ament/clips_vendor
+	url = https://github.com/carologistics/clips_vendor.git
+	branch = main
+[submodule "ament/fmilibrary_vendor"]
+	path = ament/fmilibrary_vendor
+	url = https://github.com/boschresearch/fmilibrary_vendor.git
+	branch = rolling
+[submodule "ament/google_benchmark_vendor"]
+	path = ament/google_benchmark_vendor
+	url = https://github.com/ament/google_benchmark_vendor.git
+	branch = lyrical
+[submodule "ament/googletest"]
+	path = ament/googletest
+	url = https://github.com/ament/googletest.git
+	branch = lyrical
+[submodule "ament/jrl_cmakemodules"]
+	path = ament/jrl_cmakemodules
+	url = https://github.com/jrl-umi3218/jrl-cmakemodules.git
+	branch = master
+[submodule "ament/live555_vendor"]
+	path = ament/live555_vendor
+	url = https://github.com/fkie/live555_vendor.git
+	branch = main
+[submodule "ament/mp_units_vendor"]
+	path = ament/mp_units_vendor
+	url = https://github.com/nobleo/mp_units_vendor.git
+	branch = main
+[submodule "ament/mrt_cmake_modules"]
+	path = ament/mrt_cmake_modules
+	url = https://github.com/KIT-MRT/mrt_cmake_modules.git
+	branch = master
+[submodule "ament/multisensor_calibration"]
+	path = ament/multisensor_calibration
+	url = https://github.com/FraunhoferIOSB/multisensor_calibration.git
+	branch = main
+[submodule "ament/nanoflann_vendor"]
+	path = ament/nanoflann_vendor
+	url = https://github.com/jlblancoc/nanoflann.git
+	branch = master
+[submodule "ament/nodl"]
+	path = ament/nodl
+	url = https://github.com/ros-tooling/nodl.git
+	branch = main
+[submodule "ament/open3d_vendor"]
+	path = ament/open3d_vendor
+	url = https://github.com/christian-rauch/open3d_colcon.git
+	branch = main
+[submodule "ament/ortools_vendor"]
+	path = ament/ortools_vendor
+	url = https://github.com/Fields2Cover/ortools_vendor.git
+	branch = main
+[submodule "ament/ros2_medkit"]
+	path = ament/ros2_medkit
+	url = https://github.com/idesign0/id_ros2_medkit.git
+	branch = main
+[submodule "ament/rosidl_buffer_backends"]
+	path = ament/rosidl_buffer_backends
+	url = https://github.com/ros2/rosidl_buffer_backends.git
+	branch = main
+[submodule "ament/rosidl_buffer_backends_tutorials"]
+	path = ament/rosidl_buffer_backends_tutorials
+	url = https://github.com/ros2/rosidl_buffer_backends_tutorials.git
+	branch = main
+[submodule "ament/rosidl_rust"]
+	path = ament/rosidl_rust
+	url = https://github.com/ros2-rust/rosidl_rust.git
+	branch = main
+[submodule "ament/sol_vendor"]
+	path = ament/sol_vendor
+	url = https://github.com/OUXT-Polaris/sol_vendor.git
+	branch = main
+[submodule "ament/tinyspline_vendor"]
+	path = ament/tinyspline_vendor
+	url = https://github.com/wep21/tinyspline_vendor.git
+	branch = main
+[submodule "ament/uncrustify_vendor"]
+	path = ament/uncrustify_vendor
+	url = https://github.com/ament/uncrustify_vendor.git
+	branch = lyrical
+[submodule "autonomous_driving/acado_vendor"]
+	path = autonomous_driving/acado_vendor
+	url = https://gitlab.com/autowarefoundation/autoware.auto/acado_vendor.git
+	branch = main
+[submodule "autonomous_driving/autoware_adapi_msgs"]
+	path = autonomous_driving/autoware_adapi_msgs
+	url = https://github.com/autowarefoundation/autoware_adapi_msgs.git
+	branch = main
+[submodule "autonomous_driving/autoware_auto_msgs"]
+	path = autonomous_driving/autoware_auto_msgs
+	url = https://gitlab.com/autowarefoundation/autoware.auto/autoware_auto_msgs.git
+	branch = master
+[submodule "autonomous_driving/autoware_cmake"]
+	path = autonomous_driving/autoware_cmake
+	url = https://github.com/autowarefoundation/autoware_cmake.git
+	branch = main
+[submodule "autonomous_driving/autoware_internal_msgs"]
+	path = autonomous_driving/autoware_internal_msgs
+	url = https://github.com/autowarefoundation/autoware_internal_msgs.git
+	branch = main
+[submodule "autonomous_driving/autoware_lanelet2_extension"]
+	path = autonomous_driving/autoware_lanelet2_extension
+	url = https://github.com/autowarefoundation/autoware_lanelet2_extension.git
+	branch = main
+[submodule "autonomous_driving/autoware_msgs"]
+	path = autonomous_driving/autoware_msgs
+	url = https://github.com/autowarefoundation/autoware_msgs.git
+	branch = main
+[submodule "autonomous_driving/autoware_utils"]
+	path = autonomous_driving/autoware_utils
+	url = https://github.com/autowarefoundation/autoware_utils.git
+	branch = main
+[submodule "autonomous_driving/cudnn_cmake_module"]
+	path = autonomous_driving/cudnn_cmake_module
+	url = https://github.com/tier4/cudnn_cmake_module.git
+	branch = main
+[submodule "autonomous_driving/hash_library_vendor"]
+	path = autonomous_driving/hash_library_vendor
+	url = https://github.com/tier4/hash_library_vendor.git
+	branch = main
+[submodule "autonomous_driving/heaphook"]
+	path = autonomous_driving/heaphook
+	url = https://github.com/tier4/heaphook.git
+	branch = main
+[submodule "autonomous_driving/lanelet2"]
+	path = autonomous_driving/lanelet2
+	url = https://github.com/fzi-forschungszentrum-informatik/lanelet2.git
+	branch = master
+[submodule "autonomous_driving/qpoases_vendor"]
+	path = autonomous_driving/qpoases_vendor
+	url = https://github.com/Autoware-AI/qpoases_vendor.git
+	branch = ros2
+[submodule "autonomous_driving/ros2_socketcan"]
+	path = autonomous_driving/ros2_socketcan
+	url = https://github.com/autowarefoundation/ros2_socketcan.git
+	branch = main
+[submodule "autonomous_driving/sync_tooling_msgs"]
+	path = autonomous_driving/sync_tooling_msgs
+	url = https://github.com/tier4/sync_tooling_msgs.git
+	branch = main
+[submodule "autonomous_driving/tensorrt_cmake_module"]
+	path = autonomous_driving/tensorrt_cmake_module
+	url = https://github.com/tier4/tensorrt_cmake_module.git
+	branch = main
+[submodule "autonomous_driving/tvm_vendor"]
+	path = autonomous_driving/tvm_vendor
+	url = https://github.com/autowarefoundation/tvm_vendor.git
+	branch = main
+[submodule "autonomous_driving/zmqpp_vendor"]
+	path = autonomous_driving/zmqpp_vendor
+	url = https://github.com/autowarefoundation/zmqpp_vendor.git
+	branch = main
+[submodule "eProsima/Fast-CDR"]
+	path = eProsima/Fast-CDR
+	url = https://github.com/eProsima/Fast-CDR.git
+	branch = 2.3.x
+[submodule "eProsima/Fast-DDS"]
+	path = eProsima/Fast-DDS
+	url = https://github.com/idesign0/id_Fast-DDS.git
+	branch = 3.6.x
+[submodule "eProsima/foonathan_memory_vendor"]
+	path = eProsima/foonathan_memory_vendor
+	url = https://github.com/eProsima/foonathan_memory_vendor.git
+	branch = master
+[submodule "eclipse-cyclonedds/cyclonedds"]
+	path = eclipse-cyclonedds/cyclonedds
+	url = https://github.com/eclipse-cyclonedds/cyclonedds.git
+	branch = releases/11.0.x
+[submodule "eclipse-iceoryx/iceoryx"]
+	path = eclipse-iceoryx/iceoryx
+	url = https://github.com/eclipse-iceoryx/iceoryx.git
+	branch = release_2.0
+[submodule "fleet/ament_cmake_catch2"]
+	path = fleet/ament_cmake_catch2
+	url = https://github.com/open-rmf/ament_cmake_catch2.git
+	branch = lyrical
+[submodule "fleet/menge_vendor"]
+	path = fleet/menge_vendor
+	url = https://github.com/open-rmf/menge_vendor.git
+	branch = master
+[submodule "fleet/nlohmann_json_schema_validator_vendor"]
+	path = fleet/nlohmann_json_schema_validator_vendor
+	url = https://github.com/open-rmf/nlohmann_json_schema_validator_vendor.git
+	branch = lyrical
+[submodule "fleet/pybind11_json_vendor"]
+	path = fleet/pybind11_json_vendor
+	url = https://github.com/open-rmf/pybind11_json_vendor.git
+	branch = lyrical
+[submodule "fleet/rmf_api_msgs"]
+	path = fleet/rmf_api_msgs
+	url = https://github.com/open-rmf/rmf_api_msgs.git
+	branch = lyrical
+[submodule "fleet/rmf_battery"]
+	path = fleet/rmf_battery
+	url = https://github.com/open-rmf/rmf_battery.git
+	branch = lyrical
+[submodule "fleet/rmf_building_map_msgs"]
+	path = fleet/rmf_building_map_msgs
+	url = https://github.com/open-rmf/rmf_building_map_msgs.git
+	branch = lyrical
+[submodule "fleet/rmf_cmake_uncrustify"]
+	path = fleet/rmf_cmake_uncrustify
+	url = https://github.com/open-rmf/rmf_cmake_uncrustify.git
+	branch = rolling
+[submodule "fleet/rmf_demos"]
+	path = fleet/rmf_demos
+	url = https://github.com/open-rmf/rmf_demos.git
+	branch = lyrical
+[submodule "fleet/rmf_internal_msgs"]
+	path = fleet/rmf_internal_msgs
+	url = https://github.com/open-rmf/rmf_internal_msgs.git
+	branch = lyrical
+[submodule "fleet/rmf_ros2"]
+	path = fleet/rmf_ros2
+	url = https://github.com/open-rmf/rmf_ros2.git
+	branch = lyrical
+[submodule "fleet/rmf_simulation"]
+	path = fleet/rmf_simulation
+	url = https://github.com/open-rmf/rmf_simulation.git
+	branch = lyrical
+[submodule "fleet/rmf_task"]
+	path = fleet/rmf_task
+	url = https://github.com/open-rmf/rmf_task.git
+	branch = lyrical
+[submodule "fleet/rmf_traffic"]
+	path = fleet/rmf_traffic
+	url = https://github.com/open-rmf/rmf_traffic.git
+	branch = lyrical
+[submodule "fleet/rmf_traffic_editor"]
+	path = fleet/rmf_traffic_editor
+	url = https://github.com/idesign0/id_rmf_traffic_editor.git
+	branch = lyrical
+[submodule "fleet/rmf_utils"]
+	path = fleet/rmf_utils
+	url = https://github.com/open-rmf/rmf_utils.git
+	branch = lyrical
+[submodule "fleet/rmf_variants"]
+	path = fleet/rmf_variants
+	url = https://github.com/open-rmf/rmf_variants.git
+	branch = main
+[submodule "fleet/rmf_visualization"]
+	path = fleet/rmf_visualization
+	url = https://github.com/open-rmf/rmf_visualization.git
+	branch = lyrical
+[submodule "fleet/rmf_visualization_msgs"]
+	path = fleet/rmf_visualization_msgs
+	url = https://github.com/open-rmf/rmf_visualization_msgs.git
+	branch = lyrical
+[submodule "gazebo-release/gz_cmake_vendor"]
+	path = gazebo-release/gz_cmake_vendor
+	url = https://github.com/gazebo-release/gz_cmake_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_common_vendor"]
+	path = gazebo-release/gz_common_vendor
+	url = https://github.com/gazebo-release/gz_common_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_dartsim_vendor"]
+	path = gazebo-release/gz_dartsim_vendor
+	url = https://github.com/gazebo-release/gz_dartsim_vendor.git
+	branch = rolling
+[submodule "gazebo-release/gz_fuel_tools_vendor"]
+	path = gazebo-release/gz_fuel_tools_vendor
+	url = https://github.com/gazebo-release/gz_fuel_tools_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_gui_vendor"]
+	path = gazebo-release/gz_gui_vendor
+	url = https://github.com/gazebo-release/gz_gui_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_launch_vendor"]
+	path = gazebo-release/gz_launch_vendor
+	url = https://github.com/gazebo-release/gz_launch_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_math_vendor"]
+	path = gazebo-release/gz_math_vendor
+	url = https://github.com/gazebo-release/gz_math_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_msgs_vendor"]
+	path = gazebo-release/gz_msgs_vendor
+	url = https://github.com/gazebo-release/gz_msgs_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_ogre_next_vendor"]
+	path = gazebo-release/gz_ogre_next_vendor
+	url = https://github.com/idesign0/id_gz_ogre_next_vendor.git
+	branch = rolling
+[submodule "gazebo-release/gz_physics_vendor"]
+	path = gazebo-release/gz_physics_vendor
+	url = https://github.com/gazebo-release/gz_physics_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_plugin_vendor"]
+	path = gazebo-release/gz_plugin_vendor
+	url = https://github.com/gazebo-release/gz_plugin_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_rendering_vendor"]
+	path = gazebo-release/gz_rendering_vendor
+	url = https://github.com/gazebo-release/gz_rendering_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_sensors_vendor"]
+	path = gazebo-release/gz_sensors_vendor
+	url = https://github.com/gazebo-release/gz_sensors_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_sim_vendor"]
+	path = gazebo-release/gz_sim_vendor
+	url = https://github.com/gazebo-release/gz_sim_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_tools_vendor"]
+	path = gazebo-release/gz_tools_vendor
+	url = https://github.com/gazebo-release/gz_tools_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_transport_vendor"]
+	path = gazebo-release/gz_transport_vendor
+	url = https://github.com/gazebo-release/gz_transport_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/gz_utils_vendor"]
+	path = gazebo-release/gz_utils_vendor
+	url = https://github.com/gazebo-release/gz_utils_vendor.git
+	branch = lyrical
+[submodule "gazebo-release/sdformat_vendor"]
+	path = gazebo-release/sdformat_vendor
+	url = https://github.com/gazebo-release/sdformat_vendor.git
+	branch = lyrical
+[submodule "geometry/geometry_tutorials"]
+	path = geometry/geometry_tutorials
+	url = https://github.com/ros/geometry_tutorials.git
+	branch = rolling
+[submodule "geometry/kdl_parser_py"]
+	path = geometry/kdl_parser_py
+	url = https://github.com/ros/kdl_parser_py.git
+	branch = rolling
+[submodule "geometry/pal_urdf_utils"]
+	path = geometry/pal_urdf_utils
+	url = https://github.com/pal-robotics/pal_urdf_utils.git
+	branch = humble-devel
+[submodule "geometry/sdformat_urdf"]
+	path = geometry/sdformat_urdf
+	url = https://github.com/ros/sdformat_urdf.git
+	branch = lyrical
+[submodule "geometry/tf2_2d"]
+	path = geometry/tf2_2d
+	url = https://github.com/locusrobotics/tf2_2d.git
+	branch = rolling
+[submodule "geometry/tf2_web_republisher"]
+	path = geometry/tf2_web_republisher
+	url = https://github.com/RobotWebTools/tf2_web_republisher.git
+	branch = ros2
+[submodule "geometry/urdf_launch"]
+	path = geometry/urdf_launch
+	url = https://github.com/ros/urdf_launch.git
+	branch = main
+[submodule "geometry/urdf_parser_py"]
+	path = geometry/urdf_parser_py
+	url = https://github.com/ros/urdf_parser_py.git
+	branch = ros2
+[submodule "geometry/urdf_test"]
+	path = geometry/urdf_test
+	url = https://github.com/pal-robotics/urdf_test.git
+	branch = humble-devel
+[submodule "geometry/urdf_tutorial"]
+	path = geometry/urdf_tutorial
+	url = https://github.com/ros/urdf_tutorial.git
+	branch = ros2
+[submodule "gzsim/actuator_msgs"]
+	path = gzsim/actuator_msgs
+	url = https://github.com/rudislabs/actuator_msgs.git
+	branch = main
+[submodule "gzsim/astuff_sensor_msgs"]
+	path = gzsim/astuff_sensor_msgs
+	url = https://github.com/astuff/astuff_sensor_msgs.git
+	branch = master
+[submodule "gzsim/aws-robomaker-small-warehouse-world"]
+	path = gzsim/aws-robomaker-small-warehouse-world
+	url = https://github.com/aws-robotics/aws-robomaker-small-warehouse-world.git
+	branch = ros2
+[submodule "gzsim/dependencies/marine_msgs"]
+	path = gzsim/dependencies/marine_msgs
+	url = https://github.com/apl-ocean-engineering/marine_msgs.git
+	branch = ros2
+[submodule "gzsim/dolly"]
+	path = gzsim/dolly
+	url = https://github.com/chapulina/dolly.git
+	branch = galactic
+[submodule "gzsim/doom_ros"]
+	path = gzsim/doom_ros
+	url = https://github.com/gstavrinos/doom_ros.git
+	branch = master
+[submodule "gzsim/gps_umd"]
+	path = gzsim/gps_umd
+	url = https://github.com/swri-robotics/gps_umd.git
+	branch = ros2-devel
+[submodule "gzsim/gz_ros2_control"]
+	path = gzsim/gz_ros2_control
+	url = https://github.com/ros-controls/gz_ros2_control.git
+	branch = rolling
+[submodule "gzsim/ign_rviz"]
+	path = gzsim/ign_rviz
+	url = https://github.com/ignitionrobotics/ign-rviz.git
+	branch = main
+[submodule "gzsim/leo_simulator"]
+	path = gzsim/leo_simulator
+	url = https://github.com/LeoRover/leo_simulator-ros2.git
+	branch = ros2
+[submodule "gzsim/mocap4ros2_gazebo"]
+	path = gzsim/mocap4ros2_gazebo
+	url = https://github.com/MOCAP4ROS2-Project/mocap4ros2_gazebo.git
+	branch = rolling
+[submodule "gzsim/mujoco_vendor"]
+	path = gzsim/mujoco_vendor
+	url = https://github.com/idesign0/id_mujoco_vendor.git
+	branch = master
+[submodule "gzsim/ros_gz"]
+	path = gzsim/ros_gz
+	url = https://github.com/gazebosim/ros_gz.git
+	branch = lyrical
+[submodule "gzsim/turtlebot3_simulations"]
+	path = gzsim/turtlebot3_simulations
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+	branch = main
+[submodule "micro_ros/micro_ros_diagnostics"]
+	path = micro_ros/micro_ros_diagnostics
+	url = https://github.com/micro-ROS/micro_ros_diagnostics.git
+	branch = master
+[submodule "micro_ros/micro_ros_msgs"]
+	path = micro_ros/micro_ros_msgs
+	url = https://github.com/micro-ROS/micro_ros_msgs.git
+	branch = rolling
+[submodule "micro_ros/system_modes"]
+	path = micro_ros/system_modes
+	url = https://github.com/micro-ROS/system_modes.git
+	branch = master
+[submodule "middleware/ecal"]
+	path = middleware/ecal
+	url = https://github.com/eclipse-ecal/ecal.git
+	branch = master
+[submodule "middleware/graph_monitor"]
+	path = middleware/graph_monitor
+	url = https://github.com/ros-tooling/graph-monitor.git
+	branch = main
+[submodule "middleware/rmw_desert"]
+	path = middleware/rmw_desert
+	url = https://github.com/signetlabdei/rmw_desert.git
+	branch = lyrical
+[submodule "middleware/rmw_email"]
+	path = middleware/rmw_email
+	url = https://github.com/christophebedard/rmw_email.git
+	branch = rolling
+[submodule "middleware/rmw_gurumdds"]
+	path = middleware/rmw_gurumdds
+	url = https://github.com/ros2/rmw_gurumdds.git
+	branch = rolling
+[submodule "middleware/rmw_int2dds"]
+	path = middleware/rmw_int2dds
+	url = https://github.com/IntellectusCorp/rmw_int2dds.git
+	branch = lyrical
+[submodule "middleware/rmw_unix_socket_cpp"]
+	path = middleware/rmw_unix_socket_cpp
+	url = https://github.com/benaliabderrahmane/rmw_unix_socket_cpp.git
+	branch = main
+[submodule "middleware/rmw_zenoh"]
+	path = middleware/rmw_zenoh
+	url = https://github.com/ros2/rmw_zenoh.git
+	branch = lyrical
+[submodule "middleware/zenoh_bridge_dds"]
+	path = middleware/zenoh_bridge_dds
+	url = https://github.com/eclipse-zenoh/zenoh-plugin-dds.git
+	branch = master
+[submodule "moveit/OctoMap/octomap_msgs"]
+	path = moveit/OctoMap/octomap_msgs
+	url = https://github.com/octomap/octomap_msgs.git
+	branch = ros2
+[submodule "moveit/PickNickRobotics/graph_msgs"]
+	path = moveit/PickNickRobotics/graph_msgs
+	url = https://github.com/PickNikRobotics/graph_msgs.git
+	branch = ros2
+[submodule "moveit/PickNickRobotics/launch_param_builder"]
+	path = moveit/PickNickRobotics/launch_param_builder
+	url = https://github.com/PickNikRobotics/launch_param_builder.git
+	branch = main
+[submodule "moveit/PickNickRobotics/rviz_visual_tools"]
+	path = moveit/PickNickRobotics/rviz_visual_tools
+	url = https://github.com/PickNikRobotics/rviz_visual_tools.git
+	branch = ros2
+[submodule "moveit/crx_kinematics"]
+	path = moveit/crx_kinematics
+	url = https://github.com/danielcranston/crx_kinematics.git
+	branch = master
+[submodule "moveit/data_tamer"]
+	path = moveit/data_tamer
+	url = https://github.com/PickNikRobotics/data_tamer.git
+	branch = main
+[submodule "moveit/dependencies/osqp_vendor"]
+	path = moveit/dependencies/osqp_vendor
+	url = https://github.com/moveit/osqp_vendor.git
+	branch = main
+[submodule "moveit/dependencies/ros-industrial/ros_industrial_cmake_boilerplate"]
+	path = moveit/dependencies/ros-industrial/ros_industrial_cmake_boilerplate
+	url = https://github.com/ros-industrial/ros_industrial_cmake_boilerplate.git
+	branch = master
+[submodule "moveit/dependencies/ros-industrial/stomp"]
+	path = moveit/dependencies/ros-industrial/stomp
+	url = https://github.com/ros-industrial/stomp.git
+	branch = main
+[submodule "moveit/example_robot_descriptions"]
+	path = moveit/example_robot_descriptions
+	url = https://github.com/gepetto/example-robot-descriptions.git
+	branch = devel
+[submodule "moveit/geometric_shapes"]
+	path = moveit/geometric_shapes
+	url = https://github.com/ros-planning/geometric_shapes.git
+	branch = ros2
+[submodule "moveit/grasping_msgs"]
+	path = moveit/grasping_msgs
+	url = https://github.com/mikeferguson/grasping_msgs.git
+	branch = ros2
+[submodule "moveit/jacro"]
+	path = moveit/jacro
+	url = https://github.com/JafarAbdi/jacro.git
+	branch = main
+[submodule "moveit/moveit2"]
+	path = moveit/moveit2
+	url = https://github.com/idesign0/id_moveit2.git
+	branch = main
+[submodule "moveit/moveit_msgs"]
+	path = moveit/moveit_msgs
+	url = https://github.com/ros-planning/moveit_msgs.git
+	branch = ros2
+[submodule "moveit/moveit_resources"]
+	path = moveit/moveit_resources
+	url = https://github.com/ros-planning/moveit_resources.git
+	branch = ros2
+[submodule "moveit/moveit_task_constructor"]
+	path = moveit/moveit_task_constructor
+	url = https://github.com/idesign0/id_moveit_task_constructor.git
+	branch = ros2
+[submodule "moveit/moveit_visual_tools"]
+	path = moveit/moveit_visual_tools
+	url = https://github.com/ros-planning/moveit_visual_tools.git
+	branch = ros2
+[submodule "moveit/open_manipulator"]
+	path = moveit/open_manipulator
+	url = https://github.com/ROBOTIS-GIT/open_manipulator.git
+	branch = main
+[submodule "moveit/pantor/ruckig"]
+	path = moveit/pantor/ruckig
+	url = https://github.com/pantor/ruckig.git
+	branch = main
+[submodule "moveit/pick_ik"]
+	path = moveit/pick_ik
+	url = https://github.com/idesign0/id_pick_ik.git
+	branch = main
+[submodule "moveit/picknik_controllers"]
+	path = moveit/picknik_controllers
+	url = https://github.com/PickNikRobotics/picknik_controllers.git
+	branch = main
+[submodule "moveit/py_binding_tools"]
+	path = moveit/py_binding_tools
+	url = https://github.com/ros-planning/py_binding_tools.git
+	branch = ros2
+[submodule "moveit/pymoveit2"]
+	path = moveit/pymoveit2
+	url = https://github.com/AndrejOrsula/pymoveit2.git
+	branch = main
+[submodule "moveit/random_numbers"]
+	path = moveit/random_numbers
+	url = https://github.com/ros-planning/random_numbers.git
+	branch = ros2
+[submodule "moveit/reach"]
+	path = moveit/reach
+	url = https://github.com/ros-industrial/reach.git
+	branch = master
+[submodule "moveit/reach_ros"]
+	path = moveit/reach_ros
+	url = https://github.com/ros-industrial/reach_ros2.git
+	branch = master
+[submodule "moveit/roboplan"]
+	path = moveit/roboplan
+	url = https://github.com/open-planning/roboplan.git
+	branch = main
+[submodule "moveit/robotis_interfaces"]
+	path = moveit/robotis_interfaces
+	url = https://github.com/ROBOTIS-GIT/robotis_interfaces.git
+	branch = main
+[submodule "moveit/ros2_kortex"]
+	path = moveit/ros2_kortex
+	url = https://github.com/Kinovarobotics/ros2_kortex.git
+	branch = main
+[submodule "moveit/ros2_robotiq_gripper"]
+	path = moveit/ros2_robotiq_gripper
+	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
+	branch = main
+[submodule "moveit/rqt_moveit"]
+	path = moveit/rqt_moveit
+	url = https://github.com/ros-visualization/rqt_moveit.git
+	branch = ros2
+[submodule "moveit/simple_grasping"]
+	path = moveit/simple_grasping
+	url = https://github.com/mikeferguson/simple_grasping.git
+	branch = ros2
+[submodule "moveit/snowbot_operating_system"]
+	path = moveit/snowbot_operating_system
+	url = https://github.com/PickNikRobotics/snowbot_operating_system.git
+	branch = ros2
+[submodule "moveit/srdfdom"]
+	path = moveit/srdfdom
+	url = https://github.com/ros-planning/srdfdom.git
+	branch = ros2
+[submodule "moveit/trac_ik"]
+	path = moveit/trac_ik
+	url = https://github.com/traclabs/trac_ik.git
+	branch = rolling
+[submodule "moveit/turtlebot3_manipulation"]
+	path = moveit/turtlebot3_manipulation
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_manipulation.git
+	branch = main
+[submodule "moveit/tuw_msgs"]
+	path = moveit/tuw_msgs
+	url = https://github.com/tuw-robotics/tuw_msgs.git
+	branch = ros2
+[submodule "moveit/warehouse_ros"]
+	path = moveit/warehouse_ros
+	url = https://github.com/ros-planning/warehouse_ros.git
+	branch = ros2
+[submodule "osrf/osrf_pycommon"]
+	path = osrf/osrf_pycommon
+	url = https://github.com/osrf/osrf_pycommon.git
+	branch = master
+[submodule "osrf/osrf_testing_tools_cpp"]
+	path = osrf/osrf_testing_tools_cpp
+	url = https://github.com/osrf/osrf_testing_tools_cpp.git
+	branch = lyrical
+[submodule "ros-drivers/ackermann_msgs"]
+	path = ros-drivers/ackermann_msgs
+	url = https://github.com/ros-drivers/ackermann_msgs.git
+	branch = ros2
+[submodule "ros-drivers/adi_iio"]
+	path = ros-drivers/adi_iio
+	url = https://github.com/analogdevicesinc/iio_ros2.git
+	branch = lyrical
+[submodule "ros-drivers/arm/coin_d4_driver"]
+	path = ros-drivers/arm/coin_d4_driver
+	url = https://github.com/ROBOTIS-GIT/coin_d4_driver.git
+	branch = main
+[submodule "ros-drivers/arm/dynamixel_hardware"]
+	path = ros-drivers/arm/dynamixel_hardware
+	url = https://github.com/dynamixel-community/dynamixel_hardware.git
+	branch = rolling
+[submodule "ros-drivers/arm/dynamixel_interfaces"]
+	path = ros-drivers/arm/dynamixel_interfaces
+	url = https://github.com/ROBOTIS-GIT/dynamixel_interfaces.git
+	branch = main
+[submodule "ros-drivers/arm/dynamixel_workbench"]
+	path = ros-drivers/arm/dynamixel_workbench
+	url = https://github.com/ROBOTIS-GIT/dynamixel-workbench.git
+	branch = ros2
+[submodule "ros-drivers/arm/dynamixel_workbench_msgs"]
+	path = ros-drivers/arm/dynamixel_workbench_msgs
+	url = https://github.com/ROBOTIS-GIT/dynamixel-workbench-msgs.git
+	branch = ros2
+[submodule "ros-drivers/arm/ehukai"]
+	path = ros-drivers/arm/ehukai
+	url = https://github.com/HonuRobotics/ehukai.git
+	branch = main
+[submodule "ros-drivers/arm/hebi_cpp_api"]
+	path = ros-drivers/arm/hebi_cpp_api
+	url = https://github.com/HebiRobotics/hebi_cpp_api_ros.git
+	branch = ros2
+[submodule "ros-drivers/arm/hebi_hardware"]
+	path = ros-drivers/arm/hebi_hardware
+	url = https://github.com/HebiRobotics/hebi_hardware.git
+	branch = rolling
+[submodule "ros-drivers/arm/hls_lfcd_lds_driver"]
+	path = ros-drivers/arm/hls_lfcd_lds_driver
+	url = https://github.com/ROBOTIS-GIT/hls_lfcd_lds_driver.git
+	branch = main
+[submodule "ros-drivers/arm/inverse_dynamics_solver"]
+	path = ros-drivers/arm/inverse_dynamics_solver
+	url = https://github.com/unisa-acg/inverse-dynamics-solver.git
+	branch = main
+[submodule "ros-drivers/arm/ld08_driver"]
+	path = ros-drivers/arm/ld08_driver
+	url = https://github.com/ROBOTIS-GIT/ld08_driver.git
+	branch = main
+[submodule "ros-drivers/arm/roboplan_ros"]
+	path = ros-drivers/arm/roboplan_ros
+	url = https://github.com/open-planning/roboplan-ros.git
+	branch = main
+[submodule "ros-drivers/arm/robotraconteur"]
+	path = ros-drivers/arm/robotraconteur
+	url = https://github.com/robotraconteur/robotraconteur.git
+	branch = ros
+[submodule "ros-drivers/arm/robotraconteur_companion"]
+	path = ros-drivers/arm/robotraconteur_companion
+	url = https://github.com/robotraconteur/robotraconteur_companion.git
+	branch = ros
+[submodule "ros-drivers/arm/rt_manipulators_cpp"]
+	path = ros-drivers/arm/rt_manipulators_cpp
+	url = https://github.com/rt-net/rt_manipulators_cpp.git
+	branch = ros2
+[submodule "ros-drivers/arm/turtlebot3_applications"]
+	path = ros-drivers/arm/turtlebot3_applications
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_applications.git
+	branch = main
+[submodule "ros-drivers/arm/turtlebot3_applications_msgs"]
+	path = ros-drivers/arm/turtlebot3_applications_msgs
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs.git
+	branch = main
+[submodule "ros-drivers/arm/turtlebot3_autorace"]
+	path = ros-drivers/arm/turtlebot3_autorace
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_autorace.git
+	branch = main
+[submodule "ros-drivers/arm/turtlebot3_home_service_challenge"]
+	path = ros-drivers/arm/turtlebot3_home_service_challenge
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_home_service_challenge.git
+	branch = main
+[submodule "ros-drivers/arm/turtlebot3_machine_learning"]
+	path = ros-drivers/arm/turtlebot3_machine_learning
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_machine_learning.git
+	branch = main
+[submodule "ros-drivers/arm/turtlebot3_msgs"]
+	path = ros-drivers/arm/turtlebot3_msgs
+	url = https://github.com/ROBOTIS-GIT/turtlebot3_msgs.git
+	branch = main
+[submodule "ros-drivers/arm/ur_client_library"]
+	path = ros-drivers/arm/ur_client_library
+	url = https://github.com/idesign0/id_ur_client_library.git
+	branch = master
+[submodule "ros-drivers/arm/ur_description"]
+	path = ros-drivers/arm/ur_description
+	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git
+	branch = rolling
+[submodule "ros-drivers/arm/ur_msgs"]
+	path = ros-drivers/arm/ur_msgs
+	url = https://github.com/ros-industrial/ur_msgs.git
+	branch = humble-devel
+[submodule "ros-drivers/arm/ur_robot_driver"]
+	path = ros-drivers/arm/ur_robot_driver
+	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git
+	branch = lyrical
+[submodule "ros-drivers/arm/ur_simulation_gz"]
+	path = ros-drivers/arm/ur_simulation_gz
+	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation.git
+	branch = ros2
+[submodule "ros-drivers/at_sonde_ros_driver"]
+	path = ros-drivers/at_sonde_ros_driver
+	url = https://github.com/ma-shangao/at_sonde_ros_driver.git
+	branch = main
+[submodule "ros-drivers/audio_common"]
+	path = ros-drivers/audio_common
+	url = https://github.com/ros-drivers/audio_common.git
+	branch = ros2
+[submodule "ros-drivers/automotive_autonomy_msgs"]
+	path = ros-drivers/automotive_autonomy_msgs
+	url = https://github.com/astuff/automotive_autonomy_msgs.git
+	branch = master
+[submodule "ros-drivers/avt_vimba_camera"]
+	path = ros-drivers/avt_vimba_camera
+	url = https://github.com/astuff/avt_vimba_camera.git
+	branch = ros2_master
+[submodule "ros-drivers/azure_iot_sdk_c"]
+	path = ros-drivers/azure_iot_sdk_c
+	url = https://github.com/Azure/azure-iot-sdk-c.git
+	branch = main
+[submodule "ros-drivers/bno055"]
+	path = ros-drivers/bno055
+	url = https://github.com/flynneva/bno055.git
+	branch = main
+[submodule "ros-drivers/camera/depthai"]
+	path = ros-drivers/camera/depthai
+	url = https://github.com/luxonis/depthai-core.git
+	branch = ros-devel
+[submodule "ros-drivers/camera/depthai-ros"]
+	path = ros-drivers/camera/depthai-ros
+	url = https://github.com/luxonis/depthai-ros.git
+	branch = develop
+[submodule "ros-drivers/camera/flir_camera_driver"]
+	path = ros-drivers/camera/flir_camera_driver
+	url = https://github.com/ros-drivers/flir_camera_driver.git
+	branch = ros2-release
+[submodule "ros-drivers/camera/gscam"]
+	path = ros-drivers/camera/gscam
+	url = https://github.com/ros-drivers/gscam.git
+	branch = ros2
+[submodule "ros-drivers/camera/libcamera"]
+	path = ros-drivers/camera/libcamera
+	url = https://gitlab.freedesktop.org/camera/libcamera.git
+	branch = master
+[submodule "ros-drivers/camera/librealsense2"]
+	path = ros-drivers/camera/librealsense2
+	url = https://github.com/IntelRealSense/librealsense.git
+	branch = master
+[submodule "ros-drivers/camera/orbbec_camera_v2"]
+	path = ros-drivers/camera/orbbec_camera_v2
+	url = https://github.com/orbbec/OrbbecSDK_ROS2.git
+	branch = v2-main
+[submodule "ros-drivers/camera/realsense2_camera"]
+	path = ros-drivers/camera/realsense2_camera
+	url = https://github.com/IntelRealSense/realsense-ros.git
+	branch = ros2-master
+[submodule "ros-drivers/camera/usb_cam"]
+	path = ros-drivers/camera/usb_cam
+	url = https://github.com/ros-drivers/usb_cam.git
+	branch = main
+[submodule "ros-drivers/camera/v4l2_camera"]
+	path = ros-drivers/camera/v4l2_camera
+	url = https://gitlab.com/boldhearts/ros2_v4l2_camera.git
+	branch = lyrical
+[submodule "ros-drivers/camera/zed-ros2-description"]
+	path = ros-drivers/camera/zed-ros2-description
+	url = https://github.com/stereolabs/zed-ros2-description.git
+	branch = main
+[submodule "ros-drivers/camera/zed-ros2-interfaces"]
+	path = ros-drivers/camera/zed-ros2-interfaces
+	url = https://github.com/stereolabs/zed-ros2-interfaces.git
+	branch = master
+[submodule "ros-drivers/clips_executive"]
+	path = ros-drivers/clips_executive
+	url = https://github.com/idesign0/id_clips_executive.git
+	branch = master
+[submodule "ros-drivers/fadecandy_ros"]
+	path = ros-drivers/fadecandy_ros
+	url = https://github.com/eurogroep/fadecandy_ros.git
+	branch = ros2
+[submodule "ros-drivers/feetech_ros2_driver"]
+	path = ros-drivers/feetech_ros2_driver
+	url = https://github.com/idesign0/id_feetech_ros2_driver.git
+	branch = main
+[submodule "ros-drivers/fmi_adapter"]
+	path = ros-drivers/fmi_adapter
+	url = https://github.com/boschresearch/fmi_adapter.git
+	branch = rolling
+[submodule "ros-drivers/four_wheel_steering_msgs"]
+	path = ros-drivers/four_wheel_steering_msgs
+	url = https://github.com/ros-drivers/four_wheel_steering_msgs.git
+	branch = ros2
+[submodule "ros-drivers/grbl_ros"]
+	path = ros-drivers/grbl_ros
+	url = https://github.com/flynneva/grbl_ros.git
+	branch = main
+[submodule "ros-drivers/human_description"]
+	path = ros-drivers/human_description
+	url = https://github.com/ros4hri/human_description.git
+	branch = humble-devel
+[submodule "ros-drivers/imu_gnss/adi_imu"]
+	path = ros-drivers/imu_gnss/adi_imu
+	url = https://github.com/analogdevicesinc/imu_ros2.git
+	branch = lyrical
+[submodule "ros-drivers/imu_gnss/imu_pipeline"]
+	path = ros-drivers/imu_gnss/imu_pipeline
+	url = https://github.com/ros-perception/imu_pipeline.git
+	branch = ros2
+[submodule "ros-drivers/imu_gnss/microstrain_inertial"]
+	path = ros-drivers/imu_gnss/microstrain_inertial
+	url = https://github.com/LORD-MicroStrain/microstrain_inertial.git
+	branch = ros2
+[submodule "ros-drivers/imu_gnss/mobile_robot_simulator"]
+	path = ros-drivers/imu_gnss/mobile_robot_simulator
+	url = https://github.com/nobleo/mobile_robot_simulator.git
+	branch = main
+[submodule "ros-drivers/imu_gnss/novatel_gps_driver"]
+	path = ros-drivers/imu_gnss/novatel_gps_driver
+	url = https://github.com/swri-robotics/novatel_gps_driver.git
+	branch = ros2-devel
+[submodule "ros-drivers/imu_gnss/ntrip_client"]
+	path = ros-drivers/imu_gnss/ntrip_client
+	url = https://github.com/LORD-MicroStrain/ntrip_client.git
+	branch = ros2
+[submodule "ros-drivers/imu_gnss/rt_usb_9axisimu_driver"]
+	path = ros-drivers/imu_gnss/rt_usb_9axisimu_driver
+	url = https://github.com/idesign0/id_rt_usb_9axisimu_driver.git
+	branch = jazzy
+[submodule "ros-drivers/imu_gnss/sbg_driver"]
+	path = ros-drivers/imu_gnss/sbg_driver
+	url = https://github.com/SBG-Systems/sbg_ros2.git
+	branch = master
+[submodule "ros-drivers/imu_gnss/septentrio_gnss_driver"]
+	path = ros-drivers/imu_gnss/septentrio_gnss_driver
+	url = https://github.com/septentrio-gnss/septentrio_gnss_driver.git
+	branch = master
+[submodule "ros-drivers/imu_gnss/ublox"]
+	path = ros-drivers/imu_gnss/ublox
+	url = https://github.com/idesign0/id_ublox.git
+	branch = ros2
+[submodule "ros-drivers/imu_gnss/ublox_dgnss"]
+	path = ros-drivers/imu_gnss/ublox_dgnss
+	url = https://github.com/aussierobots/ublox_dgnss.git
+	branch = main
+[submodule "ros-drivers/imu_gnss/vrpn"]
+	path = ros-drivers/imu_gnss/vrpn
+	url = https://github.com/vrpn/vrpn.git
+	branch = master
+[submodule "ros-drivers/imu_gnss/vrpn_mocap"]
+	path = ros-drivers/imu_gnss/vrpn_mocap
+	url = https://github.com/alvinsunyixiao/vrpn_mocap.git
+	branch = main
+[submodule "ros-drivers/libbno055_linux"]
+	path = ros-drivers/libbno055_linux
+	url = https://github.com/lazytatzv/libbno055-linux.git
+	branch = main
+[submodule "ros-drivers/libcaer_driver"]
+	path = ros-drivers/libcaer_driver
+	url = https://github.com/ros-event-camera/libcaer_driver.git
+	branch = release
+[submodule "ros-drivers/lidar/depthimage_to_laserscan"]
+	path = ros-drivers/lidar/depthimage_to_laserscan
+	url = https://github.com/ros-perception/depthimage_to_laserscan.git
+	branch = ros2
+[submodule "ros-drivers/lidar/dual_laser_merger"]
+	path = ros-drivers/lidar/dual_laser_merger
+	url = https://github.com/pradyum/dual_laser_merger.git
+	branch = rolling
+[submodule "ros-drivers/lidar/lgdxrobot2_rplidar_c1"]
+	path = ros-drivers/lidar/lgdxrobot2_rplidar_c1
+	url = https://gitlab.com/lgdxrobotics/lgdxrobot2-rplidar-c1.git
+	branch = lyrical
+[submodule "ros-drivers/lidar/lidar_mirror_fov_reshaper"]
+	path = ros-drivers/lidar/lidar_mirror_fov_reshaper
+	url = https://github.com/ioskn/lidar_mirror_fov_reshaper.git
+	branch = rolling
+[submodule "ros-drivers/lidar/ouster-ros"]
+	path = ros-drivers/lidar/ouster-ros
+	url = https://github.com/ouster-lidar/ouster-ros.git
+	branch = rolling-devel
+[submodule "ros-drivers/lidar/pointcloud_to_laserscan"]
+	path = ros-drivers/lidar/pointcloud_to_laserscan
+	url = https://github.com/ros-perception/pointcloud_to_laserscan.git
+	branch = rolling
+[submodule "ros-drivers/lidar/rplidar_driver"]
+	path = ros-drivers/lidar/rplidar_driver
+	url = https://github.com/frozenreboot/rplidar_driver.git
+	branch = main
+[submodule "ros-drivers/lidar/rplidar_ros"]
+	path = ros-drivers/lidar/rplidar_ros
+	url = https://github.com/allenh1/rplidar_ros.git
+	branch = ros2
+[submodule "ros-drivers/lidar/rslidar_msg"]
+	path = ros-drivers/lidar/rslidar_msg
+	url = https://github.com/RoboSense-LiDAR/rslidar_msg.git
+	branch = master
+[submodule "ros-drivers/lidar/sick_safetyscanners2"]
+	path = ros-drivers/lidar/sick_safetyscanners2
+	url = https://github.com/SICKAG/sick_safetyscanners2.git
+	branch = master
+[submodule "ros-drivers/lidar/sick_safetyscanners2_interfaces"]
+	path = ros-drivers/lidar/sick_safetyscanners2_interfaces
+	url = https://github.com/SICKAG/sick_safetyscanners2_interfaces.git
+	branch = master
+[submodule "ros-drivers/lidar/sick_safetyscanners_base"]
+	path = ros-drivers/lidar/sick_safetyscanners_base
+	url = https://github.com/idesign0/id_sick_safetyscanners_base.git
+	branch = ros2
+[submodule "ros-drivers/lidar/sick_safevisionary_base"]
+	path = ros-drivers/lidar/sick_safevisionary_base
+	url = https://github.com/SICKAG/sick_safevisionary_base.git
+	branch = main
+[submodule "ros-drivers/lidar/sick_safevisionary_ros2"]
+	path = ros-drivers/lidar/sick_safevisionary_ros2
+	url = https://github.com/SICKAG/sick_safevisionary_ros2.git
+	branch = main
+[submodule "ros-drivers/lidar/sicks300_ros2"]
+	path = ros-drivers/lidar/sicks300_ros2
+	url = https://github.com/ajtudela/sicks300_ros2.git
+	branch = rolling
+[submodule "ros-drivers/lidar/urg_c"]
+	path = ros-drivers/lidar/urg_c
+	url = https://github.com/ros-drivers/urg_c.git
+	branch = ros2-devel
+[submodule "ros-drivers/lidar/urg_node"]
+	path = ros-drivers/lidar/urg_node
+	url = https://github.com/ros-drivers/urg_node.git
+	branch = ros2-devel
+[submodule "ros-drivers/lidar/urg_node_msgs"]
+	path = ros-drivers/lidar/urg_node_msgs
+	url = https://github.com/ros-drivers/urg_node_msgs.git
+	branch = master
+[submodule "ros-drivers/lidar/velodyne"]
+	path = ros-drivers/lidar/velodyne
+	url = https://github.com/ros-drivers/velodyne.git
+	branch = ros2
+[submodule "ros-drivers/lusb"]
+	path = ros-drivers/lusb
+	url = https://bitbucket.org/dataspeedinc/lusb.git
+	branch = ros2
+[submodule "ros-drivers/metavision_driver"]
+	path = ros-drivers/metavision_driver
+	url = https://github.com/ros-event-camera/metavision_driver.git
+	branch = release
+[submodule "ros-drivers/mobile_base/aruco_opencv"]
+	path = ros-drivers/mobile_base/aruco_opencv
+	url = https://github.com/fictionlab/ros_aruco_opencv.git
+	branch = ros2
+[submodule "ros-drivers/mobile_base/cob_common"]
+	path = ros-drivers/mobile_base/cob_common
+	url = https://github.com/4am-robotics/cob_common.git
+	branch = foxy
+[submodule "ros-drivers/mobile_base/easynav_playgrounds"]
+	path = ros-drivers/mobile_base/easynav_playgrounds
+	url = https://github.com/EasyNavigation/easynav_playgrounds.git
+	branch = lyrical
+[submodule "ros-drivers/mobile_base/kobuki_core"]
+	path = ros-drivers/mobile_base/kobuki_core
+	url = https://github.com/kobuki-base/kobuki_core.git
+	branch = release/1.4.x
+[submodule "ros-drivers/mobile_base/kobuki_ros_interfaces"]
+	path = ros-drivers/mobile_base/kobuki_ros_interfaces
+	url = https://github.com/kobuki-base/kobuki_ros_interfaces.git
+	branch = release/1.0.x
+[submodule "ros-drivers/mobile_base/kobuki_velocity_smoother"]
+	path = ros-drivers/mobile_base/kobuki_velocity_smoother
+	url = https://github.com/kobuki-base/kobuki_velocity_smoother.git
+	branch = release/0.15.x
+[submodule "ros-drivers/mobile_base/leo_desktop"]
+	path = ros-drivers/mobile_base/leo_desktop
+	url = https://github.com/LeoRover/leo_desktop-ros2.git
+	branch = ros2
+[submodule "ros-drivers/mobile_base/leo_examples"]
+	path = ros-drivers/mobile_base/leo_examples
+	url = https://github.com/LeoRover/leo_examples-ros2.git
+	branch = main
+[submodule "ros-drivers/mobile_base/leo_robot"]
+	path = ros-drivers/mobile_base/leo_robot
+	url = https://github.com/LeoRover/leo_robot-ros2.git
+	branch = ros2
+[submodule "ros-drivers/mobile_base/nobleo_socketcan_bridge"]
+	path = ros-drivers/mobile_base/nobleo_socketcan_bridge
+	url = https://github.com/nobleo/nobleo_socketcan_bridge.git
+	branch = main
+[submodule "ros-drivers/mobile_base/rosbag2_to_video"]
+	path = ros-drivers/mobile_base/rosbag2_to_video
+	url = https://github.com/fictionlab/rosbag2_to_video.git
+	branch = ros2
+[submodule "ros-drivers/mobile_base/simple_term_menu_vendor"]
+	path = ros-drivers/mobile_base/simple_term_menu_vendor
+	url = https://github.com/clearpathrobotics/simple-term-menu.git
+	branch = humble
+[submodule "ros-drivers/mobile_base/wireless"]
+	path = ros-drivers/mobile_base/wireless
+	url = https://github.com/clearpathrobotics/wireless.git
+	branch = lyrical
+[submodule "ros-drivers/mocap4ros2_optitrack"]
+	path = ros-drivers/mocap4ros2_optitrack
+	url = https://github.com/MOCAP4ROS2-Project/mocap4ros2_optitrack.git
+	branch = rolling
+[submodule "ros-drivers/mocap4ros2_qualisys"]
+	path = ros-drivers/mocap4ros2_qualisys
+	url = https://github.com/MOCAP4ROS2-Project/mocap4ros2_qualisys.git
+	branch = rolling
+[submodule "ros-drivers/mocap4ros2_vicon"]
+	path = ros-drivers/mocap4ros2_vicon
+	url = https://github.com/MOCAP4ROS2-Project/mocap4ros2_vicon.git
+	branch = rolling
+[submodule "ros-drivers/nao_button_sim"]
+	path = ros-drivers/nao_button_sim
+	url = https://github.com/ijnek/nao_button_sim.git
+	branch = rolling
+[submodule "ros-drivers/nmea_msgs"]
+	path = ros-drivers/nmea_msgs
+	url = https://github.com/ros-drivers/nmea_msgs.git
+	branch = ros2
+[submodule "ros-drivers/nmea_navsat_driver"]
+	path = ros-drivers/nmea_navsat_driver
+	url = https://github.com/ros-drivers/nmea_navsat_driver.git
+	branch = ros2
+[submodule "ros-drivers/ntpd_driver"]
+	path = ros-drivers/ntpd_driver
+	url = https://github.com/vooon/ntpd_driver.git
+	branch = ros2
+[submodule "ros-drivers/odri_master_board"]
+	path = ros-drivers/odri_master_board
+	url = https://github.com/stack-of-tasks/odri_master_board_sdk_release.git
+	branch = main
+[submodule "ros-drivers/off_highway_sensor_drivers"]
+	path = ros-drivers/off_highway_sensor_drivers
+	url = https://github.com/bosch-engineering/off_highway_sensor_drivers.git
+	branch = rolling-devel
+[submodule "ros-drivers/openni2_camera"]
+	path = ros-drivers/openni2_camera
+	url = https://github.com/ros-drivers/openni2_camera.git
+	branch = ros2
+[submodule "ros-drivers/oscp_ros2_driver"]
+	path = ros-drivers/oscp_ros2_driver
+	url = https://github.com/OSCPS/oscp_ros2_driver.git
+	branch = lyrical
+[submodule "ros-drivers/phidgets_drivers"]
+	path = ros-drivers/phidgets_drivers
+	url = https://github.com/ros-drivers/phidgets_drivers.git
+	branch = lyrical
+[submodule "ros-drivers/protobuf_comm"]
+	path = ros-drivers/protobuf_comm
+	url = https://github.com/fawkesrobotics/protobuf_comm.git
+	branch = main
+[submodule "ros-drivers/rc_genicam_driver"]
+	path = ros-drivers/rc_genicam_driver
+	url = https://github.com/roboception/rc_genicam_driver_ros2.git
+	branch = master
+[submodule "ros-drivers/rcss3d_nao"]
+	path = ros-drivers/rcss3d_nao
+	url = https://github.com/ros-sports/rcss3d_nao.git
+	branch = rolling
+[submodule "ros-drivers/sensors/mini_tof"]
+	path = ros-drivers/sensors/mini_tof
+	url = https://github.com/uwgraphics/mini_tof.git
+	branch = main
+[submodule "ros-drivers/sensors/opensw"]
+	path = ros-drivers/sensors/opensw
+	url = https://github.com/hatchbed/opensw.git
+	branch = main
+[submodule "ros-drivers/sensors/opensw_ros"]
+	path = ros-drivers/sensors/opensw_ros
+	url = https://github.com/hatchbed/opensw_ros.git
+	branch = ros2
+[submodule "ros-drivers/sensors/phone_sensors_bridge"]
+	path = ros-drivers/sensors/phone_sensors_bridge
+	url = https://github.com/vtalpaert/ros2-phone-sensors.git
+	branch = main
+[submodule "ros-drivers/sensors/reduct_bridge"]
+	path = ros-drivers/sensors/reduct_bridge
+	url = https://github.com/reductstore/reduct-bridge.git
+	branch = main
+[submodule "ros-drivers/sensors/reductstore_agent"]
+	path = ros-drivers/sensors/reductstore_agent
+	url = https://github.com/reductstore/reductstore_agent.git
+	branch = main
+[submodule "ros-drivers/socketcan_adapter"]
+	path = ros-drivers/socketcan_adapter
+	url = https://github.com/polymathrobotics/socketcan_adapter.git
+	branch = main
+[submodule "ros-drivers/transport_drivers"]
+	path = ros-drivers/transport_drivers
+	url = https://github.com/idesign0/id_transport_drivers.git
+	branch = main
+[submodule "ros-drivers/trimble_driver"]
+	path = ros-drivers/trimble_driver
+	url = https://github.com/trimble-oss/trimble_driver_ros.git
+	branch = lyrical
+[submodule "ros-drivers/wuji_description"]
+	path = ros-drivers/wuji_description
+	url = https://github.com/wuji-technology/wuji-description.git
+	branch = main
+[submodule "ros-drivers/wuji_ros2"]
+	path = ros-drivers/wuji_ros2
+	url = https://github.com/wuji-technology/wuji-ros2.git
+	branch = main
+[submodule "ros-drivers/zbar_ros"]
+	path = ros-drivers/zbar_ros
+	url = https://github.com/ros-drivers/zbar_ros.git
+	branch = rolling
+[submodule "ros-perception/image_common"]
+	path = ros-perception/image_common
+	url = https://github.com/ros-perception/image_common.git
+	branch = lyrical
+[submodule "ros-perception/laser_filters"]
+	path = ros-perception/laser_filters
+	url = https://github.com/ros-perception/laser_filters.git
+	branch = ros2
+[submodule "ros-perception/laser_geometry"]
+	path = ros-perception/laser_geometry
+	url = https://github.com/ros-perception/laser_geometry.git
+	branch = lyrical
+[submodule "ros-perception/laser_proc"]
+	path = ros-perception/laser_proc
+	url = https://github.com/ros-perception/laser_proc.git
+	branch = ros2-devel
+[submodule "ros-perception/pcl_msgs"]
+	path = ros-perception/pcl_msgs
+	url = https://github.com/ros-perception/pcl_msgs.git
+	branch = ros2
+[submodule "ros-perception/perception_open3d"]
+	path = ros-perception/perception_open3d
+	url = https://github.com/ros-perception/perception_open3d.git
+	branch = ros2
+[submodule "ros-perception/perception_pcl"]
+	path = ros-perception/perception_pcl
+	url = https://github.com/ros-perception/perception_pcl.git
+	branch = ros2
+[submodule "ros-perception/point_cloud_transport"]
+	path = ros-perception/point_cloud_transport
+	url = https://github.com/ros-perception/point_cloud_transport.git
+	branch = lyrical
+[submodule "ros-perception/pointcloud/laser_segmentation"]
+	path = ros-perception/pointcloud/laser_segmentation
+	url = https://github.com/ajtudela/laser_segmentation.git
+	branch = main
+[submodule "ros-perception/pointcloud/octomap_mapping"]
+	path = ros-perception/pointcloud/octomap_mapping
+	url = https://github.com/idesign0/id_octomap_mapping.git
+	branch = ros2
+[submodule "ros-perception/pointcloud/octomap_ros"]
+	path = ros-perception/pointcloud/octomap_ros
+	url = https://github.com/OctoMap/octomap_ros.git
+	branch = ros2
+[submodule "ros-perception/pointcloud/point_cloud_msg_wrapper"]
+	path = ros-perception/pointcloud/point_cloud_msg_wrapper
+	url = https://gitlab.com/ApexAI/point_cloud_msg_wrapper
+	branch = rolling
+[submodule "ros-perception/pointcloud/point_cloud_transport_plugins"]
+	path = ros-perception/pointcloud/point_cloud_transport_plugins
+	url = https://github.com/ros-perception/point_cloud_transport_plugins.git
+	branch = lyrical
+[submodule "ros-perception/pointcloud/point_cloud_transport_tutorial"]
+	path = ros-perception/pointcloud/point_cloud_transport_tutorial
+	url = https://github.com/ros-perception/point_cloud_transport_tutorial.git
+	branch = rolling
+[submodule "ros-perception/pointcloud/pointcloud_conversions"]
+	path = ros-perception/pointcloud/pointcloud_conversions
+	url = https://github.com/li9i/pointcloud-conversions.git
+	branch = lyrical-devel
+[submodule "ros-perception/pointcloud/rko_lio"]
+	path = ros-perception/pointcloud/rko_lio
+	url = https://github.com/PRBonn/rko_lio.git
+	branch = master
+[submodule "ros-perception/pointcloud/yasmin"]
+	path = ros-perception/pointcloud/yasmin
+	url = https://github.com/uleroboticsgroup/yasmin.git
+	branch = main
+[submodule "ros-perception/vision/agni_tf_tools"]
+	path = ros-perception/vision/agni_tf_tools
+	url = https://github.com/ubi-agni/agni_tf_tools.git
+	branch = ros2
 [submodule "ros-perception/vision/apriltag"]
 	path = ros-perception/vision/apriltag
 	url = https://github.com/AprilRobotics/apriltag.git
@@ -798,238 +1318,26 @@
 	path = ros-perception/vision/apriltag_ros
 	url = https://github.com/christianrauch/apriltag_ros.git
 	branch = master
+[submodule "ros-perception/vision/aruco_markers"]
+	path = ros-perception/vision/aruco_markers
+	url = https://github.com/namo-robotics/aruco_markers.git
+	branch = rolling
 [submodule "ros-perception/vision/aruco_ros"]
 	path = ros-perception/vision/aruco_ros
 	url = https://github.com/pal-robotics/aruco_ros.git
 	branch = humble-devel
-[submodule "ros-drivers/mobile_base/aruco_opencv"]
-	path = ros-drivers/mobile_base/aruco_opencv
-	url = https://github.com/fictionlab/ros_aruco_opencv.git
-	branch = ros2
-[submodule "ros-drivers/transport_drivers"]
-	path = ros-drivers/transport_drivers
-	url = https://github.com/idesign0/id_transport_drivers.git
+[submodule "ros-perception/vision/bag2_to_image"]
+	path = ros-perception/vision/bag2_to_image
+	url = https://github.com/wep21/bag2_to_image.git
 	branch = main
-[submodule "ros-drivers/audio_common"]
-	path = ros-drivers/audio_common
-	url = https://github.com/ros-drivers/audio_common.git
-	branch = ros2
-[submodule "ros2/interfaces/autoapms"]
-	path = ros2/interfaces/autoapms
-	url = https://github.com/idesign0/id_auto-apms.git
+[submodule "ros-perception/vision/camera_ros"]
+	path = ros-perception/vision/camera_ros
+	url = https://github.com/christianrauch/camera_ros.git
+	branch = main
+[submodule "ros-perception/vision/color_names"]
+	path = ros-perception/vision/color_names
+	url = https://github.com/OUXT-Polaris/color_names-release.git
 	branch = master
-[submodule "ros-drivers/automotive_autonomy_msgs"]
-	path = ros-drivers/automotive_autonomy_msgs
-	url = https://github.com/astuff/automotive_autonomy_msgs.git
-	branch = master
-[submodule "autonomous_driving/autoware_adapi_msgs"]
-	path = autonomous_driving/autoware_adapi_msgs
-	url = https://github.com/autowarefoundation/autoware_adapi_msgs.git
-	branch = main
-[submodule "autonomous_driving/autoware_auto_msgs"]
-	path = autonomous_driving/autoware_auto_msgs
-	url = https://gitlab.com/autowarefoundation/autoware.auto/autoware_auto_msgs.git
-	branch = master
-[submodule "autonomous_driving/autoware_cmake"]
-	path = autonomous_driving/autoware_cmake
-	url = https://github.com/autowarefoundation/autoware_cmake.git
-	branch = main
-[submodule "autonomous_driving/autoware_msgs"]
-	path = autonomous_driving/autoware_msgs
-	url = https://github.com/autowarefoundation/autoware_msgs.git
-	branch = main
-[submodule "autonomous_driving/autoware_internal_msgs"]
-	path = autonomous_driving/autoware_internal_msgs
-	url = https://github.com/autowarefoundation/autoware_internal_msgs.git
-	branch = main
-[submodule "autonomous_driving/autoware_lanelet2_extension"]
-	path = autonomous_driving/autoware_lanelet2_extension
-	url = https://github.com/autowarefoundation/autoware_lanelet2_extension.git
-	branch = main
-[submodule "ros-drivers/avt_vimba_camera"]
-	path = ros-drivers/avt_vimba_camera
-	url = https://github.com/astuff/avt_vimba_camera.git
-	branch = ros2_master
-[submodule "ament/aws_sdk_cpp_vendor"]
-	path = ament/aws_sdk_cpp_vendor
-	url = https://github.com/wep21/aws_sdk_cpp_vendor.git
-	branch = main
-[submodule "ros-visualization/ros_battery_monitoring"]
-	path = ros-visualization/ros_battery_monitoring
-	url = https://github.com/ipa320/ros_battery_monitoring.git
-	branch = main
-[submodule "ros-planning/beluga"]
-	path = ros-planning/beluga
-	url = https://github.com/idesign0/id_beluga.git
-	branch = main
-[submodule "ros-drivers/bno055"]
-	path = ros-drivers/bno055
-	url = https://github.com/flynneva/bno055.git
-	branch = main
-[submodule "ament/boost_sml_vendor"]
-	path = ament/boost_sml_vendor
-	url = https://github.com/nobleo/boost_sml_vendor.git
-	branch = main
-[submodule "ros-tooling/rosbag2_broll"]
-	path = ros-tooling/rosbag2_broll
-	url = https://github.com/ros-tooling/rosbag2_broll.git
-	branch = main
-[submodule "ros2/interfaces/camera_aravis2"]
-	path = ros2/interfaces/camera_aravis2
-	url = https://github.com/idesign0/id_camera_aravis2.git
-	branch = main
-[submodule "ros-perception/vision/image_pipeline"]
-	path = ros-perception/vision/image_pipeline
-	url = https://github.com/ros-perception/image_pipeline.git
-	branch = kilted
-[submodule "ros2/interfaces/ros_canopen"]
-	path = ros2/interfaces/ros_canopen
-	url = https://github.com/ros-industrial/ros_canopen.git
-	branch = dashing-devel
-[submodule "ament/canboat_vendor"]
-	path = ament/canboat_vendor
-	url = https://github.com/robotic-esp/canboat_vendor.git
-	branch = master
-[submodule "ros2_control/ros2_canopen"]
-	path = ros2_control/ros2_canopen
-	url = https://github.com/ros-industrial/ros2_canopen.git
-	branch = master
-[submodule "ros-planning/cartographer"]
-	path = ros-planning/cartographer
-	url = https://github.com/idesign0/id_cartographer.git
-	branch = ros2
-[submodule "ros-planning/cartographer_ros"]
-	path = ros-planning/cartographer_ros
-	url = https://github.com/ros2/cartographer_ros.git
-	branch = ros2
-[submodule "ros2/cascade_lifecycle"]
-	path = ros2/cascade_lifecycle
-	url = https://github.com/fmrico/cascade_lifecycle.git
-	branch = rolling-devel
-[submodule "ament/catch_ros2"]
-	path = ament/catch_ros2
-	url = https://github.com/ngmor/catch_ros2.git
-	branch = kilted
-[submodule "ros-drivers/clips_executive"]
-	path = ros-drivers/clips_executive
-	url = https://github.com/idesign0/id_clips_executive.git
-	branch = master
-[submodule "ament/clips_vendor"]
-	path = ament/clips_vendor
-	url = https://github.com/carologistics/clips_vendor.git
-	branch = main
-[submodule "ros-visualization/cloudini"]
-	path = ros-visualization/cloudini
-	url = https://github.com/facontidavide/cloudini.git
-	branch = main
-[submodule "ros2_control/topic_based_hardware_interfaces"]
-	path = ros2_control/topic_based_hardware_interfaces
-	url = https://github.com/ros-controls/topic_based_hardware_interfaces.git
-	branch = main
-[submodule "ros-drivers/mobile_base/cob_common"]
-	path = ros-drivers/mobile_base/cob_common
-	url = https://github.com/4am-robotics/cob_common.git
-	branch = foxy
-[submodule "ros-drivers/arm/coin_d4_driver"]
-	path = ros-drivers/arm/coin_d4_driver
-	url = https://github.com/ROBOTIS-GIT/coin_d4_driver.git
-	branch = main
-[submodule "ros2/interfaces/compass"]
-	path = ros2/interfaces/compass
-	url = https://github.com/ctu-vras/compass.git
-	branch = ros2
-[submodule "ros-perception/vision/image_transport_plugins"]
-	path = ros-perception/vision/image_transport_plugins
-	url = https://github.com/ros-perception/image_transport_plugins.git
-	branch = kilted
-[submodule "ros-planning/control_box_rst"]
-	path = ros-planning/control_box_rst
-	url = https://github.com/idesign0/id_control_box_rst.git
-	branch = foxy-devel
-[submodule "ros2/interfaces/cras_msgs"]
-	path = ros2/interfaces/cras_msgs
-	url = https://github.com/ctu-vras/cras_msgs.git
-	branch = master
-[submodule "autonomous_driving/cudnn_cmake_module"]
-	path = autonomous_driving/cudnn_cmake_module
-	url = https://github.com/tier4/cudnn_cmake_module.git
-	branch = main
-[submodule "moveit/data_tamer"]
-	path = moveit/data_tamer
-	url = https://github.com/PickNikRobotics/data_tamer.git
-	branch = main
-[submodule "gzsim/astuff_sensor_msgs"]
-	path = gzsim/astuff_sensor_msgs
-	url = https://github.com/astuff/astuff_sensor_msgs.git
-	branch = master
-[submodule "ros-drivers/camera/depthai"]
-	path = ros-drivers/camera/depthai
-	url = https://github.com/luxonis/depthai-core.git
-	branch = ros-devel
-[submodule "ros-drivers/camera/depthai-ros"]
-	path = ros-drivers/camera/depthai-ros
-	url = https://github.com/luxonis/depthai-ros.git
-	branch = kilted
-[submodule "ros-drivers/lidar/depthimage_to_laserscan"]
-	path = ros-drivers/lidar/depthimage_to_laserscan
-	url = https://github.com/ros-perception/depthimage_to_laserscan.git
-	branch = ros2
-[submodule "ros2/variants"]
-	path = ros2/variants
-	url = https://github.com/ros2/variants.git
-	branch = kilted
-[submodule "gzsim/dolly"]
-	path = gzsim/dolly
-	url = https://github.com/chapulina/dolly.git
-	branch = galactic
-[submodule "ros2/domain_bridge"]
-	path = ros2/domain_bridge
-	url = https://github.com/ros2/domain_bridge.git
-	branch = main
-[submodule "ros-perception/pointcloud/point_cloud_transport_plugins"]
-	path = ros-perception/pointcloud/point_cloud_transport_plugins
-	url = https://github.com/ros-perception/point_cloud_transport_plugins.git
-	branch = kilted
-[submodule "ros-drivers/lidar/dual_laser_merger"]
-	path = ros-drivers/lidar/dual_laser_merger
-	url = https://github.com/pradyum/dual_laser_merger.git
-	branch = rolling
-[submodule "ros-drivers/arm/dynamixel_hardware"]
-	path = ros-drivers/arm/dynamixel_hardware
-	url = https://github.com/dynamixel-community/dynamixel_hardware.git
-	branch = rolling
-[submodule "ros2_control/dynamixel_hardware_interface"]
-	path = ros2_control/dynamixel_hardware_interface
-	url = https://github.com/ROBOTIS-GIT/dynamixel_hardware_interface.git
-	branch = main
-[submodule "ros-drivers/arm/dynamixel_interfaces"]
-	path = ros-drivers/arm/dynamixel_interfaces
-	url = https://github.com/ROBOTIS-GIT/dynamixel_interfaces.git
-	branch = main
-[submodule "ros-drivers/arm/dynamixel_workbench"]
-	path = ros-drivers/arm/dynamixel_workbench
-	url = https://github.com/ROBOTIS-GIT/dynamixel-workbench.git
-	branch = ros2
-[submodule "ros-drivers/arm/dynamixel_workbench_msgs"]
-	path = ros-drivers/arm/dynamixel_workbench_msgs
-	url = https://github.com/ROBOTIS-GIT/dynamixel-workbench-msgs.git
-	branch = ros2
-[submodule "ros2_control/easynav"]
-	path = ros2_control/easynav
-	url = https://github.com/idesign0/id_EasyNavigation.git
-	branch = kilted
-[submodule "ros-planning/easynav_plugins"]
-	path = ros-planning/easynav_plugins
-	url = https://github.com/idesign0/id_easynav_plugins.git
-	branch = kilted
-[submodule "middleware/ecal"]
-	path = middleware/ecal
-	url = https://github.com/eclipse-ecal/ecal.git
-	branch = master
-[submodule "ros-visualization/etsi_its_messages"]
-	path = ros-visualization/etsi_its_messages
-	url = https://github.com/idesign0/id_etsi_its_messages.git
-	branch = main
 [submodule "ros-perception/vision/event_camera_codecs"]
 	path = ros-perception/vision/event_camera_codecs
 	url = https://github.com/ros-event-camera/event_camera_codecs.git
@@ -1054,21 +1362,17 @@
 	path = ros-perception/vision/event_image_reconstruction_fibar
 	url = https://github.com/idesign0/id_event_image_reconstruction_fibar.git
 	branch = release
-[submodule "ros2/interfaces/ros2_eventdispatch"]
-	path = ros2/interfaces/ros2_eventdispatch
-	url = https://github.com/idesign0/id_ros2_eventdispatch.git
-	branch = main
-[submodule "ros-planning/smach"]
-	path = ros-planning/smach
-	url = https://github.com/ros/executive_smach.git
-	branch = ros2
-[submodule "ros-drivers/feetech_ros2_driver"]
-	path = ros-drivers/feetech_ros2_driver
-	url = https://github.com/idesign0/id_feetech_ros2_driver.git
-	branch = main
-[submodule "ros2/interfaces/ffmpeg_image_transport_msgs"]
-	path = ros2/interfaces/ffmpeg_image_transport_msgs
-	url = https://github.com/ros-misc-utilities/ffmpeg_image_transport_msgs.git
+[submodule "ros-perception/vision/ffmpeg_encoder_decoder"]
+	path = ros-perception/vision/ffmpeg_encoder_decoder
+	url = https://github.com/ros-misc-utilities/ffmpeg_encoder_decoder.git
+	branch = release
+[submodule "ros-perception/vision/ffmpeg_image_transport"]
+	path = ros-perception/vision/ffmpeg_image_transport
+	url = https://github.com/ros-misc-utilities/ffmpeg_image_transport.git
+	branch = release
+[submodule "ros-perception/vision/ffmpeg_image_transport_tools"]
+	path = ros-perception/vision/ffmpeg_image_transport_tools
+	url = https://github.com/ros-misc-utilities/ffmpeg_image_transport_tools.git
 	branch = release
 [submodule "ros-perception/vision/fibar_lib"]
 	path = ros-perception/vision/fibar_lib
@@ -1078,281 +1382,321 @@
 	path = ros-perception/vision/find_object_2d
 	url = https://github.com/introlab/find-object.git
 	branch = rolling-devel
-[submodule "ros2/interfaces/flexbe_behavior_engine"]
-	path = ros2/interfaces/flexbe_behavior_engine
-	url = https://github.com/flexbe/flexbe_behavior_engine.git
-	branch = rolling
-[submodule "ros-drivers/camera/flir_camera_driver"]
-	path = ros-drivers/camera/flir_camera_driver
-	url = https://github.com/ros-drivers/flir_camera_driver.git
-	branch = ros2-release
-[submodule "ros-visualization/fluent_rviz"]
-	path = ros-visualization/fluent_rviz
-	url = https://github.com/ForteFibre/FluentRviz.git
-	branch = ros2
-[submodule "ament/fmilibrary_vendor"]
-	path = ament/fmilibrary_vendor
-	url = https://github.com/boschresearch/fmilibrary_vendor.git
-	branch = rolling
-[submodule "ros-drivers/four_wheel_steering_msgs"]
-	path = ros-drivers/four_wheel_steering_msgs
-	url = https://github.com/ros-drivers/four_wheel_steering_msgs.git
-	branch = ros2
-[submodule "ros-visualization/foxglove-sdk"]
-	path = ros-visualization/foxglove-sdk
-	url = https://github.com/idesign0/id_foxglove_sdk.git
-	branch = main
-[submodule "ros-visualization/foxglove_compressed_video_transport"]
-	path = ros-visualization/foxglove_compressed_video_transport
-	url = https://github.com/ros-misc-utilities/foxglove_compressed_video_transport.git
-	branch = release
 [submodule "ros-perception/vision/frequency_cam"]
 	path = ros-perception/vision/frequency_cam
 	url = https://github.com/ros-event-camera/frequency_cam.git
 	branch = release
-[submodule "ros-tooling/fuse"]
-	path = ros-tooling/fuse
-	url = https://github.com/locusrobotics/fuse.git
+[submodule "ros-perception/vision/gstreamer_ros_babel_fish"]
+	path = ros-perception/vision/gstreamer_ros_babel_fish
+	url = https://github.com/StefanFabian/gstreamer_ros_babel_fish.git
+	branch = main
+[submodule "ros-perception/vision/hitch_estimation_apriltag_array"]
+	path = ros-perception/vision/hitch_estimation_apriltag_array
+	url = https://github.com/li9i/hitch-estimation-apriltag-array.git
+	branch = lyrical-devel
+[submodule "ros-perception/vision/image_pipeline"]
+	path = ros-perception/vision/image_pipeline
+	url = https://github.com/ros-perception/image_pipeline.git
 	branch = rolling
-[submodule "ros2_control/game_controller_spl"]
-	path = ros2_control/game_controller_spl
-	url = https://github.com/ros-sports/game_controller_spl.git
-	branch = rolling
-[submodule "geometry/geometry_tutorials"]
-	path = geometry/geometry_tutorials
-	url = https://github.com/ros/geometry_tutorials.git
-	branch = kilted
-[submodule "moveit/grasping_msgs"]
-	path = moveit/grasping_msgs
-	url = https://github.com/mikeferguson/grasping_msgs.git
-	branch = ros2
-[submodule "ros2/interfaces/grbl_msgs"]
-	path = ros2/interfaces/grbl_msgs
-	url = https://github.com/flynneva/grbl_msgs.git
-	branch = main
-[submodule "ros2/interfaces/greenwave_monitor"]
-	path = ros2/interfaces/greenwave_monitor
-	url = https://github.com/NVIDIA-ISAAC-ROS/greenwave_monitor.git
-	branch = main
-[submodule "ros-planning/grid_map"]
-	path = ros-planning/grid_map
-	url = https://github.com/idesign0/id_grid_map.git
-	branch = kilted
-[submodule "ros-drivers/camera/gscam"]
-	path = ros-drivers/camera/gscam
-	url = https://github.com/ros-drivers/gscam.git
-	branch = ros2
-[submodule "ros-planning/gtsam2mrpt_serial"]
-	path = ros-planning/gtsam2mrpt_serial
-	url = https://github.com/MRPT/gtsam2mrpt_serial.git
-	branch = develop
-[submodule "autonomous_driving/hash_library_vendor"]
-	path = autonomous_driving/hash_library_vendor
-	url = https://github.com/tier4/hash_library_vendor.git
-	branch = main
-[submodule "autonomous_driving/heaphook"]
-	path = autonomous_driving/heaphook
-	url = https://github.com/tier4/heaphook.git
-	branch = main
-[submodule "ros-drivers/arm/hls_lfcd_lds_driver"]
-	path = ros-drivers/arm/hls_lfcd_lds_driver
-	url = https://github.com/ROBOTIS-GIT/hls_lfcd_lds_driver.git
-	branch = rolling-devel
-[submodule "gzsim/ign_rviz"]
-	path = gzsim/ign_rviz
-	url = https://github.com/ignitionrobotics/ign-rviz.git
-	branch = main
-[submodule "ros-visualization/imu_tools"]
-	path = ros-visualization/imu_tools
-	url = https://github.com/CCNYRoboticsLab/imu_tools.git
-	branch = kilted
-[submodule "ros-drivers/imu_gnss/imu_pipeline"]
-	path = ros-drivers/imu_gnss/imu_pipeline
-	url = https://github.com/idesign0/id_imu_pipeline.git
-	branch = ros2
-[submodule "ros-visualization/interactive_marker_twist_server"]
-	path = ros-visualization/interactive_marker_twist_server
-	url = https://github.com/ros-visualization/interactive_marker_twist_server.git
-	branch = humble-devel
-[submodule "ros2/interfaces/irobot_create_msgs"]
-	path = ros2/interfaces/irobot_create_msgs
-	url = https://github.com/iRobotEducation/irobot_create_msgs.git
-	branch = rolling
-[submodule "teleop/joystick_drivers"]
-	path = teleop/joystick_drivers
-	url = https://github.com/ros-drivers/joystick_drivers.git
-	branch = ros2
-[submodule "teleop/teleop_tools"]
-	path = teleop/teleop_tools
-	url = https://github.com/ros-teleop/teleop_tools.git
+[submodule "ros-perception/vision/image_transport_plugins"]
+	path = ros-perception/vision/image_transport_plugins
+	url = https://github.com/ros-perception/image_transport_plugins.git
+	branch = lyrical
+[submodule "ros-perception/vision/jsk_3rdparty"]
+	path = ros-perception/vision/jsk_3rdparty
+	url = https://github.com/jsk-ros-pkg/jsk_3rdparty.git
 	branch = master
-[submodule "teleop/joy_tester"]
-	path = teleop/joy_tester
-	url = https://github.com/joshnewans/joy_tester.git
-	branch = main
-[submodule "ament/jrl_cmakemodules"]
-	path = ament/jrl_cmakemodules
-	url = https://github.com/jrl-umi3218/jrl-cmakemodules.git
-	branch = master
-[submodule "ros2/interfaces/kinematic_pose_msgs"]
-	path = ros2/interfaces/kinematic_pose_msgs
-	url = https://github.com/qleonardolp/kinematic_pose_msgs.git
-	branch = master
-[submodule "ros-planning/mola_academic_datasets"]
-	path = ros-planning/mola_academic_datasets
-	url = https://github.com/idesign0/id_mola_academic_datasets.git
-	branch = develop
-[submodule "ros-drivers/mobile_base/kobuki_core"]
-	path = ros-drivers/mobile_base/kobuki_core
-	url = https://github.com/kobuki-base/kobuki_core.git
-	branch = release/1.4.x
-[submodule "ros-drivers/mobile_base/kobuki_ros_interfaces"]
-	path = ros-drivers/mobile_base/kobuki_ros_interfaces
-	url = https://github.com/kobuki-base/kobuki_ros_interfaces.git
-	branch = release/1.0.x
-[submodule "ros-drivers/mobile_base/kobuki_velocity_smoother"]
-	path = ros-drivers/mobile_base/kobuki_velocity_smoother
-	url = https://github.com/kobuki-base/kobuki_velocity_smoother.git
-	branch = release/0.15.x
-[submodule "ros2/interfaces/kompass"]
-	path = ros2/interfaces/kompass
-	url = https://github.com/automatika-robotics/kompass.git
-	branch = main
-[submodule "autonomous_driving/lanelet2"]
-	path = autonomous_driving/lanelet2
-	url = https://github.com/fzi-forschungszentrum-informatik/lanelet2.git
-	branch = master
-[submodule "ros-perception/laser_filters"]
-	path = ros-perception/laser_filters
-	url = https://github.com/ros-perception/laser_filters.git
-	branch = ros2
-[submodule "ros-perception/laser_proc"]
-	path = ros-perception/laser_proc
-	url = https://github.com/ros-perception/laser_proc.git
-	branch = ros2-devel
-[submodule "ros-tooling/launch_frontend_py"]
-	path = ros-tooling/launch_frontend_py
-	url = https://github.com/ros-tooling/launch_frontend_py.git
-	branch = main
-[submodule "micro_ros/system_modes"]
-	path = micro_ros/system_modes
-	url = https://github.com/micro-ROS/system_modes.git
-	branch = master
-[submodule "ros-drivers/arm/ld08_driver"]
-	path = ros-drivers/arm/ld08_driver
-	url = https://github.com/ROBOTIS-GIT/ld08_driver.git
-	branch = main
-[submodule "teleop/leo_common"]
-	path = teleop/leo_common
-	url = https://github.com/LeoRover/leo_common-ros2.git
-	branch = ros2
-[submodule "ros-drivers/mobile_base/leo_robot"]
-	path = ros-drivers/mobile_base/leo_robot
-	url = https://github.com/idesign0/id_leo_robot.git
-	branch = kilted
-[submodule "ros-drivers/mobile_base/leo_desktop"]
-	path = ros-drivers/mobile_base/leo_desktop
-	url = https://github.com/LeoRover/leo_desktop-ros2.git
-	branch = ros2
-[submodule "gzsim/leo_simulator"]
-	path = gzsim/leo_simulator
-	url = https://github.com/LeoRover/leo_simulator-ros2.git
-	branch = ros2
-[submodule "ros2/interfaces/lgsvl_msgs"]
-	path = ros2/interfaces/lgsvl_msgs
-	url = https://github.com/lgsvl/lgsvl_msgs.git
-	branch = foxy-devel
-[submodule "ros-drivers/libbno055_linux"]
-	path = ros-drivers/libbno055_linux
-	url = https://github.com/lazytatzv/libbno055-linux.git
-	branch = main
-[submodule "ros-drivers/libcaer_driver"]
-	path = ros-drivers/libcaer_driver
-	url = https://github.com/ros-event-camera/libcaer_driver.git
-	branch = release
 [submodule "ros-perception/vision/libcaer_vendor"]
 	path = ros-perception/vision/libcaer_vendor
 	url = https://github.com/ros-event-camera/libcaer_vendor.git
 	branch = release
-[submodule "ros-drivers/camera/libcamera"]
-	path = ros-drivers/camera/libcamera
-	url = https://git.libcamera.org/libcamera/libcamera.git
-	branch = master
-[submodule "aerial/mavros"]
-	path = aerial/mavros
-	url = https://github.com/idesign0/id_mavros.git
-	branch = ros2
-[submodule "ros-drivers/phidgets_drivers"]
-	path = ros-drivers/phidgets_drivers
-	url = https://github.com/ros-drivers/phidgets_drivers.git
-	branch = kilted
-[submodule "ros-drivers/camera/librealsense2"]
-	path = ros-drivers/camera/librealsense2
-	url = https://github.com/IntelRealSense/librealsense.git
-	branch = master
-[submodule "ros2_control/linear_feedback_controller"]
-	path = ros2_control/linear_feedback_controller
-	url = https://github.com/loco-3d/linear-feedback-controller.git
-	branch = main
-[submodule "ros2_control/linear_feedback_controller_msgs"]
-	path = ros2_control/linear_feedback_controller_msgs
-	url = https://github.com/loco-3d/linear-feedback-controller-msgs.git
-	branch = main
-[submodule "ros2/interfaces/mapviz"]
-	path = ros2/interfaces/mapviz
-	url = https://github.com/swri-robotics/mapviz.git
+[submodule "ros-perception/vision/marti_common"]
+	path = ros-perception/vision/marti_common
+	url = https://github.com/swri-robotics/marti_common.git
 	branch = ros2-devel
-[submodule "ros-visualization/marker_msgs"]
-	path = ros-visualization/marker_msgs
-	url = https://github.com/tuw-robotics/marker_msgs.git
-	branch = ros2
-[submodule "ros2/interfaces/marti_messages"]
-	path = ros2/interfaces/marti_messages
-	url = https://github.com/swri-robotics/marti_messages.git
-	branch = ros2-devel
-[submodule "aerial/mavlink"]
-	path = aerial/mavlink
-	url = https://github.com/mavlink/mavlink-gbp-release.git
-	branch = release/rolling/mavlink
-[submodule "fleet/menge_vendor"]
-	path = fleet/menge_vendor
-	url = https://github.com/open-rmf/menge_vendor.git
-	branch = kilted
-[submodule "ros-drivers/metavision_driver"]
-	path = ros-drivers/metavision_driver
-	url = https://github.com/ros-event-camera/metavision_driver.git
+[submodule "ros-perception/vision/openeb_vendor"]
+	path = ros-perception/vision/openeb_vendor
+	url = https://github.com/ros-event-camera/openeb_vendor.git
 	branch = release
-[submodule "micro_ros/micro_ros_diagnostics"]
-	path = micro_ros/micro_ros_diagnostics
-	url = https://github.com/micro-ROS/micro_ros_diagnostics.git
+[submodule "ros-perception/vision/rc_common_msgs"]
+	path = ros-perception/vision/rc_common_msgs
+	url = https://github.com/roboception/rc_common_msgs_ros2.git
 	branch = master
-[submodule "micro_ros/micro_ros_msgs"]
-	path = micro_ros/micro_ros_msgs
-	url = https://github.com/micro-ROS/micro_ros_msgs.git
+[submodule "ros-perception/vision/rc_dynamics_api"]
+	path = ros-perception/vision/rc_dynamics_api
+	url = https://github.com/idesign0/id_rc_dynamics_api.git
+	branch = master
+[submodule "ros-perception/vision/rc_genicam_api"]
+	path = ros-perception/vision/rc_genicam_api
+	url = https://github.com/roboception/rc_genicam_api.git
+	branch = master
+[submodule "ros-perception/vision/rc_reason_clients"]
+	path = ros-perception/vision/rc_reason_clients
+	url = https://github.com/roboception/rc_reason_clients_ros2.git
+	branch = master
+[submodule "ros-perception/vision/rcdiscover"]
+	path = ros-perception/vision/rcdiscover
+	url = https://github.com/roboception/rcdiscover.git
+	branch = master
+[submodule "ros-perception/vision/ros_image_to_qimage"]
+	path = ros-perception/vision/ros_image_to_qimage
+	url = https://github.com/ros-sports/ros_image_to_qimage.git
 	branch = rolling
-[submodule "ros-drivers/imu_gnss/microstrain_inertial"]
-	path = ros-drivers/imu_gnss/microstrain_inertial
-	url = https://github.com/LORD-MicroStrain/microstrain_inertial.git
+[submodule "ros-perception/vision/rtsp_image_transport"]
+	path = ros-perception/vision/rtsp_image_transport
+	url = https://github.com/fkie/rtsp_image_transport.git
 	branch = ros2
-[submodule "ros-drivers/imu_gnss/mobile_robot_simulator"]
-	path = ros-drivers/imu_gnss/mobile_robot_simulator
-	url = https://github.com/nobleo/mobile_robot_simulator.git
+[submodule "ros-perception/vision/soccer_interfaces"]
+	path = ros-perception/vision/soccer_interfaces
+	url = https://github.com/ros-sports/soccer_interfaces.git
+	branch = rolling
+[submodule "ros-perception/vision/turbojpeg_compressed_image_transport"]
+	path = ros-perception/vision/turbojpeg_compressed_image_transport
+	url = https://github.com/wep21/turbojpeg_compressed_image_transport.git
+	branch = rolling
+[submodule "ros-perception/vision/video_to_image_msg_publisher"]
+	path = ros-perception/vision/video_to_image_msg_publisher
+	url = https://github.com/gstavrinos/video_to_image_msg_publisher.git
+	branch = master
+[submodule "ros-perception/vision/vision_msgs_layers"]
+	path = ros-perception/vision/vision_msgs_layers
+	url = https://github.com/ros-sports/vision_msgs_layers.git
+	branch = rolling
+[submodule "ros-perception/vision/visp"]
+	path = ros-perception/vision/visp
+	url = https://github.com/lagadic/visp.git
+	branch = master
+[submodule "ros-perception/vision/web_video_server"]
+	path = ros-perception/vision/web_video_server
+	url = https://github.com/RobotWebTools/web_video_server.git
+	branch = ros2
+[submodule "ros-perception/vision_msgs"]
+	path = ros-perception/vision_msgs
+	url = https://github.com/ros-perception/vision_msgs.git
+	branch = ros2
+[submodule "ros-perception/wg-perception/object_recognition_msgs"]
+	path = ros-perception/wg-perception/object_recognition_msgs
+	url = https://github.com/wg-perception/object_recognition_msgs.git
+	branch = ros2
+[submodule "ros-planning/SMACC2"]
+	path = ros-planning/SMACC2
+	url = https://github.com/idesign0/id_smacc2.git
+	branch = rolling
+[submodule "ros-planning/behaviortree_cpp_pluginlib"]
+	path = ros-planning/behaviortree_cpp_pluginlib
+	url = https://github.com/polymathrobotics/behaviortree_cpp_pluginlib.git
 	branch = main
-[submodule "ros2/interfaces/mocap4r2_msgs"]
-	path = ros2/interfaces/mocap4r2_msgs
-	url = https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git
-	branch = kilted
+[submodule "ros-planning/beluga"]
+	path = ros-planning/beluga
+	url = https://github.com/idesign0/id_beluga.git
+	branch = main
+[submodule "ros-planning/cartographer"]
+	path = ros-planning/cartographer
+	url = https://github.com/idesign0/id_cartographer.git
+	branch = ros2
+[submodule "ros-planning/cartographer_ros"]
+	path = ros-planning/cartographer_ros
+	url = https://github.com/ros2/cartographer_ros.git
+	branch = ros2
+[submodule "ros-planning/cbgl"]
+	path = ros-planning/cbgl
+	url = https://github.com/cbgl/cbgl.git
+	branch = lyrical-devel
+[submodule "ros-planning/control_box_rst"]
+	path = ros-planning/control_box_rst
+	url = https://github.com/idesign0/id_control_box_rst.git
+	branch = foxy-devel
+[submodule "ros-planning/cras_ros_utils"]
+	path = ros-planning/cras_ros_utils
+	url = https://github.com/ctu-vras/ros-utils.git
+	branch = ros2
+[submodule "ros-planning/dependencies/BehaviorTree.CPP"]
+	path = ros-planning/dependencies/BehaviorTree.CPP
+	url = https://github.com/BehaviorTree/BehaviorTree.CPP.git
+	branch = master
+[submodule "ros-planning/dependencies/PickNickRobotics/cpp_polyfills"]
+	path = ros-planning/dependencies/PickNickRobotics/cpp_polyfills
+	url = https://github.com/PickNikRobotics/cpp_polyfills.git
+	branch = main
+[submodule "ros-planning/dependencies/PickNickRobotics/generate_parameter_library"]
+	path = ros-planning/dependencies/PickNickRobotics/generate_parameter_library
+	url = https://github.com/ros-tooling/generate_parameter_library.git
+	branch = main
+[submodule "ros-planning/dependencies/ROBOTIS-GIT/DynamixelSDK"]
+	path = ros-planning/dependencies/ROBOTIS-GIT/DynamixelSDK
+	url = https://github.com/ROBOTIS-GIT/DynamixelSDK.git
+	branch = main
+[submodule "ros-planning/dependencies/angles"]
+	path = ros-planning/dependencies/angles
+	url = https://github.com/ros/angles.git
+	branch = ros2
+[submodule "ros-planning/dependencies/boost_geometry_util"]
+	path = ros-planning/dependencies/boost_geometry_util
+	url = https://github.com/OUXT-Polaris/boost_geometry_util.git
+	branch = master
+[submodule "ros-planning/dependencies/coal"]
+	path = ros-planning/dependencies/coal
+	url = https://github.com/coal-library/coal.git
+	branch = devel
+[submodule "ros-planning/dependencies/crocoddyl"]
+	path = ros-planning/dependencies/crocoddyl
+	url = https://github.com/loco-3d/crocoddyl.git
+	branch = devel
+[submodule "ros-planning/dependencies/ecl_core"]
+	path = ros-planning/dependencies/ecl_core
+	url = https://github.com/stonier/ecl_core.git
+	branch = release/1.2.x
+[submodule "ros-planning/dependencies/ecl_lite"]
+	path = ros-planning/dependencies/ecl_lite
+	url = https://github.com/stonier/ecl_lite.git
+	branch = release/1.2.x
+[submodule "ros-planning/dependencies/ecl_tools"]
+	path = ros-planning/dependencies/ecl_tools
+	url = https://github.com/stonier/ecl_tools.git
+	branch = devel
+[submodule "ros-planning/dependencies/eigenpy"]
+	path = ros-planning/dependencies/eigenpy
+	url = https://github.com/stack-of-tasks/eigenpy.git
+	branch = devel
+[submodule "ros-planning/dependencies/eiquadprog"]
+	path = ros-planning/dependencies/eiquadprog
+	url = https://github.com/stack-of-tasks/eiquadprog.git
+	branch = devel
+[submodule "ros-planning/dependencies/fields2cover"]
+	path = ros-planning/dependencies/fields2cover
+	url = https://github.com/Fields2Cover/fields2cover.git
+	branch = main
+[submodule "ros-planning/dependencies/flex_sync"]
+	path = ros-planning/dependencies/flex_sync
+	url = https://github.com/ros-misc-utilities/flex_sync.git
+	branch = release
+[submodule "ros-planning/dependencies/gtsam"]
+	path = ros-planning/dependencies/gtsam
+	url = https://github.com/borglab/gtsam.git
+	branch = develop
+[submodule "ros-planning/dependencies/libnabo"]
+	path = ros-planning/dependencies/libnabo
+	url = https://github.com/ethz-asl/libnabo.git
+	branch = master
+[submodule "ros-planning/dependencies/libpointmatcher"]
+	path = ros-planning/dependencies/libpointmatcher
+	url = https://github.com/norlab-ulaval/libpointmatcher.git
+	branch = master
+[submodule "ros-planning/dependencies/magic_enum"]
+	path = ros-planning/dependencies/magic_enum
+	url = https://github.com/Neargye/magic_enum.git
+	branch = master
+[submodule "ros-planning/dependencies/nanoeigenpy"]
+	path = ros-planning/dependencies/nanoeigenpy
+	url = https://github.com/Simple-Robotics/nanoeigenpy.git
+	branch = main
+[submodule "ros-planning/dependencies/ndcurves"]
+	path = ros-planning/dependencies/ndcurves
+	url = https://github.com/loco-3d/ndcurves.git
+	branch = devel
+[submodule "ros-planning/dependencies/ompl"]
+	path = ros-planning/dependencies/ompl
+	url = https://github.com/ompl/ompl.git
+	branch = main
+[submodule "ros-planning/dependencies/osqp_eigen"]
+	path = ros-planning/dependencies/osqp_eigen
+	url = https://github.com/robotology/osqp-eigen.git
+	branch = master
+[submodule "ros-planning/dependencies/pangolin"]
+	path = ros-planning/dependencies/pangolin
+	url = https://github.com/stevenlovegrove/Pangolin.git
+	branch = master
+[submodule "ros-planning/dependencies/pfs"]
+	path = ros-planning/dependencies/pfs
+	url = https://github.com/dtrugman/pfs.git
+	branch = main
+[submodule "ros-planning/dependencies/pinocchio"]
+	path = ros-planning/dependencies/pinocchio
+	url = https://github.com/stack-of-tasks/pinocchio.git
+	branch = devel
+[submodule "ros-planning/dependencies/proxsuite"]
+	path = ros-planning/dependencies/proxsuite
+	url = https://github.com/Simple-Robotics/proxsuite.git
+	branch = devel
+[submodule "ros-planning/dependencies/quaternion_operation"]
+	path = ros-planning/dependencies/quaternion_operation
+	url = https://github.com/OUXT-Polaris/quaternion_operation.git
+	branch = ros2
+[submodule "ros-planning/dependencies/robot_localization"]
+	path = ros-planning/dependencies/robot_localization
+	url = https://github.com/cra-ros-pkg/robot_localization.git
+	branch = rolling-devel
+[submodule "ros-planning/dependencies/rot_conv_lib"]
+	path = ros-planning/dependencies/rot_conv_lib
+	url = https://github.com/AIS-Bonn/rot_conv_lib.git
+	branch = master
+[submodule "ros-planning/dependencies/rsl"]
+	path = ros-planning/dependencies/rsl
+	url = https://github.com/PickNikRobotics/RSL.git
+	branch = main
+[submodule "ros-planning/dependencies/sophus"]
+	path = ros-planning/dependencies/sophus
+	url = https://github.com/clalancette/sophus.git
+	branch = release/1.22.x
+[submodule "ros-planning/dependencies/steering_functions"]
+	path = ros-planning/dependencies/steering_functions
+	url = https://github.com/hbanzhaf/steering_functions.git
+	branch = master
+[submodule "ros-planning/dependencies/toppra"]
+	path = ros-planning/dependencies/toppra
+	url = https://github.com/hungpham2511/toppra.git
+	branch = develop
+[submodule "ros-planning/dependencies/tsid"]
+	path = ros-planning/dependencies/tsid
+	url = https://github.com/stack-of-tasks/tsid.git
+	branch = devel
+[submodule "ros-planning/dependencies/vision_opencv"]
+	path = ros-planning/dependencies/vision_opencv
+	url = https://github.com/idesign0/id_vision_opencv.git
+	branch = rolling
+[submodule "ros-planning/easynav_nav2_bridge"]
+	path = ros-planning/easynav_nav2_bridge
+	url = https://github.com/EasyNavigation/easynav_nav2_bridge.git
+	branch = lyrical
+[submodule "ros-planning/easynav_plugins"]
+	path = ros-planning/easynav_plugins
+	url = https://github.com/idesign0/id_easynav_plugins.git
+	branch = lyrical
+[submodule "ros-planning/fsm_localisation"]
+	path = ros-planning/fsm_localisation
+	url = https://github.com/fourier-scan-matcher/fsm-localisation.git
+	branch = lyrical-devel
+[submodule "ros-planning/gtsam2mrpt_serial"]
+	path = ros-planning/gtsam2mrpt_serial
+	url = https://github.com/MRPT/gtsam2mrpt_serial.git
+	branch = develop
+[submodule "ros-planning/kairos"]
+	path = ros-planning/kairos
+	url = https://github.com/PlanSys2/kairos.git
+	branch = main
+[submodule "ros-planning/mcap_anonymizer"]
+	path = ros-planning/mcap_anonymizer
+	url = https://github.com/MOLAorg/mcap_anonymizer.git
+	branch = main
+[submodule "ros-planning/message_tf_frame_transformer"]
+	path = ros-planning/message_tf_frame_transformer
+	url = https://github.com/ika-rwth-aachen/message_tf_frame_transformer.git
+	branch = main
+[submodule "ros-planning/mir_robot"]
+	path = ros-planning/mir_robot
+	url = https://github.com/DFKI-NI/mir_robot.git
+	branch = rolling
 [submodule "ros-planning/mola"]
 	path = ros-planning/mola
 	url = https://github.com/idesign0/id_mola.git
 	branch = develop
+[submodule "ros-planning/mola_academic_datasets"]
+	path = ros-planning/mola_academic_datasets
+	url = https://github.com/MOLAorg/mola_academic_datasets.git
+	branch = develop
 [submodule "ros-planning/mola_common"]
 	path = ros-planning/mola_common
 	url = https://github.com/MOLAorg/mola_common.git
-	branch = develop
-[submodule "ros-planning/mola_state_estimation"]
-	path = ros-planning/mola_state_estimation
-	url = https://github.com/idesign0/id_mola_state_estimation.git
 	branch = develop
 [submodule "ros-planning/mola_gnss_to_markers"]
 	path = ros-planning/mola_gnss_to_markers
@@ -1360,7 +1704,7 @@
 	branch = develop
 [submodule "ros-planning/mola_imu_preintegration"]
 	path = ros-planning/mola_imu_preintegration
-	url = https://github.com/idesign0/id_mola_imu_preintegration.git
+	url = https://github.com/MOLAorg/mola_imu_preintegration.git
 	branch = develop
 [submodule "ros-planning/mola_input_ouster"]
 	path = ros-planning/mola_input_ouster
@@ -1374,78 +1718,834 @@
 	path = ros-planning/mola_lidar_odometry
 	url = https://github.com/idesign0/id_mola_lidar_odometry.git
 	branch = develop
+[submodule "ros-planning/mola_mapper"]
+	path = ros-planning/mola_mapper
+	url = https://github.com/MOLAorg/mola_mapper.git
+	branch = develop
 [submodule "ros-planning/mola_sm_loop_closure"]
 	path = ros-planning/mola_sm_loop_closure
 	url = https://github.com/idesign0/id_mola_sm_loop_closure.git
+	branch = develop
+[submodule "ros-planning/mola_state_estimation"]
+	path = ros-planning/mola_state_estimation
+	url = https://github.com/MOLAorg/mola_state_estimation.git
 	branch = develop
 [submodule "ros-planning/mola_test_datasets"]
 	path = ros-planning/mola_test_datasets
 	url = https://github.com/MOLAorg/mola_test_datasets.git
 	branch = develop
-[submodule "ros2/interfaces/motion_capture_tracking"]
-	path = ros2/interfaces/motion_capture_tracking
-	url = https://github.com/idesign0/id_motion_capture_tracking.git
-	branch = ros2
+[submodule "ros-planning/mola_vision"]
+	path = ros-planning/mola_vision
+	url = https://github.com/MOLAorg/mola_vision.git
+	branch = develop
 [submodule "ros-planning/mp2p_icp"]
 	path = ros-planning/mp2p_icp
 	url = https://github.com/idesign0/id_mp2p_icp.git
 	branch = develop
-[submodule "ament/mp_units_vendor"]
-	path = ament/mp_units_vendor
-	url = https://github.com/nobleo/mp_units_vendor.git
-	branch = main
-[submodule "ros2/interfaces/mqtt_client"]
-	path = ros2/interfaces/mqtt_client
-	url = https://github.com/ika-rwth-aachen/mqtt_client.git
-	branch = main
-[submodule "ros-planning/mrpt_ros"]
-	path = ros-planning/mrpt_ros
-	url = https://github.com/idesign0/id_mrpt_ros.git
-	branch = main
 [submodule "ros-planning/mrpt3"]
 	path = ros-planning/mrpt3
 	url = https://github.com/idesign0/id_mrpt3.git
 	branch = develop
-[submodule "ros-planning/mrpt_sensors"]
-	path = ros-planning/mrpt_sensors
-	url = https://github.com/idesign0/id_mrpt_sensors.git
-	branch = ros2
-[submodule "ros-planning/mrpt_ros_bridge"]
-	path = ros-planning/mrpt_ros_bridge
-	url = https://github.com/idesign0/id_mrpt_ros_bridge.git
-	branch = ros2
-[submodule "ros-planning/mrpt_navigation"]
-	path = ros-planning/mrpt_navigation
-	url = https://github.com/idesign0/id_mrpt_navigation.git
-	branch = ros2
 [submodule "ros-planning/mrpt_msgs"]
 	path = ros-planning/mrpt_msgs
 	url = https://github.com/mrpt-ros-pkg/mrpt_msgs.git
 	branch = master
+[submodule "ros-planning/mrpt_navigation"]
+	path = ros-planning/mrpt_navigation
+	url = https://github.com/idesign0/id_mrpt_navigation.git
+	branch = ros2
 [submodule "ros-planning/mrpt_path_planning"]
 	path = ros-planning/mrpt_path_planning
-	url = https://github.com/idesign0/id_mrpt_path_planning.git
+	url = https://github.com/MRPT/mrpt_path_planning.git
 	branch = develop
-[submodule "ament/mrt_cmake_modules"]
-	path = ament/mrt_cmake_modules
-	url = https://github.com/KIT-MRT/mrt_cmake_modules.git
-	branch = master
-[submodule "ros2_control/mujoco_ros2_control"]
-	path = ros2_control/mujoco_ros2_control
-	url = https://github.com/idesign0/id_mujoco_ros2_control.git
+[submodule "ros-planning/mrpt_ros"]
+	path = ros-planning/mrpt_ros
+	url = https://github.com/idesign0/id_mrpt_ros.git
 	branch = main
-[submodule "gzsim/mujoco_vendor"]
-	path = gzsim/mujoco_vendor
-	url = https://github.com/idesign0/id_mujoco_vendor.git
-	branch = master
-[submodule "ament/multisensor_calibration"]
-	path = ament/multisensor_calibration
-	url = https://github.com/FraunhoferIOSB/multisensor_calibration.git
-	branch = main
+[submodule "ros-planning/mrpt_ros_bridge"]
+	path = ros-planning/mrpt_ros_bridge
+	url = https://github.com/MRPT/mrpt_ros_bridge.git
+	branch = ros2
+[submodule "ros-planning/mrpt_sensors"]
+	path = ros-planning/mrpt_sensors
+	url = https://github.com/mrpt-ros-pkg/mrpt_sensors.git
+	branch = ros2
 [submodule "ros-planning/mvsim"]
 	path = ros-planning/mvsim
 	url = https://github.com/idesign0/id_mvsim.git
 	branch = develop
+[submodule "ros-planning/nav2_minimal_turtlebot_simulation"]
+	path = ros-planning/nav2_minimal_turtlebot_simulation
+	url = https://github.com/ros-navigation/nav2_minimal_turtlebot_simulation.git
+	branch = main
+[submodule "ros-planning/navigation2"]
+	path = ros-planning/navigation2
+	url = https://github.com/idesign0/id_navigation2.git
+	branch = lyrical
+[submodule "ros-planning/navigation_msgs"]
+	path = ros-planning/navigation_msgs
+	url = https://github.com/ros-planning/navigation_msgs.git
+	branch = rolling
+[submodule "ros-planning/nonpersistent_voxel_layer"]
+	path = ros-planning/nonpersistent_voxel_layer
+	url = https://github.com/SteveMacenski/nonpersistent_voxel_layer.git
+	branch = lyrical
+[submodule "ros-planning/odom_to_tf_ros2"]
+	path = ros-planning/odom_to_tf_ros2
+	url = https://github.com/gstavrinos/odom_to_tf_ros2.git
+	branch = master
+[submodule "ros-planning/polka"]
+	path = ros-planning/polka
+	url = https://github.com/Pana1v/polka.git
+	branch = lyrical
+[submodule "ros-planning/popf"]
+	path = ros-planning/popf
+	url = https://github.com/fmrico/popf.git
+	branch = lyrical-devel
+[submodule "ros-planning/pose_cov_ops"]
+	path = ros-planning/pose_cov_ops
+	url = https://github.com/idesign0/id_pose_cov_ops.git
+	branch = master
+[submodule "ros-planning/python_mrpt_ros"]
+	path = ros-planning/python_mrpt_ros
+	url = https://github.com/idesign0/id_python_mrpt_ros.git
+	branch = main
+[submodule "ros-planning/rko_slam"]
+	path = ros-planning/rko_slam
+	url = https://github.com/PRBonn/rko_slam.git
+	branch = master
+[submodule "ros-planning/ros2_planning_system"]
+	path = ros-planning/ros2_planning_system
+	url = https://github.com/PlanSys2/ros2_planning_system.git
+	branch = lyrical-devel
+[submodule "ros-planning/rosbag_timing_inspector"]
+	path = ros-planning/rosbag_timing_inspector
+	url = https://github.com/MOLAorg/rosbag_timing_inspector.git
+	branch = develop
+[submodule "ros-planning/rtabmap"]
+	path = ros-planning/rtabmap
+	url = https://github.com/introlab/rtabmap.git
+	branch = lyrical-devel
+[submodule "ros-planning/rtabmap_ros"]
+	path = ros-planning/rtabmap_ros
+	url = https://github.com/introlab/rtabmap_ros.git
+	branch = lyrical-devel
+[submodule "ros-planning/scenario_execution"]
+	path = ros-planning/scenario_execution
+	url = https://github.com/cps-test-lab/scenario-execution.git
+	branch = main
+[submodule "ros-planning/slam_toolbox"]
+	path = ros-planning/slam_toolbox
+	url = https://github.com/idesign0/id_slam_toolbox.git
+	branch = lyrical
+[submodule "ros-planning/smach"]
+	path = ros-planning/smach
+	url = https://github.com/ros/executive_smach.git
+	branch = ros2
+[submodule "ros-planning/spatio_temporal_voxel_layer"]
+	path = ros-planning/spatio_temporal_voxel_layer
+	url = https://github.com/idesign0/spatio_temporal_voxel_layer.git
+	branch = lyrical
+[submodule "ros-planning/tf_transformations"]
+	path = ros-planning/tf_transformations
+	url = https://github.com/DLu/tf_transformations.git
+	branch = main
+[submodule "ros-planning/turtlebot3"]
+	path = ros-planning/turtlebot3
+	url = https://github.com/ROBOTIS-GIT/turtlebot3.git
+	branch = main
+[submodule "ros-planning/tuw_geometry"]
+	path = ros-planning/tuw_geometry
+	url = https://github.com/tuw-robotics/tuw_geometry.git
+	branch = ros2
+[submodule "ros-planning/tuw_robotics"]
+	path = ros-planning/tuw_robotics
+	url = https://github.com/tuw-robotics/tuw_robotics.git
+	branch = lyrical
+[submodule "ros-planning/warehouse_ros_sqlite"]
+	path = ros-planning/warehouse_ros_sqlite
+	url = https://github.com/ros-planning/warehouse_ros_sqlite.git
+	branch = ros2
+[submodule "ros-simulation/simulation_interfaces"]
+	path = ros-simulation/simulation_interfaces
+	url = https://github.com/ros-simulation/simulation_interfaces.git
+	branch = main
+[submodule "ros-tooling/acceleration/adaptive_component"]
+	path = ros-tooling/acceleration/adaptive_component
+	url = https://github.com/ros-acceleration/adaptive_component.git
+	branch = rolling
+[submodule "ros-tooling/acceleration/ros2acceleration"]
+	path = ros-tooling/acceleration/ros2acceleration
+	url = https://github.com/ros-acceleration/ros2acceleration.git
+	branch = rolling
+[submodule "ros-tooling/acceleration/tracetools_acceleration"]
+	path = ros-tooling/acceleration/tracetools_acceleration
+	url = https://github.com/ros-acceleration/tracetools_acceleration.git
+	branch = rolling
+[submodule "ros-tooling/acceleration/vitis_common"]
+	path = ros-tooling/acceleration/vitis_common
+	url = https://github.com/ros-acceleration/vitis_common.git
+	branch = rolling
+[submodule "ros-tooling/apex_test_tools"]
+	path = ros-tooling/apex_test_tools
+	url = https://gitlab.com/ApexAI/apex_test_tools.git
+	branch = rolling
+[submodule "ros-tooling/async_web_server_cpp"]
+	path = ros-tooling/async_web_server_cpp
+	url = https://github.com/fkie/async_web_server_cpp.git
+	branch = ros2-develop
+[submodule "ros-tooling/asyncapi_gencpp"]
+	path = ros-tooling/asyncapi_gencpp
+	url = https://github.com/hatchbed/asyncapi_gencpp.git
+	branch = main
+[submodule "ros-tooling/automatika_embodied_agents"]
+	path = ros-tooling/automatika_embodied_agents
+	url = https://github.com/automatika-robotics/ros-agents.git
+	branch = main
+[submodule "ros-tooling/automatika_ros_sugar"]
+	path = ros-tooling/automatika_ros_sugar
+	url = https://github.com/automatika-robotics/ros-sugar.git
+	branch = main
+[submodule "ros-tooling/better_launch"]
+	path = ros-tooling/better_launch
+	url = https://github.com/dfki-ric/better_launch.git
+	branch = main
+[submodule "ros-tooling/bob_launch"]
+	path = ros-tooling/bob_launch
+	url = https://github.com/bob-ros2/bob_launch.git
+	branch = main
+[submodule "ros-tooling/bob_llm"]
+	path = ros-tooling/bob_llm
+	url = https://github.com/bob-ros2/bob_llm.git
+	branch = main
+[submodule "ros-tooling/btick"]
+	path = ros-tooling/btick
+	url = https://github.com/SherifFathey/btick.git
+	branch = main
+[submodule "ros-tooling/classic_bags"]
+	path = ros-tooling/classic_bags
+	url = https://github.com/MetroRobots/classic_bags.git
+	branch = main
+[submodule "ros-tooling/data_tamer_tools"]
+	path = ros-tooling/data_tamer_tools
+	url = https://gitlab.com/jlack/data_tamer_tools.git
+	branch = main
+[submodule "ros-tooling/dynamic_message_introspection"]
+	path = ros-tooling/dynamic_message_introspection
+	url = https://github.com/osrf/dynamic_message_introspection.git
+	branch = main
+[submodule "ros-tooling/fkie_message_filters"]
+	path = ros-tooling/fkie_message_filters
+	url = https://github.com/fkie/message_filters.git
+	branch = ros2
+[submodule "ros-tooling/fuse"]
+	path = ros-tooling/fuse
+	url = https://github.com/locusrobotics/fuse.git
+	branch = rolling
+[submodule "ros-tooling/hatchbed_common"]
+	path = ros-tooling/hatchbed_common
+	url = https://github.com/hatchbed/hatchbed_common.git
+	branch = main
+[submodule "ros-tooling/hri"]
+	path = ros-tooling/hri
+	url = https://github.com/ros4hri/libhri.git
+	branch = humble-devel
+[submodule "ros-tooling/hyveos_bridge"]
+	path = ros-tooling/hyveos_bridge
+	url = https://github.com/p2p-industries/hyveos_ros.git
+	branch = main
+[submodule "ros-tooling/keyboard_handler"]
+	path = ros-tooling/keyboard_handler
+	url = https://github.com/ros-tooling/keyboard_handler.git
+	branch = rolling
+[submodule "ros-tooling/launch_frontend_py"]
+	path = ros-tooling/launch_frontend_py
+	url = https://github.com/ros-tooling/launch_frontend_py.git
+	branch = main
+[submodule "ros-tooling/launch_pal"]
+	path = ros-tooling/launch_pal
+	url = https://github.com/pal-robotics/launch_pal.git
+	branch = master
+[submodule "ros-tooling/libstatistics_collector"]
+	path = ros-tooling/libstatistics_collector
+	url = https://github.com/ros-tooling/libstatistics_collector.git
+	branch = lyrical
+[submodule "ros-tooling/linux_isolate_process"]
+	path = ros-tooling/linux_isolate_process
+	url = https://github.com/adityapande-1995/linux_isolate_process.git
+	branch = main
+[submodule "ros-tooling/localization_msgs_tools"]
+	path = ros-tooling/localization_msgs_tools
+	url = https://github.com/oKermorgant/localization_msgs_tools.git
+	branch = main
+[submodule "ros-tooling/network_bridge"]
+	path = ros-tooling/network_bridge
+	url = https://github.com/brow1633/network_bridge.git
+	branch = main
+[submodule "ros-tooling/nodl_to_policy"]
+	path = ros-tooling/nodl_to_policy
+	url = https://github.com/osrf/nodl_to_policy.git
+	branch = master
+[submodule "ros-tooling/ouxt_common"]
+	path = ros-tooling/ouxt_common
+	url = https://github.com/OUXT-Polaris/ouxt_common.git
+	branch = master
+[submodule "ros-tooling/parameter_expression"]
+	path = ros-tooling/parameter_expression
+	url = https://github.com/ForteFibre/parameter_expression.git
+	branch = main
+[submodule "ros-tooling/performance_test"]
+	path = ros-tooling/performance_test
+	url = https://gitlab.com/ApexAI/performance_test.git
+	branch = master
+[submodule "ros-tooling/persist_parameter_server"]
+	path = ros-tooling/persist_parameter_server
+	url = https://github.com/fujitatomoya/ros2_persist_parameter_server.git
+	branch = rolling
+[submodule "ros-tooling/py_trees"]
+	path = ros-tooling/py_trees
+	url = https://github.com/splintered-reality/py_trees.git
+	branch = devel
+[submodule "ros-tooling/py_trees_ros"]
+	path = ros-tooling/py_trees_ros
+	url = https://github.com/splintered-reality/py_trees_ros.git
+	branch = devel
+[submodule "ros-tooling/py_trees_ros_tutorials"]
+	path = ros-tooling/py_trees_ros_tutorials
+	url = https://github.com/splintered-reality/py_trees_ros_tutorials.git
+	branch = devel
+[submodule "ros-tooling/replay_testing"]
+	path = ros-tooling/replay_testing
+	url = https://github.com/polymathrobotics/replay_testing.git
+	branch = main
+[submodule "ros-tooling/ros2_easy_test"]
+	path = ros-tooling/ros2_easy_test
+	url = https://github.com/felixdivo/ros2-easy-test.git
+	branch = main
+[submodule "ros-tooling/ros2_fmt_logger"]
+	path = ros-tooling/ros2_fmt_logger
+	url = https://github.com/nobleo/ros2_fmt_logger.git
+	branch = main
+[submodule "ros-tooling/ros2_pulse"]
+	path = ros-tooling/ros2_pulse
+	url = https://github.com/TanayK07/ros2_pulse.git
+	branch = main
+[submodule "ros-tooling/ros2_snapshot"]
+	path = ros-tooling/ros2_snapshot
+	url = https://github.com/cnurobotics/ros2_snapshot.git
+	branch = main
+[submodule "ros-tooling/ros2ai"]
+	path = ros-tooling/ros2ai
+	url = https://github.com/fujitatomoya/ros2ai.git
+	branch = rolling
+[submodule "ros-tooling/ros2launch_security"]
+	path = ros-tooling/ros2launch_security
+	url = https://github.com/osrf/ros2launch_security.git
+	branch = main
+[submodule "ros-tooling/rosbag2_broll"]
+	path = ros-tooling/rosbag2_broll
+	url = https://github.com/ros-tooling/rosbag2_broll.git
+	branch = main
+[submodule "ros-tooling/rtest"]
+	path = ros-tooling/rtest
+	url = https://github.com/Beam-and-Spyrosoft/rtest.git
+	branch = rolling
+[submodule "ros-tooling/service_load_balancing"]
+	path = ros-tooling/service_load_balancing
+	url = https://github.com/Barry-Xu-2018/ros2_service_load_balancing.git
+	branch = main
+[submodule "ros-tooling/simple_launch"]
+	path = ros-tooling/simple_launch
+	url = https://github.com/oKermorgant/simple_launch.git
+	branch = devel
+[submodule "ros-tooling/system_fingerprint"]
+	path = ros-tooling/system_fingerprint
+	url = https://github.com/MetroRobots/ros_system_fingerprint.git
+	branch = ros2
+[submodule "ros-tooling/topic_tools"]
+	path = ros-tooling/topic_tools
+	url = https://github.com/ros-tooling/topic_tools.git
+	branch = lyrical
+[submodule "ros-tooling/tracetools_analysis"]
+	path = ros-tooling/tracetools_analysis
+	url = https://github.com/ros-tracing/tracetools_analysis.git
+	branch = rolling
+[submodule "ros-tooling/twist_stamper"]
+	path = ros-tooling/twist_stamper
+	url = https://github.com/joshnewans/twist_stamper.git
+	branch = main
+[submodule "ros-tooling/unbag"]
+	path = ros-tooling/unbag
+	url = https://github.com/ika-rwth-aachen/ros2_unbag.git
+	branch = main
+[submodule "ros-visualization/NavMap"]
+	path = ros-visualization/NavMap
+	url = https://github.com/EasyNavigation/NavMap.git
+	branch = lyrical
+[submodule "ros-visualization/cloudini"]
+	path = ros-visualization/cloudini
+	url = https://github.com/facontidavide/cloudini.git
+	branch = main
+[submodule "ros-visualization/color_util"]
+	path = ros-visualization/color_util
+	url = https://github.com/MetroRobots/color_util.git
+	branch = main
+[submodule "ros-visualization/fkie_potree_rviz_plugin"]
+	path = ros-visualization/fkie_potree_rviz_plugin
+	url = https://github.com/fkie/potree_rviz_plugin.git
+	branch = ros2
+[submodule "ros-visualization/fluent_rviz"]
+	path = ros-visualization/fluent_rviz
+	url = https://github.com/ForteFibre/FluentRviz.git
+	branch = ros2
+[submodule "ros-visualization/foxglove-sdk"]
+	path = ros-visualization/foxglove-sdk
+	url = https://github.com/idesign0/id_foxglove_sdk.git
+	branch = main
+[submodule "ros-visualization/foxglove_compressed_video_transport"]
+	path = ros-visualization/foxglove_compressed_video_transport
+	url = https://github.com/ros-misc-utilities/foxglove_compressed_video_transport.git
+	branch = release
+[submodule "ros-visualization/foxglove_sdk_vendor"]
+	path = ros-visualization/foxglove_sdk_vendor
+	url = https://gitlab.com/jlack/foxglove_sdk_vendor.git
+	branch = main
+[submodule "ros-visualization/hri_rviz"]
+	path = ros-visualization/hri_rviz
+	url = https://github.com/ros4hri/hri_rviz.git
+	branch = humble-devel
+[submodule "ros-visualization/imu_tools"]
+	path = ros-visualization/imu_tools
+	url = https://github.com/CCNYRoboticsLab/imu_tools.git
+	branch = lyrical
+[submodule "ros-visualization/interactive_marker_twist_server"]
+	path = ros-visualization/interactive_marker_twist_server
+	url = https://github.com/ros-visualization/interactive_marker_twist_server.git
+	branch = humble-devel
+[submodule "ros-visualization/interactive_markers"]
+	path = ros-visualization/interactive_markers
+	url = https://github.com/ros-visualization/interactive_markers.git
+	branch = lyrical
+[submodule "ros-visualization/jsk_visualization"]
+	path = ros-visualization/jsk_visualization
+	url = https://github.com/jsk-ros-pkg/jsk_visualization.git
+	branch = master
+[submodule "ros-visualization/log_view"]
+	path = ros-visualization/log_view
+	url = https://github.com/hatchbed/log_view.git
+	branch = ros2
+[submodule "ros-visualization/marker_msgs"]
+	path = ros-visualization/marker_msgs
+	url = https://github.com/tuw-robotics/marker_msgs.git
+	branch = ros2
+[submodule "ros-visualization/move_base_flex"]
+	path = ros-visualization/move_base_flex
+	url = https://github.com/naturerobots/move_base_flex.git
+	branch = ros2
+[submodule "ros-visualization/octomap_rviz_plugins"]
+	path = ros-visualization/octomap_rviz_plugins
+	url = https://github.com/OctoMap/octomap_rviz_plugins.git
+	branch = ros2
+[submodule "ros-visualization/play_motion_builder"]
+	path = ros-visualization/play_motion_builder
+	url = https://github.com/idesign0/id_play_motion_builder.git
+	branch = humble-devel
+[submodule "ros-visualization/plotjuggler"]
+	path = ros-visualization/plotjuggler
+	url = https://github.com/PlotJuggler/PlotJuggler.git
+	branch = main-3.x
+[submodule "ros-visualization/plotjuggler_msgs"]
+	path = ros-visualization/plotjuggler_msgs
+	url = https://github.com/facontidavide/plotjuggler_msgs.git
+	branch = ros2
+[submodule "ros-visualization/plotjuggler_ros"]
+	path = ros-visualization/plotjuggler_ros
+	url = https://github.com/idesign0/id_plotjuggler-ros-plugins.git
+	branch = main
+[submodule "ros-visualization/polygon_ros"]
+	path = ros-visualization/polygon_ros
+	url = https://github.com/MetroRobots/polygon_ros.git
+	branch = main
+[submodule "ros-visualization/py_trees_js"]
+	path = ros-visualization/py_trees_js
+	url = https://github.com/splintered-reality/py_trees_js.git
+	branch = devel
+[submodule "ros-visualization/py_trees_ros_viewer"]
+	path = ros-visualization/py_trees_ros_viewer
+	url = https://github.com/splintered-reality/py_trees_ros_viewer.git
+	branch = devel
+[submodule "ros-visualization/python_qt_binding"]
+	path = ros-visualization/python_qt_binding
+	url = https://github.com/idesign0/id_python_qt_binding.git
+	branch = lyrical
+[submodule "ros-visualization/qml6_ros2_plugin"]
+	path = ros-visualization/qml6_ros2_plugin
+	url = https://github.com/StefanFabian/qml6_ros2_plugin.git
+	branch = rolling
+[submodule "ros-visualization/qml_ros2_plugin"]
+	path = ros-visualization/qml_ros2_plugin
+	url = https://github.com/StefanFabian/qml_ros2_plugin.git
+	branch = lyrical
+[submodule "ros-visualization/qt_gui_core"]
+	path = ros-visualization/qt_gui_core
+	url = https://github.com/ros-visualization/qt_gui_core.git
+	branch = lyrical
+[submodule "ros-visualization/rig_reconfigure"]
+	path = ros-visualization/rig_reconfigure
+	url = https://github.com/teamspatzenhirn/rig_reconfigure.git
+	branch = master
+[submodule "ros-visualization/ros_battery_monitoring"]
+	path = ros-visualization/ros_battery_monitoring
+	url = https://github.com/ipa320/ros_battery_monitoring.git
+	branch = main
+[submodule "ros-visualization/rosx_introspection"]
+	path = ros-visualization/rosx_introspection
+	url = https://github.com/facontidavide/rosx_introspection.git
+	branch = master
+[submodule "ros-visualization/rqml"]
+	path = ros-visualization/rqml
+	url = https://github.com/StefanFabian/rqml.git
+	branch = rolling
+[submodule "ros-visualization/rqt"]
+	path = ros-visualization/rqt
+	url = https://github.com/ros-visualization/rqt.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_action"]
+	path = ros-visualization/rqt_action
+	url = https://github.com/ros-visualization/rqt_action.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_bag"]
+	path = ros-visualization/rqt_bag
+	url = https://github.com/ros-visualization/rqt_bag.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_common_plugins"]
+	path = ros-visualization/rqt_common_plugins
+	url = https://github.com/ros-visualization/rqt_common_plugins.git
+	branch = ros2
+[submodule "ros-visualization/rqt_console"]
+	path = ros-visualization/rqt_console
+	url = https://github.com/ros-visualization/rqt_console.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_dotgraph"]
+	path = ros-visualization/rqt_dotgraph
+	url = https://github.com/niwcpac/rqt_dotgraph.git
+	branch = main
+[submodule "ros-visualization/rqt_gauges"]
+	path = ros-visualization/rqt_gauges
+	url = https://github.com/ToyotaResearchInstitute/gauges2.git
+	branch = main
+[submodule "ros-visualization/rqt_graph"]
+	path = ros-visualization/rqt_graph
+	url = https://github.com/ros-visualization/rqt_graph.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_image_overlay"]
+	path = ros-visualization/rqt_image_overlay
+	url = https://github.com/ros-sports/rqt_image_overlay.git
+	branch = rolling
+[submodule "ros-visualization/rqt_image_view"]
+	path = ros-visualization/rqt_image_view
+	url = https://github.com/ros-visualization/rqt_image_view.git
+	branch = rolling-devel
+[submodule "ros-visualization/rqt_msg"]
+	path = ros-visualization/rqt_msg
+	url = https://github.com/ros-visualization/rqt_msg.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_multiplot"]
+	path = ros-visualization/rqt_multiplot
+	url = https://github.com/samuelba/rqt_multiplot_plugin.git
+	branch = main
+[submodule "ros-visualization/rqt_plot"]
+	path = ros-visualization/rqt_plot
+	url = https://github.com/ros-visualization/rqt_plot.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_publisher"]
+	path = ros-visualization/rqt_publisher
+	url = https://github.com/ros-visualization/rqt_publisher.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_py_console"]
+	path = ros-visualization/rqt_py_console
+	url = https://github.com/ros-visualization/rqt_py_console.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_reconfigure"]
+	path = ros-visualization/rqt_reconfigure
+	url = https://github.com/ros-visualization/rqt_reconfigure.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_robot_dashboard"]
+	path = ros-visualization/rqt_robot_dashboard
+	url = https://github.com/ros-visualization/rqt_robot_dashboard.git
+	branch = ROS2
+[submodule "ros-visualization/rqt_robot_monitor"]
+	path = ros-visualization/rqt_robot_monitor
+	url = https://github.com/ros-visualization/rqt_robot_monitor.git
+	branch = dashing-devel
+[submodule "ros-visualization/rqt_robot_steering"]
+	path = ros-visualization/rqt_robot_steering
+	url = https://github.com/ros-visualization/rqt_robot_steering.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_runtime_monitor"]
+	path = ros-visualization/rqt_runtime_monitor
+	url = https://github.com/ros-visualization/rqt_runtime_monitor.git
+	branch = rolling
+[submodule "ros-visualization/rqt_service_caller"]
+	path = ros-visualization/rqt_service_caller
+	url = https://github.com/ros-visualization/rqt_service_caller.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_shell"]
+	path = ros-visualization/rqt_shell
+	url = https://github.com/ros-visualization/rqt_shell.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_srv"]
+	path = ros-visualization/rqt_srv
+	url = https://github.com/ros-visualization/rqt_srv.git
+	branch = lyrical
+[submodule "ros-visualization/rqt_tf_tree"]
+	path = ros-visualization/rqt_tf_tree
+	url = https://github.com/ros-visualization/rqt_tf_tree.git
+	branch = humble
+[submodule "ros-visualization/rqt_topic"]
+	path = ros-visualization/rqt_topic
+	url = https://github.com/ros-visualization/rqt_topic.git
+	branch = lyrical
+[submodule "ros-visualization/rviz_2d_overlay_plugins"]
+	path = ros-visualization/rviz_2d_overlay_plugins
+	url = https://github.com/idesign0/id_rviz_2d_overlay_plugins.git
+	branch = main
+[submodule "ros-visualization/rviz_satellite"]
+	path = ros-visualization/rviz_satellite
+	url = https://github.com/nobleo/rviz_satellite.git
+	branch = main
+[submodule "ros-visualization/rviz_splat"]
+	path = ros-visualization/rviz_splat
+	url = https://github.com/splat-ros/RVizSplat.git
+	branch = main
+[submodule "ros-visualization/slider_publisher"]
+	path = ros-visualization/slider_publisher
+	url = https://github.com/oKermorgant/slider_publisher.git
+	branch = ros2
+[submodule "ros-visualization/soccer_vision_3d_rviz_markers"]
+	path = ros-visualization/soccer_vision_3d_rviz_markers
+	url = https://github.com/ros-sports/soccer_vision_3d_rviz_markers.git
+	branch = rolling
+[submodule "ros-visualization/swri_console"]
+	path = ros-visualization/swri_console
+	url = https://github.com/swri-robotics/swri_console.git
+	branch = ros2-devel
+[submodule "ros-visualization/system_webview"]
+	path = ros-visualization/system_webview
+	url = https://github.com/namo-robotics/ros2_system_webview.git
+	branch = main
+[submodule "ros-visualization/tango_icons_vendor"]
+	path = ros-visualization/tango_icons_vendor
+	url = https://github.com/ros-visualization/tango_icons_vendor.git
+	branch = lyrical
+[submodule "ros-visualization/tf_tree_terminal"]
+	path = ros-visualization/tf_tree_terminal
+	url = https://github.com/Tanneguydv/tf_tree_terminal.git
+	branch = master
+[submodule "ros-visualization/turtle_nest"]
+	path = ros-visualization/turtle_nest
+	url = https://github.com/Jannkar/turtle_nest.git
+	branch = main
+[submodule "ros/backward_ros"]
+	path = ros/backward_ros
+	url = https://github.com/idesign0/id_backward_ros-release
+	branch = foxy-devel
+[submodule "ros/bond_core"]
+	path = ros/bond_core
+	url = https://github.com/ros/bond_core.git
+	branch = ros2
+[submodule "ros/class_loader"]
+	path = ros/class_loader
+	url = https://github.com/ros/class_loader.git
+	branch = lyrical
+[submodule "ros/diagnostics"]
+	path = ros/diagnostics
+	url = https://github.com/ros/diagnostics.git
+	branch = ros2
+[submodule "ros/eigen_stl_containers"]
+	path = ros/eigen_stl_containers
+	url = https://github.com/ros/eigen_stl_containers.git
+	branch = ros2
+[submodule "ros/kdl_parser"]
+	path = ros/kdl_parser
+	url = https://github.com/ros/kdl_parser.git
+	branch = lyrical
+[submodule "ros/pluginlib"]
+	path = ros/pluginlib
+	url = https://github.com/ros/pluginlib.git
+	branch = lyrical
+[submodule "ros/resource_retriever"]
+	path = ros/resource_retriever
+	url = https://github.com/ros/resource_retriever.git
+	branch = lyrical
+[submodule "ros/robot_state_publisher"]
+	path = ros/robot_state_publisher
+	url = https://github.com/ros/robot_state_publisher.git
+	branch = lyrical
+[submodule "ros/ros-geographic-info/geographic_info"]
+	path = ros/ros-geographic-info/geographic_info
+	url = https://github.com/ros-geographic-info/geographic_info.git
+	branch = ros2
+[submodule "ros/ros_environment"]
+	path = ros/ros_environment
+	url = https://github.com/ros/ros_environment.git
+	branch = lyrical
+[submodule "ros/ros_tutorials"]
+	path = ros/ros_tutorials
+	url = https://github.com/ros/ros_tutorials.git
+	branch = lyrical
+[submodule "ros/urdfdom"]
+	path = ros/urdfdom
+	url = https://github.com/ros/urdfdom.git
+	branch = rolling
+[submodule "ros/urdfdom_headers"]
+	path = ros/urdfdom_headers
+	url = https://github.com/ros/urdfdom_headers.git
+	branch = rolling
+[submodule "ros/xacro"]
+	path = ros/xacro
+	url = https://github.com/ros/xacro.git
+	branch = ros2
+[submodule "ros2/ament_cmake_ros"]
+	path = ros2/ament_cmake_ros
+	url = https://github.com/ros2/ament_cmake_ros.git
+	branch = lyrical
+[submodule "ros2/cascade_lifecycle"]
+	path = ros2/cascade_lifecycle
+	url = https://github.com/fmrico/cascade_lifecycle.git
+	branch = rolling-devel
+[submodule "ros2/common_interfaces"]
+	path = ros2/common_interfaces
+	url = https://github.com/ros2/common_interfaces.git
+	branch = lyrical
+[submodule "ros2/console_bridge_vendor"]
+	path = ros2/console_bridge_vendor
+	url = https://github.com/ros2/console_bridge_vendor.git
+	branch = lyrical
+[submodule "ros2/demos"]
+	path = ros2/demos
+	url = https://github.com/ros2/demos.git
+	branch = lyrical
+[submodule "ros2/domain_bridge"]
+	path = ros2/domain_bridge
+	url = https://github.com/ros2/domain_bridge.git
+	branch = main
+[submodule "ros2/eigen3_cmake_module"]
+	path = ros2/eigen3_cmake_module
+	url = https://github.com/ros2/eigen3_cmake_module.git
+	branch = lyrical
+[submodule "ros2/example_interfaces"]
+	path = ros2/example_interfaces
+	url = https://github.com/ros2/example_interfaces.git
+	branch = lyrical
+[submodule "ros2/examples"]
+	path = ros2/examples
+	url = https://github.com/ros2/examples.git
+	branch = lyrical
+[submodule "ros2/geometry2"]
+	path = ros2/geometry2
+	url = https://github.com/idesign0/id_geometry2
+	branch = lyrical
+[submodule "ros2/interfaces/ackermann_nlmpc"]
+	path = ros2/interfaces/ackermann_nlmpc
+	url = https://git.ime.uni-luebeck.de/public-projects/asl/ackermann_nlmpc.git
+	branch = main
+[submodule "ros2/interfaces/autoapms"]
+	path = ros2/interfaces/autoapms
+	url = https://github.com/idesign0/id_auto-apms.git
+	branch = master
+[submodule "ros2/interfaces/camera_aravis2"]
+	path = ros2/interfaces/camera_aravis2
+	url = https://github.com/idesign0/id_camera_aravis2.git
+	branch = main
+[submodule "ros2/interfaces/compass"]
+	path = ros2/interfaces/compass
+	url = https://github.com/ctu-vras/compass.git
+	branch = ros2
+[submodule "ros2/interfaces/cras_msgs"]
+	path = ros2/interfaces/cras_msgs
+	url = https://github.com/ctu-vras/cras_msgs.git
+	branch = master
+[submodule "ros2/interfaces/dataspeed_can"]
+	path = ros2/interfaces/dataspeed_can
+	url = https://bitbucket.org/dataspeedinc/dataspeed_can.git
+	branch = ros2
+[submodule "ros2/interfaces/ffmpeg_image_transport_msgs"]
+	path = ros2/interfaces/ffmpeg_image_transport_msgs
+	url = https://github.com/ros-misc-utilities/ffmpeg_image_transport_msgs.git
+	branch = release
+[submodule "ros2/interfaces/flexbe_behavior_engine"]
+	path = ros2/interfaces/flexbe_behavior_engine
+	url = https://github.com/flexbe/flexbe_behavior_engine.git
+	branch = rolling
+[submodule "ros2/interfaces/grbl_msgs"]
+	path = ros2/interfaces/grbl_msgs
+	url = https://github.com/flynneva/grbl_msgs.git
+	branch = main
+[submodule "ros2/interfaces/greenwave_monitor"]
+	path = ros2/interfaces/greenwave_monitor
+	url = https://github.com/NVIDIA-ISAAC-ROS/greenwave_monitor.git
+	branch = main
+[submodule "ros2/interfaces/hebi_msgs"]
+	path = ros2/interfaces/hebi_msgs
+	url = https://github.com/HebiRobotics/hebi_msgs.git
+	branch = main
+[submodule "ros2/interfaces/hri_actions_msgs"]
+	path = ros2/interfaces/hri_actions_msgs
+	url = https://github.com/ros4hri/hri_actions_msgs.git
+	branch = humble-devel
+[submodule "ros2/interfaces/hri_msgs"]
+	path = ros2/interfaces/hri_msgs
+	url = https://github.com/ros4hri/hri_msgs.git
+	branch = humble-devel
+[submodule "ros2/interfaces/hyveos_msgs"]
+	path = ros2/interfaces/hyveos_msgs
+	url = https://github.com/p2p-industries/hyveos_ros_msgs.git
+	branch = main
+[submodule "ros2/interfaces/irobot_create_msgs"]
+	path = ros2/interfaces/irobot_create_msgs
+	url = https://github.com/iRobotEducation/irobot_create_msgs.git
+	branch = rolling
+[submodule "ros2/interfaces/jsk_common_msgs"]
+	path = ros2/interfaces/jsk_common_msgs
+	url = https://github.com/jsk-ros-pkg/jsk_common_msgs.git
+	branch = master
+[submodule "ros2/interfaces/jsk_recognition"]
+	path = ros2/interfaces/jsk_recognition
+	url = https://github.com/jsk-ros-pkg/jsk_recognition.git
+	branch = master
+[submodule "ros2/interfaces/kompass"]
+	path = ros2/interfaces/kompass
+	url = https://github.com/automatika-robotics/kompass.git
+	branch = main
+[submodule "ros2/interfaces/lgsvl_msgs"]
+	path = ros2/interfaces/lgsvl_msgs
+	url = https://github.com/lgsvl/lgsvl_msgs.git
+	branch = foxy-devel
+[submodule "ros2/interfaces/mapviz"]
+	path = ros2/interfaces/mapviz
+	url = https://github.com/swri-robotics/mapviz.git
+	branch = ros2-devel
+[submodule "ros2/interfaces/marti_messages"]
+	path = ros2/interfaces/marti_messages
+	url = https://github.com/swri-robotics/marti_messages.git
+	branch = ros2-devel
+[submodule "ros2/interfaces/mini_tof_interfaces"]
+	path = ros2/interfaces/mini_tof_interfaces
+	url = https://github.com/uwgraphics/mini_tof_interfaces.git
+	branch = main
+[submodule "ros2/interfaces/mocap4r2_interfaces"]
+	path = ros2/interfaces/mocap4r2_interfaces
+	url = https://github.com/MOCAP4ROS2-Project/mocap4r2_interfaces.git
+	branch = rolling
+[submodule "ros2/interfaces/motion_capture_tracking"]
+	path = ros2/interfaces/motion_capture_tracking
+	url = https://github.com/idesign0/id_motion_capture_tracking.git
+	branch = ros2
+[submodule "ros2/interfaces/mqtt_client"]
+	path = ros2/interfaces/mqtt_client
+	url = https://github.com/ika-rwth-aachen/mqtt_client.git
+	branch = main
 [submodule "ros2/interfaces/nao_interfaces"]
 	path = ros2/interfaces/nao_interfaces
 	url = https://github.com/ijnek/nao_interfaces.git
@@ -1454,6 +2554,450 @@
 	path = ros2/interfaces/nao_lola
 	url = https://github.com/ros-sports/nao_lola.git
 	branch = rolling
+[submodule "ros2/interfaces/play_motion2"]
+	path = ros2/interfaces/play_motion2
+	url = https://github.com/pal-robotics/play_motion2.git
+	branch = humble-devel
+[submodule "ros2/interfaces/px4_msgs"]
+	path = ros2/interfaces/px4_msgs
+	url = https://github.com/PX4/px4_msgs.git
+	branch = main
+[submodule "ros2/interfaces/py_trees_ros_interfaces"]
+	path = ros2/interfaces/py_trees_ros_interfaces
+	url = https://github.com/splintered-reality/py_trees_ros_interfaces.git
+	branch = devel
+[submodule "ros2/interfaces/r2r_spl"]
+	path = ros2/interfaces/r2r_spl
+	url = https://github.com/ros-sports/r2r_spl.git
+	branch = rolling
+[submodule "ros2/interfaces/raspimouse2"]
+	path = ros2/interfaces/raspimouse2
+	url = https://github.com/rt-net/raspimouse2.git
+	branch = jazzy
+[submodule "ros2/interfaces/rcss3d_agent"]
+	path = ros2/interfaces/rcss3d_agent
+	url = https://github.com/ros-sports/rcss3d_agent.git
+	branch = rolling
+[submodule "ros2/interfaces/robot_calibration"]
+	path = ros2/interfaces/robot_calibration
+	url = https://github.com/mikeferguson/robot_calibration.git
+	branch = ros2
+[submodule "ros2/interfaces/ros2_eventdispatch"]
+	path = ros2/interfaces/ros2_eventdispatch
+	url = https://github.com/pontlabsai/ros2_eventdispatch.git
+	branch = main
+[submodule "ros2/interfaces/ros_babel_fish"]
+	path = ros2/interfaces/ros_babel_fish
+	url = https://github.com/LOEWE-emergenCITY/ros2_babel_fish.git
+	branch = rolling
+[submodule "ros2/interfaces/ros_canopen"]
+	path = ros2/interfaces/ros_canopen
+	url = https://github.com/ros-industrial/ros_canopen.git
+	branch = dashing-devel
+[submodule "ros2/interfaces/ros_snapd_interfaces"]
+	path = ros2/interfaces/ros_snapd_interfaces
+	url = https://github.com/canonical/ros_snapd_interfaces.git
+	branch = ros2
+[submodule "ros2/interfaces/rosbridge_suite"]
+	path = ros2/interfaces/rosbridge_suite
+	url = https://github.com/RobotWebTools/rosbridge_suite.git
+	branch = ros2
+[submodule "ros2/interfaces/rtcm_msgs"]
+	path = ros2/interfaces/rtcm_msgs
+	url = https://github.com/tilk/rtcm_msgs.git
+	branch = master
+[submodule "ros2/interfaces/shmem_buffer_backend"]
+	path = ros2/interfaces/shmem_buffer_backend
+	url = https://github.com/dskkato/shmem_buffer_backend.git
+	branch = lyrical
+[submodule "ros2/interfaces/simple_actions"]
+	path = ros2/interfaces/simple_actions
+	url = https://github.com/DLu/simple_actions.git
+	branch = main
+[submodule "ros2/interfaces/slg_msgs"]
+	path = ros2/interfaces/slg_msgs
+	url = https://github.com/ajtudela/slg_msgs.git
+	branch = main
+[submodule "ros2/interfaces/udp_msgs"]
+	path = ros2/interfaces/udp_msgs
+	url = https://github.com/flynneva/udp_msgs.git
+	branch = main
+[submodule "ros2/joint_state_publisher"]
+	path = ros2/joint_state_publisher
+	url = https://github.com/ros/joint_state_publisher.git
+	branch = ros2
+[submodule "ros2/launch"]
+	path = ros2/launch
+	url = https://github.com/ros2/launch.git
+	branch = lyrical
+[submodule "ros2/launch_ros"]
+	path = ros2/launch_ros
+	url = https://github.com/ros2/launch_ros.git
+	branch = lyrical
+[submodule "ros2/libyaml_vendor"]
+	path = ros2/libyaml_vendor
+	url = https://github.com/ros2/libyaml_vendor.git
+	branch = lyrical
+[submodule "ros2/message_filters"]
+	path = ros2/message_filters
+	url = https://github.com/ros2/message_filters.git
+	branch = lyrical
+[submodule "ros2/mimick_vendor"]
+	path = ros2/mimick_vendor
+	url = https://github.com/ros2/mimick_vendor.git
+	branch = lyrical
+[submodule "ros2/orocos_kdl_vendor"]
+	path = ros2/orocos_kdl_vendor
+	url = https://github.com/ros2/orocos_kdl_vendor.git
+	branch = rolling
+[submodule "ros2/performance_test_fixture"]
+	path = ros2/performance_test_fixture
+	url = https://github.com/ros2/performance_test_fixture.git
+	branch = lyrical
+[submodule "ros2/pybind11_vendor"]
+	path = ros2/pybind11_vendor
+	url = https://github.com/ros2/pybind11_vendor.git
+	branch = rolling
+[submodule "ros2/python_cmake_module"]
+	path = ros2/python_cmake_module
+	url = https://github.com/ros2/python_cmake_module.git
+	branch = rolling
+[submodule "ros2/rcl"]
+	path = ros2/rcl
+	url = https://github.com/ros2/rcl.git
+	branch = lyrical
+[submodule "ros2/rcl_interfaces"]
+	path = ros2/rcl_interfaces
+	url = https://github.com/ros2/rcl_interfaces.git
+	branch = lyrical
+[submodule "ros2/rcl_logging"]
+	path = ros2/rcl_logging
+	url = https://github.com/ros2/rcl_logging.git
+	branch = lyrical
+[submodule "ros2/rcl_logging_journal"]
+	path = ros2/rcl_logging_journal
+	url = https://github.com/fujitatomoya/rcl_logging_journal.git
+	branch = lyrical
+[submodule "ros2/rcl_logging_rcutils"]
+	path = ros2/rcl_logging_rcutils
+	url = https://github.com/sloretz/rcl_logging_rcutils.git
+	branch = master
+[submodule "ros2/rcl_logging_syslog"]
+	path = ros2/rcl_logging_syslog
+	url = https://github.com/fujitatomoya/rcl_logging_syslog.git
+	branch = rolling
+[submodule "ros2/rclc"]
+	path = ros2/rclc
+	url = https://github.com/ros2/rclc.git
+	branch = rolling
+[submodule "ros2/rclcpp"]
+	path = ros2/rclcpp
+	url = https://github.com/ros2/rclcpp.git
+	branch = lyrical
+[submodule "ros2/rclpy"]
+	path = ros2/rclpy
+	url = https://github.com/ros2/rclpy.git
+	branch = lyrical
+[submodule "ros2/rcpputils"]
+	path = ros2/rcpputils
+	url = https://github.com/ros2/rcpputils.git
+	branch = lyrical
+[submodule "ros2/rcutils"]
+	path = ros2/rcutils
+	url = https://github.com/ros2/rcutils.git
+	branch = lyrical
+[submodule "ros2/realtime_support"]
+	path = ros2/realtime_support
+	url = https://github.com/ros2/realtime_support.git
+	branch = lyrical
+[submodule "ros2/resource_retriever_service"]
+	path = ros2/resource_retriever_service
+	url = https://github.com/ros2/resource_retriever_service.git
+	branch = lyrical
+[submodule "ros2/rmw"]
+	path = ros2/rmw
+	url = https://github.com/idesign0/id_rmw.git
+	branch = lyrical
+[submodule "ros2/rmw_connextdds"]
+	path = ros2/rmw_connextdds
+	url = https://github.com/ros2/rmw_connextdds.git
+	branch = lyrical
+[submodule "ros2/rmw_cyclonedds"]
+	path = ros2/rmw_cyclonedds
+	url = https://github.com/ros2/rmw_cyclonedds.git
+	branch = lyrical
+[submodule "ros2/rmw_dds_common"]
+	path = ros2/rmw_dds_common
+	url = https://github.com/ros2/rmw_dds_common.git
+	branch = lyrical
+[submodule "ros2/rmw_fastrtps"]
+	path = ros2/rmw_fastrtps
+	url = https://github.com/ros2/rmw_fastrtps.git
+	branch = lyrical
+[submodule "ros2/rmw_implementation"]
+	path = ros2/rmw_implementation
+	url = https://github.com/ros2/rmw_implementation.git
+	branch = lyrical
+[submodule "ros2/ros2_tracing"]
+	path = ros2/ros2_tracing
+	url = https://github.com/ros2/ros2_tracing.git
+	branch = lyrical
+[submodule "ros2/ros2cli"]
+	path = ros2/ros2cli
+	url = https://github.com/ros2/ros2cli.git
+	branch = lyrical
+[submodule "ros2/ros2cli_common_extensions"]
+	path = ros2/ros2cli_common_extensions
+	url = https://github.com/ros2/ros2cli_common_extensions.git
+	branch = lyrical
+[submodule "ros2/ros_testing"]
+	path = ros2/ros_testing
+	url = https://github.com/ros2/ros_testing.git
+	branch = lyrical
+[submodule "ros2/ros_workspace"]
+	path = ros2/ros_workspace
+	url = https://github.com/ros2/ros_workspace.git
+	branch = latest
+[submodule "ros2/rosbag2"]
+	path = ros2/rosbag2
+	url = https://github.com/ros2/rosbag2.git
+	branch = lyrical
+[submodule "ros2/rosidl"]
+	path = ros2/rosidl
+	url = https://github.com/ros2/rosidl.git
+	branch = lyrical
+[submodule "ros2/rosidl_core"]
+	path = ros2/rosidl_core
+	url = https://github.com/ros2/rosidl_core.git
+	branch = lyrical
+[submodule "ros2/rosidl_dds"]
+	path = ros2/rosidl_dds
+	url = https://github.com/ros2/rosidl_dds.git
+	branch = lyrical
+[submodule "ros2/rosidl_defaults"]
+	path = ros2/rosidl_defaults
+	url = https://github.com/ros2/rosidl_defaults.git
+	branch = lyrical
+[submodule "ros2/rosidl_dynamic_typesupport"]
+	path = ros2/rosidl_dynamic_typesupport
+	url = https://github.com/ros2/rosidl_dynamic_typesupport.git
+	branch = lyrical
+[submodule "ros2/rosidl_dynamic_typesupport_fastrtps"]
+	path = ros2/rosidl_dynamic_typesupport_fastrtps
+	url = https://github.com/ros2/rosidl_dynamic_typesupport_fastrtps.git
+	branch = lyrical
+[submodule "ros2/rosidl_python"]
+	path = ros2/rosidl_python
+	url = https://github.com/ros2/rosidl_python.git
+	branch = lyrical
+[submodule "ros2/rosidl_runtime_py"]
+	path = ros2/rosidl_runtime_py
+	url = https://github.com/ros2/rosidl_runtime_py.git
+	branch = lyrical
+[submodule "ros2/rosidl_typesupport"]
+	path = ros2/rosidl_typesupport
+	url = https://github.com/ros2/rosidl_typesupport.git
+	branch = lyrical
+[submodule "ros2/rosidl_typesupport_fastrtps"]
+	path = ros2/rosidl_typesupport_fastrtps
+	url = https://github.com/ros2/rosidl_typesupport_fastrtps.git
+	branch = lyrical
+[submodule "ros2/rospy_message_converter"]
+	path = ros2/rospy_message_converter
+	url = https://github.com/DFKI-NI/rospy_message_converter.git
+	branch = lyrical
+[submodule "ros2/rpyutils"]
+	path = ros2/rpyutils
+	url = https://github.com/ros2/rpyutils.git
+	branch = lyrical
+[submodule "ros2/rviz"]
+	path = ros2/rviz
+	url = https://github.com/idesign0/id_rviz.git
+	branch = lyrical
+[submodule "ros2/spdlog_vendor"]
+	path = ros2/spdlog_vendor
+	url = https://github.com/ros2/spdlog_vendor.git
+	branch = lyrical
+[submodule "ros2/sros2"]
+	path = ros2/sros2
+	url = https://github.com/ros2/sros2.git
+	branch = lyrical
+[submodule "ros2/system_tests"]
+	path = ros2/system_tests
+	url = https://github.com/ros2/system_tests.git
+	branch = lyrical
+[submodule "ros2/test_interface_files"]
+	path = ros2/test_interface_files
+	url = https://github.com/ros2/test_interface_files.git
+	branch = lyrical
+[submodule "ros2/tinyxml2_vendor"]
+	path = ros2/tinyxml2_vendor
+	url = https://github.com/ros2/tinyxml2_vendor.git
+	branch = rolling
+[submodule "ros2/tinyxml_vendor"]
+	path = ros2/tinyxml_vendor
+	url = https://github.com/ros2/tinyxml_vendor.git
+	branch = rolling
+[submodule "ros2/tlsf"]
+	path = ros2/tlsf
+	url = https://github.com/ros2/tlsf.git
+	branch = lyrical
+[submodule "ros2/unique_identifier_msgs"]
+	path = ros2/unique_identifier_msgs
+	url = https://github.com/ros2/unique_identifier_msgs.git
+	branch = lyrical
+[submodule "ros2/urdf"]
+	path = ros2/urdf
+	url = https://github.com/ros2/urdf.git
+	branch = lyrical
+[submodule "ros2/variants"]
+	path = ros2/variants
+	url = https://github.com/ros2/variants.git
+	branch = rolling
+[submodule "ros2/yaml_cpp_vendor"]
+	path = ros2/yaml_cpp_vendor
+	url = https://github.com/ros2/yaml_cpp_vendor.git
+	branch = lyrical
+[submodule "ros2_control/control_msgs"]
+	path = ros2_control/control_msgs
+	url = https://github.com/ros-controls/control_msgs.git
+	branch = master
+[submodule "ros2_control/control_toolbox"]
+	path = ros2_control/control_toolbox
+	url = https://github.com/ros-controls/control_toolbox.git
+	branch = master
+[submodule "ros2_control/dependencies/pal_statistics"]
+	path = ros2_control/dependencies/pal_statistics
+	url = https://github.com/pal-robotics/pal_statistics.git
+	branch = humble-devel
+[submodule "ros2_control/dynamixel_hardware_interface"]
+	path = ros2_control/dynamixel_hardware_interface
+	url = https://github.com/ROBOTIS-GIT/dynamixel_hardware_interface.git
+	branch = main
+[submodule "ros2_control/easynav"]
+	path = ros2_control/easynav
+	url = https://github.com/EasyNavigation/EasyNavigation.git
+	branch = lyrical
+[submodule "ros2_control/filters"]
+	path = ros2_control/filters
+	url = https://github.com/ros/filters.git
+	branch = ros2
+[submodule "ros2_control/game_controller_spl"]
+	path = ros2_control/game_controller_spl
+	url = https://github.com/ros-sports/game_controller_spl.git
+	branch = rolling
+[submodule "ros2_control/kinematics_interface"]
+	path = ros2_control/kinematics_interface
+	url = https://github.com/ros-controls/kinematics_interface.git
+	branch = master
+[submodule "ros2_control/linear_feedback_controller"]
+	path = ros2_control/linear_feedback_controller
+	url = https://github.com/loco-3d/linear-feedback-controller.git
+	branch = main
+[submodule "ros2_control/linear_feedback_controller_msgs"]
+	path = ros2_control/linear_feedback_controller_msgs
+	url = https://github.com/loco-3d/linear-feedback-controller-msgs.git
+	branch = main
+[submodule "ros2_control/mocap4r2"]
+	path = ros2_control/mocap4r2
+	url = https://github.com/MOCAP4ROS2-Project/mocap4r2.git
+	branch = rolling
+[submodule "ros2_control/mujoco_ros2_control"]
+	path = ros2_control/mujoco_ros2_control
+	url = https://github.com/idesign0/id_mujoco_ros2_control.git
+	branch = main
+[submodule "ros2_control/nmea_hardware_interface"]
+	path = ros2_control/nmea_hardware_interface
+	url = https://github.com/OUXT-Polaris/nmea_hardware_interface.git
+	branch = master
+[submodule "ros2_control/onnxruntime_vendor"]
+	path = ros2_control/onnxruntime_vendor
+	url = https://github.com/ros-controls/onnxruntime_vendor.git
+	branch = main
+[submodule "ros2_control/realtime_tools"]
+	path = ros2_control/realtime_tools
+	url = https://github.com/ros-controls/realtime_tools.git
+	branch = master
+[submodule "ros2_control/robstride_ros2"]
+	path = ros2_control/robstride_ros2
+	url = https://github.com/s2015-turtle/robstride_ros2.git
+	branch = main
+[submodule "ros2_control/ros2_canopen"]
+	path = ros2_control/ros2_canopen
+	url = https://github.com/ros-industrial/ros2_canopen.git
+	branch = master
+[submodule "ros2_control/ros2_control"]
+	path = ros2_control/ros2_control
+	url = https://github.com/idesign0/id_ros2_control.git
+	branch = master
+[submodule "ros2_control/ros2_control_cmake"]
+	path = ros2_control/ros2_control_cmake
+	url = https://github.com/idesign0/id_ros2_control_cmake.git
+	branch = master
+[submodule "ros2_control/ros2_controllers"]
+	path = ros2_control/ros2_controllers
+	url = https://github.com/ros-controls/ros2_controllers.git
+	branch = master
+[submodule "ros2_control/soar_ros"]
+	path = ros2_control/soar_ros
+	url = https://github.com/THA-Embedded-Systems-Lab/soar_ros.git
+	branch = main
+[submodule "ros2_control/synapticon_ros2_control"]
+	path = ros2_control/synapticon_ros2_control
+	url = https://github.com/synapticon/synapticon_ros2_control.git
+	branch = rolling
+[submodule "ros2_control/topic_based_hardware_interfaces"]
+	path = ros2_control/topic_based_hardware_interfaces
+	url = https://github.com/ros-controls/topic_based_hardware_interfaces.git
+	branch = main
+[submodule "teleop/dbw_ros"]
+	path = teleop/dbw_ros
+	url = https://bitbucket.org/dataspeedinc/dbw_ros.git
+	branch = ros2
+[submodule "teleop/joy_tester"]
+	path = teleop/joy_tester
+	url = https://github.com/joshnewans/joy_tester.git
+	branch = main
+[submodule "teleop/joystick_drivers"]
+	path = teleop/joystick_drivers
+	url = https://github.com/ros-drivers/joystick_drivers.git
+	branch = ros2
+[submodule "teleop/leo_common"]
+	path = teleop/leo_common
+	url = https://github.com/LeoRover/leo_common-ros2.git
+	branch = ros2
+[submodule "teleop/teleop_tools"]
+	path = teleop/teleop_tools
+	url = https://github.com/ros-teleop/teleop_tools.git
+	branch = master
+[submodule "teleop/teleop_twist_joy"]
+	path = teleop/teleop_twist_joy
+	url = https://github.com/ros2/teleop_twist_joy.git
+	branch = rolling
+[submodule "teleop/teleop_twist_keyboard"]
+	path = teleop/teleop_twist_keyboard
+	url = https://github.com/ros2/teleop_twist_keyboard.git
+	branch = dashing
+[submodule "teleop/twist_mux"]
+	path = teleop/twist_mux
+	url = https://github.com/ros-teleop/twist_mux.git
+	branch = rolling
+[submodule "teleop/twist_mux_msgs"]
+	path = teleop/twist_mux_msgs
+	url = https://github.com/ros-teleop/twist_mux_msgs.git
+	branch = master
+[submodule "ament/ament_nodl"]
+	path = ament/ament_nodl
+	url = https://github.com/ubuntu-robotics/ament_nodl.git
+	branch = master
+[submodule "moveit/OctoMap/octomap"]
+	path = moveit/OctoMap/octomap
+	url = https://github.com/OctoMap/octomap.git
+	branch = v2.0.1
+[submodule "ros-drivers/imu_gnss/novatel_oem7_driver"]
+	path = ros-drivers/imu_gnss/novatel_oem7_driver
+	url = https://github.com/novatel/novatel_oem7_driver.git
+	branch = kilted
 [submodule "ros-drivers/nao_meshes"]
 	path = ros-drivers/nao_meshes
 	url = https://github.com/ros-naoqi/nao_meshes2.git
@@ -1466,689 +3010,62 @@
 	path = ros-drivers/naoqi_libqi
 	url = https://github.com/idesign0/id_libqi.git
 	branch = ros2
-[submodule "ros-planning/nav2_minimal_turtlebot_simulation"]
-	path = ros-planning/nav2_minimal_turtlebot_simulation
-	url = https://github.com/ros-navigation/nav2_minimal_turtlebot_simulation.git
-	branch = main
-[submodule "ros-visualization/NavMap"]
-	path = ros-visualization/NavMap
-	url = https://github.com/EasyNavigation/NavMap.git
-	branch = kilted
-[submodule "ros-planning/neo_nav2_bringup"]
-	path = ros-planning/neo_nav2_bringup
-	url = https://github.com/neobotix/neo_nav2_bringup.git
-	branch = kilted
-[submodule "fleet/nlohmann_json_schema_validator_vendor"]
-	path = fleet/nlohmann_json_schema_validator_vendor
-	url = https://github.com/open-rmf/nlohmann_json_schema_validator_vendor.git
-	branch = kilted
-[submodule "ros2_control/nmea_hardware_interface"]
-	path = ros2_control/nmea_hardware_interface
-	url = https://github.com/OUXT-Polaris/nmea_hardware_interface.git
-	branch = master
-[submodule "ros-drivers/nmea_msgs"]
-	path = ros-drivers/nmea_msgs
-	url = https://github.com/ros-drivers/nmea_msgs.git
-	branch = ros2
-[submodule "ros-drivers/nmea_navsat_driver"]
-	path = ros-drivers/nmea_navsat_driver
-	url = https://github.com/ros-drivers/nmea_navsat_driver.git
-	branch = ros2
-[submodule "ros-drivers/mobile_base/nobleo_socketcan_bridge"]
-	path = ros-drivers/mobile_base/nobleo_socketcan_bridge
-	url = https://github.com/nobleo/nobleo_socketcan_bridge.git
-	branch = main
-[submodule "ros-tooling/nodl_to_policy"]
-	path = ros-tooling/nodl_to_policy
-	url = https://github.com/osrf/nodl_to_policy.git
-	branch = master
-[submodule "ros-planning/nonpersistent_voxel_layer"]
-	path = ros-planning/nonpersistent_voxel_layer
-	url = https://github.com/SteveMacenski/nonpersistent_voxel_layer.git
-	branch = kilted
-[submodule "ros-drivers/imu_gnss/novatel_gps_driver"]
-	path = ros-drivers/imu_gnss/novatel_gps_driver
-	url = https://github.com/swri-robotics/novatel_gps_driver.git
-	branch = ros2-devel
-[submodule "ros-drivers/imu_gnss/novatel_oem7_driver"]
-	path = ros-drivers/imu_gnss/novatel_oem7_driver
-	url = https://github.com/novatel/novatel_oem7_driver.git
-	branch = kilted
-[submodule "ros-drivers/ntpd_driver"]
-	path = ros-drivers/ntpd_driver
-	url = https://github.com/vooon/ntpd_driver.git
-	branch = ros2
-[submodule "ros-drivers/imu_gnss/ntrip_client"]
-	path = ros-drivers/imu_gnss/ntrip_client
-	url = https://github.com/LORD-MicroStrain/ntrip_client.git
-	branch = ros2
-[submodule "ros-drivers/imu_gnss/ublox_dgnss"]
-	path = ros-drivers/imu_gnss/ublox_dgnss
-	url = https://github.com/aussierobots/ublox_dgnss.git
-	branch = main
-[submodule "ros-perception/pointcloud/octomap_mapping"]
-	path = ros-perception/pointcloud/octomap_mapping
-	url = https://github.com/idesign0/id_octomap_mapping.git
-	branch = ros2
-[submodule "ros-perception/pointcloud/octomap_ros"]
-	path = ros-perception/pointcloud/octomap_ros
-	url = https://github.com/OctoMap/octomap_ros.git
-	branch = ros2
-[submodule "ros-visualization/octomap_rviz_plugins"]
-	path = ros-visualization/octomap_rviz_plugins
-	url = https://github.com/OctoMap/octomap_rviz_plugins.git
-	branch = ros2
-[submodule "moveit/open_manipulator"]
-	path = moveit/open_manipulator
-	url = https://github.com/ROBOTIS-GIT/open_manipulator.git
-	branch = main
-[submodule "ros2_control/onnxruntime_vendor"]
-	path = ros2_control/onnxruntime_vendor
-	url = https://github.com/ros-controls/onnxruntime_vendor.git
-	branch = main
-[submodule "ros-perception/perception_open3d"]
-	path = ros-perception/perception_open3d
-	url = https://github.com/ros-perception/perception_open3d.git
-	branch = ros2
-[submodule "ros-perception/vision/openeb_vendor"]
-	path = ros-perception/vision/openeb_vendor
-	url = https://github.com/ros-event-camera/openeb_vendor.git
-	branch = release
-[submodule "ros-drivers/openni2_camera"]
-	path = ros-drivers/openni2_camera
-	url = https://github.com/ros-drivers/openni2_camera.git
-	branch = ros2
-[submodule "ros-drivers/lidar/ouster-ros"]
-	path = ros-drivers/lidar/ouster-ros
-	url = https://github.com/ouster-lidar/ouster-ros.git
-	branch = rolling-devel
 [submodule "ros-drivers/pepper_meshes"]
 	path = ros-drivers/pepper_meshes
 	url = https://github.com/ros-naoqi/pepper_meshes2.git
 	branch = main
-[submodule "moveit/pick_ik"]
-	path = moveit/pick_ik
-	url = https://github.com/idesign0/id_pick_ik.git
+[submodule "ros-planning/dependencies/ceres-solver"]
+	path = ros-planning/dependencies/ceres-solver
+	url = https://github.com/idesign0/id_ceres-solver-main
+	branch = 2.2.0
+[submodule "ros-planning/dependencies/geographiclib"]
+	path = ros-planning/dependencies/geographiclib
+	url = https://github.com/geographiclib/geographiclib.git
 	branch = main
-[submodule "moveit/picknik_controllers"]
-	path = moveit/picknik_controllers
-	url = https://github.com/PickNikRobotics/picknik_controllers.git
-	branch = main
-[submodule "ros-planning/ros2_planning_system"]
-	path = ros-planning/ros2_planning_system
-	url = https://github.com/idesign0/id_ros2_planning_system.git
-	branch = kilted-devel
-[submodule "ros2/interfaces/play_motion2"]
-	path = ros2/interfaces/play_motion2
-	url = https://github.com/pal-robotics/play_motion2.git
-	branch = humble-devel
-[submodule "ros-visualization/play_motion_builder"]
-	path = ros-visualization/play_motion_builder
-	url = https://github.com/idesign0/id_play_motion_builder.git
-	branch = humble-devel
-[submodule "ros-visualization/plotjuggler"]
-	path = ros-visualization/plotjuggler
-	url = https://github.com/facontidavide/PlotJuggler.git
-	branch = main-3.x
-[submodule "ros-visualization/plotjuggler_msgs"]
-	path = ros-visualization/plotjuggler_msgs
-	url = https://github.com/facontidavide/plotjuggler_msgs.git
-	branch = ros2
-[submodule "ros-visualization/plotjuggler_ros"]
-	path = ros-visualization/plotjuggler_ros
-	url = https://github.com/idesign0/id_plotjuggler-ros-plugins.git
-	branch = main
-[submodule "ros-perception/pointcloud/point_cloud_msg_wrapper"]
-	path = ros-perception/pointcloud/point_cloud_msg_wrapper
-	url = https://gitlab.com/ApexAI/point_cloud_msg_wrapper
-	branch = rolling
-[submodule "ros-perception/pointcloud/point_cloud_transport_tutorial"]
-	path = ros-perception/pointcloud/point_cloud_transport_tutorial
-	url = https://github.com/ros-perception/point_cloud_transport_tutorial.git
-	branch = kilted
-[submodule "ros-drivers/lidar/pointcloud_to_laserscan"]
-	path = ros-drivers/lidar/pointcloud_to_laserscan
-	url = https://github.com/idesign0/id_pointcloud_to_laserscan.git
-	branch = rolling
-[submodule "ros-visualization/polygon_ros"]
-	path = ros-visualization/polygon_ros
-	url = https://github.com/MetroRobots/polygon_ros.git
-	branch = kilted_and_prior
-[submodule "ros-planning/pose_cov_ops"]
-	path = ros-planning/pose_cov_ops
-	url = https://github.com/idesign0/id_pose_cov_ops.git
-	branch = master
-[submodule "ros2/interfaces/py_trees_ros_interfaces"]
-	path = ros2/interfaces/py_trees_ros_interfaces
-	url = https://github.com/splintered-reality/py_trees_ros_interfaces.git
-	branch = devel
-[submodule "ros-tooling/py_trees_ros_tutorials"]
-	path = ros-tooling/py_trees_ros_tutorials
-	url = https://github.com/splintered-reality/py_trees_ros_tutorials.git
-	branch = devel
-[submodule "fleet/pybind11_json_vendor"]
-	path = fleet/pybind11_json_vendor
-	url = https://github.com/open-rmf/pybind11_json_vendor.git
-	branch = kilted
-[submodule "ros-planning/python_mrpt_ros"]
-	path = ros-planning/python_mrpt_ros
-	url = https://github.com/idesign0/id_python_mrpt_ros.git
-	branch = main
-[submodule "autonomous_driving/qpoases_vendor"]
-	path = autonomous_driving/qpoases_vendor
-	url = https://github.com/Autoware-AI/qpoases_vendor.git
-	branch = ros2
-[submodule "ros2/interfaces/raspimouse2"]
-	path = ros2/interfaces/raspimouse2
-	url = https://github.com/rt-net/raspimouse2.git
-	branch = jazzy
-[submodule "ros-perception/vision/rc_common_msgs"]
-	path = ros-perception/vision/rc_common_msgs
-	url = https://github.com/roboception/rc_common_msgs_ros2.git
-	branch = master
-[submodule "ros-perception/vision/rc_dynamics_api"]
-	path = ros-perception/vision/rc_dynamics_api
-	url = https://github.com/idesign0/id_rc_dynamics_api.git
-	branch = master
-[submodule "ros-perception/vision/rc_genicam_api"]
-	path = ros-perception/vision/rc_genicam_api
-	url = https://github.com/roboception/rc_genicam_api.git
-	branch = master
-[submodule "ros-drivers/rc_genicam_driver"]
-	path = ros-drivers/rc_genicam_driver
-	url = https://github.com/roboception/rc_genicam_driver_ros2.git
-	branch = master
-[submodule "ros-perception/vision/rc_reason_clients"]
-	path = ros-perception/vision/rc_reason_clients
-	url = https://github.com/roboception/rc_reason_clients_ros2.git
-	branch = master
-[submodule "ros-perception/vision/rcdiscover"]
-	path = ros-perception/vision/rcdiscover
-	url = https://github.com/idesign0/id_rcdiscover.git
-	branch = macos-support
-[submodule "ros2/rclc"]
-	path = ros2/rclc
-	url = https://github.com/ros2/rclc.git
-	branch = kilted
-[submodule "ros2/rospy_message_converter"]
-	path = ros2/rospy_message_converter
-	url = https://github.com/DFKI-NI/rospy_message_converter.git
-	branch = kilted
-[submodule "ros2/interfaces/rcss3d_agent"]
-	path = ros2/interfaces/rcss3d_agent
-	url = https://github.com/ros-sports/rcss3d_agent.git
-	branch = rolling
-[submodule "ros-drivers/camera/realsense2_camera"]
-	path = ros-drivers/camera/realsense2_camera
-	url = https://github.com/IntelRealSense/realsense-ros.git
-	branch = ros2-master
-[submodule "ros-perception/pointcloud/rko_lio"]
-	path = ros-perception/pointcloud/rko_lio
-	url = https://github.com/PRBonn/rko_lio.git
-	branch = master
-[submodule "fleet/rmf_api_msgs"]
-	path = fleet/rmf_api_msgs
-	url = https://github.com/open-rmf/rmf_api_msgs.git
-	branch = kilted
-[submodule "fleet/rmf_battery"]
-	path = fleet/rmf_battery
-	url = https://github.com/open-rmf/rmf_battery.git
-	branch = kilted
-[submodule "fleet/rmf_building_map_msgs"]
-	path = fleet/rmf_building_map_msgs
-	url = https://github.com/open-rmf/rmf_building_map_msgs.git
-	branch = kilted
-[submodule "fleet/rmf_traffic_editor"]
-	path = fleet/rmf_traffic_editor
-	url = https://github.com/idesign0/id_rmf_traffic_editor.git
-	branch = kilted
-[submodule "fleet/rmf_simulation"]
-	path = fleet/rmf_simulation
-	url = https://github.com/open-rmf/rmf_simulation.git
-	branch = kilted
-[submodule "fleet/rmf_internal_msgs"]
-	path = fleet/rmf_internal_msgs
-	url = https://github.com/open-rmf/rmf_internal_msgs.git
-	branch = kilted
-[submodule "fleet/rmf_ros2"]
-	path = fleet/rmf_ros2
-	url = https://github.com/idesign0/id_rmf_ros2.git
-	branch = kilted
-[submodule "fleet/rmf_cmake_uncrustify"]
-	path = fleet/rmf_cmake_uncrustify
-	url = https://github.com/open-rmf/rmf_cmake_uncrustify.git
-	branch = rolling
-[submodule "fleet/rmf_demos"]
-	path = fleet/rmf_demos
-	url = https://github.com/open-rmf/rmf_demos.git
-	branch = kilted
-[submodule "fleet/rmf_variants"]
-	path = fleet/rmf_variants
-	url = https://github.com/open-rmf/rmf_variants.git
-	branch = kilted
-[submodule "fleet/rmf_task"]
-	path = fleet/rmf_task
-	url = https://github.com/open-rmf/rmf_task.git
-	branch = kilted
-[submodule "fleet/rmf_traffic"]
-	path = fleet/rmf_traffic
-	url = https://github.com/open-rmf/rmf_traffic.git
-	branch = kilted
-[submodule "fleet/rmf_utils"]
-	path = fleet/rmf_utils
-	url = https://github.com/open-rmf/rmf_utils.git
-	branch = kilted
-[submodule "fleet/rmf_visualization"]
-	path = fleet/rmf_visualization
-	url = https://github.com/open-rmf/rmf_visualization.git
-	branch = kilted
-[submodule "fleet/rmf_visualization_msgs"]
-	path = fleet/rmf_visualization_msgs
-	url = https://github.com/open-rmf/rmf_visualization_msgs.git
-	branch = kilted
-[submodule "middleware/graph_monitor"]
-	path = middleware/graph_monitor
-	url = https://github.com/ros-tooling/graph-monitor.git
-	branch = main
-[submodule "ros2/interfaces/robot_calibration"]
-	path = ros2/interfaces/robot_calibration
-	url = https://github.com/mikeferguson/robot_calibration.git
-	branch = ros2
-[submodule "moveit/ros2_robotiq_gripper"]
-	path = moveit/ros2_robotiq_gripper
-	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
-	branch = main
-[submodule "autonomous_driving/ros2_socketcan"]
-	path = autonomous_driving/ros2_socketcan
-	url = https://github.com/autowarefoundation/ros2_socketcan.git
-	branch = main
-[submodule "ros-tooling/ros2launch_security"]
-	path = ros-tooling/ros2launch_security
-	url = https://github.com/osrf/ros2launch_security.git
-	branch = main
-[submodule "ros2/interfaces/ros_babel_fish"]
-	path = ros2/interfaces/ros_babel_fish
-	url = https://github.com/idesign0/id_ros_babel_fish.git
-	branch = kilted
-[submodule "ros2/interfaces/ros_snapd_interfaces"]
-	path = ros2/interfaces/ros_snapd_interfaces
-	url = https://github.com/canonical/ros_snapd_interfaces.git
-	branch = ros2
-[submodule "ros2/ros_workspace"]
-	path = ros2/ros_workspace
-	url = https://github.com/ros2/ros_workspace.git
-	branch = latest
-[submodule "ros2/interfaces/rosbridge_suite"]
-	path = ros2/interfaces/rosbridge_suite
-	url = https://github.com/RobotWebTools/rosbridge_suite.git
-	branch = kilted
-[submodule "ros-drivers/mobile_base/rosbag2_to_video"]
-	path = ros-drivers/mobile_base/rosbag2_to_video
-	url = https://github.com/fictionlab/rosbag2_to_video.git
-	branch = ros2
-[submodule "ros-planning/rosbag_timing_inspector"]
-	path = ros-planning/rosbag_timing_inspector
-	url = https://github.com/MOLAorg/rosbag_timing_inspector.git
-	branch = develop
-[submodule "ros-visualization/rosx_introspection"]
-	path = ros-visualization/rosx_introspection
-	url = https://github.com/facontidavide/rosx_introspection.git
-	branch = master
-[submodule "ros-drivers/lidar/rplidar_ros"]
-	path = ros-drivers/lidar/rplidar_ros
-	url = https://github.com/allenh1/rplidar_ros.git
-	branch = ros2
-[submodule "ros-visualization/rqt_common_plugins"]
-	path = ros-visualization/rqt_common_plugins
-	url = https://github.com/ros-visualization/rqt_common_plugins.git
-	branch = ros2
-[submodule "ros-visualization/rqt_dotgraph"]
-	path = ros-visualization/rqt_dotgraph
-	url = https://github.com/niwcpac/rqt_dotgraph.git
-	branch = main
-[submodule "ros-visualization/rqt_gauges"]
-	path = ros-visualization/rqt_gauges
-	url = https://github.com/ToyotaResearchInstitute/gauges2.git
-	branch = main
-[submodule "ros-visualization/rqt_image_overlay"]
-	path = ros-visualization/rqt_image_overlay
-	url = https://github.com/ros-sports/rqt_image_overlay.git
-	branch = rolling
-[submodule "ros-visualization/rqt_image_view"]
-	path = ros-visualization/rqt_image_view
-	url = https://github.com/ros-visualization/rqt_image_view.git
-	branch = kilted
-[submodule "moveit/rqt_moveit"]
-	path = moveit/rqt_moveit
-	url = https://github.com/ros-visualization/rqt_moveit.git
-	branch = ros2
-[submodule "ros-visualization/rqt_robot_dashboard"]
-	path = ros-visualization/rqt_robot_dashboard
-	url = https://github.com/ros-visualization/rqt_robot_dashboard.git
-	branch = ROS2
-[submodule "ros-visualization/rqt_robot_monitor"]
-	path = ros-visualization/rqt_robot_monitor
-	url = https://github.com/ros-visualization/rqt_robot_monitor.git
-	branch = dashing-devel
-[submodule "ros-visualization/rqt_robot_steering"]
-	path = ros-visualization/rqt_robot_steering
-	url = https://github.com/ros-visualization/rqt_robot_steering.git
-	branch = kilted
-[submodule "ros-visualization/rqt_runtime_monitor"]
-	path = ros-visualization/rqt_runtime_monitor
-	url = https://github.com/ros-visualization/rqt_runtime_monitor.git
-	branch = rolling
-[submodule "ros-visualization/rqt_tf_tree"]
-	path = ros-visualization/rqt_tf_tree
-	url = https://github.com/ros-visualization/rqt_tf_tree.git
-	branch = humble
-[submodule "ros-drivers/lidar/rslidar_msg"]
-	path = ros-drivers/lidar/rslidar_msg
-	url = https://github.com/RoboSense-LiDAR/rslidar_msg.git
-	branch = master
-[submodule "ros-drivers/imu_gnss/rt_usb_9axisimu_driver"]
-	path = ros-drivers/imu_gnss/rt_usb_9axisimu_driver
-	url = https://github.com/idesign0/id_rt_usb_9axisimu_driver.git
-	branch = jazzy
-[submodule "ros-planning/rtabmap"]
-	path = ros-planning/rtabmap
-	url = https://github.com/introlab/rtabmap.git
-	branch = kilted-devel
-[submodule "ros-planning/rtabmap_ros"]
-	path = ros-planning/rtabmap_ros
-	url = https://github.com/idesign0/id_rtabmap_ros.git
-	branch = kilted-devel
-[submodule "ros2/interfaces/rtcm_msgs"]
-	path = ros2/interfaces/rtcm_msgs
-	url = https://github.com/tilk/rtcm_msgs.git
-	branch = master
-[submodule "ros-visualization/rviz_2d_overlay_plugins"]
-	path = ros-visualization/rviz_2d_overlay_plugins
-	url = https://github.com/idesign0/id_rviz_2d_overlay_plugins.git
-	branch = main
-[submodule "ros-visualization/rviz_satellite"]
-	path = ros-visualization/rviz_satellite
-	url = https://github.com/nobleo/rviz_satellite.git
-	branch = main
-[submodule "ros-drivers/imu_gnss/sbg_driver"]
-	path = ros-drivers/imu_gnss/sbg_driver
-	url = https://github.com/SBG-Systems/sbg_ros2.git
-	branch = master
-[submodule "geometry/sdformat_urdf"]
-	path = geometry/sdformat_urdf
-	url = https://github.com/ros/sdformat_urdf.git
-	branch = rolling
-[submodule "ros-drivers/imu_gnss/septentrio_gnss_driver"]
-	path = ros-drivers/imu_gnss/septentrio_gnss_driver
-	url = https://github.com/septentrio-gnss/septentrio_gnss_driver.git
-	branch = master
-[submodule "ros-drivers/lidar/sick_safetyscanners2"]
-	path = ros-drivers/lidar/sick_safetyscanners2
-	url = https://github.com/SICKAG/sick_safetyscanners2.git
-	branch = master
-[submodule "ros-drivers/lidar/sick_safetyscanners2_interfaces"]
-	path = ros-drivers/lidar/sick_safetyscanners2_interfaces
-	url = https://github.com/SICKAG/sick_safetyscanners2_interfaces.git
-	branch = master
-[submodule "ros-drivers/lidar/sick_safetyscanners_base"]
-	path = ros-drivers/lidar/sick_safetyscanners_base
-	url = https://github.com/idesign0/id_sick_safetyscanners_base.git
-	branch = ros2
-[submodule "ros-drivers/lidar/sick_safevisionary_base"]
-	path = ros-drivers/lidar/sick_safevisionary_base
-	url = https://github.com/SICKAG/sick_safevisionary_base.git
-	branch = main
-[submodule "ros-drivers/lidar/sick_safevisionary_ros2"]
-	path = ros-drivers/lidar/sick_safevisionary_ros2
-	url = https://github.com/SICKAG/sick_safevisionary_ros2.git
-	branch = main
-[submodule "ros-drivers/lidar/sick_scan_xd"]
-	path = ros-drivers/lidar/sick_scan_xd
-	url = https://github.com/idesign0/id_sick_scan_xd.git
-	branch = develop
-[submodule "ros2/interfaces/simple_actions"]
-	path = ros2/interfaces/simple_actions
-	url = https://github.com/DLu/simple_actions.git
-	branch = main
-[submodule "moveit/simple_grasping"]
-	path = moveit/simple_grasping
-	url = https://github.com/mikeferguson/simple_grasping.git
-	branch = ros2
-[submodule "ros2/interfaces/slg_msgs"]
-	path = ros2/interfaces/slg_msgs
-	url = https://github.com/ajtudela/slg_msgs.git
-	branch = main
-[submodule "ros-planning/SMACC2"]
-	path = ros-planning/SMACC2
-	url = https://github.com/idesign0/id_smacc2.git
-	branch = rolling
-[submodule "moveit/snowbot_operating_system"]
-	path = moveit/snowbot_operating_system
-	url = https://github.com/PickNikRobotics/snowbot_operating_system.git
-	branch = ros2
-[submodule "ros-perception/vision/soccer_interfaces"]
-	path = ros-perception/vision/soccer_interfaces
-	url = https://github.com/ros-sports/soccer_interfaces.git
-	branch = rolling
-[submodule "ros-visualization/soccer_vision_3d_rviz_markers"]
-	path = ros-visualization/soccer_vision_3d_rviz_markers
-	url = https://github.com/ros-sports/soccer_vision_3d_rviz_markers.git
-	branch = rolling
-[submodule "ament/sol_vendor"]
-	path = ament/sol_vendor
-	url = https://github.com/OUXT-Polaris/sol_vendor.git
-	branch = main
-[submodule "ros-perception/vision/marti_common"]
-	path = ros-perception/vision/marti_common
-	url = https://github.com/swri-robotics/marti_common.git
-	branch = ros2-devel
-[submodule "teleop/teleop_twist_joy"]
-	path = teleop/teleop_twist_joy
-	url = https://github.com/ros2/teleop_twist_joy.git
-	branch = rolling
-[submodule "teleop/teleop_twist_keyboard"]
-	path = teleop/teleop_twist_keyboard
-	url = https://github.com/ros2/teleop_twist_keyboard.git
-	branch = dashing
-[submodule "autonomous_driving/tensorrt_cmake_module"]
-	path = autonomous_driving/tensorrt_cmake_module
-	url = https://github.com/tier4/tensorrt_cmake_module.git
-	branch = main
-[submodule "geometry/tf2_2d"]
-	path = geometry/tf2_2d
-	url = https://github.com/locusrobotics/tf2_2d.git
-	branch = rolling
-[submodule "geometry/tf2_web_republisher"]
-	path = geometry/tf2_web_republisher
-	url = https://github.com/RobotWebTools/tf2_web_republisher.git
-	branch = ros2
-[submodule "ament/tinyspline_vendor"]
-	path = ament/tinyspline_vendor
-	url = https://github.com/wep21/tinyspline_vendor.git
-	branch = main
-[submodule "ros-tooling/topic_tools"]
-	path = ros-tooling/topic_tools
-	url = https://github.com/ros-tooling/topic_tools.git
-	branch = kilted
-[submodule "ros-planning/turtlebot3"]
-	path = ros-planning/turtlebot3
-	url = https://github.com/ROBOTIS-GIT/turtlebot3.git
-	branch = main
-[submodule "gzsim/turtlebot3_simulations"]
-	path = gzsim/turtlebot3_simulations
-	url = https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
-	branch = main
-[submodule "ros-drivers/arm/turtlebot3_msgs"]
-	path = ros-drivers/arm/turtlebot3_msgs
-	url = https://github.com/ROBOTIS-GIT/turtlebot3_msgs.git
-	branch = main
-[submodule "moveit/tuw_msgs"]
-	path = moveit/tuw_msgs
-	url = https://github.com/tuw-robotics/tuw_msgs.git
-	branch = ros2
-[submodule "autonomous_driving/tvm_vendor"]
-	path = autonomous_driving/tvm_vendor
-	url = https://github.com/autowarefoundation/tvm_vendor.git
-	branch = main
-[submodule "teleop/twist_mux"]
-	path = teleop/twist_mux
-	url = https://github.com/ros-teleop/twist_mux.git
-	branch = rolling
-[submodule "teleop/twist_mux_msgs"]
-	path = teleop/twist_mux_msgs
-	url = https://github.com/ros-teleop/twist_mux_msgs.git
-	branch = master
-[submodule "ros-drivers/imu_gnss/ublox"]
-	path = ros-drivers/imu_gnss/ublox
-	url = https://github.com/idesign0/id_ublox.git
-	branch = ros2
-[submodule "ros2/interfaces/udp_msgs"]
-	path = ros2/interfaces/udp_msgs
-	url = https://github.com/flynneva/udp_msgs.git
-	branch = main
-[submodule "ament/uncrustify_vendor"]
-	path = ament/uncrustify_vendor
-	url = https://github.com/ament/uncrustify_vendor.git
-	branch = kilted
-[submodule "ros-drivers/arm/ur_robot_driver"]
-	path = ros-drivers/arm/ur_robot_driver
-	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git
-	branch = kilted
-[submodule "ros-drivers/arm/ur_client_library"]
-	path = ros-drivers/arm/ur_client_library
-	url = https://github.com/idesign0/id_Universal_Robots_Client_Library.git
-	branch = master
-[submodule "ros-drivers/arm/ur_description"]
-	path = ros-drivers/arm/ur_description
-	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git
-	branch = rolling
-[submodule "ros-drivers/arm/ur_msgs"]
-	path = ros-drivers/arm/ur_msgs
-	url = https://github.com/ros-industrial/ur_msgs.git
-	branch = humble-devel
-[submodule "ros-drivers/arm/ur_simulation_gz"]
-	path = ros-drivers/arm/ur_simulation_gz
-	url = https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation.git
-	branch = ros2
-[submodule "geometry/urdf_launch"]
-	path = geometry/urdf_launch
-	url = https://github.com/ros/urdf_launch.git
-	branch = main
-[submodule "geometry/urdf_tutorial"]
-	path = geometry/urdf_tutorial
-	url = https://github.com/ros/urdf_tutorial.git
-	branch = ros2
-[submodule "geometry/urdf_parser_py"]
-	path = geometry/urdf_parser_py
-	url = https://github.com/ros/urdf_parser_py.git
-	branch = ros2
-[submodule "ros-drivers/lidar/urg_c"]
-	path = ros-drivers/lidar/urg_c
-	url = https://github.com/ros-drivers/urg_c.git
-	branch = ros2-devel
-[submodule "ros-drivers/lidar/urg_node"]
-	path = ros-drivers/lidar/urg_node
-	url = https://github.com/ros-drivers/urg_node.git
-	branch = ros2-devel
-[submodule "ros-drivers/lidar/urg_node_msgs"]
-	path = ros-drivers/lidar/urg_node_msgs
-	url = https://github.com/ros-drivers/urg_node_msgs.git
-	branch = master
-[submodule "ros-drivers/camera/usb_cam"]
-	path = ros-drivers/camera/usb_cam
-	url = https://github.com/ros-drivers/usb_cam.git
-	branch = main
-[submodule "ros-drivers/camera/v4l2_camera"]
-	path = ros-drivers/camera/v4l2_camera
-	url = https://gitlab.com/boldhearts/ros2_v4l2_camera.git
-	branch = rolling
-[submodule "ros-drivers/lidar/velodyne"]
-	path = ros-drivers/lidar/velodyne
-	url = https://github.com/ros-drivers/velodyne.git
-	branch = ros2
-[submodule "ros-perception/vision/vision_msgs_layers"]
-	path = ros-perception/vision/vision_msgs_layers
-	url = https://github.com/ros-sports/vision_msgs_layers.git
-	branch = rolling
-[submodule "ros-drivers/imu_gnss/vrpn"]
-	path = ros-drivers/imu_gnss/vrpn
-	url = https://github.com/vrpn/vrpn.git
-	branch = master
-[submodule "ros-drivers/imu_gnss/vrpn_mocap"]
-	path = ros-drivers/imu_gnss/vrpn_mocap
-	url = https://github.com/alvinsunyixiao/vrpn_mocap.git
-	branch = main
-[submodule "ros-planning/warehouse_ros_sqlite"]
-	path = ros-planning/warehouse_ros_sqlite
-	url = https://github.com/ros-planning/warehouse_ros_sqlite.git
-	branch = ros2
-[submodule "aerial/webots_ros2"]
-	path = aerial/webots_ros2
-	url = https://github.com/idesign0/id_webots_ros2.git
-	branch = master
-[submodule "ros-perception/pointcloud/yasmin"]
-	path = ros-perception/pointcloud/yasmin
-	url = https://github.com/uleroboticsgroup/yasmin.git
-	branch = main
-[submodule "ros-drivers/zbar_ros"]
-	path = ros-drivers/zbar_ros
-	url = https://github.com/ros-drivers/zbar_ros.git
-	branch = rolling
-[submodule "ros-drivers/camera/zed-ros2-interfaces"]
-	path = ros-drivers/camera/zed-ros2-interfaces
-	url = https://github.com/stereolabs/zed-ros2-interfaces.git
-	branch = master
-[submodule "middleware/zenoh_bridge_dds"]
-	path = middleware/zenoh_bridge_dds
-	url = https://github.com/eclipse-zenoh/zenoh-plugin-dds.git
-	branch = master
-[submodule "autonomous_driving/zmqpp_vendor"]
-	path = autonomous_driving/zmqpp_vendor
-	url = https://github.com/autowarefoundation/zmqpp_vendor.git
-	branch = main
-[submodule "ros-visualization/rqt_plot"]
-	path = ros-visualization/rqt_plot
-	url = https://github.com/ros-visualization/rqt_plot.git
-	branch = kilted
-[submodule "ros-visualization/rqt_publisher"]
-	path = ros-visualization/rqt_publisher
-	url = https://github.com/ros-visualization/rqt_publisher.git
-	branch = kilted
-[submodule "middleware/rmw_gurumdds"]
-	path = middleware/rmw_gurumdds
-	url = https://github.com/ros2/rmw_gurumdds.git
-	branch = rolling
-[submodule "middleware/rmw_desert"]
-	path = middleware/rmw_desert
-	url = https://github.com/signetlabdei/rmw_desert.git
-	branch = kilted
-[submodule "middleware/rmw_zenoh"]
-	path = middleware/rmw_zenoh
-	url = https://github.com/ros2/rmw_zenoh.git
-	branch = kilted
-[submodule "ament/rosidl_rust"]
-	path = ament/rosidl_rust
-	url = https://github.com/ros2-rust/rosidl_rust.git
-	branch = main
-[submodule "middleware/rosidlcpp"]
-	path = _disabled/rosidlcpp
-	url = https://github.com/Tonywelte/rosidlcpp.git
-	branch = kilted
-[submodule "ros-planning/dependencies/gtsam"]
-	path = ros-planning/dependencies/gtsam
-	url = https://github.com/borglab/gtsam.git
-	branch = 4.2.2
 [submodule "ros-planning/dependencies/lua"]
 	path = ros-planning/dependencies/lua
 	url = https://github.com/idesign0/id_lua.git
 	branch = 5.3
-[submodule "ros-visualization/color_util"]
-	path = ros-visualization/color_util
-	url = https://github.com/MetroRobots/color_util.git
-[submodule "ros-planning/kairos"]
-	path = ros-planning/kairos
-	url = https://github.com/PlanSys2/kairos.git
+[submodule "ros-planning/dependencies/xtensor"]
+	path = ros-planning/dependencies/xtensor
+	url = https://github.com/xtensor-stack/xtensor.git
+	branch = 0.25.0
+[submodule "ros-planning/dependencies/xtl"]
+	path = ros-planning/dependencies/xtl
+	url = https://github.com/xtensor-stack/xtl.git
+	branch = 0.7.5
+[submodule "ros-planning/grid_map"]
+	path = ros-planning/grid_map
+	url = https://github.com/idesign0/id_grid_map.git
+	branch = lyrical
+[submodule "ros-planning/navigation2_auxiliary"]
+	path = ros-planning/navigation2_auxiliary
+	url = https://github.com/ros-navigation/navigation2_auxiliary.git
 	branch = main
+[submodule "ros-planning/navigation2_dynamic"]
+	path = ros-planning/navigation2_dynamic
+	url = https://github.com/ros-navigation/navigation2_dynamic.git
+	branch = master
+[submodule "ros-planning/neo_nav2_bringup"]
+	path = ros-planning/neo_nav2_bringup
+	url = https://github.com/neobotix/neo_nav2_bringup.git
+	branch = lyrical
+[submodule "ros-visualization/etsi_its_messages"]
+	path = ros-visualization/etsi_its_messages
+	url = https://github.com/idesign0/id_etsi_its_messages.git
+	branch = main
+[submodule "ros/backward-cpp"]
+	path = ros/backward-cpp
+	url = https://github.com/bombela/backward-cpp.git
+	branch = master
+[submodule "ros2/interfaces/kinematic_pose_msgs"]
+	path = ros2/interfaces/kinematic_pose_msgs
+	url = https://github.com/qleonardolp/kinematic_pose_msgs.git
+	branch = master
+[submodule "ros2/interfaces/mocap4r2_msgs"]
+	path = ros2/interfaces/mocap4r2_msgs
+	url = https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git
+	branch = kilted
 [submodule "ros-commondep/boost_vendor/boost"]
 	path = ros-commondep/boost_vendor/boost
 	url = https://github.com/boostorg/boost.git

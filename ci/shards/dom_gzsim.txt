@@ -1,3 +1,4 @@
+aws_robomaker_small_warehouse_world
 delphi_esr_msgs
 delphi_mrr_msgs
 delphi_srr_msgs
@@ -7,15 +8,13 @@ dolly_follow
 dolly_gazebo
 dolly_ignition
 dolly_tests
+doom_ros
 gps_tools
 gps_umd
 gpsd_client
 gz_ros2_control_demos
 gz_ros2_control_tests
 ibeo_msgs
-ign_rviz
-ign_rviz_common
-ign_rviz_plugins
 kartech_linear_actuator_msgs
 leo_gz_bringup
 leo_gz_plugins
@@ -23,9 +22,9 @@ leo_gz_worlds
 leo_simulator
 marine_sensor_msgs
 mobileye_560_660_msgs
+mocap4r2_gz_demos
+mocap4r2_gz_plugin
 neobotix_usboard_msgs
-ros_gz
 test_ros_gz_bridge
 turtlebot3_fake_node
-turtlebot3_gazebo
 turtlebot3_simulations

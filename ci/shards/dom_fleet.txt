@@ -1,11 +1,9 @@
-menge_vendor
 nlohmann_json_schema_validator_vendor
 pybind11_json_vendor
 rmf_api_msgs
 rmf_battery
 rmf_building_map_msgs
 rmf_building_map_tools
-rmf_building_sim_gz_plugins
 rmf_charger_msgs
 rmf_charging_schedule
 rmf_cmake_uncrustify
@@ -28,7 +26,6 @@ rmf_obstacle_msgs
 rmf_reservation_msgs
 rmf_reservation_node
 rmf_robot_sim_common
-rmf_robot_sim_gz_plugins
 rmf_scheduler_msgs
 rmf_site_map_msgs
 rmf_task
@@ -38,7 +35,6 @@ rmf_task_sequence
 rmf_traffic
 rmf_traffic_editor
 rmf_traffic_editor_assets
-rmf_traffic_editor_test_maps
 rmf_traffic_examples
 rmf_traffic_msgs
 rmf_traffic_ros2
