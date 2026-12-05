@@ -746,22 +746,13 @@ runs:
         which python3
         python3 --version
         echo "/opt/homebrew/opt/$PY/libexec/bin" >> $GITHUB_PATH
-        # Homebrew's python@X ships pip without pip's RECORD file, so pip cannot replace itself:
-        # "Cannot uninstall pip 26.2.2 ... no RECORD file ... installed by brew" ended the
-        # lyrical gz job (47368638448) here. Homebrew upgrades that pip with the formula; only a
-        # python.org framework needs the self-upgrade.
-        if [ "${PYTHON_KIND:-framework}" != "brew" ]; then
-          python3 -m pip install --upgrade pip --break-system-packages
-        fi
+        # Homebrew owns pip and every Python package its formulae put into python@X (cryptography,
+        # certifi, pycparser on lyrical), all without pip's RECORD file, so pip can neither upgrade
+        # itself ("Cannot uninstall pip ... installed by brew", lyrical 47368638448) nor replace
+        # them under -U ("Cannot uninstall cryptography", 47509713888). Homebrew upgrades those
+        # with their formulae; pip only adds what is missing. Pins in the list are still enforced.
         python3 -m pip --version
-        # Same reason for the package list: Homebrew formulae install some Python packages into
-        # python@X themselves (cryptography, certifi, pycparser on lyrical), without RECORD files,
-        # and `-U` made pip try to replace them: "Cannot uninstall cryptography 50.0.2 ... installed
-        # by brew" (lyrical 47509713888). With Homebrew Python, Homebrew owns what it installed;
-        # pip only adds what is missing (pins are still enforced). The framework keeps -U.
-        PIP_UPGRADE="-U"
-        [ "${PYTHON_KIND:-framework}" = "brew" ] && PIP_UPGRADE=""
-        python3 -m pip install $PIP_UPGRADE \
+        python3 -m pip install \
           --break-system-packages \
           --config-settings="--global-option=build_ext" \
           --config-settings="--global-option=-I$(brew --prefix graphviz)/include/" \
