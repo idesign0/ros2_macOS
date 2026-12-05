@@ -1,5 +1,8 @@
 # base_a (kilted) — dependency-ordered first/second half of base, from colcon's own
 # `colcon list --topological-order` (authoritative dep resolution). Prefix = deps.
+# websocketpp (id_websocketpp: 0.8.2 + Boost 1.87 port; Homebrew disabled its formula) -- header-only,
+# here so it is installed before every domain (rmf_websocket in dom_fleet needs it).
+websocketpp
 ament_lint
 ament_package
 backward_ros
