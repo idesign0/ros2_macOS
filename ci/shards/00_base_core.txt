@@ -89,10 +89,9 @@ autoware_auto_vehicle_msgs
 autoware_behavior_velocity_planner_common
 autoware_cmake
 autoware_common_msgs
-autoware_component_interface_admission
 autoware_component_interface_specs
+autoware_component_interface_admission
 autoware_control_msgs
-autoware_interface_spec_lint
 autoware_internal_control_msgs
 autoware_internal_debug_msgs
 autoware_internal_localization_msgs
@@ -101,6 +100,7 @@ autoware_internal_msgs
 autoware_internal_perception_msgs
 autoware_internal_planning_msgs
 autoware_interpolation
+autoware_interface_spec_lint
 autoware_lanelet2_extension
 autoware_lanelet2_utils
 autoware_lint_common
@@ -127,9 +127,9 @@ autoware_trajectory
 autoware_utils_debug
 autoware_utils_diagnostics
 autoware_utils_geometry
-autoware_utils_launch
 autoware_utils_logging
 autoware_utils_math
+autoware_utils_launch
 autoware_utils_pcl
 autoware_utils_rclcpp
 autoware_utils_system
@@ -338,8 +338,8 @@ kompass_interfaces
 kortex_description
 kuka_driver_interfaces
 kuka_external_control_sdk
-kuka_lbr_iico_support
 kuka_lbr_iisy_support
+kuka_lbr_iico_support
 kuka_lbr_iiwa_support
 kuka_resources
 lanelet2_core
@@ -621,10 +621,10 @@ rclc
 rclcpp
 rclcpp_action
 rclcpp_cascade_lifecycle
+rclpy_cascade_lifecycle
 rclcpp_components
 rclcpp_lifecycle
 rclpy
-rclpy_cascade_lifecycle
 rclpy_message_converter
 rclpy_message_converter_msgs
 rcpputils
@@ -707,12 +707,12 @@ ros_gz_image
 ros_gz_interfaces
 ros_gz_sim
 ros_gz_sim_demos
+ros_industrial_cmake_boilerplate
 ros_ign_bridge
 ros_ign_gazebo
 ros_ign_gazebo_demos
 ros_ign_image
 ros_ign_interfaces
-ros_industrial_cmake_boilerplate
 ros_snapd_interfaces
 ros_testing
 rosapi
@@ -964,7 +964,6 @@ visualization_msgs
 warehouse_ros
 warehouse_ros_sqlite
 webots_ros2_msgs
-websocketpp
 weight_scale_interfaces
 wiimote_msgs
 wireless_msgs
@@ -975,3 +974,5 @@ xtl
 yasmin_msgs
 zed_description
 zed_msgs
+# websocketpp: id_websocketpp (0.8.2 + Boost 1.87 port), header-only; Homebrew disabled the formula.
+websocketpp
