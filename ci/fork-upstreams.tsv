@@ -90,3 +90,4 @@ ros2_control/mujoco_ros2_control	https://github.com/ros-controls/mujoco_ros2_con
 ros2_control/ros2_control	https://github.com/ros-controls/ros2_control.git
 ros2_control/ros2_control_cmake	https://github.com/ros-controls/ros2_control_cmake.git
 moveit/OctoMap/octomap	https://github.com/OctoMap/octomap.git
+ros-commondep/websocketpp	https://github.com/zaphoyd/websocketpp.git

@@ -694,6 +694,7 @@ visualization_msgs
 warehouse_ros
 warehouse_ros_sqlite
 web_video_server
+websocketpp
 xacro
 yaets
 zlib_point_cloud_transport

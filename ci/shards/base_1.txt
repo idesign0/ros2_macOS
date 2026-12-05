@@ -1,6 +1,9 @@
 # ci/shards/base_1.txt -- lyrical base layer 1 (foundation); boost_vendor first (built alone by the step before base-1, listed so no domain rebuilds it).
 # Consecutive third of the base packages in `colcon list --topological-order`: every package
 # depends only on this part or earlier ones. Generated 2026-12-04 from the lyrical .gitmodules.
+# websocketpp (id_websocketpp: 0.8.2 + Boost 1.87 port; Homebrew disabled its formula) -- header-only,
+# here so it is installed before every domain (rmf_websocket in dom_fleet needs it).
+websocketpp
 boost_vendor
 ament_lint
 ament_package
