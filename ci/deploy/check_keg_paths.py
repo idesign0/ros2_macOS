@@ -42,25 +42,23 @@ ap.add_argument("tree")
 ap.add_argument("--prefix", required=True)
 ap.add_argument("--allow")
 ap.add_argument("--report")
-ap.add_argument("--python", default="framework:3.11", metavar="framework:X.Y|brew:X.Y",
-                help="the one Python this keg runs on: python.org's framework build or "
-                     "Homebrew's python@X.Y. Any other is reported.")
+ap.add_argument("--python", default=os.environ.get("PYTHON_VERSION", "3.11"), metavar="X.Y",
+                help="the one Python this keg runs on: Homebrew's python@X.Y (default: the "
+                     "distro's PYTHON_VERSION). Any other Python, and any python.org framework, "
+                     "is reported. 'brew:X.Y' is accepted too.")
 a = ap.parse_args()
-py_kind, _, py_ver = a.python.partition(":")
-if py_kind not in ("framework", "brew") or not re.fullmatch(r"3\.\d+", py_ver):
-    ap.error("--python must be framework:X.Y or brew:X.Y")
+py_ver = a.python.split(":", 1)[1] if a.python.startswith("brew:") else a.python
+if not re.fullmatch(r"3\.\d+", py_ver):
+    ap.error("--python must be X.Y (Homebrew python@X.Y)")
 tree = os.path.realpath(a.tree)
 prefix = a.prefix.rstrip("/")
 
 MAGIC = {b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"}
 END = rb"[^\s\"'`;:,()<>\[\]{}|\\\x00-\x1f\x7f-\xff]*"
 _fw, _v = rb"/Library/Frameworks/Python\.framework/Versions/", re.escape(py_ver).encode()
-if py_kind == "framework":
-    python_re = re.compile(_fw + rb"(?!" + _v + rb"\b)\d+\.\d+" + END)
-    PY_DIR = f"/Library/Frameworks/Python.framework/Versions/{py_ver}/"
-else:
-    python_re = re.compile(_fw + rb"\d+\.\d+|/opt/homebrew/opt/python@(?!" + _v + rb"\b)3\.\d+" + END)
-    PY_DIR = f"/opt/homebrew/opt/python@{py_ver}/"
+# Homebrew Python only: any python.org framework path, or another python@X, is a leak.
+python_re = re.compile(_fw + rb"\d+\.\d+|/opt/homebrew/opt/python@(?!" + _v + rb"\b)3\.\d+" + END)
+PY_DIR = f"/opt/homebrew/opt/python@{py_ver}/"
 PATTERNS = {
     "runner": re.compile(rb"/Users/runner/" + END),
     "tmp": re.compile(rb"(?:/private/tmp/|/private/var/folders/|/tmp/buildd/)" + END),

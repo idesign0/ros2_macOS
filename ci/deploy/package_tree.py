@@ -237,7 +237,7 @@ SELF_PREFIXES = ()
 # every rclpy / rosidl_generator_py module was built for: a bundled copy is a second
 # libpython in the user's interpreter process (kilted-python 46499867959 vendored it and
 # linked 278 modules to the copy). References stay absolute, on the version-free opt path.
-# Set from --runtime-keg; empty = bundle everything (the python.org framework distros).
+# Set from --runtime-keg (python@X.Y: Homebrew Python is a runtime dependency, not bundled).
 RUNTIME_KEGS = ()
 RUNTIME_CELLAR = None
 
