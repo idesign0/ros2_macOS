@@ -1,10 +1,11 @@
+# easynav_common's tracing session; colcon topo-orders it before easynav_common.
+# yaets: vendored (ros-commondep/yaets, upstream fmrico/yaets) — provides yaets::yaets for
 ackermann_msgs
 ackermann_steering_controller
 action_msgs
 actionlib_msgs
 actuator_msgs
 admittance_controller
-battery_state_broadcaster
 ament_black
 ament_clang_format
 ament_clang_tidy
@@ -74,6 +75,7 @@ autoware_auto_planning_msgs
 autoware_auto_system_msgs
 autoware_auto_vehicle_msgs
 backward_ros
+battery_state_broadcaster
 behaviortree_cpp
 bicycle_steering_controller
 bond
@@ -111,9 +113,6 @@ domain_coordinator
 dynamixel_hardware_interface
 dynamixel_interfaces
 dynamixel_sdk
-# yaets: vendored (ros-commondep/yaets, upstream fmrico/yaets) — provides yaets::yaets for
-# easynav_common's tracing session; colcon topo-orders it before easynav_common.
-yaets
 easynav_common
 easynav_controller
 easynav_core
@@ -121,8 +120,8 @@ easynav_interfaces
 easynav_localizer
 easynav_maps_manager
 easynav_planner
-easynav_sensors
 easynav_recovery
+easynav_sensors
 easynav_system
 effort_controllers
 eigen3_cmake_module
@@ -236,8 +235,8 @@ mrt_cmake_modules
 nav_msgs
 navmap_core
 navmap_ros
-navmap_tools
 navmap_ros_interfaces
+navmap_tools
 nmea_msgs
 object_recognition_msgs
 octomap-distribution
@@ -507,5 +506,7 @@ vision_opencv
 visualization_msgs
 warehouse_ros
 warehouse_ros_sqlite
+websocketpp
 xacro
+yaets
 zstd_image_transport
