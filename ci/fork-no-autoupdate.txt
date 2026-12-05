@@ -23,7 +23,11 @@ ros-planning/mrpt_navigation
 ros-planning/mrpt_path_planning
 ros-planning/mrpt_ros_bridge
 ros-planning/mrpt_sensors
-ros-planning/rtabmap_ros
+# ros-planning/rtabmap_ros: UNPINNED 2026-12-05 on kilted. The pin guarded against "an RTABMap
+# version brew does not ship", but the core is now built in-tree from introlab/rtabmap
+# kilted-devel, which is not pinned: it renamed g2o/PixelVariance -> Optimizer/PixelVariance
+# and the pinned rtabmap_ros (19 behind) stopped compiling (rtabmap_slam, kilted-python
+# 47312477712). A one-sided pin again; both now track kilted-devel together.
 # ros-planning/easynav_plugins was pinned here from this file's first commit (4fe39eb0,
 # 2026-10-09) with no recorded reason, and that pin is what broke the build: the plugins
 # fork froze at upstream's 2026-07-26 tree while ros2_control/easynav (the core repo) is
