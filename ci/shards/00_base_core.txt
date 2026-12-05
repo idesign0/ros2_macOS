@@ -1,3 +1,5 @@
+# easynav_common's tracing session; colcon topo-orders it before easynav_common.
+# yaets: vendored (ros-commondep/yaets, upstream fmrico/yaets) — provides yaets::yaets for
 ackermann_msgs
 ackermann_steering_controller
 action_msgs
@@ -5,7 +7,6 @@ action_tutorials_interfaces
 actionlib_msgs
 actuator_msgs
 admittance_controller
-battery_state_broadcaster
 ament_black
 ament_clang_format
 ament_clang_tidy
@@ -69,11 +70,14 @@ aruco_msgs
 aruco_opencv_msgs
 axis_description
 backward_ros
+battery_state_broadcaster
 behaviortree_cpp
+behaviortree_ros2
 bicycle_steering_controller
 bond
 bondcpp
 bondpy
+btcpp_ros2_interfaces
 builtin_interfaces
 camera_calibration
 camera_calibration_parsers
@@ -137,9 +141,6 @@ dwb_plugins
 dynamixel_hardware_interface
 dynamixel_interfaces
 dynamixel_sdk
-# yaets: vendored (ros-commondep/yaets, upstream fmrico/yaets) — provides yaets::yaets for
-# easynav_common's tracing session; colcon topo-orders it before easynav_common.
-yaets
 easynav_common
 easynav_controller
 easynav_core
@@ -147,8 +148,8 @@ easynav_interfaces
 easynav_localizer
 easynav_maps_manager
 easynav_planner
-easynav_sensors
 easynav_recovery
+easynav_sensors
 easynav_system
 effort_controllers
 eigen3_cmake_module
@@ -222,8 +223,8 @@ kinematics_interface
 kinematics_interface_kdl
 kortex_description
 kuka_external_control_sdk
-kuka_lbr_iisy_support
 kuka_lbr_iico_support
+kuka_lbr_iisy_support
 kuka_lbr_iiwa_support
 kuka_resources
 laser_filters
@@ -339,8 +340,8 @@ nav_msgs
 navigation2
 navmap_core
 navmap_ros
-navmap_tools
 navmap_ros_interfaces
+navmap_tools
 nmea_msgs
 object_recognition_msgs
 octomap-distribution
@@ -350,9 +351,9 @@ octomap_rviz_plugins
 octomap_server
 omni_wheel_drive_controller
 opennav_docking
-opennav_following
 opennav_docking_bt
 opennav_docking_core
+opennav_following
 osrf_pycommon
 osrf_testing_tools_cpp
 pal_statistics
@@ -664,10 +665,10 @@ vision_opencv
 visualization_msgs
 warehouse_ros
 warehouse_ros_sqlite
+websocketpp
 xacro
 xtensor
 xtl
+yaets
 zed_description
 zstd_image_transport
-btcpp_ros2_interfaces
-behaviortree_ros2
