@@ -170,6 +170,41 @@ if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feed
         set(Boost_DIR "${_brew_boost_cmake_dir}" CACHE PATH "" FORCE)
     endif()
     set(CMAKE_PREFIX_PATH "/opt/homebrew/opt/boost;${CMAKE_PREFIX_PATH}")
+    # ci-boost-python-keg: every build job runs `brew unlink boost-python3` on purpose (so it
+    # cannot mix into the rest of the tree), which removes /opt/homebrew/lib/cmake/boost_python-*
+    # and boost_numpy-*. eigenpy's config then asks brew Boost's BoostConfig for the python
+    # component (find_dependency(Boost ... python3NN)), which looks only beside itself:
+    #   Could not find a package configuration file provided by "boost_python" (1.92.0)
+    # (kinematics_interface_pinocchio, linear_feedback_controller in kilted-python 47312477712).
+    # The keg's own config cannot be used in place: it includes ../BoostDetectToolset-<v>.cmake,
+    # which lives in the boost keg, and it locates its libraries at <config dir>/../.. /lib. So
+    # rebuild the linked layout for this project only, inside its build dir, as symlinks:
+    #   <mirror>/lib/cmake/boost_python-<v>, boost_numpy-<v>  -> boost-python3 keg
+    #   <mirror>/lib/cmake/BoostDetectToolset-<v>.cmake       -> boost keg
+    #   <mirror>/lib/libboost_python3NN.dylib, libboost_numpy3NN.dylib -> boost-python3 keg
+    # Nothing in Homebrew is relinked; the dylibs keep their keg install names.
+    set(_ci_bpk "${CMAKE_BINARY_DIR}/ci-boost-python")
+    file(GLOB _ci_bpk_cfg "/opt/homebrew/opt/boost-python3/lib/cmake/boost_python-*"
+                          "/opt/homebrew/opt/boost-python3/lib/cmake/boost_numpy-*"
+                          "/opt/homebrew/opt/boost/lib/cmake/BoostDetectToolset-*.cmake")
+    file(GLOB _ci_bpk_lib "/opt/homebrew/opt/boost-python3/lib/libboost_*")
+    if(_ci_bpk_cfg AND _ci_bpk_lib)
+      file(MAKE_DIRECTORY "${_ci_bpk}/lib/cmake")
+      foreach(_ci_bpk_src IN LISTS _ci_bpk_cfg _ci_bpk_lib)
+        get_filename_component(_ci_bpk_name "${_ci_bpk_src}" NAME)
+        if(_ci_bpk_src MATCHES "/cmake/")
+          set(_ci_bpk_dst "${_ci_bpk}/lib/cmake/${_ci_bpk_name}")
+        else()
+          set(_ci_bpk_dst "${_ci_bpk}/lib/${_ci_bpk_name}")
+        endif()
+        if(NOT EXISTS "${_ci_bpk_dst}")
+          file(CREATE_LINK "${_ci_bpk_src}" "${_ci_bpk_dst}" SYMBOLIC)
+        endif()
+      endforeach()
+      set(CMAKE_PREFIX_PATH "${_ci_bpk};${CMAKE_PREFIX_PATH}")
+    endif()
+    unset(_ci_bpk_cfg)
+    unset(_ci_bpk_lib)
 else()
     message(STATUS "Using custom CMake Boost for ${CMAKE_PROJECT_NAME}")
 
