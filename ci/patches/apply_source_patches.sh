@@ -308,7 +308,7 @@ for _p in rmf_task_ros2 rmf_fleet_adapter rmf_fleet_adapter_python rmf_visualiza
   [ -f "$f" ] || continue
   grep -q 'ci-rmf-yamlcpp-ns' "$f" && continue
   grep -qE '^project\(' "$f" || continue
-  perl -0pi -e 's{(\nproject\([^\n]*\)\n)}{$1\n# ci-rmf-yamlcpp-ns: find_package(rmf_traffic_ros2) resolves an exported target whose link\n# interface names yaml-cpp::yaml-cpp; yaml-cpp 0.7.0 (humble) exports only the unnamespaced\n# `yaml-cpp` target, so fabricate the namespaced alias here too (no-op on yaml-cpp 0.8.0).\nif(NOT TARGET yaml-cpp::yaml-cpp)\n  if(NOT TARGET yaml-cpp)\n    find_package(yaml-cpp QUIET)\n  endif()\n  if(TARGET yaml-cpp)\n    add_library(yaml-cpp::yaml-cpp INTERFACE IMPORTED)\n    set_target_properties(yaml-cpp::yaml-cpp PROPERTIES INTERFACE_LINK_LIBRARIES yaml-cpp)\n  endif()\nendif()\n}' "$f"
+  perl -0pi -e 's{(\nproject\([^\n]*\)\n)}{$1\n# ci-rmf-yamlcpp-ns: find_package(rmf_traffic_ros2) resolves an exported target whose link\n# interface names yaml-cpp::yaml-cpp; yaml-cpp 0.7.0 (humble) exports only the unnamespaced\n# `yaml-cpp` target, so fabricate the namespaced alias here too (no-op on yaml-cpp 0.8.0).\nif(NOT TARGET yaml-cpp::yaml-cpp)\n  if(NOT TARGET yaml-cpp)\n    find_package(yaml-cpp QUIET)\n  endif()\n  if(TARGET yaml-cpp AND NOT TARGET yaml-cpp::yaml-cpp)\n    add_library(yaml-cpp::yaml-cpp INTERFACE IMPORTED)\n    set_target_properties(yaml-cpp::yaml-cpp PROPERTIES INTERFACE_LINK_LIBRARIES yaml-cpp)\n  endif()\nendif()\n}' "$f"
   echo "  $_p: fabricate namespaced yaml-cpp::yaml-cpp (rmf_traffic_ros2 link-interface) in ${f#$ROOT/}"
 done
 
@@ -633,7 +633,7 @@ for _f in $(grep -rlE 'yaml-cpp::yaml-cpp' "$ROOT" --include=CMakeLists.txt 2>/d
   # yaml-cpp::yaml-cpp (matching one level of nested parens for generator expressions), so the
   # fabrication runs in the SAME scope/conditional as the use -- injecting only before the FIRST
   # target_link_libraries can land inside a disabled if(BUILD_TESTING) block and never run.
-  perl -0pi -e 's{(target_link_libraries\s*\((?:[^()]|\([^()]*\))*?yaml-cpp::yaml-cpp)}{# ci-yamlcpp-ns-alias: yaml-cpp 0.7.0 exports only the unnamespaced `yaml-cpp` target;\n# fabricate the `yaml-cpp::yaml-cpp` name consumers expect (runtime no-op on yaml-cpp 0.8.0).\nif(NOT TARGET yaml-cpp::yaml-cpp)\n  if(NOT TARGET yaml-cpp)\n    find_package(yaml-cpp QUIET)\n  endif()\n  if(TARGET yaml-cpp)\n    add_library(yaml-cpp::yaml-cpp INTERFACE IMPORTED)\n    set_target_properties(yaml-cpp::yaml-cpp PROPERTIES INTERFACE_LINK_LIBRARIES yaml-cpp)\n  endif()\nendif()\n$1}g' "$_f"
+  perl -0pi -e 's{(target_link_libraries\s*\((?:[^()]|\([^()]*\))*?yaml-cpp::yaml-cpp)}{# ci-yamlcpp-ns-alias: yaml-cpp 0.7.0 exports only the unnamespaced `yaml-cpp` target;\n# fabricate the `yaml-cpp::yaml-cpp` name consumers expect (runtime no-op on yaml-cpp 0.8.0).\nif(NOT TARGET yaml-cpp::yaml-cpp)\n  if(NOT TARGET yaml-cpp)\n    find_package(yaml-cpp QUIET)\n  endif()\n  if(TARGET yaml-cpp AND NOT TARGET yaml-cpp::yaml-cpp)\n    add_library(yaml-cpp::yaml-cpp INTERFACE IMPORTED)\n    set_target_properties(yaml-cpp::yaml-cpp PROPERTIES INTERFACE_LINK_LIBRARIES yaml-cpp)\n  endif()\nendif()\n$1}g' "$_f"
   echo "  yaml-cpp: fabricate namespaced yaml-cpp::yaml-cpp in ${_f#$ROOT/}"
 done
 
