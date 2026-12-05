@@ -1,6 +1,9 @@
 # ci/shards/base_1.txt — jazzy base layer 1 (foundational: ament, rosidl, rmw/rcl, vendors).
 # Dependency-closed lower layer; base-2 builds on its install. Split from 00_base_core+01_base_vendors
 # (2026-09-04) so each base job finishes under GitHub's 6h job limit even with a cold ccache.
+# websocketpp (id_websocketpp: 0.8.2 + Boost 1.87 port; Homebrew disabled its formula) -- header-only,
+# here so it is installed before every domain (rmf_websocket in dom_fleet needs it).
+websocketpp
 action_msgs
 ament_black
 ament_clang_format
