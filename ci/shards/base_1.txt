@@ -1,3 +1,6 @@
+# websocketpp (id_websocketpp: 0.8.2 + Boost 1.87 port; Homebrew disabled its formula) -- header-only,
+# here so it is installed before every domain (rmf_websocket in dom_fleet needs it).
+websocketpp
 ament_black
 ament_clang_format
 ament_clang_tidy

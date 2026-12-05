@@ -2709,3 +2709,7 @@
 	path = ros-planning/rtabmap
 	url = https://github.com/introlab/rtabmap.git
 	branch = humble-devel
+[submodule "ros-commondep/websocketpp"]
+	path = ros-commondep/websocketpp
+	url = https://github.com/idesign0/id_websocketpp.git
+	branch = master
