@@ -404,8 +404,8 @@
 	branch = kilted
 [submodule "moveit/OctoMap/octomap"]
 	path = moveit/OctoMap/octomap
-	url = https://github.com/OctoMap/octomap.git
-	branch = v2.0.1
+	url = https://github.com/idesign0/id_octomap.git
+	branch = devel
 [submodule "moveit/OctoMap/octomap_msgs"]
 	path = moveit/OctoMap/octomap_msgs
 	url = https://github.com/OctoMap/octomap_msgs.git
