@@ -377,6 +377,13 @@ jobs:
           mkdir -p install && ln -sfn "$GITHUB_WORKSPACE/install" "$ROS2_PREFIX"
           test -f ros-commondep/boost_vendor/boost/bootstrap.sh \
             || { echo "::error::ros-commondep/boost_vendor/boost (boostorg/boost submodule) is not checked out"; exit 1; }
+          # The job's submodule checkout is not recursive; Boost's ~150 library submodules
+          # (libs/*, tools/*) are its source, so fetch them here at the commits the tag pins.
+          for n in 1 2 3; do
+            git -C ros-commondep/boost_vendor/boost submodule update --init --recursive --jobs 16 && break
+            [ "$n" = 3 ] && { echo "::error::Boost library submodules failed to check out"; exit 1; }
+            echo "Boost submodule checkout attempt $n failed; retrying in $((n*20))s"; sleep $((n*20))
+          done
           echo "Boost source: $(git -C ros-commondep/boost_vendor/boost describe --tags --always)  Python: ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}"
           for v in ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}; do
             [ -x "/opt/homebrew/opt/python@$v/bin/python$v" ] || brew install "python@$v"
