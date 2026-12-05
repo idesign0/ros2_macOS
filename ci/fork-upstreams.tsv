@@ -127,3 +127,4 @@ ros2/rmw	https://github.com/ros2/rmw.git
 ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
 ros-planning/ros2_planning_system	https://github.com/PlanSys2/ros2_planning_system.git
 ros2_control/realtime_tools	https://github.com/ros-controls/realtime_tools.git
+moveit/OctoMap/octomap	https://github.com/OctoMap/octomap.git
