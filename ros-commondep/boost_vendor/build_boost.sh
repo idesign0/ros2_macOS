@@ -67,7 +67,23 @@ done
 
 echo "boost_vendor: CMake static libraries + per-library CMake packages"
 STAGE="$WORK/cmake-stage"; rm -rf "$STAGE"
-cmake -S "$SRC" -B "$WORK/cmake" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+# CMake >= 4.5 rejects Boost.Locale <= 1.92's source_group(TREE include/boost/locale ...) because
+# its file list also holds include/boost/locale.hpp ("is not a prefix of file"; boostorg/boost#1162,
+# fixed upstream by boostorg/locale f51b58cd3). Configure from a copy-on-write clone (APFS, near-free)
+# with that one upstream line applied, so the submodule itself stays untouched; skipped once the
+# Boost in the submodule carries the fix.
+CSRC="$SRC"
+LOC=libs/locale/CMakeLists.txt
+if [ -f "$SRC/$LOC" ] && ! grep -q 'REMOVE_ITEM sources_inc' "$SRC/$LOC"; then
+  CSRC="$WORK/cmake-src"; rm -rf "$CSRC"
+  cp -cR "$SRC" "$CSRC" 2>/dev/null || { rm -rf "$CSRC"; rsync -a --exclude .git "$SRC/" "$CSRC/"; }
+  chmod u+w "$CSRC/$LOC"
+  /usr/bin/sed -i '' 's|^list(FILTER sources_inc EXCLUDE REGEX "^src/")$|&\
+list(REMOVE_ITEM sources_inc "${CMAKE_CURRENT_SOURCE_DIR}/include/boost/locale.hpp")|' "$CSRC/$LOC"
+  grep -q 'REMOVE_ITEM sources_inc' "$CSRC/$LOC" \
+    || { echo "::error::boost_vendor: could not apply the Boost.Locale CMake 4.5 fix to $LOC"; exit 1; }
+fi
+cmake -S "$CSRC" -B "$WORK/cmake" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
       -DBOOST_ENABLE_PYTHON=OFF -DBOOST_ENABLE_MPI=OFF -DBOOST_INSTALL_LAYOUT=system \
       -DBOOST_INSTALL_CMAKEDIR=lib/cmake -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX="$STAGE" \
       > "$WORK/cmake-configure.log" 2>&1 || { tail -40 "$WORK/cmake-configure.log"; exit 1; }
