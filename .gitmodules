@@ -2986,10 +2986,6 @@
 	path = teleop/twist_mux_msgs
 	url = https://github.com/ros-teleop/twist_mux_msgs.git
 	branch = master
-[submodule "ament/ament_nodl"]
-	path = ament/ament_nodl
-	url = https://github.com/ubuntu-robotics/ament_nodl.git
-	branch = master
 [submodule "moveit/OctoMap/octomap"]
 	path = moveit/OctoMap/octomap
 	url = https://github.com/idesign0/id_octomap.git
