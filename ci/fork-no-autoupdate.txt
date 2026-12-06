@@ -23,7 +23,6 @@ ros-planning/mrpt_navigation
 ros-planning/mrpt_path_planning
 ros-planning/mrpt_ros_bridge
 ros-planning/mrpt_sensors
-ros-planning/rtabmap_ros
 # ros-planning/easynav_plugins was pinned here from this file's first commit (4fe39eb0,
 # 2026-10-09) with no recorded reason, and that pin is what broke the build: the plugins
 # fork froze at upstream's 2026-07-26 tree while ros2_control/easynav (the core repo) is
