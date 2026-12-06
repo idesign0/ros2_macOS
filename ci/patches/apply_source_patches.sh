@@ -2956,3 +2956,22 @@ for _ka in $(find "$ROOT" -path '*kuka_external_control_sdk*/iiqka/include/kuka/
     echo "  kuka_external_control_sdk_iiqka: Arena::CreateMessage -> Arena::Create in ${_ka#$ROOT/}"
   fi
 done
+
+# --- rtabmap: find the REAL Qt6::OpenGLWidgets before PCL loads VTK. rtabmap finds PCL (with
+#     visualization -> VTK) long before its own Qt6 lookup, and the vtk-config.cmake patch above
+#     (ci-vtk-qt6openglwidgets) then defines an empty Qt6::OpenGLWidgets placeholder. rtabmap's later
+#     find_package(Qt6 ... OpenGLWidgets) keeps that placeholder, rtabmap_gui links it, gets no
+#     include dir, and QVTKOpenGLNativeWidget.h fails: "'QOpenGLWidget' file not found" (jazzy
+#     44117826051 even with ci-rtabmap-qt6-oglw). A QUIET Qt6 OpenGLWidgets lookup right before the
+#     PCL find makes the real target exist first, so the placeholder is never created. Idempotent
+#     (ci-rtabmap-qt6-before-vtk). ---
+for _rc in $(find "$ROOT" -path '*/rtabmap/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+  grep -q 'RTABMAP_QT_VERSION' "$_rc" || continue
+  grep -q 'ci-rtabmap-qt6-before-vtk' "$_rc" && continue
+  perl -0pi -e 's{\nIF\(WITH_QT\)\nFIND_PACKAGE\(PCL 1\.7 REQUIRED QUIET COMPONENTS}{\nIF(WITH_QT)\n# ci-rtabmap-qt6-before-vtk: load the REAL Qt6::OpenGLWidgets before PCL loads VTK, so\n# vtk-config.cmake\x27s Qt6::OpenGLWidgets placeholder (ci-vtk-qt6openglwidgets) never shadows it.\nFIND_PACKAGE(Qt6 QUIET COMPONENTS OpenGLWidgets)\nFIND_PACKAGE(PCL 1.7 REQUIRED QUIET COMPONENTS}' "$_rc"
+  if grep -q 'ci-rtabmap-qt6-before-vtk' "$_rc"; then
+    echo "  rtabmap: real Qt6 OpenGLWidgets found before PCL/VTK (${_rc#$ROOT/})"
+  else
+    echo "::warning::apply_source_patches: rtabmap PCL find not matched for ci-rtabmap-qt6-before-vtk (${_rc#$ROOT/})"
+  fi
+done
