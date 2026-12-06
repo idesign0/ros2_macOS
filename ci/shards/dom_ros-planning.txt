@@ -12,7 +12,6 @@ backward_global_planner
 backward_local_planner
 beluga
 beluga_amcl
-beluga_benchmark
 beluga_example
 beluga_ros
 beluga_system_tests
