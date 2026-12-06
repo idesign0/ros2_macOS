@@ -367,6 +367,43 @@ jobs:
             exit 1
           }
           echo "colcon OK: $COLCON ($PY)"
+      - name: Build boost_vendor (workspace Boost from the boostorg/boost submodule)
+        # Before every other base package, and in its own colcon run: packages name Boost by its
+        # rosdep key, not boost_vendor, so colcon cannot order them after it. It installs into
+        # $ROS2_PREFIX/opt/boost-1.89 (the toolchain's BOOST_ROOT once present) and travels to
+        # base-2a/2b and the domains inside install/, like every other base package. A failure
+        # here ends the job: every Boost consumer after it would fail anyway.
+        # Branches without ros-commondep/boost_vendor keep the prebuilt ros-commondep/boost-1.89.
+        if: hashFiles('ros-commondep/boost_vendor/package.xml') != ''
+        env:
+          # the Boost.Python versions the committed boost-1.89 tree ships: 3.11 + 3.13 (libfranka)
+          BOOST_PYTHON_VERSIONS: "3.11 3.13"
+        run: |
+          mkdir -p install && ln -sfn "$GITHUB_WORKSPACE/install" "$ROS2_PREFIX"
+          test -f ros-commondep/boost_vendor/boost/bootstrap.sh \
+            || { echo "::error::ros-commondep/boost_vendor/boost (boostorg/boost submodule) is not checked out"; exit 1; }
+          # The job's submodule checkout is not recursive; Boost's ~150 library submodules
+          # (libs/*, tools/*) are its source, so fetch them here at the commits the tag pins.
+          for n in 1 2 3; do
+            git -C ros-commondep/boost_vendor/boost submodule update --init --recursive --jobs 16 && break
+            [ "$n" = 3 ] && { echo "::error::Boost library submodules failed to check out"; exit 1; }
+            echo "Boost submodule checkout attempt $n failed; retrying in $((n*20))s"; sleep $((n*20))
+          done
+          echo "Boost source: $(git -C ros-commondep/boost_vendor/boost describe --tags --always)  Python: ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}"
+          for v in ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}; do
+            [ -x "/opt/homebrew/opt/python@$v/bin/python$v" ] || brew install "python@$v"
+          done
+          # pipefail: without it `| tee` hides a colcon failure, and b2's half of the install alone
+          # passes the checks below (run 47560342230 went on with no CMake -static packages).
+          set -o pipefail
+          colcon build --install-base "$ROS2_PREFIX" --packages-select boost_vendor --merge-install \
+            --event-handlers console_direct+ 2>&1 | tee build_boost.log \
+            || { echo "::error::boost_vendor failed to build (see the colcon output above)"; exit 1; }
+          test -f "$ROS2_PREFIX/opt/boost-1.89/lib/cmake/Boost-1.89.0/BoostConfig.cmake" \
+            || { echo "::error::boost_vendor did not install Boost"; exit 1; }
+          ls -d "$ROS2_PREFIX"/opt/boost-1.89/lib/cmake/boost_*-1.89.0-static >/dev/null 2>&1 \
+            || { echo "::error::boost_vendor installed no CMake -static packages (CMake half of the build missing)"; exit 1; }
+          echo "boost_vendor: $(ls "$ROS2_PREFIX"/opt/boost-1.89/lib/*.dylib | wc -l | tr -d ' ') dylibs, $(ls "$ROS2_PREFIX"/opt/boost-1.89/lib/*.a | wc -l | tr -d ' ') archives"
       - name: Build base-1 (foundation)
         continue-on-error: true
         run: |
