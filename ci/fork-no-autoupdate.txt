@@ -63,3 +63,8 @@ aerial/mavros
 # Repaired forward to the v2 tree in id_mola_input_ouster cdb723e; pinned so the
 # Sunday cron cannot redo it. Same class as the mola / mp2p_icp pins above.
 ros-planning/mola_input_ouster
+# MRPT family (user, 2026-12-06): mrpt_ros, mrpt3, mvsim, python_mrpt_ros stay pinned like the rest
+ros-planning/mrpt_ros
+ros-planning/mrpt3
+ros-planning/mvsim
+ros-planning/python_mrpt_ros
