@@ -219,7 +219,14 @@ else()
     message(STATUS "Using custom CMake Boost for ${CMAKE_PROJECT_NAME}")
 
     # Path to your custom Boost installation
-    WORKSPACE_PATH(BOOST_ROOT "ros-commondep/boost-1.89")
+    # boost_vendor (ros-commondep/boost_vendor) builds Boost from the boostorg/boost
+    # submodule straight into the install prefix: use it once it is installed. Without it
+    # (branches that still carry the prebuilt tree), the committed ros-commondep/boost-1.89.
+    if(EXISTS "${ROS_WORKSPACE_INSTALL}/opt/boost-1.89/lib/cmake/Boost-1.89.0/BoostConfig.cmake")
+      set(BOOST_ROOT "${ROS_WORKSPACE_INSTALL}/opt/boost-1.89")
+    else()
+      WORKSPACE_PATH(BOOST_ROOT "ros-commondep/boost-1.89")
+    endif()
     set(BOOST_INCLUDEDIR "${BOOST_ROOT}/include" CACHE PATH "Boost include")
     set(BOOST_LIBRARYDIR "${BOOST_ROOT}/lib" CACHE PATH "Boost lib")
 
@@ -268,6 +275,15 @@ if(IS_CI)
         "@loader_path/../../.."     # lib/python3.11/site-packages/pkg/libfoo.dylib
         "@loader_path/../../../.."  # lib/sub/plugins/gui/GzSim/libfoo.dylib
     )
+    # boost_vendor installs Boost INSIDE the prefix (opt/boost-1.89/lib), which none of the
+    # @loader_path entries reaches and packaging no longer vendors (it is not outside the tree).
+    # Its lib dir is already the final, installed path (/opt/homebrew/opt/ros2-<distro>/...), so
+    # it is not a runner path: add it. The prebuilt tree (outside the prefix) keeps the old rule.
+    string(FIND "${BOOST_LIBRARYDIR}" "${ROS_WORKSPACE_INSTALL}/" _ci_boost_in_prefix)
+    if(_ci_boost_in_prefix EQUAL 0)
+      list(APPEND CMAKE_INSTALL_RPATH "${BOOST_LIBRARYDIR}")
+    endif()
+    unset(_ci_boost_in_prefix)
 else()
     # Local: boost lives outside install/, so embed its path explicitly.
     set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
