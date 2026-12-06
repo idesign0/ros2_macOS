@@ -42,7 +42,7 @@ crazyflie_description
 crazyflie_examples
 crazyflie_py
 crazyflie_rviz
-crazyflie_server_py
+crazyflie_server_cflib2
 crazyflie_sim
 libmavconn
 mavlink
