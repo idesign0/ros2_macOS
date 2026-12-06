@@ -22,6 +22,9 @@ project(overlay_probe_@N@ C CXX)
 set(_keg "$ENV{PROBE_PREFIX}")
 set(_kegreal "$ENV{PROBE_PREFIX_REAL}")
 set(_devdir "$ENV{PROBE_DEVDIR}")
+# the formula's declared Homebrew Python (depends_on "python@X.Y"): its opt path is a run-time
+# dependency every install has, not a stray Homebrew reference. Cellar paths stay flagged.
+set(_pykeg "$ENV{PROBE_PYTHON_KEG}")
 string(REGEX REPLACE "/+$" "" _sdk "${CMAKE_OSX_SYSROOT}")
 function(_probe_check pkg)
   # optional 2nd arg: the name to report under (a component probed through its parent)
@@ -89,7 +92,8 @@ function(_probe_check pkg)
       list(APPEND _bad "BUILDMACHINE ${_x}")
     elseif(NOT EXISTS "${_x}")
       list(APPEND _bad "MISSING ${_x}")
-    elseif(_x MATCHES "^/opt/homebrew/" AND NOT _x MATCHES "^${_keg}" AND NOT _x MATCHES "^${_kegreal}")
+    elseif(_x MATCHES "^/opt/homebrew/" AND NOT _x MATCHES "^${_keg}" AND NOT _x MATCHES "^${_kegreal}"
+           AND NOT (_pykeg AND _x MATCHES "^${_pykeg}/"))
       list(APPEND _bad "HOMEBREW ${_x}")
     endif()
   endforeach()
@@ -233,7 +237,9 @@ def main():
     # /Applications/Xcode_26.6.app/Contents/Developer -> the .app; CommandLineTools as is
     if devdir.endswith("/Contents/Developer"):
         devdir = devdir[:-len("/Contents/Developer")]
-    env = dict(os.environ, PROBE_PREFIX=prefix, PROBE_PREFIX_REAL=real, PROBE_DEVDIR=devdir)
+    pyv = os.environ.get("PYTHON_VERSION", "3.11")
+    env = dict(os.environ, PROBE_PREFIX=prefix, PROBE_PREFIX_REAL=real, PROBE_DEVDIR=devdir,
+               PROBE_PYTHON_KEG=f"/opt/homebrew/opt/python@{pyv}")
     work = tempfile.mkdtemp(prefix="overlay_probe.")
     res = probe(pkgs, work, env, a.jobs)
     shutil.rmtree(work, ignore_errors=True)
