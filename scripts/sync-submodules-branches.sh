@@ -49,7 +49,14 @@ while read -r key path; do
     fi
 
     # --- Fetch origin ---
-    git fetch origin || echo "⚠️ Could not fetch origin"
+    # Retried: a throttled fetch fails transiently, and a submodule whose fetch fails keeps its
+    # stale gitlink. A final failure is recorded, so the summary names every stale submodule.
+    _fetched=""
+    for _n in 1 2 3; do
+        git fetch origin && { _fetched=1; break; }
+        [ "$_n" -lt 3 ] && { echo "⚠️ fetch origin attempt $_n failed; retrying in $((_n*10))s"; sleep $((_n*10)); }
+    done
+    [ -n "$_fetched" ] || { echo "⚠️ Could not fetch origin"; MISSING_BRANCHES+=("$path ($branch: fetch failed, gitlink kept)"); }
 
     # --- Upstream Detection ---
     UPSTREAM_URL=$(git config -f "$MAIN_ROOT/.gitmodules" --get submodule."$path".url)
