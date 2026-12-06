@@ -27,6 +27,16 @@ macro(WORKSPACE_PATH result_path relative_path)
     endif()
 endmacro()
 
+# --- ci-boost-debug-runtime: Boost's runtime tag is MSVC-only; never "debug" on macOS ---
+# CMake's FindBoost module (and eigenpy's copy of it) set Boost_USE_DEBUG_RUNTIME TRUE when it is
+# undefined and leave it set for the caller. A later config-mode lookup in the same project then
+# rejects every release build: pinocchioConfig runs module-mode FindBoost, eigenpy 4.0's
+# dependencies.cmake then asks BoostConfig for python3NN -> "No suitable build variant ...
+# libboost_python315.dylib (release runtime, Boost_USE_DEBUG_RUNTIME=TRUE)"
+# (kinematics_interface_pinocchio, linear_feedback_controller in kilted-python 47522811335).
+# Defining it OFF here keeps both lookups on the release libraries (FindBoost keeps a defined value).
+set(Boost_USE_DEBUG_RUNTIME OFF)
+
 # --- CORE CONFIGURATION (Applicable to Local and CI) ---
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 17)
