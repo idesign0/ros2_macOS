@@ -1678,7 +1678,7 @@ fi
 #     Add ${Protobuf_INCLUDE_DIRS} so the resolved protobuf's headers are on the path,
 #     matching the protoc that generated the code. Validated: kuka's FindProtobuf module
 #     resolves Protobuf_INCLUDE_DIRS to a dir containing runtime_version.h. ---
-for _kc in $(_rfind -path '*kuka_external_control_sdk/iiqka/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+for _kc in $(_rfind -path '*kuka_external_control_sdk*/iiqka/CMakeLists.txt' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
   if ! grep -q 'Protobuf_INCLUDE_DIRS' "$_kc"; then
     perl -0pi -e 's{(target_include_directories\(kuka-iiqka-client-library-protobuf PUBLIC\n\s*"\$<BUILD_INTERFACE:\$\{CMAKE_CURRENT_BINARY_DIR\}>"\n)}{$1  \$\{Protobuf_INCLUDE_DIRS\}\n}' "$_kc"
     echo "  kuka_external_control_sdk: +\${Protobuf_INCLUDE_DIRS} to iiqka protobuf target (runtime_version.h after brew unlink)"
