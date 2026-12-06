@@ -428,6 +428,16 @@ jobs:
               -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee retry_base1.log
           fi
           echo "== summary =="; grep -E 'Summary:|packages? failed' build_base1.log || true
+      - name: Check base-1 colcon actually ran
+        # The build step above is continue-on-error (package failures are reported, not fatal), so
+        # a colcon that aborts before building anything also "passes" it. Lyrical run 47560342230:
+        # "Duplicate package names not supported: ament_nodl" -> 0 packages built, and the failure
+        # only surfaced 3 h later as base-2a's "base prefix has only 3 packages".
+        run: |
+          grep -qE '^Summary: [0-9]+ packages? finished' build_base1.log && exit 0
+          grep -aE '^\[.*\] ERROR:colcon|^- |^  - ' build_base1.log | head -20 || true
+          echo "::error::base-1 colcon aborted before building (no colcon Summary line; see the error above)"
+          exit 1
       - name: Relax recorded brew dependency version pins
         run: |
           # ceres-solver bakes the EXACT brew SuiteSparse/METIS version it was configured against
