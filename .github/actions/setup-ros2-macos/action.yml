@@ -763,6 +763,17 @@ runs:
           --config-settings="--global-option=-I$(brew --prefix graphviz)/include/" \
           --config-settings="--global-option=-L$(brew --prefix graphviz)/lib/" \
           -r "ci/distro/pip-${PYTHON_VERSION}.txt"
+        # colcon builds ament_python packages with ITS sitecustomize.py first on PYTHONPATH, which
+        # shadows Homebrew Python's own sitecustomize -- the one that adds
+        # /opt/homebrew/lib/pythonX.Y/site-packages, where pip installed setuptools/catkin_pkg/... So
+        # setup.py ran without them: "ModuleNotFoundError: No module named 'setuptools'" for
+        # ament_package, ament_lint, osrf_pycommon, py_trees (lyrical 47640581775 base-1, 216 not
+        # processed). Python <= 3.11 hid this: its framework site-packages bundles setuptools; 3.12+
+        # does not. Put Homebrew's site-packages on PYTHONPATH explicitly so it survives the override.
+        _ci_site="$(python3 -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])')"
+        case "$_ci_site" in /opt/homebrew/lib/python*) ;; *) _ci_site="/opt/homebrew/lib/python${PYTHON_VERSION}/site-packages";; esac
+        echo "PYTHONPATH=${_ci_site}${PYTHONPATH:+:$PYTHONPATH}" >> $GITHUB_ENV
+        echo "PYTHONPATH += ${_ci_site} (survives colcon's sitecustomize override)"
 
     - name: Setup build environment
       shell: bash
