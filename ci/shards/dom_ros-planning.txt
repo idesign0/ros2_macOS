@@ -3,7 +3,6 @@ backward_global_planner
 backward_local_planner
 beluga
 beluga_amcl
-beluga_benchmark
 beluga_example
 beluga_ros
 beluga_system_tests
@@ -29,7 +28,6 @@ easynav_costmap_maps_manager
 easynav_costmap_planner
 easynav_diagnostic_recovery
 easynav_fusion_localizer
-easynav_gps_localizer
 easynav_mhamcl_localizer
 easynav_mpc_controller
 easynav_mppi_controller
