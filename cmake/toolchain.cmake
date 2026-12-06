@@ -43,6 +43,13 @@ set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type" FORCE)
 # Defining it OFF here keeps both lookups on the release libraries (FindBoost keeps a defined value).
 set(Boost_USE_DEBUG_RUNTIME OFF)
 
+# --- ci-meta-no-std-fwd: range-v3's meta.hpp forward-declares std::allocator/pair/hash/less inside
+#     libc++'s inline namespace (its Apple-clang branch). The macOS 27 SDK's libc++ declares them
+#     differently -> "redefinition of 'allocator' as different kind of symbol" (meta.hpp:3793) in
+#     every range-v3 user (autoware_lanelet2_utils, autoware_trajectory, autoware_velocity_smoother).
+#     Both libraries ship a switch to use the real <memory>/<utility>/... instead; harmless on any SDK. ---
+add_compile_definitions(META_NO_STD_FORWARD_DECLARATIONS RANGES_NO_STD_FORWARD_DECLARATIONS)
+
 # --- block /usr/local/ completely ---
 set(CMAKE_IGNORE_PATH
   /usr/local
@@ -551,7 +558,7 @@ endif()
 # for just these two so their whole configure resolves to Qt5. Scoped per-project, so
 # the genuine Qt6 consumers (rviz_satellite, rviz_visual_tools, gz_gui_vendor) are
 # unaffected. CMAKE_DISABLE_FIND_PACKAGE_Qt6 overrides the Qt6_DIR cache var above.
-if("${CMAKE_PROJECT_NAME}" MATCHES "^(navmap_rviz_plugin|rtabmap_rviz_plugins|multisensor_calibration|extrinsic_camera_lidar_calibration|autoware_ndt_scan_matcher)$")
+if("${CMAKE_PROJECT_NAME}" MATCHES "^(navmap_rviz_plugin|rtabmap_rviz_plugins|multisensor_calibration|extrinsic_camera_lidar_calibration|autoware_ndt_scan_matcher|autoware_.*)$")
   set(CMAKE_DISABLE_FIND_PACKAGE_Qt6 ON CACHE BOOL "" FORCE)
 endif()
 
