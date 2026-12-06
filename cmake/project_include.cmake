@@ -24,3 +24,22 @@ if(APPLE)
   endforeach()
   unset(_ci_lang)
 endif()
+
+# --- ci-vtk-qt6-stub: Qt5 projects with Qt6 discovery disabled can still load brew VTK ---
+# toolchain.cmake sets CMAKE_DISABLE_FIND_PACKAGE_Qt6 for a few Qt5 rviz plugins (navmap_rviz_plugin
+# ...) so a transitive find_dependency(Qt6) cannot flip them to Qt6. But Homebrew's VTK 9.7 is
+# built with Qt6: VTK-targets.cmake names Qt6::{Gui,OpenGL,OpenGLWidgets,Qml,Quick,Sql,Widgets}
+# in its GUI modules' link interfaces and errors out when they are missing ("The link interface
+# of target VTK::GUISupportQt contains: Qt6::OpenGL but the target was not found"). PCL looks VTK
+# up QUIET, so the visible failure is PCLConfig's "visualization is required but vtk was not
+# found" (navmap_rviz_plugin via navmap_ros, kilted-python 47522811335). These projects never link
+# VTK's Qt modules; empty placeholder targets let VTK's config load. A project that did link one
+# would fail at link time with undefined Qt6 symbols, not silently.
+if(CMAKE_DISABLE_FIND_PACKAGE_Qt6)
+  foreach(_ci_q6 Gui OpenGL OpenGLWidgets Qml Quick Sql Widgets)
+    if(NOT TARGET Qt6::${_ci_q6})
+      add_library(Qt6::${_ci_q6} INTERFACE IMPORTED GLOBAL)
+    endif()
+  endforeach()
+  unset(_ci_q6)
+endif()
