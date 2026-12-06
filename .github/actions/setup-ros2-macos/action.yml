@@ -50,6 +50,18 @@ runs:
     # which is where the time actually is. The clone below already retries, since
     # cold was the common path anyway.
 
+    # Rewrites github.com URLs to carry the token. It must come BEFORE every submodule fetch:
+    # anonymous fetches from ~20 parallel jobs x ~770 repos get throttled, and GitHub answers a
+    # throttled anonymous fetch with 401 ("could not read Username for 'https://github.com':
+    # Device not configured"). Placed after the sync step (as it was), kilted-python 47522811335
+    # logged that 129-1619 times per domain job, and every submodule it hit silently built its
+    # stale gitlink instead of its branch tip -- e.g. id_sick_safetyscanners_base and
+    # id_event_camera_tools, whose tips already carry the fixes, failed on the old code.
+    - name: Configure git credentials
+      shell: bash
+      run: |
+        git config --global url."https://${{ inputs.deploy-token }}@github.com/".insteadOf "https://github.com/"
+
     - name: Update submodules
       shell: bash
       run: |
@@ -132,13 +144,6 @@ runs:
       run: |
         chmod +x scripts/sync-submodules-branches.sh
         ./scripts/sync-submodules-branches.sh
-
-    # Kept: rewrites github.com URLs to carry the token, which also helps submodule
-    # fetches against rate limits. Harmless when nothing pushes.
-    - name: Configure git credentials
-      shell: bash
-      run: |
-        git config --global url."https://${{ inputs.deploy-token }}@github.com/".insteadOf "https://github.com/"
 
     # update_forked_submodules.sh is deliberately NOT called here any more.
     #
