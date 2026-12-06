@@ -23,7 +23,6 @@ ros-planning/mrpt_navigation
 ros-planning/mrpt_path_planning
 ros-planning/mrpt_ros_bridge
 ros-planning/mrpt_sensors
-ros-planning/rtabmap_ros
 # mola / mp2p_icp: PINNED 2026-10-25. Upstream MOLA migrated off the MRPT 2.x umbrella
 # package onto the mrpt3 v3.x underscore modules (find_package(mrpt_containers) etc.),
 # which are the very set skip-listed for the v2/v3 duplicate-header split -- so they can
