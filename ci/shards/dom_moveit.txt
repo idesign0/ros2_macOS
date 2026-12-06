@@ -42,7 +42,6 @@ moveit_resources
 moveit_runtime
 moveit_task_constructor_demo
 moveit_task_constructor_visualization
-octomap-distribution
 open_manipulator
 open_manipulator_x_bringup
 open_manipulator_x_description

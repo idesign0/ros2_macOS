@@ -976,3 +976,4 @@ zed_description
 zed_msgs
 # websocketpp: id_websocketpp (0.8.2 + Boost 1.87 port), header-only; Homebrew disabled the formula.
 websocketpp
+octomap-distribution
