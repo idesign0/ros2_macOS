@@ -33,6 +33,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type" FORCE)
 
+# --- ci-boost-debug-runtime: Boost's runtime tag is MSVC-only; never "debug" on macOS ---
+# CMake's FindBoost module (and eigenpy's copy of it) set Boost_USE_DEBUG_RUNTIME TRUE when it is
+# undefined and leave it set for the caller. A later config-mode lookup in the same project then
+# rejects every release build: pinocchioConfig runs module-mode FindBoost, eigenpy 4.0's
+# dependencies.cmake then asks BoostConfig for python3NN -> "No suitable build variant ...
+# libboost_python315.dylib (release runtime, Boost_USE_DEBUG_RUNTIME=TRUE)"
+# (kinematics_interface_pinocchio, linear_feedback_controller in kilted-python 47522811335).
+# Defining it OFF here keeps both lookups on the release libraries (FindBoost keeps a defined value).
+set(Boost_USE_DEBUG_RUNTIME OFF)
+
 # --- block /usr/local/ completely ---
 set(CMAKE_IGNORE_PATH
   /usr/local
