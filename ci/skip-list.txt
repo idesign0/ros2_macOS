@@ -664,3 +664,13 @@ mrpt_imgui_vendor
 # ("onnxruntime_vendor: macOS (Darwin) is not supported."). Nothing in the tree depends on it.
 # Homebrew has onnxruntime (1.32) if a consumer ever needs it. Same entry as jazzy-new f47c8980.
 onnxruntime_vendor
+
+# Lyrical: pinocchio, eigenpy, coal, ompl, proxsuite come from Homebrew (Python 3.15 exceptions; user
+# decision 2026-12-04). The in-tree copies were still in base_1 and failed there (lyrical 47640581775):
+# eigenpy asked the workspace Boost for a boost_python3 component, ompl linked Boost.Test into its tests.
+# All five are in brew-packages/matched_packages.txt, so consumers get the Homebrew builds.
+pinocchio
+eigenpy
+coal
+ompl
+proxsuite
