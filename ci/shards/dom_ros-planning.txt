@@ -323,3 +323,6 @@ turtlebot3_teleop
 undo_path_global_planner
 xtensor
 xtl
+# cross-domain deps of rtabmap_examples (exec_depend realsense2_camera; also in ros-drivers)
+librealsense2
+realsense2_camera
