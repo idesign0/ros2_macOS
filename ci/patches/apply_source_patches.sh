@@ -2913,3 +2913,17 @@ for _f in $(grep -rl 'YAML_CPP_LIBRARIES' "$ROOT" --include=CMakeLists.txt 2>/de
     echo "  ${_f#$ROOT/}: \${YAML_CPP_LIBRARIES} -> \${CI_YAML_CPP_LIB} in link line(s)"
   fi
 done
+
+# --- kuka_external_control_sdk_iiqka: arena_wrapper.h calls google::protobuf::Arena::CreateMessage<T>(arena),
+#     which protobuf removed (the workspace protobuf this tree builds against only has the internal
+#     DoCreateMessage) -> "no member named 'CreateMessage' in 'google::protobuf::Arena'" once the
+#     runtime_version.h include above lets iiqka compile that far. Arena::Create<T>(arena) is the
+#     replacement every protobuf release has. Only the protobuf calls change; the wrapper's own
+#     CreateMessage() method keeps its name. Idempotent (ci-kuka-arena-create). ---
+for _ka in $(find "$ROOT" -path '*kuka_external_control_sdk*/iiqka/include/kuka/external-control-sdk/iiqka/arena_wrapper.h' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+  if grep -q 'google::protobuf::Arena::CreateMessage<' "$_ka" && ! grep -q 'ci-kuka-arena-create' "$_ka"; then
+    perl -pi -e 's{google::protobuf::Arena::CreateMessage<T>\(}{google::protobuf::Arena::Create<T>(}g' "$_ka"
+    printf '// ci-kuka-arena-create: Arena::CreateMessage -> Arena::Create (protobuf removed CreateMessage)\n' >> "$_ka"
+    echo "  kuka_external_control_sdk_iiqka: Arena::CreateMessage -> Arena::Create in ${_ka#$ROOT/}"
+  fi
+done
