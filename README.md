@@ -172,6 +172,10 @@ export GZ_RELAX_VERSION_MATCH=1
 # Alternative common option: export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export CYCLONEDDS_URI='<CycloneDDS><Domain><Discovery><ParticipantIndex>none</ParticipantIndex></Discovery></Domain></CycloneDDS>'
+# Gazebo transport discovery on loopback. Without it gz-transport multicasts over Wi-Fi,
+# macOS answers "No route to host", ros_gz_sim never finds the world and robots never spawn.
+# The Homebrew keg sets this by default when unset; remove it only to reach Gazebo on another machine.
+export GZ_IP=127.0.0.1
 
 # Enable Python argcomplete for colcon
 eval "$(register-python-argcomplete colcon)"
