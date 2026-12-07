@@ -60,3 +60,5 @@ torch_conversions_cuda
 torch_conversions_py
 torch_conversions_py_cpu
 torch_conversions_py_cuda
+# added 2026-12-07 (Lyrical dependency-graph check): previously unsharded / qt_gui_cpp + rqt_gui_cpp un-skipped
+ros2_medkit_lerobot

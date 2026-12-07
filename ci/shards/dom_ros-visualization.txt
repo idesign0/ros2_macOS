@@ -100,3 +100,6 @@ swri_console
 system_webview
 tf_tree_terminal
 turtle_nest
+# added 2026-12-07 (Lyrical dependency-graph check): previously unsharded / qt_gui_cpp + rqt_gui_cpp un-skipped
+rqt_gui_cpp
+rqt_gnss_skyview

@@ -11,3 +11,27 @@ teleop_tools_msgs
 twist_mux
 twist_mux_msgs
 wiimote_msgs
+# added 2026-12-07 (Lyrical dependency-graph check): previously unsharded / qt_gui_cpp + rqt_gui_cpp un-skipped
+dataspeed_dbw_common
+dataspeed_dbw_gateway
+dataspeed_dbw_msgs
+dataspeed_ulc
+dataspeed_ulc_can
+dataspeed_ulc_msgs
+dbw_fca
+dbw_fca_can
+dbw_fca_description
+dbw_fca_joystick_demo
+dbw_fca_msgs
+dbw_ford
+dbw_ford_can
+dbw_ford_description
+dbw_ford_joystick_demo
+dbw_ford_msgs
+dbw_polaris
+dbw_polaris_can
+dbw_polaris_description
+dbw_polaris_joystick_demo
+dbw_polaris_msgs
+# cross-domain dep of dbw_*_can (also in dom_ros2)
+dataspeed_can_msg_filters

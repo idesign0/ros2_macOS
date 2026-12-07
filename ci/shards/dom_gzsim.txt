@@ -28,3 +28,4 @@ neobotix_usboard_msgs
 test_ros_gz_bridge
 turtlebot3_fake_node
 turtlebot3_simulations
+# added 2026-12-07 (Lyrical dependency-graph check): previously unsharded / qt_gui_cpp + rqt_gui_cpp un-skipped
