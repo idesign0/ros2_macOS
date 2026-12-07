@@ -279,3 +279,6 @@ autoware_auto_planning_msgs
 autoware_auto_system_msgs
 control_msgs
 easynav_interfaces
+# tf_transformations (DLu, pure Python): needed at runtime by nav2_loopback_sim, turtlebot3_example,
+# turtlebot3_automatic_parking, leo_follow_aruco, hitch_estimation_apriltag_array, webots_ros2_crazyflie.
+tf_transformations
