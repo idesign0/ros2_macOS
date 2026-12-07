@@ -17,4 +17,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: python3 -m unittest discover -s ci/deploy/tests -v
-      - run: bash -n ci/deploy/functional_smoke.sh ci/patches/apply_source_patches.sh
+      - run: bash -n ci/deploy/functional_smoke.sh && bash -n ci/patches/apply_source_patches.sh
