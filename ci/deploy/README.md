@@ -424,3 +424,19 @@ failing the package step.
 * `osrf` and `eclipse-iceoryx` deltas have zero ament packages -- they should not become
   formulae as-is
 * third-party taps need `brew trust <tap>` on Homebrew 7; the install docs must say so
+
+### Incomplete colcon package metadata
+
+`package_tree.py` checks the sh/bash/zsh hooks listed in each package's
+`package.dsv`. A failed ament build may leave a colcon discovery marker and
+package wrappers without installing `local_setup.*` or registering an ament
+package (Kilted's `multisensor_calibration` in build 45603889822 is one example).
+Such orphan markers are moved to `.incomplete-colcon-packages/` in the output
+for diagnosis; their remaining files are preserved. Registered packages or
+packages with manifests but missing hooks are errors, as are installed packages
+that depend on an orphan. `--verify-only` rejects any remaining orphan markers.
+Optional PowerShell hooks are not required on macOS, and plain CMake packages
+without ament setup hooks remain valid.
+
+Regression tests: `python3 -m unittest discover -s ci/deploy/tests -v`.
+The functional smoke check also treats missing bash/zsh setup hooks as failures.

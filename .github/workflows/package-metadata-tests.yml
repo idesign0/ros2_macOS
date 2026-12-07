@@ -1,0 +1,20 @@
+name: Package metadata regression tests
+on:
+  pull_request:
+    paths:
+      - 'ci/deploy/**'
+      - 'ci/patches/multisensor_pcl_links.py'
+      - '.github/workflows/package-metadata-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m unittest discover -s ci/deploy/tests -v
+      - run: bash -n ci/deploy/functional_smoke.sh ci/patches/apply_source_patches.sh

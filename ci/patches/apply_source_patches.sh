@@ -2946,3 +2946,10 @@ for _rc in $(find "$ROOT" -path '*/rtabmap/CMakeLists.txt' -not -path '*/build/*
     echo "::warning::apply_source_patches: rtabmap PCL find not matched for ci-rtabmap-qt6-before-vtk (${_rc#$ROOT/})"
   fi
 done
+
+# Legacy multisensor_calibration uses PCL_NO_PRECOMPILE, but pcl_ros' ament
+# exports omit dependencies needed by its own FLANN/Qhull instantiations.
+_f="$(_pkg_cml multisensor_calibration)"
+if [ -n "$_f" ]; then
+  python3 "$(dirname "${BASH_SOURCE[0]}")/multisensor_pcl_links.py" "$_f" || exit 1
+fi
