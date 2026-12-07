@@ -511,3 +511,6 @@ xacro
 zstd_image_transport
 # websocketpp: id_websocketpp (0.8.2 + Boost 1.87 port), header-only; Homebrew disabled the formula.
 websocketpp
+# tf_transformations (DLu, pure Python): needed at runtime by nav2_loopback_sim, turtlebot3_example,
+# turtlebot3_automatic_parking, leo_follow_aruco, hitch_estimation_apriltag_array, webots_ros2_crazyflie.
+tf_transformations
