@@ -62,7 +62,7 @@ jobs:
           /opt/homebrew/opt/python@3.11/bin/python3.11 -m pip install -q \
             --break-system-packages empy==3.3.4 lark==1.1.1 catkin_pkg netifaces osrf-pycommon \
             PyYAML packaging psutil typeguard jinja2 lxml numpy \
-            argcomplete typing_extensions
+            argcomplete typing_extensions transforms3d
 
       - name: brew install from the tap
         id: brew
