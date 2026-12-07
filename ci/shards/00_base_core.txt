@@ -702,3 +702,5 @@ zstd_image_transport
 zstd_point_cloud_transport
 # websocketpp: id_websocketpp (0.8.2 + Boost 1.87 port), header-only; Homebrew disabled the formula.
 websocketpp
+generate_parameter_library_runtime_cpp
+generate_parameter_library_runtime_py

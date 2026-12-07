@@ -94,7 +94,6 @@ clips_vendor
 dynamixel_sdk
 eigen_stl_containers
 fmilibrary_vendor
-generate_parameter_library_py
 int2dds_ffi_vendor
 launch
 libcaer_vendor
@@ -150,7 +149,6 @@ ouxt_common
 rmf_utils
 ament_cmake_ros_core
 ament_index_cpp
-ament_nodl
 keyboard_handler
 launch_frontend_py
 lttngpy

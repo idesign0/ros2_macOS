@@ -674,3 +674,7 @@ eigenpy
 coal
 ompl
 proxsuite
+
+# openni2_launch: ROS 1 (catkin/roslaunch) launch package in the openni2_camera repo; cannot build on ROS 2.
+# Ignored so the jsk packages' exec_depend on it is not an unbuilt workspace package.
+openni2_launch

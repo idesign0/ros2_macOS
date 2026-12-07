@@ -250,3 +250,8 @@ hardware_interface
 image_common
 image_publisher
 image_view
+# moved/added 2026-12-07 (dependency graph check): ament_nodl -> ros2nodl, generate_parameter_library_py/_runtime_* -> rclpy/rclcpp are base_2a
+ament_nodl
+generate_parameter_library_py
+generate_parameter_library_runtime_cpp
+generate_parameter_library_runtime_py
