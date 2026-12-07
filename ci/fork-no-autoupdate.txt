@@ -16,10 +16,7 @@ ros-drivers/imu_gnss/imu_pipeline
 ros-drivers/lidar/pointcloud_to_laserscan
 ros-planning/mola_academic_datasets
 ros-planning/mola_imu_preintegration
-ros-planning/mola_lidar_odometry
-ros-planning/mola_sm_loop_closure
 ros-planning/mola_state_estimation
-ros-planning/mrpt_navigation
 ros-planning/mrpt_path_planning
 ros-planning/mrpt_ros_bridge
 ros-planning/mrpt_sensors
@@ -43,8 +40,6 @@ ros-planning/rtabmap_ros
 # set back to the gitlinks this superproject records (mola c0d293c4, mp2p_icp a58aa943),
 # both of which carry our own macOS patches. The five sibling mola_* repos above were
 # already pinned for this same split; these two had been missed, which is why they drifted.
-ros-planning/mola
-ros-planning/mp2p_icp
 # aerial/mavros: PINNED 2026-10-25. mavros upstream keeps adopting MAVLink fields that the
 # vendored MAVLink (mavlink-gbp-release, release/rolling/mavlink) does not define yet, and
 # that branch's tip == our gitlink, so there is no newer MAVLink to take. opaque_id on
@@ -62,7 +57,6 @@ aerial/mavros
 # via mrpt_ros and skip-lists the v3 module packages, so the v3 form cannot resolve.
 # Repaired forward to the v2 tree in id_mola_input_ouster cdb723e; pinned so the
 # Sunday cron cannot redo it. Same class as the mola / mp2p_icp pins above.
-ros-planning/mola_input_ouster
 # MRPT family (user, 2026-12-06): mrpt_ros, mrpt3, mvsim, python_mrpt_ros stay pinned like the rest
 ros-planning/mrpt_ros
 ros-planning/mrpt3

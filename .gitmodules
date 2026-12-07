@@ -1688,7 +1688,7 @@
 	branch = rolling
 [submodule "ros-planning/mola"]
 	path = ros-planning/mola
-	url = https://github.com/idesign0/id_mola.git
+	url = https://github.com/MOLAorg/mola.git
 	branch = develop
 [submodule "ros-planning/mola_academic_datasets"]
 	path = ros-planning/mola_academic_datasets
@@ -1708,7 +1708,7 @@
 	branch = develop
 [submodule "ros-planning/mola_input_ouster"]
 	path = ros-planning/mola_input_ouster
-	url = https://github.com/idesign0/id_mola_input_ouster.git
+	url = https://github.com/MOLAorg/mola_input_ouster.git
 	branch = develop
 [submodule "ros-planning/mola_input_rosbag1"]
 	path = ros-planning/mola_input_rosbag1
@@ -1716,7 +1716,7 @@
 	branch = develop
 [submodule "ros-planning/mola_lidar_odometry"]
 	path = ros-planning/mola_lidar_odometry
-	url = https://github.com/idesign0/id_mola_lidar_odometry.git
+	url = https://github.com/MOLAorg/mola_lidar_odometry.git
 	branch = develop
 [submodule "ros-planning/mola_mapper"]
 	path = ros-planning/mola_mapper
@@ -1724,7 +1724,7 @@
 	branch = develop
 [submodule "ros-planning/mola_sm_loop_closure"]
 	path = ros-planning/mola_sm_loop_closure
-	url = https://github.com/idesign0/id_mola_sm_loop_closure.git
+	url = https://github.com/MOLAorg/mola_sm_loop_closure.git
 	branch = develop
 [submodule "ros-planning/mola_state_estimation"]
 	path = ros-planning/mola_state_estimation
@@ -1740,7 +1740,7 @@
 	branch = develop
 [submodule "ros-planning/mp2p_icp"]
 	path = ros-planning/mp2p_icp
-	url = https://github.com/idesign0/id_mp2p_icp.git
+	url = https://github.com/MOLAorg/mp2p_icp.git
 	branch = develop
 [submodule "ros-planning/mrpt3"]
 	path = ros-planning/mrpt3
@@ -1752,7 +1752,7 @@
 	branch = master
 [submodule "ros-planning/mrpt_navigation"]
 	path = ros-planning/mrpt_navigation
-	url = https://github.com/idesign0/id_mrpt_navigation.git
+	url = https://github.com/mrpt-ros-pkg/mrpt_navigation.git
 	branch = ros2
 [submodule "ros-planning/mrpt_path_planning"]
 	path = ros-planning/mrpt_path_planning

@@ -59,13 +59,7 @@ ros-planning/dependencies/ceres-solver	https://github.com/ceres-solver/ceres-sol
 ros-planning/dependencies/vision_opencv	https://github.com/ros-perception/vision_opencv.git
 ros-planning/easynav_plugins	https://github.com/EasyNavigation/easynav_plugins.git
 ros-planning/grid_map	https://github.com/ANYbotics/grid_map.git
-ros-planning/mola	https://github.com/MOLAorg/mola.git
-ros-planning/mola_input_ouster	https://github.com/MOLAorg/mola_input_ouster.git
-ros-planning/mola_lidar_odometry	https://github.com/MOLAorg/mola_lidar_odometry.git
-ros-planning/mola_sm_loop_closure	https://github.com/MOLAorg/mola_sm_loop_closure.git
-ros-planning/mp2p_icp	https://github.com/MOLAorg/mp2p_icp.git
 ros-planning/mrpt3	https://github.com/MRPT/mrpt.git
-ros-planning/mrpt_navigation	https://github.com/mrpt-ros-pkg/mrpt_navigation.git
 ros-planning/mrpt_ros	https://github.com/MRPT/mrpt_ros.git
 ros-planning/mvsim	https://github.com/MRPT/mvsim.git
 ros-planning/navigation2	https://github.com/ros-planning/navigation2.git

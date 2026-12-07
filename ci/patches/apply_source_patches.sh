@@ -2975,3 +2975,16 @@ for _rc in $(find "$ROOT" -path '*/rtabmap/CMakeLists.txt' -not -path '*/build/*
     echo "::warning::apply_source_patches: rtabmap PCL find not matched for ci-rtabmap-qt6-before-vtk (${_rc#$ROOT/})"
   fi
 done
+
+# --- mola_sm_loop_closure (lyrical: tracks MOLAorg upstream, MRPT v3): SimplemapLoopClosure.cpp uses
+#     the GNU `typeof` extension (mrpt::graphs::CDijkstra<typeof(state_.submapsGraph)>), which
+#     Apple clang rejects in C++ mode. decltype is the standard spelling. Carried from our
+#     id_mola_sm_loop_closure fork (the only macOS fix of the former MRPT-v2 forks that upstream
+#     lacks). Idempotent (ci-mola-sm-decltype). ---
+for _sm in $(find "$ROOT" -path '*mola_sm_loop_closure/*SimplemapLoopClosure.cpp' -not -path '*/build/*' -not -path '*/install/*' 2>/dev/null); do
+  if grep -q 'typeof(state_\.submapsGraph)' "$_sm" && ! grep -q 'ci-mola-sm-decltype' "$_sm"; then
+    perl -pi -e 's{CDijkstra<typeof\(state_\.submapsGraph\)>}{CDijkstra<decltype(state_.submapsGraph)>}g' "$_sm"
+    printf '// ci-mola-sm-decltype: typeof -> decltype (Apple clang)\n' >> "$_sm"
+    echo "  mola_sm_loop_closure: typeof -> decltype in ${_sm#$ROOT/}"
+  fi
+done

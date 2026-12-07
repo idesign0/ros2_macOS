@@ -360,42 +360,6 @@ lidar_situational_graphs
 # mrpt_ros v2.x build. mrpt3 has ZERO external consumers; the entire mola / mrpt_navigation /
 # mvsim / mp2p_icp / mrpt_sensors / mrpt_path_planning ecosystem (~65 pkgs) depends on mrpt_ros v2.x.
 # Decision (user 2026-09-04): keep the v2.x ecosystem, skip the orphan mrpt3 v3.x modules.
-mrpt_apps_cli
-mrpt_apps_gui
-mrpt_bayes
-mrpt_common
-mrpt_comms
-mrpt_config
-mrpt_containers
-mrpt_core
-mrpt_data
-mrpt_examples_cpp
-mrpt_expr
-mrpt_graphs
-mrpt_graphslam
-mrpt_gui
-mrpt_hwdrivers
-mrpt_img
-mrpt_imgui
-mrpt_io
-mrpt_kinematics
-mrpt_libapps_cli
-mrpt_libapps_gui
-mrpt_maps
-mrpt_math
-mrpt_nav
-mrpt_obs
-mrpt_opengl
-mrpt_poses
-mrpt_random
-mrpt_rtti
-mrpt_serialization
-mrpt_slam
-mrpt_system
-mrpt_tfest
-mrpt_topography
-mrpt_typemeta
-mrpt_viz
 # kuka_external_control_sdk: utils os-core-udp-communication/secure_replier.cc #include <sys/epoll.h>
 # -- epoll is Linux-only (macOS uses kqueue); the SDK's UDP layer has no macOS path. (base pkg;
 # its examples were already skipped.)
@@ -438,9 +402,6 @@ magnetometer_compass
 # find_package() the v3.x module names, so they cannot build until the two MRPT distributions
 # are consolidated (upstream/maintainer task). Skip until then. (mrpt_libros_bridge was in this
 # list by mistake -- it is v2; see its entry below.)
-mola_gnss_to_markers
-mola_input_rosbag1
-gtsam2mrpt_serial
 # mrpt_libros_bridge: RE-SKIPPED 2026-09-23. The 2026-09-22 un-skip was wrong and the run proved
 # it on all three distros identically:
 #   CMakeLists.txt:30 (find_package): "mrpt_maps" (requested version 3.0) not found
@@ -633,7 +594,6 @@ sm_husky_barrel_search_1
 # MRPT_INSTALL_CONFIG_HEADERS=ON). That is a piece of work in its own right, and getting
 # it wrong fails mrpt_libgui or mrpt_libbase, which would cascade across the ~30 mrpt
 # packages in this shard. Not attempted blind; skipped until it can be built and verified.
-mvsim
 # mrpt_path_planning_apps: UN-SKIPPED 2026-10-18. The 2026-10-15 skip said
 # "find_package(mvsim) -- the only package depending on mvsim", but mvsim is OPTIONAL here:
 #   mrpt_path_planning_apps/CMakeLists.txt  find_package(mvsim-simulator QUIET)
@@ -654,7 +614,6 @@ mvsim
 # ---- shard-coverage audit 2026-11-08: colcon finds these, no shard built them, and they
 # must NOT build. Reasons on their own lines: the skip step reads each line whole.
 # mrpt_imgui_vendor: mrpt3 module; mrpt3 is skipped (we keep mrpt_ros v2)
-mrpt_imgui_vendor
 
 # onnxruntime_vendor: downloads a prebuilt onnxruntime per platform; the pinned
 # onnxruntime-osx-arm64-1.24.3.tgz asset returns 404 (jazzy 44117826051, kilted 45173777871) -- github.com/microsoft/onnxruntime
@@ -676,3 +635,24 @@ proxsuite
 # openni2_launch: ROS 1 (catkin/roslaunch) launch package in the openni2_camera repo; cannot build on ROS 2.
 # Ignored so the jsk packages' exec_depend on it is not an unbuilt workspace package.
 openni2_launch
+
+# Lyrical uses MRPT v3 (mrpt3) -- the MOLA/mrpt_* repos track upstream, which migrated to v3.
+# MRPT v2 (mrpt_ros) and python_mrpt (still v2-only upstream) are skipped: both MRPT trees install
+# mrpt/*.h, so they cannot coexist. (user decision 2026-12-07)
+mrpt_apps
+mrpt_libapps
+mrpt_libbase
+mrpt_libgui
+mrpt_libhwdrivers
+mrpt_libmaps
+mrpt_libmath
+mrpt_libnav
+mrpt_libobs
+mrpt_libopengl
+mrpt_libposes
+mrpt_libslam
+mrpt_libtclap
+# cx_tutorial_agents: build-depends cx_bringup (skipped); unsatisfiable on macOS.
+cx_tutorial_agents
+# data_tamer_tools: build-depends foxglove_sdk_vendor (Linux-only prebuilt, skipped); unsatisfiable on macOS.
+data_tamer_tools
