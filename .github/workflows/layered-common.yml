@@ -546,7 +546,11 @@ jobs:
           [ "$ok" = 1 ] || { echo "::error::could not fetch a complete install-base1 after 3 attempts"; exit 1; }
           rm -f install-base1.tar.zst
           missing=0
+          # Only packages base_1.txt actually lists: on lyrical std_msgs is built in base-2a itself
+          # (shards are thirds of the dependency order), so requiring it here failed every run
+          # (47687823349) although base-1 built 233 packages.
           for p in ament_cmake_core std_msgs rosidl_runtime_c; do
+            grep -qx "$p" ci/shards/base_1.txt || continue
             [ -d "install/share/$p" ] || { echo "::error::base prefix incomplete: install/share/$p is missing"; missing=1; }
           done
           n=$(ls install/share 2>/dev/null | wc -l | tr -d ' ')
