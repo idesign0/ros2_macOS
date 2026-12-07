@@ -513,7 +513,15 @@ def write_install_prefix_env(tree, extra=None):
     d = os.path.join(tree, "share", ENV_PKG)
     os.makedirs(d, exist_ok=True)
     io.open(os.path.join(d, "package.dsv"), "w").write(
-        "".join(f"set;{var};{rel}\n" for var, rel in sorted(found.items())))
+        "".join(f"set;{var};{rel}\n" for var, rel in sorted(found.items()))
+        # gz-transport discovery on loopback unless the user chose otherwise. Without it,
+        # gz-transport multicasts over the primary interface; on macOS that fails with "No
+        # route to host" on many Wi-Fi setups, `ros_gz_sim create` loops on "Requesting list
+        # of world names", the robot never spawns and Nav2 waits forever for odom (jazzy
+        # 26.11.23.13, nav2_bringup tb3_simulation; with GZ_IP=127.0.0.1 the spawn takes
+        # <1 s). set-if-unset: a GZ_IP the user exported (e.g. to reach Gazebo on another
+        # machine) always wins. Only gz trees get it -- found is empty without gz.
+        + "set-if-unset;GZ_IP;127.0.0.1\n")
     return found
 
 
