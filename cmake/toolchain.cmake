@@ -44,6 +44,18 @@ set(Boost_USE_DEBUG_RUNTIME OFF)
 #     Both libraries ship a switch to use the real <memory>/<utility>/... instead; harmless on any SDK. ---
 add_compile_definitions(META_NO_STD_FORWARD_DECLARATIONS RANGES_NO_STD_FORWARD_DECLARATIONS)
 
+# --- ci-python-install-dir: humble's ament_cmake_python computes PYTHON_INSTALL_DIR as
+#     relpath(sysconfig purelib, CMAKE_INSTALL_PREFIX). With Homebrew Python the default scheme is
+#     osx_framework_library, whose purelib is the ABSOLUTE /opt/homebrew/lib/python3.11/site-packages,
+#     so the "relative" dir climbs out of the prefix (install/../../../../opt/homebrew/...) and every
+#     Python module of the base lands outside the workspace: "python3.11: No module named
+#     rosidl_adapter" -> builtin_interfaces, lifecycle_msgs, rmw_dds_common ... (humble 47697762331
+#     base-1, 66 not processed). jazzy+ switch to posix_prefix for that scheme; humble does not.
+#     ament_cmake_python only computes it when PYTHON_INSTALL_DIR is undefined, so pin it. ---
+if(NOT DEFINED PYTHON_INSTALL_DIR)
+  set(PYTHON_INSTALL_DIR "lib/python3.11/site-packages" CACHE PATH "ci-python-install-dir")
+endif()
+
 # --- CORE CONFIGURATION (Applicable to Local and CI) ---
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 17)
