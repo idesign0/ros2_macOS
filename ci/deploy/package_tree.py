@@ -467,6 +467,63 @@ def write_install_prefix_env(tree, extra=None):
     return found
 
 
+DYLD_HOOK_MARK = "ci-no-dyld-hooks"
+_DYLD_SH = re.compile(r"^([ \t]*)(?:ament_prepend_unique_value|_colcon_prepend_unique_value)[ \t]+DYLD_LIBRARY_PATH\b.*$",
+                      re.M)
+
+
+def drop_dyld_env_hooks(tree):
+    """Take DYLD_LIBRARY_PATH out of every package env hook in the tree.
+
+    ament (share/<pkg>/environment/library_path), colcon (share/<pkg>/hook/dyld_library_path)
+    and ament_cmake_vendor_package (share/<pkg>/environment/vendor_package) hooks prepend lib/
+    and every opt/<pkg>_vendor/lib to DYLD_LIBRARY_PATH when setup.* is sourced. The tree does
+    not need them: step 4 makes every in-tree @rpath dependency resolve through rpaths alone,
+    and every dylib ID is absolute, so overlays link the tree by absolute path. Nothing in the
+    tree loads one of its own libraries by bare name (openeb's HAL scans its plugin dir by
+    full path; libcaer and clips never dlopen).
+
+    They are not free: with the variable set, dyld tries each listed directory for every
+    dependency of every image and matches each candidate against all loaded images. Jazzy keg
+    26.11.23.13, 34 entries: move_group spent 37.7 s before main() (2.3 s without them); the
+    moveit2_tutorials demo went from 133 s to 44 s to "You can start planning now"; Nav2 TB3
+    sim configured all nodes in 6 s instead of 14 s.
+
+    .dsv lines are deleted; .sh commands become ':' so if/fi bodies stay valid shell. Windows
+    .bat/.ps1 hooks are left alone (never sourced on macOS). A user's own overlay keeps its
+    own hooks: this only edits the tree being packaged."""
+    share = os.path.join(tree, "share")
+    files = lines = 0
+    if not os.path.isdir(share):
+        return files, lines
+    for pkg in sorted(os.listdir(share)):
+        for sub in ("environment", "hook"):
+            d = os.path.join(share, pkg, sub)
+            if not os.path.isdir(d):
+                continue
+            for n in sorted(os.listdir(d)):
+                f = os.path.join(d, n)
+                if os.path.islink(f) or not n.endswith((".dsv", ".sh")):
+                    continue
+                try:
+                    s = io.open(f, encoding="utf-8").read()
+                except (OSError, UnicodeDecodeError):
+                    continue
+                if "DYLD_LIBRARY_PATH" not in s:
+                    continue
+                if n.endswith(".dsv"):
+                    keep = [x for x in s.splitlines(True) if x.split(";")[1:2] != ["DYLD_LIBRARY_PATH"]]
+                    new, k = "".join(keep), len(s.splitlines(True)) - len(keep)
+                else:
+                    new, k = _DYLD_SH.subn(
+                        lambda m: f"{m.group(1)}:  # {DYLD_HOOK_MARK}: tree resolves through rpaths", s)
+                if k:
+                    io.open(f, "w", encoding="utf-8").write(new)
+                    files += 1
+                    lines += k
+    return files, lines
+
+
 def add_intree_rpaths(tree, install_prefix, targets):
     """Make every in-tree @rpath dependency resolvable through rpaths ALONE.
 
@@ -1438,6 +1495,11 @@ def main():
     # ---- 4. absolute rpaths for every in-tree lib dir a file actually needs.
     inner = add_intree_rpaths(tree, a.install_prefix, targets)
     print(f"  in-tree lib rpaths   : {inner} additions", flush=True)
+
+    # ---- 4a. drop DYLD_LIBRARY_PATH from the env hooks: after step 4 nothing in the tree
+    # needs it, and every entry slows every process launch (see drop_dyld_env_hooks).
+    hf, hl = drop_dyld_env_hooks(tree)
+    print(f"  DYLD env hooks       : {hl} line(s) in {hf} file(s) neutralised", flush=True)
 
     # ---- 4b. brew rpaths go LAST. Brew pcl 1.15 carries LC_RPATH /opt/homebrew/opt/cjson/lib
     # ahead of the vendor rpath, so wherever cjson is installed, @rpath/libcjson.1.dylib
