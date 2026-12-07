@@ -303,3 +303,6 @@ xtl
 yaml_cpp_vendor
 zenoh_cpp_vendor
 zstd_vendor
+# tf_transformations (DLu, pure Python): needed at runtime by nav2_loopback_sim, turtlebot3_example,
+# turtlebot3_automatic_parking, leo_follow_aruco, hitch_estimation_apriltag_array, webots_ros2_crazyflie.
+tf_transformations
