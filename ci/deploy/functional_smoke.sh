@@ -60,6 +60,21 @@ if [ -s "$L/source_err.txt" ]; then
   echo "::warning::sourcing $PREFIX/setup.bash printed errors (rc=$src_rc) -- broken package env hooks:"
   sed 's/^/    /' "$L/source_err.txt" | head -25
 fi
+# Environment initialization must not silently advertise missing package hooks.
+if [ "$src_rc" -ne 0 ] || grep -q 'not found:' "$L/source_err.txt"; then
+  bad "setup.bash has missing hooks or failed (rc=$src_rc)"
+fi
+if command -v zsh >/dev/null 2>&1; then
+  if bounded 60 zsh -f -c 'source "$1/setup.zsh"' -- "$PREFIX" \
+      > "$L/source_zsh.txt" 2> "$L/source_zsh_err.txt"; then
+    if grep -q 'not found:' "$L/source_zsh_err.txt"; then
+      bad "setup.zsh references missing hooks"
+    fi
+  else
+    bad "setup.zsh failed"
+  fi
+fi
+
 command -v gz >/dev/null 2>&1 || { echo "::error::no gz binary on PATH after sourcing"; exit 1; }
 note "gz: $(command -v gz)"
 

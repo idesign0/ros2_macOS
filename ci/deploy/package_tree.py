@@ -862,6 +862,19 @@ def main():
     SELF_PREFIXES = (os.path.normpath(a.install_prefix),)
     rpath_installed = os.path.join(a.install_prefix, a.vendor_subdir)
 
+    # Workflows run Python with -I, so sibling modules are not on sys.path.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "package_metadata", os.path.join(os.path.dirname(__file__), "package_metadata.py"))
+    metadata = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(metadata)
+    if a.verify_only:
+        orphaned = metadata.incomplete_packages(tree)
+        if orphaned:
+            raise RuntimeError("Incomplete colcon packages remain: " + ", ".join(orphaned))
+    else:
+        metadata.quarantine_incomplete_packages(tree)
+
     files = walk_macho(tree)
     print(f"  mach-o files in tree : {len(files)}", flush=True)
     # Executables that lost their mode on the way through CI artifacts: `ros2 run`
