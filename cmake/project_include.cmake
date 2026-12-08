@@ -36,6 +36,14 @@ endif()
 # VTK's Qt modules; empty placeholder targets let VTK's config load. A project that did link one
 # would fail at link time with undefined Qt6 symbols, not silently.
 if(CMAKE_DISABLE_FIND_PACKAGE_Qt6)
+  # ci-vtk-qt6-found: PCL 1.15.1_9 (Homebrew, rebuilt 2026-11-26 for VTK 9.7.2_1) adds
+  # GUISupportQt to the VTK components it requests, so VTK's own module lookup now runs
+  # find_package(Qt6 COMPONENTS Widgets) and drops the component (VTK_FOUND false ->
+  # "visualization is required but vtk was not found") when Qt6 discovery is disabled.
+  # A disabled find_package leaves a preset <Pkg>_FOUND alone, so preset it: VTK accepts the
+  # module, its link interface resolves to the placeholders below, and the project's own
+  # Qt5 lookup is untouched (these projects pick Qt5 explicitly and never read Qt6_FOUND).
+  set(Qt6_FOUND TRUE)
   foreach(_ci_q6 Gui OpenGL OpenGLWidgets Qml Quick Sql Widgets)
     if(NOT TARGET Qt6::${_ci_q6})
       add_library(Qt6::${_ci_q6} INTERFACE IMPORTED GLOBAL)
