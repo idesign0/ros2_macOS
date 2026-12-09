@@ -98,6 +98,10 @@ python vendor/opt/openvino/libexec/pyvenv.cfg
 # the reference stays on the opt path. boost-python3's static archives carry the include path as text.
 python-bin vendor/lib/libpinocchio_python_parser.*
 python-bin vendor/opt/pinocchio/lib/libpinocchio_python_parser.*
+# Its LC_LOAD_DYLIB on that framework is the same reference seen by the Mach-O pass (package-smoke
+# jazzy 48257033549: load category, 1 file).
+load vendor/lib/libpinocchio_python_parser.*
+load vendor/opt/pinocchio/lib/libpinocchio_python_parser.*
 python-bin vendor/opt/boost-python3/lib/libboost_*.a
 # gz_dartsim_vendor's dart.pc carries the build's -ffile-prefix-map arguments (runner checkout and Xcode
 # clang dir mapped to neutral paths): mappings, not paths anything opens.
