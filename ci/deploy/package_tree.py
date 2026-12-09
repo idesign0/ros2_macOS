@@ -196,7 +196,12 @@ SELF_PREFIXES = ()
 # every rclpy / rosidl_generator_py module was built for: a bundled copy is a second
 # libpython in the user's interpreter process (kilted-python 46499867959 vendored it and
 # linked 278 modules to the copy). References stay absolute, on the version-free opt path.
-RUNTIME_KEGS = ("python@3.11",)
+# Every Homebrew python@3.x, not only 3.11: Homebrew pinocchio's libpinocchio_python_parser links
+# python@3.15, and the closure then bundled the whole 3.15 framework, whose copy still pointed at
+# Homebrew (opt/Cellar python@3.15, openssl@4, xz, zstd...): package-smoke humble 48175590942 and
+# jazzy 48175597702 failed their keg-paths gate on exactly those 28/30 files. A Python framework is
+# never bundled; references keep the version-free opt path.
+RUNTIME_KEGS = tuple(f"python@3.{n}" for n in range(8, 21))
 RUNTIME_CELLAR = re.compile(
     r"/opt/homebrew/Cellar/(?P<f>" + "|".join(re.escape(k) for k in RUNTIME_KEGS) + r")/[^/\s]+/")
 
