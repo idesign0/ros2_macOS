@@ -121,3 +121,16 @@ tmp-bin bin/fast-discovery-server-*
 python-bin vendor/lib/libopencv_*
 # - openvino's own Python venv (libexec/pyvenv.cfg -> python@3.15); nothing in the keg runs it.
 python vendor/opt/openvino/libexec/pyvenv.cfg
+
+# Homebrew pinocchio's libpinocchio_python_parser links Homebrew Python 3.15 (pinocchio is built for
+# it). It ships because pinocchio's CMake targets file lists it (CMake refuses to load the package when
+# a listed file is missing); nothing in the tree loads it, and only a Python-3.15 caller -- i.e. a
+# Homebrew pinocchio user, who has python@3.15 -- could. Python 3.x is never bundled (RUNTIME_KEGS), so
+# the reference stays on the opt path. boost-python3's static archives carry the include path as text.
+python-bin vendor/lib/libpinocchio_python_parser.*
+python-bin vendor/opt/pinocchio/lib/libpinocchio_python_parser.*
+python-bin vendor/opt/boost-python3/lib/libboost_*.a
+# gz_dartsim_vendor's dart.pc carries the build's -ffile-prefix-map arguments (runner checkout and Xcode
+# clang dir mapped to neutral paths): mappings, not paths anything opens.
+runner opt/gz_dartsim_vendor/lib/pkgconfig/dart.pc
+sdk opt/gz_dartsim_vendor/lib/pkgconfig/dart.pc
