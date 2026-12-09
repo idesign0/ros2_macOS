@@ -324,7 +324,9 @@ jobs:
             DYLD_PRINT_LIBRARIES=1 QT_QPA_PLATFORM=offscreen python3 -I /tmp/loadone.py "$f" 2>&1 \
               | grep -oE '/opt/homebrew/(opt|Cellar)/[^/]+' | sed -E 's|.*/(opt\|Cellar)/||' >> /tmp/dyld_brew.txt || true
           done
-          sort -u /tmp/dyld_brew.txt | grep -v "^ros2-" > /tmp/dyld_formulae.txt || true
+          # python@3.11 is the formula's declared run-time dependency (depends_on "python@3.11"),
+          # not a vendoring gap: the keg is built on Homebrew Python and links it on purpose.
+          sort -u /tmp/dyld_brew.txt | grep -vE "^(ros2-|python@3\.11$)" > /tmp/dyld_formulae.txt || true
           echo "Homebrew formulae still loading at runtime after vendoring: $(wc -l < /tmp/dyld_formulae.txt | tr -d ' ')"
           sed 's/^/  /' /tmp/dyld_formulae.txt
           echo "(non-empty means the vendor set is incomplete -- those are the dlopen'd ones)"
