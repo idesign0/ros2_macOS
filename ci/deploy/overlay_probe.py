@@ -25,6 +25,10 @@ set(_devdir "$ENV{PROBE_DEVDIR}")
 # the formula's declared Homebrew Python (depends_on "python@X.Y"): its opt path is a run-time
 # dependency every install has, not a stray Homebrew reference. Cellar paths stay flagged.
 set(_pykeg "$ENV{PROBE_PYTHON_KEG}")
+# ...and its site-packages, where the formula's caveats pip-install numpy & co.: humble's
+# rosidl_generator_py exports numpy's include dir from there (727 HOMEBREW in overlay probe
+# humble 48311167267). It is a Homebrew path, but part of the same declared dependency.
+set(_pysite "$ENV{PROBE_PYTHON_SITE}")
 string(REGEX REPLACE "/+$" "" _sdk "${CMAKE_OSX_SYSROOT}")
 function(_probe_check pkg)
   # optional 2nd arg: the name to report under (a component probed through its parent)
@@ -93,7 +97,8 @@ function(_probe_check pkg)
     elseif(NOT EXISTS "${_x}")
       list(APPEND _bad "MISSING ${_x}")
     elseif(_x MATCHES "^/opt/homebrew/" AND NOT _x MATCHES "^${_keg}" AND NOT _x MATCHES "^${_kegreal}"
-           AND NOT (_pykeg AND _x MATCHES "^${_pykeg}/"))
+           AND NOT (_pykeg AND _x MATCHES "^${_pykeg}/")
+           AND NOT (_pysite AND _x MATCHES "^${_pysite}/"))
       list(APPEND _bad "HOMEBREW ${_x}")
     endif()
   endforeach()
@@ -239,7 +244,8 @@ def main():
         devdir = devdir[:-len("/Contents/Developer")]
     pyv = os.environ.get("PYTHON_VERSION", "3.11")
     env = dict(os.environ, PROBE_PREFIX=prefix, PROBE_PREFIX_REAL=real, PROBE_DEVDIR=devdir,
-               PROBE_PYTHON_KEG=f"/opt/homebrew/opt/python@{pyv}")
+               PROBE_PYTHON_KEG=f"/opt/homebrew/opt/python@{pyv}",
+               PROBE_PYTHON_SITE=f"/opt/homebrew/lib/python{pyv}/site-packages")
     work = tempfile.mkdtemp(prefix="overlay_probe.")
     res = probe(pkgs, work, env, a.jobs)
     shutil.rmtree(work, ignore_errors=True)
