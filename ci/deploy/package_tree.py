@@ -244,7 +244,10 @@ RUNTIME_CELLAR = None
 
 def set_runtime_kegs(names):
     global RUNTIME_KEGS, RUNTIME_CELLAR
-    RUNTIME_KEGS = tuple(names)
+    # plus every Homebrew python@3.x: Homebrew pinocchio's libpinocchio_python_parser links its own
+    # Python (3.15), and bundling that framework left a copy pointing at Homebrew (package-smoke
+    # humble 48175590942 / jazzy 48175597702). A Python framework is never bundled.
+    RUNTIME_KEGS = tuple(dict.fromkeys(list(names) + [f"python@3.{n}" for n in range(8, 21)]))
     RUNTIME_CELLAR = re.compile(
         r"/opt/homebrew/Cellar/(?P<f>" + "|".join(re.escape(k) for k in RUNTIME_KEGS)
         + r")/[^/\s]+/") if RUNTIME_KEGS else None
