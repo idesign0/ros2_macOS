@@ -826,6 +826,14 @@ def plan(tree, ws, skip):
     def add(f, root, kind, reason):
         if f.startswith("ros2-"):
             return False
+        # Homebrew python@3.x is a run-time dependency of the formula (package_tree's
+        # RUNTIME_KEGS), never shipped: mirroring it rewrote overlay-facing references to a
+        # vendor/opt/python@3.11 that does not exist (webots_ros2_driver, yasmin_* MISSING in
+        # overlay probes jazzy 48311174057 / kilted 48311180907). Its references stay on the
+        # opt path, which every install of the formula has.
+        if re.match(r"python@3\.\d+$", f):
+            skipped[f].add("runtime dependency of the formula (not shipped)")
+            return False
         if f not in prefixes:
             prefixes[f] = Prefix(f, root, kind)
         why[f].add(reason)
@@ -1212,6 +1220,11 @@ def link(a, tree):
             rules += [(info["src"], new)]
             rel = os.path.relpath(info["src"], os.path.realpath(a.ws))
             rules += [(os.path.join(a.ws, rel), new), (os.path.join(RUNNER_WS, rel), new)]
+    # Homebrew Pythons are not shipped (see plan()): a Cellar spelling of one points at its
+    # stable opt path instead, so a patch upgrade of python@3.11 does not break the reference.
+    for k in (os.listdir(CELLAR) if os.path.isdir(CELLAR) else []):
+        if re.match(r"python@3\.\d+$", k):
+            rules += [(os.path.join(CELLAR, k, v), f"{HB}/{k}") for v in os.listdir(os.path.join(CELLAR, k))]
     for s, d in state["source_map"].items():
         rules.append((s, f"{P}/{d}"))
     rules = sorted(set(rules), key=lambda kv: -len(kv[0]))
@@ -1268,6 +1281,8 @@ def link(a, tree):
             q = map_path(p)
             if q is None and re.match(rf"^{re.escape(HBROOT)}/(etc|var)(/|$)", p):
                 return m.group(0)          # runtime state (dbus socket, font cache)
+            if q is None and re.match(rf"^{re.escape(HB)}/python@3\.\d+(/|$)", p):
+                return m.group(0)          # the formula's Homebrew Python (depends_on)
             if q is None:
                 unmapped[re.sub(r"^(/opt/homebrew/(?:opt|Cellar)/[^/]+|/Users/runner/work/"
                                 r"ros2_macOS/ros2_macOS/[^/]+/[^/]+|/opt/homebrew/[^/]+).*",
@@ -1308,6 +1323,21 @@ def link(a, tree):
             io.open(f, "w", encoding="utf-8", errors="surrogateescape", newline="").write(u)
             soft += 1
     print(f"  import checks relaxed: {soft} mirrored targets files", flush=True)
+
+    # 2b'. Homebrew PCL 1.15.1_9 lists VTK's GUISupportQt in PCL_VTK_COMPONENTS. None of PCL's
+    #      libraries links it (libpcl_visualization: 29 VTK libraries, no Qt), but asking VTK for
+    #      it makes VTK find_package(Qt6) -- the user's Homebrew Qt6, whose targets put
+    #      /opt/homebrew/include on every PCL consumer (38 HOMEBREW fails in overlay probe jazzy
+    #      48311174057: pcl_ros, easynav_*, octomap_server...). Drop it from the shipped config.
+    pclq = 0
+    for f in glob.glob(os.path.join(tree, "vendor", "opt", "pcl", "share", "pcl-*", "PCLConfig.cmake")):
+        t = read(f)
+        u = re.sub(r'^(set\(PCL_VTK_COMPONENTS "[^"\n]*?);GUISupportQt(?=[;"])', r"\1", t, flags=re.M)
+        if u != t:
+            os.chmod(f, os.stat(f).st_mode | 0o200)
+            io.open(f, "w", encoding="utf-8", errors="surrogateescape", newline="").write(u)
+            pclq += 1
+    print(f"  PCL VTK Qt component : {pclq} PCLConfig.cmake without GUISupportQt", flush=True)
 
     # 2c. Qt5 loads EVERY Qt5<Module>_*Plugin.cmake next to its config and hard-fails on
     #     a plugin file that is not there; the tree ships only the plugins it runs with
