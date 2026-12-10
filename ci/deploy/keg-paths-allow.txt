@@ -24,13 +24,6 @@ sdk-bin vendor/*
 sdk lib/python3.11/site-packages/ament_pclint/config/gcc/co-osx-*.lnt
 # pinocchio: the Xcode path is inside a source comment.
 sdk vendor/opt/pinocchio/include/pinocchio/src/autodiff/casadi/algorithm/algo.hxx
-# CPython's own test suite uses fake SDK/framework paths as test data.
-sdk vendor/lib/python@3.*/Python.framework/Versions/3.*/lib/python3.*/test/*
-python vendor/lib/python@3.*/Python.framework/Versions/3.*/lib/python3.*/test/*
-# Homebrew's sitecustomize.py compares sys.prefix against its Cellar dir (logic, not a lookup).
-cellar vendor/lib/python@3.*/Python.framework/Versions/3.*/lib/python3.*/sitecustomize.py
-# distutils picks a default SDK path only when CFLAGS name none (logic, not a lookup).
-sdk vendor/lib/python@3.*/Python.framework/Versions/3.*/lib/python3.*/distutils/unixccompiler.py
 
 # <prefix>/... references to a path upstream itself never creates:
 # gz-sim / sdformat: deprecated macros ("should not be used"); upstream's own install has no
