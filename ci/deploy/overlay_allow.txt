@@ -2,11 +2,8 @@
 # Fix upstream (fork + repoint), then drop the line.
 
 # component configs are probed through their parent (overlay_probe.py COMPONENT_OF);
-# GTSAM_UNSTABLE is a separate library GTSAM's config does not export as a package
-GTSAM_UNSTABLE
-# gz-tools2 has no core library, so upstream installs no gz-tools2 base config (Linux too);
-# its -all component cannot load. Consumers use gz_tools_vendor's gz-tools config.
-gz-tools2-all
+# (GTSAM_UNSTABLE: fixed in packaging, devfiles 2f finds GTSAM from its config;
+#  gz-tools2-all: an orphan -all config with no core config anywhere, devfiles 2g drops it)
 
 # (Qt5 exported without COMPONENTS: fixed in packaging, keg_hygiene.py -> Qt5Widgets)
 
