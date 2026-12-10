@@ -49,6 +49,10 @@ done
 COMMON=(--user-config="$CFG" --layout=system --prefix="$PREFIX" --build-dir="$WORK/b2" -j"$JOBS"
         toolset=clang variant=release threading=multi address-model=64 link=shared,static
         cxxflags="-std=c++17"
+        # __FILE__ (BOOST_ASSERT / throw locations: log, log_setup, process, url) would carry the
+        # runner's source checkout into the dylibs; map it to a relative path, as the workspace
+        # toolchain's -ffile-prefix-map does for every other package.
+        cflags="-ffile-prefix-map=$SRC/=" cxxflags="-ffile-prefix-map=$SRC/="
         # room to rewrite install names / rpaths when packaging (the committed copy lacked it,
         # hence the rpath entries for five of its dylibs in keg-paths-allow.txt)
         linkflags="-headerpad_max_install_names")
@@ -86,6 +90,7 @@ fi
 cmake -S "$CSRC" -B "$WORK/cmake" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
       -DBOOST_ENABLE_PYTHON=OFF -DBOOST_ENABLE_MPI=OFF -DBOOST_INSTALL_LAYOUT=system \
       -DBOOST_INSTALL_CMAKEDIR=lib/cmake -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX="$STAGE" \
+      -DCMAKE_C_FLAGS="-ffile-prefix-map=$CSRC/=" -DCMAKE_CXX_FLAGS="-ffile-prefix-map=$CSRC/=" \
       > "$WORK/cmake-configure.log" 2>&1 || { tail -40 "$WORK/cmake-configure.log"; exit 1; }
 cmake --build "$WORK/cmake" -j"$JOBS" > "$WORK/cmake-build.log" 2>&1 || { tail -40 "$WORK/cmake-build.log"; exit 1; }
 cmake --install "$WORK/cmake" > "$WORK/cmake-install.log" 2>&1 || { tail -40 "$WORK/cmake-install.log"; exit 1; }
