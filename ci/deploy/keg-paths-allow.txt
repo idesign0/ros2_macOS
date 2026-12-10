@@ -107,3 +107,13 @@ python-bin vendor/opt/boost-python3/lib/libboost_*.a
 # clang dir mapped to neutral paths): mappings, not paths anything opens.
 runner opt/gz_dartsim_vendor/lib/pkgconfig/dart.pc
 sdk opt/gz_dartsim_vendor/lib/pkgconfig/dart.pc
+
+# boost_vendor (Boost built from source by colcon) installs at opt/boost-1.89, not vendor/opt/boost-1.89.
+# - The python314/numpy314 config wrappers keep the same known fallback as the vendored copy above
+#   (vendor/opt/boost-python3 is not vendored): an overlay asking Boost for python314 fails at link.
+kegref opt/boost-1.89/lib/cmake/boost_numpy314-1.89.0/boost_numpy314-config.cmake
+kegref opt/boost-1.89/lib/cmake/boost_python314-1.89.0/boost_python314-config.cmake
+# - log/log_setup/process/url compile __FILE__ (BOOST_ASSERT / throw location) of the runner's source
+#   checkout into the dylib: message text, never opened. Source fix: -ffile-prefix-map in
+#   build_boost.sh (needs a Boost rebuild). package-smoke kilted 48263928446, runner-bin, 4 files.
+runner-bin opt/boost-1.89/lib/libboost_*.dylib
