@@ -141,8 +141,8 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 export CMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH:$(brew --prefix qt@5)"
 export PATH="$PATH:$(brew --prefix qt@5)/bin"
 
-# Python 3.11 framework path
-export PATH="/Library/Frameworks/Python.framework/Versions/3.11/bin:$HOME/Library/Python/3.11/bin:$PATH"
+# Python 3.11: Homebrew python@3.11 (keg-only; libexec/bin holds python3 and pip)
+export PATH="$(brew --prefix python@3.11)/libexec/bin:$HOME/Library/Python/3.11/bin:$PATH"
 
 # Python pip aliases for convenience
 alias pip3.10="python3.10 -m pip"
@@ -183,25 +183,27 @@ export PATH="$HOME/bin:$PATH"
   
   Use `python3 -m pip` (instead of just `pip`) to avoid confusion between Python 2 and Python 3 installations.
   
-  Please make sure you are usign Python@3.11:
+  Please make sure you are using Homebrew's python@3.11 (`brew install python@3.11`):
   
   ```bash
 which python3
->> /Library/Frameworks/Python.framework/Versions/3.11/bin/python3
+>> /opt/homebrew/opt/python@3.11/libexec/bin/python3
 
 which pip
->> /Library/Frameworks/Python.framework/Versions/3.11/bin/pip
+>> /opt/homebrew/opt/python@3.11/libexec/bin/pip
   ```
+  Homebrew's Python is externally managed (PEP 668), hence `--break-system-packages` below.
+
   First, upgrade `pip`:
   
   ```bash
-  python3 -m pip install --upgrade pip
+  python3 -m pip install --break-system-packages --upgrade pip
   ```
   Then, install the required Python packages with the appropriate build flags and paths:
   ```bash
-  python3 -m pip install --upgrade pip wheel
-  python3 -m pip install "setuptools>=61.0,<70.0"
-  python3 -m pip install -U \
+  python3 -m pip install --break-system-packages --upgrade pip wheel
+  python3 -m pip install --break-system-packages "setuptools>=61.0,<70.0"
+  python3 -m pip install --break-system-packages -U \
     --config-settings="--global-option=build_ext" \
     --config-settings="--global-option=-I$(brew --prefix graphviz)/include/" \
     --config-settings="--global-option=-L$(brew --prefix graphviz)/lib/" \
@@ -293,7 +295,7 @@ This section will be constantly updated based on user feedback. Below are some o
    This error occurs when Python packages are missing during runtime. Simply install the missing python-package with:
 
    ```bash
-   python3 -m pip install some_library
+   python3 -m pip install --break-system-packages some_library
    ```
 
 ---
