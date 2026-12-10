@@ -248,6 +248,13 @@ if(NOT _R2M_PINOCCHIO_BOOST AND TARGET Boost::headers)
 endif()
 if(NOT _R2M_PINOCCHIO_BOOST AND EXISTS "${_r2m_vopt}/boost/include/boost/version.hpp")
   set(_R2M_PINOCCHIO_BOOST TRUE)
+  # pinocchio's own config sets Boost_NO_BOOST_CMAKE, so CMake's FindBoost module runs
+  # first and defaults Boost_USE_DEBUG_RUNTIME to TRUE ("also accept debug-runtime libs").
+  # eigenpy then finds boost_python through Boost's CMake config, where the same variable
+  # means "REQUIRE a debug runtime" and Homebrew's release libboost_python3NN is rejected
+  # (kinematics_interface_pinocchio, linear_feedback_controller, cyclo_*: overlay probes
+  # 2026-12-09). Nothing on macOS is built with a debug runtime.
+  set(Boost_USE_DEBUG_RUNTIME OFF)
   file(GLOB _r2m_bdir "${_r2m_vopt}/boost/lib/cmake/Boost-*")
   if(_r2m_bdir)
     list(GET _r2m_bdir 0 _r2m_bdir)
@@ -885,7 +892,17 @@ def plan(tree, ws, skip):
             return None
         chosen = [c for c in cands if c in prefixes]
         if chosen:
-            why[chosen[0]].add(reason)
+            c = chosen[0]
+            leaf = why[c] <= {"runtime"}
+            why[c].add(reason)
+            # shipped only because the tree RUNS it (a leaf, its CMake files never followed),
+            # and now a build interface names it: it IS part of that interface, so follow it.
+            # vtk was "runtime, via:pcl" and never followed, so the header-only FastFloat its
+            # config asks for was not shipped; every PCL consumer's overlay then took the
+            # user's Homebrew fast_float -> /opt/homebrew/include (37 HOMEBREW fails, overlay
+            # probe kilted 48391572111). The keg is already shipped: no size cap to apply.
+            if leaf and reason.startswith("via:") and not getattr(prefixes[c], "private", False):
+                return prefixes[c]
             return None
         ok = []
         for c in cands:
@@ -1028,7 +1045,7 @@ def plan(tree, ws, skip):
                           else ()):
                     got = want_name(m.group(1), f"via:{pre.name}")
                     if got:
-                        got.names = set()
+                        got.names = getattr(got, "names", set())
                         nxt.append(got)
         frontier = nxt
     src, unmatched = source_map([p for p in paths if (p.startswith(RUNNER_WS + "/")
@@ -1339,6 +1356,70 @@ def link(a, tree):
             pclq += 1
     print(f"  PCL VTK Qt component : {pclq} PCLConfig.cmake without GUISupportQt", flush=True)
 
+    # 2e. Homebrew boost-python3's boost_python/boost_numpy configs include
+    #     ../BoostDetectToolset-<ver>.cmake, which the boost keg installs; in /opt/homebrew both
+    #     kegs link into one lib/cmake, here each is its own vendor/opt prefix. Without it every
+    #     eigenpy/pinocchio consumer fails (kinematics_interface_pinocchio,
+    #     linear_feedback_controller, cyclo_*: overlay probes humble/jazzy/kilted 2026-12-09).
+    tool = 0
+    for f in glob.glob(os.path.join(tree, "vendor", "opt", "*", "lib", "cmake", "*", "*-config.cmake")):
+        for m in re.finditer(r"include\(\$\{CMAKE_CURRENT_LIST_DIR\}/\.\./(BoostDetectToolset-[0-9.]+\.cmake)\)", read(f)):
+            dst = os.path.join(os.path.dirname(os.path.dirname(f)), m.group(1))
+            if os.path.exists(dst):
+                continue
+            have = glob.glob(os.path.join(tree, "vendor", "opt", "*", "lib", "cmake", m.group(1)))
+            if have:
+                shutil.copy2(have[0], dst)
+                tool += 1
+    print(f"  Boost toolset files  : {tool} copied next to the configs that include them", flush=True)
+
+    # 2f. configs that use a sibling package's targets without finding it, so they load only
+    #     if the overlay happened to find that package first: GTSAM_UNSTABLE's exports name
+    #     `gtsam`; zenohcxx defines nothing unless zenohc::lib (or zenoh-pico) already exists.
+    #     Find the sibling from the config itself.
+    sibs = [(os.path.join(tree, "lib", "cmake", "GTSAM_UNSTABLE", "GTSAM_UNSTABLEConfig.cmake"),
+             "# Load exports\n",
+             # GTSAM's config sets the same unscoped OUR_CMAKE_DIR this one includes from
+             'if(NOT TARGET gtsam)\n'
+             '  set(_r2m_our_dir "${OUR_CMAKE_DIR}")\n'
+             '  find_dependency(GTSAM CONFIG HINTS "${CMAKE_CURRENT_LIST_DIR}/../GTSAM")\n'
+             '  set(OUR_CMAKE_DIR "${_r2m_our_dir}")\n'
+             'endif()\n')]
+    sibs += [(z, "# zenohcxx for zenohpico\n",
+              'if(NOT TARGET zenohc::lib AND NOT TARGET zenohpico::lib)\n'
+              '  find_package(zenohc CONFIG QUIET HINTS "${CMAKE_CURRENT_LIST_DIR}/../zenohc")\n'
+              'endif()\n')
+             for z in glob.glob(os.path.join(tree, "opt", "*", "lib", "cmake", "zenohcxx",
+                                             "zenohcxxConfig.cmake"))]
+    sib = 0
+    for f, mark, add_ in sibs:
+        if not os.path.isfile(f):
+            continue
+        t = read(f)
+        if "ros2_macOS: find the sibling" in t or t.count(mark) != 1:
+            continue
+        u = t.replace(mark, "# ros2_macOS: find the sibling package these targets need\n" + add_ + mark)
+        os.chmod(f, os.stat(f).st_mode | 0o200)
+        io.open(f, "w", encoding="utf-8", errors="surrogateescape", newline="").write(u)
+        sib += 1
+    print(f"  sibling finds added  : {sib} (GTSAM_UNSTABLE, zenohcxx)", flush=True)
+
+    # 2g. a gz "-all" meta-config whose core config exists nowhere: gz-tools2 has no core
+    #     library, so upstream installs only gz-tools2-all, which find_dependency()s the
+    #     missing gz-tools2 (fails on Linux too). Nothing can load it: do not ship it.
+    orphan = 0
+    for d in glob.glob(os.path.join(tree, "**", "lib", "cmake", "*-all"), recursive=True):
+        core = os.path.basename(d)[:-len("-all")]
+        cfg = os.path.join(d, f"{core}-all-config.cmake")
+        if not os.path.isfile(cfg) or not re.search(rf"find_dependency\({re.escape(core)}\b", read(cfg)):
+            continue
+        if any(glob.glob(os.path.join(tree, "**", "cmake", core, n), recursive=True)
+               for n in (f"{core}-config.cmake", f"{core}Config.cmake")):
+            continue
+        shutil.rmtree(d)
+        orphan += 1
+    print(f"  orphan -all configs  : {orphan} removed (core config absent)", flush=True)
+
     # 2c. Qt5 loads EVERY Qt5<Module>_*Plugin.cmake next to its config and hard-fails on
     #     a plugin file that is not there; the tree ships only the plugins it runs with
     #     (vendor/lib/plugins), so drop the plugin configs it does not ship.
@@ -1449,6 +1530,15 @@ def link(a, tree):
             # Python3_ROOT_DIR only as a CMake variable, kept for scripts that pass it on
             lines.append(f"set-if-unset;Python3_ROOT;{root}")
             lines.append(f"set-if-unset;Python3_ROOT_DIR;{root}")
+            # ...but humble's ament_cmake_core does find_program(Python3_EXECUTABLE python3)
+            # FIRST, and an explicit executable beats the root hint: the user's newest
+            # Homebrew python3 on PATH (3.15) won, boost_python3.15.2 was asked for and
+            # 3.15's headers exported (lanelet2_python, moveit_task_constructor_core,
+            # py_binding_tools: overlay probe humble 48391561961). The caveats already put
+            # this dir first on PATH; the tree's setup does it too.
+            m = re.match(r"^(/opt/homebrew/opt/python@[0-9.]+)/", root)
+            if m:
+                lines.append(f"prepend-non-duplicate-if-exists;PATH;{m.group(1)}/libexec/bin")
     except OSError:
         pass
     io.open(os.path.join(dd, "package.dsv"), "w").write("\n".join(lines) + "\n")
