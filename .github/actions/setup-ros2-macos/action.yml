@@ -102,6 +102,11 @@ runs:
         # still missing is hosted on forge.etsi.org. Keyed on the URL host, not the path, so a
         # GitHub-hosted nested submodule under the same subtree (doc/doxygen-awesome-css,
         # asn1/raw/uulm_mcm_etsi) still fails the job as it should.
+        #   git.code.sf.net is tolerated the same way: ecal nests thirdparty/qwt/qwt there, and a
+        # SourceForge git outage (2026-12-11, every sf.net repo "not found") failed the setup of
+        # every humble-devel domain job that started during it -- fleet, micro_ros, middleware,
+        # eclipse-iceoryx -- although ecal is in ci/skip-list.txt on every branch and nothing
+        # built uses qwt.
         decl=$(mktemp)
         while IFS= read -r gm; do
           base=$(dirname "${gm#./}"); [ "$base" = "." ] && base=""
@@ -120,23 +125,23 @@ runs:
         for p in $missing; do
           u=$(awk -F'\t' -v p="$p" '$1==p{print $2; exit}' "$decl")
           case "$u" in
-            *forge.etsi.org*) tolerated="$tolerated $p" ;;
+            *forge.etsi.org*|*git.code.sf.net*) tolerated="$tolerated $p" ;;
             *)                blocking="$blocking $p" ;;
           esac
         done
 
         if [ -n "$blocking" ]; then
-          echo "::error::submodule update failed after 6 attempts; missing submodules not attributable to forge.etsi.org:"
+          echo "::error::submodule update failed after 6 attempts; missing submodules not attributable to forge.etsi.org / git.code.sf.net:"
           for p in $blocking; do echo "    $p"; done
           exit 1
         fi
 
         if [ -z "$tolerated" ]; then
-          echo "::error::submodule update failed after 6 attempts and no submodule is reported missing -- not a forge.etsi.org outage, failing."
+          echo "::error::submodule update failed after 6 attempts and no submodule is reported missing -- not a forge.etsi.org / git.code.sf.net outage, failing."
           exit 1
         fi
 
-        echo "::warning::forge.etsi.org is unreachable; continuing without its ASN.1 submodules. Consequence: the etsi_its_* packages in the ros-visualization shard will fail to build in THIS run. That is this outage, not a code regression. Every other shard is unaffected."
+        echo "::warning::forge.etsi.org / git.code.sf.net unreachable; continuing without their submodules. A forge.etsi.org gap fails the etsi_its_* packages (ros-visualization shard) in THIS run; the sf.net ones (ecal qwt) feed nothing built. That is the outage, not a code regression."
         for p in $tolerated; do echo "    missing (tolerated): $p"; done
 
     - name: Sync submodule branches
