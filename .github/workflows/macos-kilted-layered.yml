@@ -392,9 +392,12 @@ jobs:
           # a re-run. Re-run ONLY packages whose own stderr block carries a transient signature,
           # so a genuine failure is never masked and never paid for twice. Deliberately NOT
           # keyed on "jobserver tokens" alone: that line also trails real crashes (auto_apms).
+          # An ExternalProject fetch that loses its network (stderr shows only "make: ***
+          # [<pkg>-stamp/<pkg>-download] Error 1") is transient too: jazzy-devel run 48611452182
+          # lost yaml_cpp_vendor that way in base-1 and ~150 packages downstream with it.
           RETRY=$(grep -E 'Failed +<<<' build_basea.log 2>/dev/null | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u | while read -r _p; do
             awk -v p="$_p" '$0=="--- stderr: "p{f=1} f{print} f&&/^(Failed|Finished) +<<< /{exit}' build_basea.log \
-              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9' && echo "$_p"
+              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error' && echo "$_p"
           done | tr '\n' ' ')
           if [ -n "${RETRY// /}" ]; then
             echo "::warning::retrying transient failures: $RETRY"
@@ -613,9 +616,12 @@ jobs:
           # a re-run. Re-run ONLY packages whose own stderr block carries a transient signature,
           # so a genuine failure is never masked and never paid for twice. Deliberately NOT
           # keyed on "jobserver tokens" alone: that line also trails real crashes (auto_apms).
+          # An ExternalProject fetch that loses its network (stderr shows only "make: ***
+          # [<pkg>-stamp/<pkg>-download] Error 1") is transient too: jazzy-devel run 48611452182
+          # lost yaml_cpp_vendor that way in base-1 and ~150 packages downstream with it.
           RETRY=$(grep -E 'Failed +<<<' build_baseb.log 2>/dev/null | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u | while read -r _p; do
             awk -v p="$_p" '$0=="--- stderr: "p{f=1} f{print} f&&/^(Failed|Finished) +<<< /{exit}' build_baseb.log \
-              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9' && echo "$_p"
+              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error' && echo "$_p"
           done | tr '\n' ' ')
           if [ -n "${RETRY// /}" ]; then
             echo "::warning::retrying transient failures: $RETRY"
@@ -842,9 +848,12 @@ jobs:
           # a re-run. Re-run ONLY packages whose own stderr block carries a transient signature,
           # so a genuine failure is never masked and never paid for twice. Deliberately NOT
           # keyed on "jobserver tokens" alone: that line also trails real crashes (auto_apms).
+          # An ExternalProject fetch that loses its network (stderr shows only "make: ***
+          # [<pkg>-stamp/<pkg>-download] Error 1") is transient too: jazzy-devel run 48611452182
+          # lost yaml_cpp_vendor that way in base-1 and ~150 packages downstream with it.
           RETRY=$(grep -E 'Failed +<<<' "build_${{ matrix.shard }}.log" 2>/dev/null | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u | while read -r _p; do
             awk -v p="$_p" '$0=="--- stderr: "p{f=1} f{print} f&&/^(Failed|Finished) +<<< /{exit}' "build_${{ matrix.shard }}.log" \
-              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9' && echo "$_p"
+              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error' && echo "$_p"
           done | tr '\n' ' ')
           if [ -n "${RETRY// /}" ]; then
             echo "::warning::retrying transient failures: $RETRY"
