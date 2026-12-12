@@ -50,8 +50,15 @@ macro(WORKSPACE_PATH result_path relative_path)
     endif()
 endmacro()
 
-# Set C++ standard
-set(CMAKE_CXX_STANDARD ${CI_CXX_STANDARD})
+# Set C++ standard -- unless the project was configured with an explicit -DCMAKE_CXX_STANDARD.
+# A plain set() shadows that cache entry, which silently overrode the C++17 every ament_vendor /
+# ExternalProject inner build asks for (they inherit this file through the CMAKE_TOOLCHAIN_FILE
+# environment variable). gz_dartsim_vendor passes -DCMAKE_CXX_STANDARD=17 for DART 6.16.6, got C++20,
+# and brew fmt 12 then rejects DART's runtime format string at compile time (lyrical 47687823349):
+#   Logging-impl.hpp:119: error: call to consteval function 'fmt::fstring<double &>::fstring<103UL>'
+if(NOT DEFINED CACHE{CMAKE_CXX_STANDARD})
+  set(CMAKE_CXX_STANDARD ${CI_CXX_STANDARD})
+endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type" FORCE)
@@ -176,7 +183,11 @@ set(Python_LIBRARY "${Python3_LIBRARY}" CACHE FILEPATH "" FORCE)
 set(Python_INCLUDE_DIR "${Python3_INCLUDE_DIR}" CACHE PATH "" FORCE)
 
 # Check the package/project name
-if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers)$")
+# example-robot-data (example_robot_descriptions' CMake project) and roboplan_*: brew eigenpy asks
+# the vendored Boost for component "python3", which boost_vendor's CMake BoostConfig cannot map
+# ("Could not find ... boost_python3", lyrical 47687823349). roboplan_* reach eigenpy through
+# roboplan_core -> pinocchio.
+if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers|example-robot-data|example_robot_descriptions|roboplan_[a-z_]+)$")
     message(STATUS "Stitching Boost and Boost-Python for ${CMAKE_PROJECT_NAME}")
     set(Boost_INCLUDE_DIR "/opt/homebrew/opt/boost/include" CACHE PATH "" FORCE)
     # ci-boost-python-glob: brew bumps its python3 (3.11 -> 3.14 -> 3.15 -> ...) and rebuilds
@@ -325,9 +336,18 @@ set(BUILD_BENCHMARKS OFF CACHE BOOL "Disable building benchmarks" FORCE)
 set(BUILD_EXAMPLES OFF CACHE BOOL "Disable building examples" FORCE)
 set(Ceres_DIR "${ROS_WORKSPACE_INSTALL}/lib/cmake/Ceres" CACHE PATH "Ceres Solver CMake path" FORCE)
 
-# --- yaml-cpp from Kilted ROS 2 (opt/vendor install) ---
-# Path to the vendor install prefix
-set(YAML_CPP_PREFIX "${ROS_WORKSPACE_INSTALL}/opt/yaml_cpp_vendor" CACHE PATH "yaml-cpp vendor prefix")
+# --- yaml-cpp ---
+# Through Kilted, yaml_cpp_vendor builds yaml-cpp into opt/yaml_cpp_vendor. Lyrical's is only a find
+# shim (find_package(yaml-cpp CONFIG), else pkg-config "yaml-cpp-0.8"), so yaml-cpp comes from Homebrew
+# (ci/distro/lyrical.env BREW_BASE). Pinning everything below to the absent vendor prefix failed the
+# shim and left CI_YAML_CPP_LIB / the include dir dangling:
+#   Could NOT find yaml-cpp (missing: YAML_PKG_CONFIG_FOUND)   (email, lyrical 47687823349)
+set(_ci_yaml_prefix "${ROS_WORKSPACE_INSTALL}/opt/yaml_cpp_vendor")
+if(NOT EXISTS "${_ci_yaml_prefix}/lib/cmake/yaml-cpp" AND EXISTS "/opt/homebrew/opt/yaml-cpp/lib/cmake/yaml-cpp")
+  set(_ci_yaml_prefix "/opt/homebrew/opt/yaml-cpp")
+endif()
+set(YAML_CPP_PREFIX "${_ci_yaml_prefix}" CACHE PATH "yaml-cpp prefix")
+unset(_ci_yaml_prefix)
 
 # Make CMake find the config
 list(APPEND CMAKE_PREFIX_PATH "${YAML_CPP_PREFIX}")

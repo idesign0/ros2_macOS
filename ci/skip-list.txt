@@ -656,3 +656,10 @@ mrpt_libtclap
 cx_tutorial_agents
 # data_tamer_tools: build-depends foxglove_sdk_vendor (Linux-only prebuilt, skipped); unsatisfiable on macOS.
 data_tamer_tools
+# ortools_vendor: pins or-tools v9.9, whose abseil 20240116.1 lists the Randen flags as separate
+# '-Xarch_x86_64' '-maes' '-Xarch_x86_64' '-msse4.1' items; CMake de-duplicates the second -Xarch_x86_64,
+# leaving a bare -msse4.1 that Apple clang rejects for arm64 (lyrical 47687823349). Fixed upstream in
+# abseil PR #1710 (SHELL: grouping, 2024-07), which or-tools 9.9 predates. Lyrical-only package.
+ortools_vendor
+# fields2cover: depends on ortools_vendor (skipped above).
+fields2cover
