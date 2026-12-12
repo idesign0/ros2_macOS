@@ -132,7 +132,7 @@
 	branch = main
 [submodule "ament/ortools_vendor"]
 	path = ament/ortools_vendor
-	url = https://github.com/Fields2Cover/ortools_vendor.git
+	url = https://github.com/idesign0/id_ortools_vendor.git
 	branch = main
 [submodule "ament/ros2_medkit"]
 	path = ament/ros2_medkit
