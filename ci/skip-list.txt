@@ -28,10 +28,10 @@ usb_cam
 v4l2_camera
 
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
-coin_d4_driver
-ld08_driver
+# coin_d4_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# ld08_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 sicks300_ros2
-septentrio_gnss_driver
+# septentrio_gnss_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 rplidar_driver
 
 # Other Linux-only kernel/sysfs interfaces.
@@ -87,7 +87,7 @@ demo_nodes_cpp_native_gurumdds
 # the real sources / inspected the real artifacts before skipping).
 # swri_serial_util: src/serial_port.cpp #include <linux/serial.h> + serial_struct
 # ASYNC_LOW_LATENCY ioctl — no macOS equivalent (Bonjour/termios can't provide it).
-swri_serial_util
+# swri_serial_util: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # qb_softhand_industry_driver: CMakeLists links prebuilt libs/libqbrobotics_driver_IN.a
 # + libs/libSerial.a — Linux ELF static archives (lipo rejects them, no arm64/macOS
 # build published upstream). Cannot link on macOS-arm64.
@@ -218,7 +218,7 @@ ign_rviz_common
 heaphook
 
 # metavision_driver: Prophesee Metavision SDK (openeb) — Linux-only event-camera SDK
-metavision_driver
+# metavision_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # depthai: Luxonis depthai-core via vcpkg — Linux/USB SDK, no macOS build
 depthai
@@ -227,7 +227,7 @@ depthai
 avt_vimba_camera
 
 # robotiq_driver: find_package(serial REQUIRED) wants wjwwood/serial (ships serialConfig.cmake); not in the tree, and brew "serial" is an unrelated CLI tool with no CMake config. No macOS build.
-robotiq_driver
+# robotiq_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # acado_vendor: ACADO uses CMake policy CMP0042 (removed in CMake 4.x); dead solver, no macOS build
 acado_vendor
@@ -242,13 +242,13 @@ nao_meshes
 pepper_meshes
 
 # novatel_gps_driver: requires swri_serial_util (Linux serial, skipped) — cascade
-novatel_gps_driver
+# novatel_gps_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # novatel_oem7_driver: Novatel OEM7 driver — swri/serial Linux deps, no macOS build
-novatel_oem7_driver
+# novatel_oem7_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # ur_client_library: bundled 3rdparty httplib uses accept4() (Linux-only syscall)
-ur_client_library
+# ur_client_library: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # rqt_image_overlay: depends on rqt_gui_cpp, which is already skip-listed
 # (needs Qt/python rqt bits not built in the brew base) -> cannot resolve its dep.
@@ -284,7 +284,7 @@ boeing_gazebo_model_attachment_plugin
 #     macOS-unsupportable library, so it is a permanent cascade, not an own error. ===
 # ur_robot_driver: find_package(ur_client_library REQUIRED) — ur_client_library is
 # skip-listed (bundled httplib uses accept4, Linux-only).
-ur_robot_driver
+# ur_robot_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # depthai_bridge: find_package(depthai) — Luxonis depthai-core SDK (skip-listed: Linux/USB vcpkg).
 depthai_bridge
 # spinnaker_synchronized_camera_driver: FLIR Spinnaker SDK, proprietary, no macOS/arm64
@@ -296,7 +296,7 @@ plansys2_tools
 mapviz
 # robotiq_hardware_tests: find_package(serial REQUIRED) — wjwwood/serial not in tree
 # (robotiq_driver already skip-listed for the same missing dep).
-robotiq_hardware_tests
+# robotiq_hardware_tests: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # mqtt_client: find_library(PahoMqttC) — Eclipse Paho MQTT C/C++ has no current Homebrew
 # formula (paho-mqtt-c was deleted) and no vendored source; no macOS build path.
 mqtt_client
@@ -322,7 +322,7 @@ mapviz_plugins
 multires_image
 tile_map
 # ur_calibration: depends on ur_client_library (bundled httplib accept4, Linux-only, skipped).
-ur_calibration
+# ur_calibration: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # === D-H triage (2026-09-04) ===
 # feetech_ros2_driver: pkg_check_modules(libserial) -- libserial has no current Homebrew
 # formula (deleted) and no vendored source; HW serial driver, no macOS path.
@@ -357,8 +357,8 @@ ign_rviz_plugins
 # --- humble+jazzy common, blocked by a skipped/absent dep (2026-09-07) ---
 # kuka_{iiqka_eac,rsi,sunrise_fri}_driver: find_package(kuka-external-control-sdk), whose
 # provider kuka_external_control_sdk is skip-listed below (Linux epoll). Skip until it builds.
-kuka_iiqka_eac_driver
-kuka_rsi_driver
+# kuka_iiqka_eac_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# kuka_rsi_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 kuka_sunrise_fri_driver
 # hri_rviz: find_package(hri) -- the ROS4HRI 'hri' package is not vendored in this tree. Skip.
 hri_rviz
@@ -390,7 +390,7 @@ qb_device_driver
 # orbbec_camera: bundled OrbbecSDK is a closed prebuilt with only Linux/Windows binaries
 # (SDK/lib/arm64 = Linux aarch64 .so, no macOS .dylib); its CMake arch check also mis-flags
 # macOS arm64 as arm32 ("uname -m"=arm64 matches "arm"). No macOS build path.
-orbbec_camera
+# orbbec_camera: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # warehouse_ros_mongo: cmake/FindMONGODB.cmake -> "MONGODB not found" (needs the legacy mongo
 # client libs, not available/vendored on macOS).
 warehouse_ros_mongo
@@ -759,3 +759,13 @@ plansys2
 # ("onnxruntime_vendor: macOS (Darwin) is not supported."). Nothing in the tree depends on it.
 # Homebrew has onnxruntime (1.32) if a consumer ever needs it. Same entry as jazzy-new f47c8980.
 onnxruntime_vendor
+#
+# --- Un-skipped 2026-12-13: Linux-only skips that now build (same set as jazzy) -----------
+# Compile-tested locally against this distro's keg with this branch's cmake/toolchain.cmake.
+#   stale: ur_client_library/ur_robot_driver/ur_calibration (fork gates accept4),
+#     kuka_rsi_driver/kuka_iiqka_eac_driver where KUKA is in the tree (SDK has no epoll now;
+#     iiqka_eac fails locally only on linked Homebrew protobuf, which CI unlinks).
+#   forks: id_marti_common (swri_serial_util), id_novatel_gps_driver, id_novatel_oem7_driver
+#     (+ id_novatel_edie), id_septentrio_gnss_driver, id_coin_d4_driver, id_ld08_driver,
+#     id_ros2_robotiq_gripper (+ moveit/serial = tylerjw/serial@ros2), id_metavision_driver,
+#     id_OrbbecSDK_ROS2 where Orbbec is in the tree.

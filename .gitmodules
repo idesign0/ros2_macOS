@@ -1164,7 +1164,7 @@
 	branch = main
 [submodule "moveit/ros2_robotiq_gripper"]
 	path = moveit/ros2_robotiq_gripper
-	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
+	url = https://github.com/idesign0/id_ros2_robotiq_gripper.git
 	branch = humble
 [submodule "moveit/rqt_moveit"]
 	path = moveit/rqt_moveit
@@ -1216,7 +1216,7 @@
 	branch = humble
 [submodule "ros-drivers/arm/coin_d4_driver"]
 	path = ros-drivers/arm/coin_d4_driver
-	url = https://github.com/ROBOTIS-GIT/coin_d4_driver.git
+	url = https://github.com/idesign0/id_coin_d4_driver.git
 	branch = humble
 [submodule "ros-drivers/arm/dynamixel_interfaces"]
 	path = ros-drivers/arm/dynamixel_interfaces
@@ -1252,7 +1252,7 @@
 	branch = master
 [submodule "ros-drivers/arm/ld08_driver"]
 	path = ros-drivers/arm/ld08_driver
-	url = https://github.com/ROBOTIS-GIT/ld08_driver.git
+	url = https://github.com/idesign0/id_ld08_driver.git
 	branch = humble
 [submodule "ros-drivers/arm/libfranka"]
 	path = ros-drivers/arm/libfranka
@@ -1364,7 +1364,7 @@
 	branch = default
 [submodule "ros-drivers/camera/orbbec_camera_v2"]
 	path = ros-drivers/camera/orbbec_camera_v2
-	url = https://github.com/orbbec/OrbbecSDK_ROS2.git
+	url = https://github.com/idesign0/id_OrbbecSDK_ROS2.git
 	branch = v2-main
 [submodule "ros-drivers/camera/realsense2_camera"]
 	path = ros-drivers/camera/realsense2_camera
@@ -1444,11 +1444,11 @@
 	branch = main
 [submodule "ros-drivers/imu_gnss/novatel_gps_driver"]
 	path = ros-drivers/imu_gnss/novatel_gps_driver
-	url = https://github.com/swri-robotics/novatel_gps_driver.git
+	url = https://github.com/idesign0/id_novatel_gps_driver.git
 	branch = ros2-devel
 [submodule "ros-drivers/imu_gnss/novatel_oem7_driver"]
 	path = ros-drivers/imu_gnss/novatel_oem7_driver
-	url = https://github.com/novatel/novatel_oem7_driver.git
+	url = https://github.com/idesign0/id_novatel_oem7_driver.git
 	branch = humble
 [submodule "ros-drivers/imu_gnss/ntrip_client"]
 	path = ros-drivers/imu_gnss/ntrip_client
@@ -1464,7 +1464,7 @@
 	branch = master
 [submodule "ros-drivers/imu_gnss/septentrio_gnss_driver"]
 	path = ros-drivers/imu_gnss/septentrio_gnss_driver
-	url = https://github.com/septentrio-gnss/septentrio_gnss_driver.git
+	url = https://github.com/idesign0/id_septentrio_gnss_driver.git
 	branch = master
 [submodule "ros-drivers/imu_gnss/ublox"]
 	path = ros-drivers/imu_gnss/ublox
@@ -1584,7 +1584,7 @@
 	branch = ros2
 [submodule "ros-drivers/metavision_driver"]
 	path = ros-drivers/metavision_driver
-	url = https://github.com/ros-event-camera/metavision_driver.git
+	url = https://github.com/idesign0/id_metavision_driver.git
 	branch = release
 [submodule "ros-drivers/mobile_base/aruco_opencv"]
 	path = ros-drivers/mobile_base/aruco_opencv
@@ -1920,7 +1920,7 @@
 	branch = release
 [submodule "ros-perception/vision/marti_common"]
 	path = ros-perception/vision/marti_common
-	url = https://github.com/swri-robotics/marti_common.git
+	url = https://github.com/idesign0/id_marti_common.git
 	branch = ros2-devel
 [submodule "ros-perception/vision/nicla_vision_ros2"]
 	path = ros-perception/vision/nicla_vision_ros2
@@ -2721,3 +2721,7 @@
 	path = ros-planning/tf_transformations
 	url = https://github.com/DLu/tf_transformations.git
 	branch = main
+[submodule "moveit/serial"]
+	path = moveit/serial
+	url = https://github.com/tylerjw/serial.git
+	branch = ros2

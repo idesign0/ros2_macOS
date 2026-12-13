@@ -53,6 +53,7 @@ pick_ik
 pymoveit2
 robotiq_controllers
 robotiq_driver
+serial
 robotiq_hardware_tests
 rqt_moveit
 simple_grasping
