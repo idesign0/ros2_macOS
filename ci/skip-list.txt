@@ -198,7 +198,7 @@ ign_rviz_common
 heaphook
 
 # metavision_driver: Prophesee Metavision SDK (openeb) — Linux-only event-camera SDK
-metavision_driver
+# metavision_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # depthai: Luxonis depthai-core via vcpkg — Linux/USB SDK, no macOS build
 depthai
@@ -341,7 +341,7 @@ qb_device_driver
 # orbbec_camera: bundled OrbbecSDK is a closed prebuilt with only Linux/Windows binaries
 # (SDK/lib/arm64 = Linux aarch64 .so, no macOS .dylib); its CMake arch check also mis-flags
 # macOS arm64 as arm32 ("uname -m"=arm64 matches "arm"). No macOS build path.
-orbbec_camera
+# orbbec_camera: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # warehouse_ros_mongo: cmake/FindMONGODB.cmake -> "MONGODB not found" (needs the legacy mongo
 # client libs, not available/vendored on macOS).
 warehouse_ros_mongo
@@ -706,3 +706,6 @@ onnxruntime_vendor
 #     novatel_oem7_driver (+ id_novatel_edie decoder), septentrio_gnss_driver,
 #     coin_d4_driver, ld08_driver (IOKit instead of libudev), robotiq_driver +
 #     robotiq_hardware_tests (id_ros2_robotiq_gripper + new moveit/serial = tylerjw/serial ros2).
+#   step 2 (vendor SDKs): metavision_driver (id_metavision_driver: int64_t default; openeb is
+#     already in the keg), orbbec_camera (id_OrbbecSDK_ROS2: Orbbec's macOS SDK v2.10.6,
+#     SHA256-pinned download at configure time).
