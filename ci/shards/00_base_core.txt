@@ -473,7 +473,6 @@ rmw_int2dds_cpp
 rmw_security_common
 rmw_test_fixture
 rmw_test_fixture_implementation
-rmw_unix_socket_cpp
 rmw_zenoh_cpp
 roboplan_common
 roboplan_core

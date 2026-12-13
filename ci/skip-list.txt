@@ -656,3 +656,11 @@ mrpt_libtclap
 cx_tutorial_agents
 # data_tamer_tools: build-depends foxglove_sdk_vendor (Linux-only prebuilt, skipped); unsatisfiable on macOS.
 data_tamer_tools
+
+# rmw_unix_socket_cpp (Lyrical-only, benaliabderrahmane/rmw_unix_socket_cpp) -- a
+# Linux-only RMW: registry.cpp uses posix_fallocate and SOCK_NONBLOCK, which macOS
+# lacks. It is a <member_of_group>rmw_implementation_packages</member_of_group>, so
+# its failure left rmw_implementation unbuilt and 141 base-2a packages "not processed"
+# (rclcpp among them), which then failed base-2b's prefix gate (run 48967318824).
+# Skip until it has a macOS port. (Same pattern as the gurumdds skip above.)
+rmw_unix_socket_cpp

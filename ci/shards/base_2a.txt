@@ -47,7 +47,6 @@ rmw_cyclonedds_cpp
 rmw_desert
 rmw_fastrtps_shared_cpp
 rmw_int2dds_cpp
-rmw_unix_socket_cpp
 ros2_socketcan_msgs
 rosgraph_msgs
 rosidl_runtime_py

@@ -524,7 +524,7 @@
 	branch = lyrical
 [submodule "middleware/rmw_email"]
 	path = middleware/rmw_email
-	url = https://github.com/christophebedard/rmw_email.git
+	url = https://github.com/idesign0/id_rmw_email.git
 	branch = rolling
 [submodule "middleware/rmw_gurumdds"]
 	path = middleware/rmw_gurumdds
@@ -1932,7 +1932,7 @@
 	branch = main
 [submodule "ros-tooling/dynamic_message_introspection"]
 	path = ros-tooling/dynamic_message_introspection
-	url = https://github.com/osrf/dynamic_message_introspection.git
+	url = https://github.com/idesign0/id_dynamic_message_introspection.git
 	branch = main
 [submodule "ros-tooling/fkie_message_filters"]
 	path = ros-tooling/fkie_message_filters
@@ -2576,7 +2576,7 @@
 	branch = jazzy
 [submodule "ros2/interfaces/rcss3d_agent"]
 	path = ros2/interfaces/rcss3d_agent
-	url = https://github.com/ros-sports/rcss3d_agent.git
+	url = https://github.com/idesign0/id_rcss3d_agent.git
 	branch = rolling
 [submodule "ros2/interfaces/robot_calibration"]
 	path = ros2/interfaces/robot_calibration
