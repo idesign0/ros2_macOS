@@ -1284,7 +1284,7 @@
 	branch = ros2
 [submodule "ros-drivers/phidgets_drivers"]
 	path = ros-drivers/phidgets_drivers
-	url = https://github.com/ros-drivers/phidgets_drivers.git
+	url = https://github.com/idesign0/id_phidgets_drivers.git
 	branch = kilted
 [submodule "ros-drivers/camera/librealsense2"]
 	path = ros-drivers/camera/librealsense2
@@ -2165,3 +2165,7 @@
 	path = moveit/serial
 	url = https://github.com/tylerjw/serial.git
 	branch = ros2
+[submodule "ros-commondep/libserial"]
+	path = ros-commondep/libserial
+	url = https://github.com/idesign0/id_libserial.git
+	branch = master

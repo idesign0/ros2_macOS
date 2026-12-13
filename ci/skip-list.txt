@@ -119,22 +119,22 @@ kobuki_velocity_smoother
 # libphidget22 and every phidgets_* device driver requires phidgets_api, so the whole
 # cluster cascades — same Lane 7 policy as usb_cam / rplidar_driver / rc_genicam_api.
 # phidgets_msgs is a pure message package with no HW dep -> deliberately NOT skipped.
-libphidget22
-phidgets_api
-phidgets_drivers
-phidgets_accelerometer
-phidgets_analog_inputs
-phidgets_analog_outputs
-phidgets_digital_inputs
-phidgets_digital_outputs
-phidgets_gyroscope
-phidgets_high_speed_encoder
-phidgets_ik
-phidgets_magnetometer
-phidgets_motors
-phidgets_spatial
-phidgets_stepper
-phidgets_temperature
+# libphidget22: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_api: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_drivers: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_accelerometer: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_analog_inputs: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_analog_outputs: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_digital_inputs: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_digital_outputs: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_gyroscope: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_high_speed_encoder: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_ik: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_magnetometer: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_motors: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_spatial: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_stepper: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# phidgets_temperature: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # ── Base reds triaged (2026-08-27):
 # rqt_image_view: find_package(qt_gui_cpp REQUIRED) — qt_gui_cpp is Qt-binding-skipped
 # above, so this is a permanent cascade, not an own error. Skip alongside it.
@@ -271,7 +271,7 @@ tile_map
 # === D-H triage (2026-09-04) ===
 # feetech_ros2_driver: pkg_check_modules(libserial) -- libserial has no current Homebrew
 # formula (deleted) and no vendored source; HW serial driver, no macOS path.
-feetech_ros2_driver
+# feetech_ros2_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # cx_protobuf_plugin: find_package(ProtobufComm) -- Fawkes' ProtobufComm library, not in
 # this tree and no macOS build.
 cx_protobuf_plugin
@@ -674,3 +674,5 @@ onnxruntime_vendor
 #     (+ id_novatel_edie), id_septentrio_gnss_driver, id_coin_d4_driver, id_ld08_driver,
 #     id_ros2_robotiq_gripper (+ moveit/serial = tylerjw/serial@ros2), id_metavision_driver,
 #     id_OrbbecSDK_ROS2 where Orbbec is in the tree.
+#   parked set (2026-12-13): feetech_ros2_driver (new ros-commondep/libserial = id_libserial),
+#     libphidget22 + phidgets_* (id_phidgets_drivers@kilted). Compile-tested vs ros2-kilted 26.12.10.29.

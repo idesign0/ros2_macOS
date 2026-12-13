@@ -89,6 +89,7 @@ ros2_control_test_assets
 sdl2_vendor
 sqlite3_vendor
 swri_serial_util
+LibSerial
 tcb_span
 tinyxml2_vendor
 uncrustify_vendor
