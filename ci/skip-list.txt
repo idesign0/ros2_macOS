@@ -195,7 +195,7 @@ heaphook
 # metavision_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # depthai: Luxonis depthai-core via vcpkg — Linux/USB SDK, no macOS build
-depthai
+# depthai: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # avt_vimba_camera: Allied Vision Vimba SDK — ships x86-64 Linux .so only (unknown file type on arm64)
 avt_vimba_camera
@@ -242,7 +242,7 @@ rqt_image_overlay
 # skip-listed (bundled httplib uses accept4, Linux-only).
 # ur_robot_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # depthai_bridge: find_package(depthai) — Luxonis depthai-core SDK (skip-listed: Linux/USB vcpkg).
-depthai_bridge
+# depthai_bridge: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # spinnaker_synchronized_camera_driver: FLIR Spinnaker SDK, proprietary, no macOS/arm64
 # (spinnaker_camera_driver already skip-listed for the same reason).
 spinnaker_synchronized_camera_driver
@@ -260,8 +260,8 @@ mqtt_client
 # Each depends on an already-skip-listed package, so it is a permanent cascade exposed once
 # its sibling stopped failing at config. Skip alongside the parent.
 # depthai_examples, depthai_ros_driver: depend on depthai_bridge (Luxonis depthai SDK, skipped).
-depthai_examples
-depthai_ros_driver
+# depthai_examples: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
+# depthai_ros_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # mapviz_plugins, multires_image, tile_map: depend on mapviz + qt_gui_cpp (both skipped).
 mapviz_plugins
 multires_image
@@ -676,3 +676,6 @@ onnxruntime_vendor
 #     id_OrbbecSDK_ROS2 where Orbbec is in the tree.
 #   parked set (2026-12-13): feetech_ros2_driver (new ros-commondep/libserial = id_libserial),
 #     libphidget22 + phidgets_* (id_phidgets_drivers@kilted). Compile-tested vs ros2-kilted 26.12.10.29.
+#   depthai on kilted (2026-12-13): depthai-core ros-devel (v3, vcpkg) -> id_depthai-core@ros-devel
+#     (basalt flag + nlohmann dep, curl HAVE_PIPE2=OFF, cpp-httplib accept4 overlay, vcpkg
+#     includes first); depthai-ros -> id_depthai-ros@kilted. Compile-tested vs ros2-kilted 26.12.10.29.
