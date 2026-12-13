@@ -1020,7 +1020,7 @@
 	branch = main
 [submodule "ros-drivers/arm/coin_d4_driver"]
 	path = ros-drivers/arm/coin_d4_driver
-	url = https://github.com/ROBOTIS-GIT/coin_d4_driver.git
+	url = https://github.com/idesign0/id_coin_d4_driver.git
 	branch = jazzy
 [submodule "ros2/interfaces/compass"]
 	path = ros2/interfaces/compass
@@ -1444,7 +1444,7 @@
 	branch = master
 [submodule "ros-drivers/arm/ld08_driver"]
 	path = ros-drivers/arm/ld08_driver
-	url = https://github.com/ROBOTIS-GIT/ld08_driver.git
+	url = https://github.com/idesign0/id_ld08_driver.git
 	branch = jazzy
 [submodule "teleop/leo_common"]
 	path = teleop/leo_common
@@ -1740,11 +1740,11 @@
 	branch = master
 [submodule "ros-drivers/imu_gnss/novatel_gps_driver"]
 	path = ros-drivers/imu_gnss/novatel_gps_driver
-	url = https://github.com/swri-robotics/novatel_gps_driver.git
+	url = https://github.com/idesign0/id_novatel_gps_driver.git
 	branch = ros2-devel
 [submodule "ros-drivers/imu_gnss/novatel_oem7_driver"]
 	path = ros-drivers/imu_gnss/novatel_oem7_driver
-	url = https://github.com/novatel/novatel_oem7_driver.git
+	url = https://github.com/idesign0/id_novatel_oem7_driver.git
 	branch = jazzy
 [submodule "ros-drivers/ntpd_driver"]
 	path = ros-drivers/ntpd_driver
@@ -2044,7 +2044,7 @@
 	branch = foxy-devel
 [submodule "moveit/ros2_robotiq_gripper"]
 	path = moveit/ros2_robotiq_gripper
-	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
+	url = https://github.com/idesign0/id_ros2_robotiq_gripper.git
 	branch = main
 [submodule "ament/ros2_medkit"]
 	path = ament/ros2_medkit
@@ -2188,7 +2188,7 @@
 	branch = jazzy
 [submodule "ros-drivers/imu_gnss/septentrio_gnss_driver"]
 	path = ros-drivers/imu_gnss/septentrio_gnss_driver
-	url = https://github.com/septentrio-gnss/septentrio_gnss_driver.git
+	url = https://github.com/idesign0/id_septentrio_gnss_driver.git
 	branch = master
 [submodule "ros-drivers/lidar/sick_safetyscanners2"]
 	path = ros-drivers/lidar/sick_safetyscanners2
@@ -2256,7 +2256,7 @@
 	branch = main
 [submodule "ros-perception/vision/marti_common"]
 	path = ros-perception/vision/marti_common
-	url = https://github.com/swri-robotics/marti_common.git
+	url = https://github.com/idesign0/id_marti_common.git
 	branch = ros2-devel
 [submodule "ros2_control/synapticon_ros2_control"]
 	path = ros2_control/synapticon_ros2_control
@@ -2561,3 +2561,7 @@
 	path = ros-planning/tf_transformations
 	url = https://github.com/DLu/tf_transformations.git
 	branch = main
+[submodule "moveit/serial"]
+	path = moveit/serial
+	url = https://github.com/tylerjw/serial.git
+	branch = ros2
