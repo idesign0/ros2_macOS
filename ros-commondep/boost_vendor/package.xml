@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>boost_vendor</name>
+  <version>1.89.0</version>
+  <description>
+    Builds the workspace Boost (shared + static libraries, Boost.Python per Python version,
+    headers and CMake packages) from the boostorg/boost submodule in ros-commondep/boost_vendor/boost and
+    installs it under opt/boost-1.89 of the install prefix.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <license>BSL-1.0</license>
+  <buildtool_depend>cmake</buildtool_depend>
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>

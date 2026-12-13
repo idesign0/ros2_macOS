@@ -2553,6 +2553,10 @@
 	path = ros-commondep/websocketpp
 	url = https://github.com/idesign0/id_websocketpp.git
 	branch = master
+[submodule "ros-commondep/boost_vendor/boost"]
+	path = ros-commondep/boost_vendor/boost
+	url = https://github.com/boostorg/boost.git
+	branch = boost-1.89.0
 [submodule "ros-planning/tf_transformations"]
 	path = ros-planning/tf_transformations
 	url = https://github.com/DLu/tf_transformations.git
