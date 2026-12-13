@@ -26,6 +26,7 @@ kuka_kss_message_handler
 kuka_rsi_driver
 kuka_rsi_simulator
 kuka_sunrise_fri_driver
+kroshu_drivers
 linear_feedback_controller
 linear_feedback_controller_msgs
 low_pass_filter

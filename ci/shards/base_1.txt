@@ -223,6 +223,8 @@ spdlog_vendor
 sqlite3_vendor
 std_msgs
 swri_serial_util
+nanopb
+LibSerial
 tango_icons_vendor
 tcb_span
 test_interface_files
