@@ -733,7 +733,7 @@
 [submodule "ros-drivers/arm/dynamixel_workbench"]
 	path = ros-drivers/arm/dynamixel_workbench
 	url = https://github.com/ROBOTIS-GIT/dynamixel-workbench.git
-	branch = ros2
+	branch = main
 [submodule "ros-drivers/arm/dynamixel_workbench_msgs"]
 	path = ros-drivers/arm/dynamixel_workbench_msgs
 	url = https://github.com/ROBOTIS-GIT/dynamixel-workbench-msgs.git
@@ -901,7 +901,7 @@
 [submodule "ros-drivers/fadecandy_ros"]
 	path = ros-drivers/fadecandy_ros
 	url = https://github.com/eurogroep/fadecandy_ros.git
-	branch = ros2
+	branch = lyrical
 [submodule "ros-drivers/feetech_ros2_driver"]
 	path = ros-drivers/feetech_ros2_driver
 	url = https://github.com/idesign0/id_feetech_ros2_driver.git
@@ -949,7 +949,7 @@
 [submodule "ros-drivers/imu_gnss/rt_usb_9axisimu_driver"]
 	path = ros-drivers/imu_gnss/rt_usb_9axisimu_driver
 	url = https://github.com/idesign0/id_rt_usb_9axisimu_driver.git
-	branch = jazzy
+	branch = lyrical
 [submodule "ros-drivers/imu_gnss/sbg_driver"]
 	path = ros-drivers/imu_gnss/sbg_driver
 	url = https://github.com/SBG-Systems/sbg_ros2.git
@@ -1857,7 +1857,7 @@
 [submodule "ros-planning/tuw_geometry"]
 	path = ros-planning/tuw_geometry
 	url = https://github.com/tuw-robotics/tuw_geometry.git
-	branch = ros2
+	branch = lyrical
 [submodule "ros-planning/tuw_robotics"]
 	path = ros-planning/tuw_robotics
 	url = https://github.com/tuw-robotics/tuw_robotics.git
@@ -2121,7 +2121,7 @@
 [submodule "ros-visualization/interactive_marker_twist_server"]
 	path = ros-visualization/interactive_marker_twist_server
 	url = https://github.com/ros-visualization/interactive_marker_twist_server.git
-	branch = humble-devel
+	branch = rolling
 [submodule "ros-visualization/interactive_markers"]
 	path = ros-visualization/interactive_markers
 	url = https://github.com/ros-visualization/interactive_markers.git
@@ -2573,7 +2573,7 @@
 [submodule "ros2/interfaces/raspimouse2"]
 	path = ros2/interfaces/raspimouse2
 	url = https://github.com/rt-net/raspimouse2.git
-	branch = jazzy
+	branch = lyrical
 [submodule "ros2/interfaces/rcss3d_agent"]
 	path = ros2/interfaces/rcss3d_agent
 	url = https://github.com/idesign0/id_rcss3d_agent.git
