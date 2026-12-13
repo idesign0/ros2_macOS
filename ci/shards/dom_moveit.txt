@@ -45,6 +45,7 @@ py_binding_tools
 robotiq_controllers
 robotiq_description
 robotiq_driver
+serial
 robotiq_hardware_tests
 rqt_moveit
 rviz_marker_tools
