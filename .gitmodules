@@ -460,7 +460,7 @@
 	branch = ros2
 [submodule "gzsim/dolly"]
 	path = gzsim/dolly
-	url = https://github.com/chapulina/dolly.git
+	url = https://github.com/idesign0/id_dolly.git
 	branch = galactic
 [submodule "gzsim/doom_ros"]
 	path = gzsim/doom_ros
@@ -500,7 +500,7 @@
 	branch = main
 [submodule "micro_ros/micro_ros_diagnostics"]
 	path = micro_ros/micro_ros_diagnostics
-	url = https://github.com/micro-ROS/micro_ros_diagnostics.git
+	url = https://github.com/idesign0/id_micro_ros_diagnostics.git
 	branch = master
 [submodule "micro_ros/micro_ros_msgs"]
 	path = micro_ros/micro_ros_msgs
@@ -508,7 +508,7 @@
 	branch = rolling
 [submodule "micro_ros/system_modes"]
 	path = micro_ros/system_modes
-	url = https://github.com/micro-ROS/system_modes.git
+	url = https://github.com/idesign0/id_system_modes.git
 	branch = master
 [submodule "middleware/ecal"]
 	path = middleware/ecal
@@ -652,7 +652,7 @@
 	branch = master
 [submodule "moveit/reach_ros"]
 	path = moveit/reach_ros
-	url = https://github.com/ros-industrial/reach_ros2.git
+	url = https://github.com/idesign0/id_reach_ros2.git
 	branch = master
 [submodule "moveit/roboplan"]
 	path = moveit/roboplan
@@ -692,7 +692,7 @@
 	branch = rolling
 [submodule "moveit/turtlebot3_manipulation"]
 	path = moveit/turtlebot3_manipulation
-	url = https://github.com/ROBOTIS-GIT/turtlebot3_manipulation.git
+	url = https://github.com/idesign0/id_turtlebot3_manipulation.git
 	branch = main
 [submodule "moveit/tuw_msgs"]
 	path = moveit/tuw_msgs
@@ -780,7 +780,7 @@
 	branch = ros2
 [submodule "ros-drivers/arm/turtlebot3_applications"]
 	path = ros-drivers/arm/turtlebot3_applications
-	url = https://github.com/ROBOTIS-GIT/turtlebot3_applications.git
+	url = https://github.com/idesign0/id_turtlebot3_applications.git
 	branch = main
 [submodule "ros-drivers/arm/turtlebot3_applications_msgs"]
 	path = ros-drivers/arm/turtlebot3_applications_msgs
@@ -908,7 +908,7 @@
 	branch = main
 [submodule "ros-drivers/fmi_adapter"]
 	path = ros-drivers/fmi_adapter
-	url = https://github.com/boschresearch/fmi_adapter.git
+	url = https://github.com/idesign0/id_fmi_adapter.git
 	branch = rolling
 [submodule "ros-drivers/four_wheel_steering_msgs"]
 	path = ros-drivers/four_wheel_steering_msgs
@@ -996,11 +996,11 @@
 	branch = lyrical
 [submodule "ros-drivers/lidar/lidar_mirror_fov_reshaper"]
 	path = ros-drivers/lidar/lidar_mirror_fov_reshaper
-	url = https://github.com/ioskn/lidar_mirror_fov_reshaper.git
+	url = https://github.com/idesign0/id_lidar_mirror_fov_reshaper.git
 	branch = rolling
 [submodule "ros-drivers/lidar/ouster-ros"]
 	path = ros-drivers/lidar/ouster-ros
-	url = https://github.com/ouster-lidar/ouster-ros.git
+	url = https://github.com/idesign0/id_ouster-ros.git
 	branch = rolling-devel
 [submodule "ros-drivers/lidar/pointcloud_to_laserscan"]
 	path = ros-drivers/lidar/pointcloud_to_laserscan
@@ -1012,7 +1012,7 @@
 	branch = main
 [submodule "ros-drivers/lidar/rplidar_ros"]
 	path = ros-drivers/lidar/rplidar_ros
-	url = https://github.com/allenh1/rplidar_ros.git
+	url = https://github.com/idesign0/id_rplidar_ros.git
 	branch = ros2
 [submodule "ros-drivers/lidar/rslidar_msg"]
 	path = ros-drivers/lidar/rslidar_msg
@@ -1056,7 +1056,7 @@
 	branch = master
 [submodule "ros-drivers/lidar/velodyne"]
 	path = ros-drivers/lidar/velodyne
-	url = https://github.com/ros-drivers/velodyne.git
+	url = https://github.com/idesign0/id_velodyne.git
 	branch = ros2
 [submodule "ros-drivers/lusb"]
 	path = ros-drivers/lusb
@@ -1176,7 +1176,7 @@
 	branch = master
 [submodule "ros-drivers/rcss3d_nao"]
 	path = ros-drivers/rcss3d_nao
-	url = https://github.com/ros-sports/rcss3d_nao.git
+	url = https://github.com/idesign0/id_rcss3d_nao.git
 	branch = rolling
 [submodule "ros-drivers/sensors/mini_tof"]
 	path = ros-drivers/sensors/mini_tof
@@ -1188,7 +1188,7 @@
 	branch = main
 [submodule "ros-drivers/sensors/opensw_ros"]
 	path = ros-drivers/sensors/opensw_ros
-	url = https://github.com/hatchbed/opensw_ros.git
+	url = https://github.com/idesign0/id_opensw_ros.git
 	branch = ros2
 [submodule "ros-drivers/sensors/phone_sensors_bridge"]
 	path = ros-drivers/sensors/phone_sensors_bridge
@@ -1440,7 +1440,7 @@
 	branch = master
 [submodule "ros-perception/vision/ros_image_to_qimage"]
 	path = ros-perception/vision/ros_image_to_qimage
-	url = https://github.com/ros-sports/ros_image_to_qimage.git
+	url = https://github.com/idesign0/id_ros_image_to_qimage.git
 	branch = rolling
 [submodule "ros-perception/vision/rtsp_image_transport"]
 	path = ros-perception/vision/rtsp_image_transport
@@ -1460,7 +1460,7 @@
 	branch = master
 [submodule "ros-perception/vision/vision_msgs_layers"]
 	path = ros-perception/vision/vision_msgs_layers
-	url = https://github.com/ros-sports/vision_msgs_layers.git
+	url = https://github.com/idesign0/id_vision_msgs_layers.git
 	branch = rolling
 [submodule "ros-perception/vision/visp"]
 	path = ros-perception/vision/visp
@@ -1620,7 +1620,7 @@
 	branch = devel
 [submodule "ros-planning/dependencies/quaternion_operation"]
 	path = ros-planning/dependencies/quaternion_operation
-	url = https://github.com/OUXT-Polaris/quaternion_operation.git
+	url = https://github.com/idesign0/id_quaternion_operation.git
 	branch = ros2
 [submodule "ros-planning/dependencies/robot_localization"]
 	path = ros-planning/dependencies/robot_localization
@@ -1872,7 +1872,7 @@
 	branch = main
 [submodule "ros-tooling/acceleration/adaptive_component"]
 	path = ros-tooling/acceleration/adaptive_component
-	url = https://github.com/ros-acceleration/adaptive_component.git
+	url = https://github.com/idesign0/id_adaptive_component.git
 	branch = rolling
 [submodule "ros-tooling/acceleration/ros2acceleration"]
 	path = ros-tooling/acceleration/ros2acceleration
@@ -1920,7 +1920,7 @@
 	branch = main
 [submodule "ros-tooling/btick"]
 	path = ros-tooling/btick
-	url = https://github.com/SherifFathey/btick.git
+	url = https://github.com/idesign0/id_btick.git
 	branch = main
 [submodule "ros-tooling/classic_bags"]
 	path = ros-tooling/classic_bags
@@ -2428,7 +2428,7 @@
 	branch = lyrical
 [submodule "ros2/domain_bridge"]
 	path = ros2/domain_bridge
-	url = https://github.com/ros2/domain_bridge.git
+	url = https://github.com/idesign0/id_domain_bridge.git
 	branch = main
 [submodule "ros2/eigen3_cmake_module"]
 	path = ros2/eigen3_cmake_module
@@ -2552,7 +2552,7 @@
 	branch = rolling
 [submodule "ros2/interfaces/nao_lola"]
 	path = ros2/interfaces/nao_lola
-	url = https://github.com/ros-sports/nao_lola.git
+	url = https://github.com/idesign0/id_nao_lola.git
 	branch = rolling
 [submodule "ros2/interfaces/play_motion2"]
 	path = ros2/interfaces/play_motion2
@@ -2940,7 +2940,7 @@
 	branch = master
 [submodule "ros2_control/soar_ros"]
 	path = ros2_control/soar_ros
-	url = https://github.com/THA-Embedded-Systems-Lab/soar_ros.git
+	url = https://github.com/idesign0/id_soar_ros.git
 	branch = main
 [submodule "ros2_control/synapticon_ros2_control"]
 	path = ros2_control/synapticon_ros2_control
