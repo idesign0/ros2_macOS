@@ -269,6 +269,8 @@ spdlog_vendor
 sqlite3_vendor
 std_msgs
 swri_serial_util
+nanopb
+LibSerial
 system_modes_msgs
 talos_description_inertial
 tango_icons_vendor

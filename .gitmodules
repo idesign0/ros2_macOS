@@ -804,7 +804,7 @@
 	branch = main
 [submodule "autonomous_driving/callback_isolated_executor"]
 	path = autonomous_driving/callback_isolated_executor
-	url = https://github.com/tier4/callback_isolated_executor.git
+	url = https://github.com/idesign0/id_callback_isolated_executor.git
 	branch = main
 [submodule "autonomous_driving/caret_analyze"]
 	path = autonomous_driving/caret_analyze
@@ -1332,11 +1332,11 @@
 	branch = main
 [submodule "ros-drivers/camera/depthai"]
 	path = ros-drivers/camera/depthai
-	url = https://github.com/luxonis/depthai-core.git
+	url = https://github.com/idesign0/id_depthai-core.git
 	branch = ros-release
 [submodule "ros-drivers/camera/depthai-ros"]
 	path = ros-drivers/camera/depthai-ros
-	url = https://github.com/luxonis/depthai-ros.git
+	url = https://github.com/idesign0/id_depthai-ros.git
 	branch = humble
 [submodule "ros-drivers/camera/flir_camera_driver"]
 	path = ros-drivers/camera/flir_camera_driver
@@ -1524,7 +1524,7 @@
 	branch = humble
 [submodule "ros-drivers/lidar/rplidar_driver"]
 	path = ros-drivers/lidar/rplidar_driver
-	url = https://github.com/frozenreboot/rplidar_driver.git
+	url = https://github.com/idesign0/id_rplidar_driver.git
 	branch = main
 [submodule "ros-drivers/lidar/rplidar_ros"]
 	path = ros-drivers/lidar/rplidar_ros
@@ -1764,7 +1764,7 @@
 	branch = main
 [submodule "ros-drivers/phidgets_drivers"]
 	path = ros-drivers/phidgets_drivers
-	url = https://github.com/ros-drivers/phidgets_drivers.git
+	url = https://github.com/idesign0/id_phidgets_drivers.git
 	branch = humble
 [submodule "ros-drivers/raspimouse_description"]
 	path = ros-drivers/raspimouse_description
@@ -2725,3 +2725,11 @@
 	path = moveit/serial
 	url = https://github.com/tylerjw/serial.git
 	branch = ros2
+[submodule "ros-commondep/nanopb"]
+	path = ros-commondep/nanopb
+	url = https://github.com/nanopb/nanopb.git
+	branch = maintenance_0.4
+[submodule "ros-commondep/libserial"]
+	path = ros-commondep/libserial
+	url = https://github.com/idesign0/id_libserial.git
+	branch = master

@@ -28,6 +28,7 @@ kuka_kss_message_handler
 kuka_rsi_driver
 kuka_rsi_simulator
 kuka_sunrise_fri_driver
+kroshu_drivers
 lely_core_libraries
 linear_feedback_controller
 mocap4r2_control

@@ -839,6 +839,8 @@ swri_math_util
 swri_opencv_util
 swri_route_util
 swri_serial_util
+nanopb
+LibSerial
 swri_transform_util
 system_modes_msgs
 talos_bringup
