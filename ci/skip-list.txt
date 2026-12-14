@@ -383,7 +383,7 @@ ecal
 # === humble-D triage (2026-09-04) ===
 # schunk_svh_library: src/serial/Serial.cpp uses Linux termios/serial APIs (ioctl, CBAUD,
 # FIONREAD, ...) with no macOS path -- HW serial driver, same class as feetech_ros2_driver.
-schunk_svh_library
+# schunk_svh_library: UN-SKIPPED 2026-12-14 (fixed in id_schunk_svh_library@main; see the note at the end of this file)
 # qb_device_driver: bundled qbdevice-api serial impl_unix.cpp uses Linux 'struct serial_struct'
 # / TIOCGSERIAL (linux/serial.h) -- no macOS equivalent. HW serial driver.
 qb_device_driver
@@ -522,7 +522,7 @@ robotont_driver
 rosbag2_bag_v2_plugins
 
 # schunk_svh_driver: depends on schunk_svh_library (already skip-listed, Linux termios/serial). Skip.
-schunk_svh_driver
+# schunk_svh_driver: UN-SKIPPED 2026-12-14 (its only blocker, schunk_svh_library, now builds; see the note at the end of this file)
 
 # rqt_mocap4r2_control: depends on rqt_gui_cpp/qt_gui_cpp (already skip-listed, Qt rqt GUI on macOS)
 # -> cascade. Skip.
@@ -809,3 +809,33 @@ onnxruntime_vendor
 # found. Fixed source: libscanner_serial.dylib + libsicks300_ros2_core.dylib + the node
 # all link from a clean build. Shard line already present (dom_ros-drivers).
 # PR to ajtudela/sicks300_ros2 pending (PRABLE list).
+
+# --- schunk_svh_library + schunk_svh_driver un-skipped 2026-12-14 -----------------------
+# Fixed at the source in idesign0/id_schunk_svh_library @ main 3b068a00, two commits on
+# top of upstream SCHUNK-SE-Co-KG/schunk_svh_library @ 9e674b2 (the repo moved org; the
+# submodule URL still pointed at SCHUNK-GmbH-Co-KG).
+#   1. The serial layer never built off Linux. CMakeLists defines _SYSTEM_LINUX_ and
+#      _SYSTEM_POSIX_ unconditionally and the _SYSTEM_DARWIN_ paths in the sources are
+#      dead code (nothing defines that macro; it came from the old icl_core build system),
+#      so on macOS: Serial.h includes <termio.h> (Darwin has <termios.h> only);
+#      SerialFlags.cpp uses B500000/B921600, which Darwin does not name; Serial.cpp clears
+#      the speed with "c_cflag &= ~CBAUD" although Darwin keeps the speed in
+#      c_ispeed/c_ospeed and has no CBAUD; ioctl()/FIONREAD arrive through <termio.h> on
+#      Linux; and timeval::tv_usec is int on Darwin, long on Linux, so a std::chrono brace
+#      initializer narrows. Every site now also accepts __APPLE__, the generic POSIX paths
+#      stay in use (not the two "to be implemented" Darwin stubs), and the speed is set
+#      with cfsetspeed() instead of being OR-ed into c_cflag.
+#   2. The test executables define BOOST_TEST_DYN_LINK but linked
+#      ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY}: empty in config mode, and with our vendored
+#      Boost it resolves to the static archive, whose unit_test_main() is the OLD init API
+#      (nm: test_suite*(*)(int,char**)) while BOOST_TEST_DYN_LINK wants the shared one
+#      (bool(*)()). Now Boost::unit_test_framework + set(Boost_USE_STATIC_LIBS OFF).
+# schunk_svh_driver needed NO change of its own -- it was skip-listed only as a cascade of
+# the library. Both verified locally (macOS 27.2 arm64, Apple clang 21, ros2-jazzy
+# 26.12.13.19 keg): old library fails at "'termio.h' file not found"; with the fork,
+# libsvh-serial.dylib + libsvh-library.dylib + the test executable build, and
+# schunk_svh_driver then configures and builds unchanged on top of it (its sibling
+# schunk_svh_description too). Shard lines for both already exist (dom_ros-drivers).
+# STILL SKIPPED: schunk_svh_simulation (hardcoded MUJOCO_DIR=$HOME/mujoco-3.2.3 and
+# libmujoco.so -- needs repointing at the tree's mujoco_vendor, a separate job).
+# PR to SCHUNK-SE-Co-KG/schunk_svh_library pending (PRABLE list).

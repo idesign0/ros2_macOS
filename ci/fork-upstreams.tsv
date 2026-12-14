@@ -38,6 +38,7 @@ moveit/moveit2	https://github.com/moveit/moveit2.git
 moveit/moveit_task_constructor	https://github.com/moveit/moveit_task_constructor.git
 moveit/pick_ik	https://github.com/PickNikRobotics/pick_ik.git
 ros-drivers/arm/franka_ros2	https://github.com/frankarobotics/franka_ros2.git
+ros-drivers/arm/schunk_svh_library	https://github.com/SCHUNK-SE-Co-KG/schunk_svh_library.git
 ros-drivers/arm/turtlebot3_applications	https://github.com/ROBOTIS-GIT/turtlebot3_applications.git
 ros-drivers/arm/ur_client_library	https://github.com/UniversalRobots/Universal_Robots_Client_Library.git
 ros-drivers/camera/vimbax_ros2_driver	https://github.com/alliedvision/vimbax_ros2_driver.git
