@@ -6,7 +6,7 @@
 # Migrated from the old workflow's --packages-ignore (Qt6 binding failure + cascade).
 qt_gui_cpp
 rqt_gui_cpp
-nav2_system_tests
+# nav2_system_tests: UN-SKIPPED 2026-12-14 (inherited from the old workflow --packages-ignore; never re-examined; see the note at the end of this file)
 
 # GenICam has no arm64 build -> rc_genicam_api fails "Unknown architecture".
 rc_genicam_api
@@ -350,7 +350,7 @@ warehouse_ros_mongo
 psdk_wrapper
 # kuka_external_control_sdk_examples: find_package(kuka-external-control-sdk) not found -- the SDK
 # lib does not produce a usable macOS config here; examples package, low value. Skip.
-kuka_external_control_sdk_examples
+# kuka_external_control_sdk_examples: UN-SKIPPED 2026-12-14 (the SDK it needs was un-skipped 2026-12-13; see the note at the end of this file)
 # puma_motor_driver: find_package(clearpath_socketcan_interface) -- SocketCAN is Linux-only
 # (no CAN sockets on macOS). No macOS path.
 puma_motor_driver
@@ -433,7 +433,7 @@ foxglove_sdk_vendor
 caret_trace
 
 # btcpp_ros2_samples: BehaviorTree.ROS2 example package, not needed.
-btcpp_ros2_samples
+# btcpp_ros2_samples: UN-SKIPPED 2026-12-14 (every dependency is in the base; never actually tried; see the note at the end of this file)
 
 # agnocast_components: depends on agnocastlib (Linux-only shared-mem IPC, already skipped) -> cascade. Skip.
 agnocast_components
@@ -458,7 +458,7 @@ nebula_continental
 
 # clearpath_diagnostics: build_depends foxglove_bridge (a ros-visualization DOMAIN package) but was
 # placed in the base -> unsatisfiable cross-layer dep. humble does not build it either. Skip.
-clearpath_diagnostics
+# clearpath_diagnostics: UN-SKIPPED 2026-12-14 (its reason went stale: foxglove_bridge is in base_2b now; see the note at the end of this file)
 
 # magnetometer_compass: build-depends compass_conversions (skipped — needs compass_interfaces
 # -> cras_cpp_common, not in tree). Unsatisfiable cascade; skip.
@@ -487,7 +487,7 @@ gtsam2mrpt_serial
 
 # desktop_full: metapackage that pulls ros_gz_sim_demos (a gz demo package not built on macOS);
 # unsatisfiable cascade. Skip.
-desktop_full
+# desktop_full: UN-SKIPPED 2026-12-14 (its reason went stale: ros_gz_sim_demos builds and is in base_2b; see the note at the end of this file)
 
 # python_mrpt (MRPT Python bindings, built from MRPT source): the pymrpt target compiles a
 # vendored-nanogui wrapper (python/src/nanogui/common.cpp) but MRPT's bundled nanogui headers
@@ -717,3 +717,30 @@ onnxruntime_vendor
 #     callback_isolated_executor/cie_* (id_ fork: portable thread id, scheduling no-op off Linux),
 #     rplidar_driver (id_ fork: SDK arch/macOS), libphidget22 + phidgets_* (id_phidgets_drivers:
 #     Phidgets' macOS framework, SHA256-pinned .dmg).
+
+# --- Un-skipped 2026-12-14 (jazzy): reasons that had gone stale -------------------------
+# Checked against ci/shards/*, the 2026-12-13 un-skips and the installed ros2-jazzy
+# 26.12.13.19 keg. None of these needs a source change; three were already in a shard.
+#   desktop_full (shard dom_ros2): skipped 2026-09 for exec_depending ros_gz_sim_demos,
+#     "a gz demo package not built on macOS". ros_gz_sim_demos IS in ci/shards/base_2b.txt
+#     and IS in the keg (share/ros_gz_sim_demos), and the other three exec_depends
+#     (desktop, perception, simulation) are in dom_ros2 with it. Metapackage, no code.
+#   clearpath_diagnostics (NEW shard line, dom_ros-planning): skipped 2026-09 because its
+#     exec_depend foxglove_bridge was "a ros-visualization DOMAIN package" while this sat
+#     in the base -- an unsatisfiable cross-layer dep. foxglove_bridge is in base_2b.txt
+#     and in the keg, so the cross-layer problem is gone. It had NO shard entry at all
+#     (one of the packages the 2026-11-08 coverage audit found), so a line was added next
+#     to its sibling clearpath_customization; every build dep (clearpath_platform_msgs,
+#     diagnostic_updater, rclcpp, sensor_msgs) is in the base.
+#   kuka_external_control_sdk_examples (shard dom_ros-drivers): skipped because
+#     find_package(kuka-external-control-sdk) found no usable macOS config. Its provider
+#     kuka_external_control_sdk was un-skipped 2026-12-13 (the SDK no longer uses epoll)
+#     and is in base_1, so the examples get a real config for the first time.
+#   btcpp_ros2_samples (NEW shard line, dom_ros-planning): skipped 2026-09 as "not needed",
+#     never built. All four deps are in the base: behaviortree_ros2 (base_2b),
+#     btcpp_ros2_interfaces (base_2a), std_msgs, std_srvs. BehaviorTree.ROS2 lives under
+#     ros-planning/dependencies, hence that shard.
+#   nav2_system_tests (shard dom_ros-planning): one of the four names migrated from the old
+#     workflow's --packages-ignore ("Qt6 binding failure + cascade") and never re-examined
+#     since. Nothing depends on it, so a failure here cannot cascade.
+# If one of these fails, re-skip it with the real error -- do not re-skip on suspicion.
