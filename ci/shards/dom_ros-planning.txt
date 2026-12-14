@@ -240,3 +240,6 @@ sr_conditional
 sr_event_countdown
 undo_path_global_planner
 warehouse_ros_mongo
+# un-skipped 2026-12-14: had no shard line because it was skipped when the shards were
+# generated; every nav2_* dependency it declares is built on this branch.
+nav2_system_tests
