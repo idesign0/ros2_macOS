@@ -664,3 +664,18 @@ data_tamer_tools
 # (rclcpp among them), which then failed base-2b's prefix gate (run 48967318824).
 # Skip until it has a macOS port. (Same pattern as the gurumdds skip above.)
 rmw_unix_socket_cpp
+
+# --- Lyrical run 49107977345 (2026-12-14): base-2b gate "install/share/rclcpp is missing" ---
+# rcl_logging_implementation group-depends on every rcl_logging_packages member, so one
+# broken backend blocks rcl, rclcpp and everything above them (same trap as the rmw group).
+# rcl_logging_journal: CMakeLists.txt:17 FATAL "requires Linux with systemd-journald" --
+# Linux-only by design.
+rcl_logging_journal
+# rcl_logging_rcutils (sloretz/rcl_logging_rcutils@master): written against the older
+# rcl_logging_interface; "conflicting types for 'rcl_logging_external_initialize'" against
+# Lyrical's interface. Optional third-party backend (the default is rcl_logging_spdlog).
+rcl_logging_rcutils
+# qt_gui_cpp: sip_helper.cmake:81 "PyQt6 SIP bindings are required but were not found" --
+# the same Qt-binding skip jazzy/humble/kilted carry; rqt_gui_cpp depends on it.
+qt_gui_cpp
+rqt_gui_cpp
