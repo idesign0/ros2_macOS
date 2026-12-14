@@ -11,6 +11,7 @@ name: Retry runs lost to runner capacity
 on:
   workflow_run:
     workflows:
+      - "macOS ROS 2 Lyrical — Layered Matrix"
       - "macOS ROS 2 Kilted — Layered Matrix (experimental)"
       - "macOS ROS 2 Jazzy — Layered Matrix (experimental)"
       - "macOS ROS 2 Humble — Layered Matrix (experimental)"
