@@ -193,7 +193,7 @@ heaphook
 avt_vimba_camera
 
 # robotiq_driver: find_package(serial REQUIRED) wants wjwwood/serial (ships serialConfig.cmake); not in the tree, and brew "serial" is an unrelated CLI tool with no CMake config. No macOS build.
-robotiq_driver
+# robotiq_driver: UN-SKIPPED 2026-12-15 (fork + the serial submodule other distros already have; see the note at the end of this file)
 
 # acado_vendor: ACADO uses CMake policy CMP0042 (removed in CMake 4.x); dead solver, no macOS build
 acado_vendor
@@ -244,7 +244,7 @@ plansys2_tools
 mapviz
 # robotiq_hardware_tests: find_package(serial REQUIRED) — wjwwood/serial not in tree
 # (robotiq_driver already skip-listed for the same missing dep).
-robotiq_hardware_tests
+# robotiq_hardware_tests: UN-SKIPPED 2026-12-15 (fork + the serial submodule other distros already have; see the note at the end of this file)
 # mqtt_client: find_library(PahoMqttC) — Eclipse Paho MQTT C/C++ has no current Homebrew
 # formula (paho-mqtt-c was deleted) and no vendored source; no macOS build path.
 mqtt_client
@@ -772,3 +772,18 @@ rqt_gui_cpp
 # versions they fetch (depthai-ros 3.5.0 vs kilted's, and libphidget22's tarball). The
 # lyrical domain shards are the test. Re-skip with the real error if one fails.
 # Shard lines added below -- none of the 19 had one.
+
+# --- lyrical parity, part 3: robotiq (2026-12-15) ---------------------------------------
+# The skip said find_package(serial REQUIRED) wants wjwwood/serial, "not in the tree". It is
+# in the other three trees: humble/jazzy/kilted all carry moveit/serial (tylerjw/serial@ros2,
+# the maintained ROS 2 port) and build robotiq against it. lyrical simply never got it.
+#   * NEW submodule moveit/serial -> tylerjw/serial@ros2 d8d16067, the very commit kilted and
+#     jazzy pin. Provides the `serial` package; shard line added to dom_moveit next to its
+#     consumers, exactly as kilted has it.
+#   * moveit/ros2_robotiq_gripper -> idesign0/id_ros2_robotiq_gripper@main a41d6a8e, the same
+#     fork branch kilted and jazzy build (it links libatomic only on non-Apple platforms;
+#     Apple clang has the atomics built in and there is no libatomic to find).
+# robotiq_description and robotiq_controllers from the same repo were never skipped here and
+# keep building; robotiq_driver and robotiq_hardware_tests are now un-skipped with shard
+# lines of their own.
+# Not rebuilt here (no lyrical keg); the code is what CI already compiles for kilted/jazzy.

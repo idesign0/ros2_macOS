@@ -63,3 +63,8 @@ tuw_airskin_msgs
 tuw_msgs
 tuw_multi_robot_msgs
 tuw_nav_msgs
+# un-skipped 2026-12-15 (lyrical parity part 3): the serial package comes from the NEW
+# moveit/serial submodule (tylerjw/serial@ros2) that the other three distros already carry.
+serial
+robotiq_driver
+robotiq_hardware_tests

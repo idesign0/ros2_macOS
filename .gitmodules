@@ -668,8 +668,12 @@
 	branch = main
 [submodule "moveit/ros2_robotiq_gripper"]
 	path = moveit/ros2_robotiq_gripper
-	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
+	url = https://github.com/idesign0/id_ros2_robotiq_gripper.git
 	branch = main
+[submodule "moveit/serial"]
+	path = moveit/serial
+	url = https://github.com/tylerjw/serial.git
+	branch = ros2
 [submodule "moveit/rqt_moveit"]
 	path = moveit/rqt_moveit
 	url = https://github.com/ros-visualization/rqt_moveit.git

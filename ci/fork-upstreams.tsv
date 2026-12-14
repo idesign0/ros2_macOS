@@ -40,6 +40,7 @@ moveit/OctoMap/octomap	https://github.com/OctoMap/octomap.git
 moveit/moveit2	https://github.com/ros-planning/moveit2.git
 moveit/moveit_task_constructor	https://github.com/moveit/moveit_task_constructor.git
 moveit/pick_ik	https://github.com/PickNikRobotics/pick_ik.git
+moveit/ros2_robotiq_gripper	https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
 ros-commondep/websocketpp	https://github.com/zaphoyd/websocketpp.git
 ros-drivers/arm/coin_d4_driver	https://github.com/ROBOTIS-GIT/coin_d4_driver.git
 ros-drivers/arm/ld08_driver	https://github.com/ROBOTIS-GIT/ld08_driver.git
