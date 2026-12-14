@@ -63,7 +63,6 @@ ardrone_sumo
 # --print-architecture` (absent on macOS) to pick the arch suffix, so it
 # fails even before the download. No macOS binary to fetch -> not a mechanical
 # fix. jazzy only; not in humble/kilted's trees.
-husarion_asset_server
 
 # kortex_api (Kinova's closed-source Kortex API SDK) hard-gates itself:
 # CMakeLists.txt:22 `if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND
@@ -81,7 +80,6 @@ kortex_api
 # zenoh/fastrtps. kilted-only (absent from humble/jazzy trees; no-op there).
 gurumdds_cmake_module
 rmw_gurumdds_cpp
-demo_nodes_cpp_native_gurumdds
 
 # ── Lane 7 sweep (2026-08-19): verified Linux-only / no macOS build (compiled
 # the real sources / inspected the real artifacts before skipping).
@@ -329,7 +327,6 @@ tile_map
 # feetech_ros2_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # cx_protobuf_plugin: find_package(ProtobufComm) -- Fawkes' ProtobufComm library, not in
 # this tree and no macOS build.
-cx_protobuf_plugin
 # nmea_hardware_interface: find_package(quaternion_operation REQUIRED) -- quaternion_operation
 # is NOT vendored in this tree (Tier IV package). Skip until it is added.
 nmea_hardware_interface
@@ -376,7 +373,6 @@ agnocastlib
 # rel/socketcan-serial -- a SocketCAN tool. SocketCAN is Linux-only (no CAN sockets on
 # macOS), so that binary is never built and cmake_install.cmake:41 fails "file INSTALL
 # cannot find .../rel/socketcan-serial". No macOS path.
-canboat_vendor
 # ecal: core/CMakeLists.txt find_package(ecaludp REQUIRED) -- ecaludp is not vendored in
 # this tree (separate eclipse-ecal/ecaludp repo). Skip until it is added.
 ecal
@@ -456,7 +452,6 @@ mrpt_viz
 # kuka_external_control_sdk: utils os-core-udp-communication/secure_replier.cc #include <sys/epoll.h>
 # -- epoll is Linux-only (macOS uses kqueue); the SDK's UDP layer has no macOS path. (base pkg;
 # its examples were already skipped.)
-kuka_external_control_sdk
 # husarion_ugv_lights: apa102.hpp/apa102.cpp drive the APA102 LEDs over Linux SPI
 # -- <linux/spi/spidev.h>, SPI_IOC_WR_MODE32/BITS_PER_WORD/MAX_SPEED_HZ, spi_ioc_transfer,
 # SPI_IOC_MESSAGE -- a physical-SPI userspace API with no macOS equivalent. No macOS build.
@@ -475,7 +470,6 @@ ros2launch_security_examples
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
-foxglove_sdk_vendor
 
 # caret_trace: requires LTTngUST (Linux userspace tracing) with tracepoints embedded in its headers;
 # LTTng-UST does not build on macOS. Skip (same class as the LTTng agnostic skips).
@@ -533,7 +527,6 @@ nebula_continental
 
 # magnetometer_compass: build-depends compass_conversions (skipped — needs compass_interfaces
 # -> cras_cpp_common, not in tree). Unsatisfiable cascade; skip.
-magnetometer_compass
 
 # --- mrpt3 (v3.x) two-distribution cluster: the workspace builds mrpt_ros v2.x (mrpt_lib*) and
 # skip-lists the ~30 mrpt3 v3.x modules (mrpt_containers/mrpt_math/mrpt_maps/...) to avoid the
@@ -638,7 +631,6 @@ canopen_402_driver
 canopen_proxy_driver
 canopen_ros2_control
 canopen_ros2_controllers
-canopen_inventus_driver
 canopen
 canopen_tests
 
@@ -674,7 +666,6 @@ canopen_tests
 # no shard entry, not skip-listed). Unsatisfiable rather than broken, so it follows the same policy
 # as the other blocked-by-absent-dependency entries. Adding the PX4 message definitions as a new
 # submodule would be a scope decision, not a fix.
-cl_px4_mr
 
 # --- rtabmap_ros + mola_academic_datasets PINNED 2026-10-04 -------------------------------
 # Same tip-drift pattern as the other pins.
@@ -691,8 +682,6 @@ cl_px4_mr
 
 # sm_cl_px4_mr_test_1 / _2: find_package(cl_px4_mr), which is skip-listed above because px4_msgs
 # is not in this workspace at all. Cascade of that skip.
-sm_cl_px4_mr_test_1
-sm_cl_px4_mr_test_2
 
 # --- mvsim + mrpt_path_planning_apps 2026-10-15 -------------------------------------------
 # mvsim's GUI is not optional: modules/simulator/include/mvsim/World.h declares
@@ -884,3 +873,15 @@ onnxruntime_vendor
 # ros2_medkit_cmake) are now redundant on humble but were deliberately LEFT IN PLACE: they
 # are idempotent and harmless, and should be retired one at a time once a humble run has
 # proved the vendor fix.
+
+# --- dead entries removed 2026-12-14 (11 names) ------------------------------------------
+# The "Apply skip-list (COLCON_IGNORE)" step resolves every entry against `colcon list`
+# and prints "ignore: <pkg>" only for the ones it actually finds. base-1 of run 48966439093 (2026-12-12)
+# listed none of the names below, i.e. no package of that name exists in THIS branch's
+# tree, so the entries were no-ops: they excluded nothing and only made the list look
+# longer. Spot-checked against .gitmodules (no owning submodule, or the repo's package is
+# named differently on this branch). Removed, recorded here so the reasoning survives:
+#   canboat_vendor, canopen_inventus_driver, cl_px4_mr, cx_protobuf_plugin
+#   demo_nodes_cpp_native_gurumdds, foxglove_sdk_vendor, husarion_asset_server, kuka_external_control_sdk
+#   magnetometer_compass, sm_cl_px4_mr_test_1, sm_cl_px4_mr_test_2
+# If any of them is ever added as a submodule it will simply build, and be triaged then.
