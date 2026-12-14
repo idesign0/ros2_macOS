@@ -17,8 +17,6 @@ rc_genicam_api
 #  plansys2_bringup [sched_setscheduler] — leave for a real macOS guard.)
 
 # SocketCAN (linux/can.h, linux/can/raw.h) — no macOS SocketCAN.
-adi_tmcl
-clearpath_socketcan_interface
 ds_dbw_can
 ros2_socketcan
 nebula_continental_hw_interfaces
@@ -30,14 +28,12 @@ v4l2_camera
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
 # coin_d4_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # ld08_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
-sicks300_ros2
 # septentrio_gnss_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # rplidar_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
 # Other Linux-only kernel/sysfs interfaces.
 synapticon_ros2_control
 libbno055_linux
-adi_imu
 
 # avahi-client (Linux D-Bus mDNS discovery) — no macOS Homebrew bottle for
 # avahi (Linux/systemd-only, confirmed via formulae.brew.sh: bottles only for
@@ -81,7 +77,6 @@ kortex_api
 # zenoh/fastrtps. kilted-only (absent from humble/jazzy trees; no-op there).
 gurumdds_cmake_module
 rmw_gurumdds_cpp
-demo_nodes_cpp_native_gurumdds
 
 # ── Lane 7 sweep (2026-08-19): verified Linux-only (inspected real sources).
 # swri_serial_util: src/serial_port.cpp #include <linux/serial.h> + serial_struct
@@ -334,33 +329,27 @@ ecal
 # === humble-D triage (2026-09-04) ===
 # schunk_svh_library: src/serial/Serial.cpp uses Linux termios/serial APIs (ioctl, CBAUD,
 # FIONREAD, ...) with no macOS path -- HW serial driver, same class as feetech_ros2_driver.
-schunk_svh_library
 # qb_device_driver: bundled qbdevice-api serial impl_unix.cpp uses Linux 'struct serial_struct'
 # / TIOCGSERIAL (linux/serial.h) -- no macOS equivalent. HW serial driver.
-qb_device_driver
 # orbbec_camera: bundled OrbbecSDK is a closed prebuilt with only Linux/Windows binaries
 # (SDK/lib/arm64 = Linux aarch64 .so, no macOS .dylib); its CMake arch check also mis-flags
 # macOS arm64 as arm32 ("uname -m"=arm64 matches "arm"). No macOS build path.
 # orbbec_camera: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # warehouse_ros_mongo: cmake/FindMONGODB.cmake -> "MONGODB not found" (needs the legacy mongo
 # client libs, not available/vendored on macOS).
-warehouse_ros_mongo
 # psdk_wrapper: CMakeLists.txt:80 message(FATAL) "Please confirm your platform" -- DJI Payload-SDK
 # only supports Linux (x86_64/aarch64)/embedded; no macOS platform. Closed prebuilt SDK.
-psdk_wrapper
 # kuka_external_control_sdk_examples: find_package(kuka-external-control-sdk) not found -- the SDK
 # lib does not produce a usable macOS config here; examples package, low value. Skip.
 # kuka_external_control_sdk_examples: UN-SKIPPED 2026-12-14 (the SDK it needs was un-skipped 2026-12-13; see the note at the end of this file)
 # puma_motor_driver: find_package(clearpath_socketcan_interface) -- SocketCAN is Linux-only
 # (no CAN sockets on macOS). No macOS path.
-puma_motor_driver
 # husarion_ugv_hardware_interfaces: SuperBuild ExternalProject builds ep_libgpiod (Linux GPIO
 # character-device library, no macOS) + ep_liblely; libgpiod has no macOS port. Robot HW interface,
 # Linux-only.
 husarion_ugv_hardware_interfaces
 # lidar_situational_graphs: find_package(ndt_omp) -- ndt_omp is not a standalone vendored package
 # in this tree (it only exists embedded inside autoware_ndt_scan_matcher). Skip until vendored.
-lidar_situational_graphs
 
 # === MRPT consolidation (2026-09-04): keep mrpt_ros v2.x (mrpt_lib*), drop mrpt3 v3.x ===
 # mrpt3 (ros-planning/mrpt3, v3.1.3 modules) and mrpt_ros (v2.15.21, mrpt_lib*) both install
@@ -430,7 +419,6 @@ foxglove_sdk_vendor
 
 # caret_trace: requires LTTngUST (Linux userspace tracing) with tracepoints embedded in its headers;
 # LTTng-UST does not build on macOS. Skip (same class as the LTTng agnostic skips).
-caret_trace
 
 # btcpp_ros2_samples: BehaviorTree.ROS2 example package, not needed.
 # btcpp_ros2_samples: UN-SKIPPED 2026-12-14 (every dependency is in the base; never actually tried; see the note at the end of this file)
@@ -505,14 +493,12 @@ turtlebot3_gazebo
 
 # rmf_building_sim_gz_classic_plugins: find_package(gazebo) = Gazebo *classic* (gazebo11),
 # not available on macOS ARM (same class as turtlebot3_gazebo). Unsatisfiable.
-rmf_building_sim_gz_classic_plugins
 
 
 # schunk_svh_simulation: CMakeLists hardcodes MUJOCO_DIR=$HOME/mujoco-3.2.3 and links
 # lib/libmujoco.so (Linux path + .so naming); that standalone MuJoCo tree does not exist on the
 # macOS runner (the workspace ships mujoco_vendor, a different layout) -> "'mujoco/mujoco.h' file
 # not found". Not macOS-portable as written; skip (could later be repointed at mujoco_vendor).
-schunk_svh_simulation
 
 # --- second-layer mrpt/mola cluster (re-skipped 2026-09-23) --------------------------------
 # All eight fail on the single missing mrpt-ros2bridge / mrpt_libros_bridge config, which is
@@ -758,3 +744,16 @@ onnxruntime_vendor
 # Per distro: kilted moved its submodule to upstream's `kilted` branch and un-skipped the
 # same day; humble is blocked by something else entirely (the vendored yaml-cpp exports the
 # BARE target while its config names yaml-cpp::yaml-cpp); lyrical still follows `ros2`.
+
+# --- dead entries removed 2026-12-14 (14 names) ------------------------------------------
+# The "Apply skip-list (COLCON_IGNORE)" step resolves every entry against `colcon list`
+# and prints "ignore: <pkg>" only for the ones it actually finds. base-1 of run 48966441525 (2026-12-12)
+# listed none of the names below, i.e. no package of that name exists in THIS branch's
+# tree, so the entries were no-ops: they excluded nothing and only made the list look
+# longer. Spot-checked against .gitmodules (no owning submodule, or the repo's package is
+# named differently on this branch). Removed, recorded here so the reasoning survives:
+#   adi_imu, adi_tmcl, caret_trace, clearpath_socketcan_interface
+#   demo_nodes_cpp_native_gurumdds, lidar_situational_graphs, psdk_wrapper, puma_motor_driver
+#   qb_device_driver, rmf_building_sim_gz_classic_plugins, schunk_svh_library, schunk_svh_simulation
+#   sicks300_ros2, warehouse_ros_mongo
+# If any of them is ever added as a submodule it will simply build, and be triaged then.
