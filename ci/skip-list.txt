@@ -31,7 +31,7 @@ v4l2_camera
 
 # Other Linux-only kernel/sysfs interfaces.
 synapticon_ros2_control
-libbno055_linux
+# libbno055_linux: UN-SKIPPED 2026-12-15 (clang + create_service fixes in id_libbno055_linux@main; see the note at the end of this file)
 adi_imu
 
 # avahi-client (Linux D-Bus mDNS discovery) — no macOS Homebrew bottle for
@@ -787,3 +787,24 @@ rqt_gui_cpp
 # keep building; robotiq_driver and robotiq_hardware_tests are now un-skipped with shard
 # lines of their own.
 # Not rebuilt here (no lyrical keg); the code is what CI already compiles for kilted/jazzy.
+
+# --- libbno055_linux un-skipped 2026-12-15 -----------------------------------------------
+# The recorded reason put it with the "Linux serial / ioctls" group. That was wrong: the
+# driver's i2c/serial code in src/core/bno055.cpp is ALREADY behind #ifdef __linux__, and
+# what actually failed was clang, on every platform:
+#   * bno055_ros2_common.hpp writes `node->template get_parameter(...)` (35 sites, no
+#     template argument list -> clang 21: "a template argument list is expected after a name
+#     prefixed by the template keyword") and `node->declare_parameter<T>(...)` (25 sites,
+#     explicit arguments but no keyword -> "use 'template' keyword to treat
+#     'declare_parameter' as a dependent template name"). gcc accepts both, hence no Linux CI
+#     signal.
+#   * both heading-control nodes pass rmw_qos_profile_services_default to create_service();
+#     rclcpp >= 28 takes an rclcpp::QoS there and dropped that overload, while Humble's
+#     rclcpp 16 is the reverse. A BNO055_SERVICES_QOS guard on RCLCPP_VERSION_MAJOR (both
+#     files already include <rclcpp/version.h>) satisfies both.
+# Fixed at the source: new fork idesign0/id_libbno055_linux @ main fa4f3a26 (one commit on
+# upstream lazytatzv/libbno055-linux@main). Compile-tested in a clean environment on macOS
+# 27.2 arm64 / Apple clang 21 against ALL THREE kegs -- ros2-humble 26.12.10.11 (rclcpp 16.0),
+# ros2-jazzy 26.12.13.19 (28.1) and ros2-kilted 26.12.10.29 (29.5): fails on all three before,
+# builds clean on all three after. No lyrical keg exists; kilted's rclcpp 29.5 is the closest and it builds there, so this one rests on that.
+# Upstream PR pending (PRABLE list).

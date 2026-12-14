@@ -55,6 +55,7 @@ ros-drivers/imu_gnss/novatel_oem7_driver	https://github.com/novatel/novatel_oem7
 ros-drivers/imu_gnss/rt_usb_9axisimu_driver	https://github.com/rt-net/rt_usb_9axisimu_driver.git
 ros-drivers/imu_gnss/septentrio_gnss_driver	https://github.com/septentrio-gnss/septentrio_gnss_driver.git
 ros-drivers/imu_gnss/ublox	https://github.com/KumarRobotics/ublox.git
+ros-drivers/libbno055_linux	https://github.com/lazytatzv/libbno055-linux.git
 ros-drivers/lidar/rplidar_driver	https://github.com/frozenreboot/rplidar_driver.git
 ros-drivers/lidar/sick_safetyscanners_base	https://github.com/SICKAG/sick_safetyscanners_base.git
 ros-drivers/lidar/sicks300_ros2	https://github.com/ajtudela/sicks300_ros2.git
