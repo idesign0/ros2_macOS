@@ -852,7 +852,7 @@
 	branch = ros-devel
 [submodule "ros-drivers/camera/depthai-ros"]
 	path = ros-drivers/camera/depthai-ros
-	url = https://github.com/luxonis/depthai-ros.git
+	url = https://github.com/idesign0/id_depthai-ros.git
 	branch = develop
 [submodule "ros-drivers/camera/flir_camera_driver"]
 	path = ros-drivers/camera/flir_camera_driver
@@ -1164,7 +1164,7 @@
 	branch = lyrical
 [submodule "ros-drivers/phidgets_drivers"]
 	path = ros-drivers/phidgets_drivers
-	url = https://github.com/ros-drivers/phidgets_drivers.git
+	url = https://github.com/idesign0/id_phidgets_drivers.git
 	branch = lyrical
 [submodule "ros-drivers/protobuf_comm"]
 	path = ros-drivers/protobuf_comm

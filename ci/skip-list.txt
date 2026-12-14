@@ -112,22 +112,22 @@ kobuki_velocity_smoother
 # libphidget22 and every phidgets_* device driver requires phidgets_api, so the whole
 # cluster cascades — same Lane 7 policy as usb_cam / rplidar_driver / rc_genicam_api.
 # phidgets_msgs is a pure message package with no HW dep -> deliberately NOT skipped.
-libphidget22
-phidgets_api
-phidgets_drivers
-phidgets_accelerometer
-phidgets_analog_inputs
-phidgets_analog_outputs
-phidgets_digital_inputs
-phidgets_digital_outputs
-phidgets_gyroscope
-phidgets_high_speed_encoder
-phidgets_ik
-phidgets_magnetometer
-phidgets_motors
-phidgets_spatial
-phidgets_stepper
-phidgets_temperature
+# libphidget22: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_api: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_drivers: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_accelerometer: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_analog_inputs: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_analog_outputs: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_digital_inputs: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_digital_outputs: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_gyroscope: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_high_speed_encoder: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_ik: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_magnetometer: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_motors: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_spatial: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_stepper: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
+# phidgets_temperature: UN-SKIPPED 2026-12-14 (id_phidgets_drivers@lyrical 45f253b4; see the note at the end of this file)
 # ── Base reds triaged (2026-08-27):
 # rqt_image_view: find_package(qt_gui_cpp REQUIRED) — qt_gui_cpp is Qt-binding-skipped
 # above, so this is a permanent cascade, not an own error. Skip alongside it.
@@ -234,7 +234,7 @@ rqt_image_overlay
 # skip-listed (bundled httplib uses accept4, Linux-only).
 # ur_robot_driver: UN-SKIPPED 2026-12-14 (cascade of ur_client_library; see the note at the end of this file)
 # depthai_bridge: find_package(depthai) — Luxonis depthai-core SDK (skip-listed: Linux/USB vcpkg).
-depthai_bridge
+# depthai_bridge: UN-SKIPPED 2026-12-14 (id_depthai-ros@develop b6e3b3eb; see the note at the end of this file)
 # spinnaker_synchronized_camera_driver: FLIR Spinnaker SDK, proprietary, no macOS/arm64
 # (spinnaker_camera_driver already skip-listed for the same reason).
 spinnaker_synchronized_camera_driver
@@ -252,8 +252,8 @@ mqtt_client
 # Each depends on an already-skip-listed package, so it is a permanent cascade exposed once
 # its sibling stopped failing at config. Skip alongside the parent.
 # depthai_examples, depthai_ros_driver: depend on depthai_bridge (Luxonis depthai SDK, skipped).
-depthai_examples
-depthai_ros_driver
+# depthai_examples: UN-SKIPPED 2026-12-14 (id_depthai-ros@develop b6e3b3eb; see the note at the end of this file)
+# depthai_ros_driver: UN-SKIPPED 2026-12-14 (id_depthai-ros@develop b6e3b3eb; see the note at the end of this file)
 # mapviz_plugins, multires_image, tile_map: depend on mapviz + qt_gui_cpp (both skipped).
 mapviz_plugins
 multires_image
@@ -749,3 +749,26 @@ rqt_gui_cpp
 # libphidget22 + phidgets_* (same, fix is not on the fork's `lyrical` branch),
 # robotiq_driver + robotiq_hardware_tests (need the moveit/serial submodule, which lyrical
 # does not have at all).
+
+# --- lyrical parity, part 2: depthai-ros + phidgets (2026-12-14) ------------------------
+# These two forks had the macOS fix only on the kilted/jazzy branches, not on the branch
+# lyrical follows, so part 1 could not include them. Each fix is now cherry-picked onto the
+# right branch and the submodule repointed:
+#   ros-drivers/camera/depthai-ros -> id_depthai-ros@develop b6e3b3eb
+#       (from kilted 4ed2f4f: std::chrono::_V2 is a libstdc++ inline namespace libc++ does
+#        not have -> steady_clock; and depthai_ros_driver_sensor_nodes <-> _nn_nodes form a
+#        symbol cycle that two-level-namespace macOS cannot link -> link nn_nodes into
+#        sensor_nodes + -undefined dynamic_lookup on Apple.)
+#       Un-skips depthai_bridge, depthai_examples, depthai_ros_driver. depthai (core) was
+#       already un-skipped in part 1.
+#   ros-drivers/phidgets_drivers -> id_phidgets_drivers@lyrical 45f253b4
+#       (from kilted b36093c: the Linux tarball has no macOS platform layer, so on Apple the
+#        build downloads Phidgets' SHA256-pinned Phidget22.dmg, extracts Phidget22.framework
+#        with hdiutil/pkgutil without installing anything, and ships its universal binary as
+#        libphidget22.dylib, ad-hoc re-signed after install_name_tool.)
+#       Un-skips libphidget22, phidgets_api, phidgets_drivers and the 13 device packages.
+# Both cherry-picks applied without conflict and are the same code CI builds on kilted, but
+# NEITHER was rebuilt here: there is no lyrical keg, and the branches differ in the upstream
+# versions they fetch (depthai-ros 3.5.0 vs kilted's, and libphidget22's tarball). The
+# lyrical domain shards are the test. Re-skip with the real error if one fails.
+# Shard lines added below -- none of the 19 had one.

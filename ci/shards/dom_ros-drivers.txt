@@ -255,3 +255,24 @@ ur_client_library
 ur_robot_driver
 ur_calibration
 swri_serial_util
+# un-skipped 2026-12-14 (lyrical parity part 2: depthai-ros + phidgets forks); they had no
+# shard line because a skipped package is dropped before gen_shards.py runs.
+depthai_bridge
+depthai_examples
+depthai_ros_driver
+libphidget22
+phidgets_api
+phidgets_drivers
+phidgets_accelerometer
+phidgets_analog_inputs
+phidgets_analog_outputs
+phidgets_digital_inputs
+phidgets_digital_outputs
+phidgets_gyroscope
+phidgets_high_speed_encoder
+phidgets_ik
+phidgets_magnetometer
+phidgets_motors
+phidgets_spatial
+phidgets_stepper
+phidgets_temperature
