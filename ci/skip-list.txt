@@ -408,7 +408,7 @@ kuka_external_control_sdk
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
 ros2launch_security_examples
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
-aruco_opencv
+# aruco_opencv: UN-SKIPPED 2026-12-14 (submodule moved to upstream's kilted branch; see the note at the end of this file)
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
@@ -690,3 +690,23 @@ onnxruntime_vendor
 #     dependency it declares is built on this branch (checked against ci/shards/* and this
 #     file). Nothing depends on it, so a failure cannot cascade.
 # Same change on the other distro branches. If one fails, re-skip it with the real error.
+
+# --- aruco_opencv un-skipped 2026-12-14 (kilted) ----------------------------------------
+# The skip said: aruco_tracker.cpp passes its LifecycleNode to
+# image_transport::create_publisher(rclcpp::Node*), "needs an upstream image_transport API
+# addition". True -- but only on the branch this submodule followed. fictionlab keeps a
+# branch per distro, and .gitmodules still pointed at `ros2` (7.0.0, rolling-targeted),
+# which switched to image_transport::create_publisher(*this, ...). The kilted keg's
+# image_transport has a single create_publisher(rclcpp::Node *) overload, hence
+#   aruco_tracker.cpp:127:43: error: no viable conversion from 'aruco_opencv::ArucoTracker'
+#   to 'rclcpp::Node *'
+# Upstream's `kilted` branch (3ca7455) still uses a plain
+# create_publisher<sensor_msgs::msg::Image>, so the submodule now follows it -- the right
+# branch for this distro anyway. No fork and no patch needed.
+# Verified in a CLEAN environment (no inherited ROS variables, only the keg sourced; macOS
+# 27.2 arm64, Apple clang 21) against ros2-kilted 26.12.10.29:
+#   branch ros2    -> aruco_opencv FAILS with the conversion error above
+#   branch kilted  -> aruco_opencv_msgs + aruco_opencv both build clean
+# Shard line already present (dom_ros-drivers). jazzy un-skipped the same day (its 6.1.2
+# branch builds unchanged); humble and lyrical stay skipped for different reasons -- see
+# their own skip lists.

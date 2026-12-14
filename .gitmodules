@@ -805,7 +805,7 @@
 [submodule "ros-drivers/mobile_base/aruco_opencv"]
 	path = ros-drivers/mobile_base/aruco_opencv
 	url = https://github.com/fictionlab/ros_aruco_opencv.git
-	branch = ros2
+	branch = kilted
 [submodule "ros-drivers/transport_drivers"]
 	path = ros-drivers/transport_drivers
 	url = https://github.com/idesign0/id_transport_drivers.git
