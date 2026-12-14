@@ -422,7 +422,7 @@ husarion_ugv_diagnostics
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
 ros2launch_security_examples
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
-aruco_opencv
+# aruco_opencv: UN-SKIPPED 2026-12-14 (builds unchanged on this branch; see the note at the end of this file)
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
@@ -744,3 +744,17 @@ onnxruntime_vendor
 #     workflow's --packages-ignore ("Qt6 binding failure + cascade") and never re-examined
 #     since. Nothing depends on it, so a failure here cannot cascade.
 # If one of these fails, re-skip it with the real error -- do not re-skip on suspicion.
+
+# --- aruco_opencv un-skipped 2026-12-14 (jazzy) -----------------------------------------
+# The skip said aruco_tracker.cpp passes its LifecycleNode to
+# image_transport::create_publisher(rclcpp::Node*) and needs an upstream image_transport
+# API addition. That is true of fictionlab's `ros2` branch (7.0.0) only. This submodule
+# follows `jazzy` (6.1.2), where the debug image goes out through a plain
+# create_publisher<sensor_msgs::msg::Image>("~/debug", 5) and image_transport is used just
+# for getCameraInfoTopic(). No fork, no patch, no source change.
+# Verified in a CLEAN environment (no inherited ROS variables, only the keg sourced; macOS
+# 27.2 arm64, Apple clang 21) against ros2-jazzy 26.12.13.19: aruco_opencv_msgs and
+# aruco_opencv both build clean. Shard line already present (dom_ros-drivers).
+# Per distro: kilted moved its submodule to upstream's `kilted` branch and un-skipped the
+# same day; humble is blocked by something else entirely (the vendored yaml-cpp exports the
+# BARE target while its config names yaml-cpp::yaml-cpp); lyrical still follows `ros2`.
