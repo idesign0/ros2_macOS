@@ -31,14 +31,29 @@ gazebo-release/gz_dartsim_vendor	https://github.com/gazebo-release/gz_dartsim_ve
 gazebo-release/gz_math_vendor	https://github.com/gazebo-release/gz_math_vendor.git
 gazebo-release/gz_ogre_next_vendor	https://github.com/gazebo-release/gz_ogre_next_vendor.git
 gzsim/fusioncore	https://github.com/manankharwar/fusioncore.git
+aerial/mavros	https://github.com/mavlink/mavros.git
+aerial/webots_ros2	https://github.com/cyberbotics/webots_ros2.git
+ament/ros2_medkit	https://github.com/selfpatch/ros2_medkit.git
+autonomous_driving/autoware_core	https://github.com/autowarefoundation/autoware_core.git
+autonomous_driving/nebula	https://github.com/tier4/nebula.git
+eProsima/Fast-DDS	https://github.com/eProsima/Fast-DDS.git
+fleet/rmf_ros2	https://github.com/open-rmf/rmf_ros2.git
+fleet/rmf_traffic	https://github.com/open-rmf/rmf_traffic.git
+fleet/rmf_traffic_editor	https://github.com/open-rmf/rmf_traffic_editor.git
+gazebo-release/gz_dartsim_vendor	https://github.com/gazebo-release/gz_dartsim_vendor.git
+gazebo-release/gz_math_vendor	https://github.com/gazebo-release/gz_math_vendor.git
+gazebo-release/gz_ogre_next_vendor	https://github.com/gazebo-release/gz_ogre_next_vendor.git
+gzsim/fusioncore	https://github.com/manankharwar/fusioncore.git
 gzsim/gps_umd	https://github.com/ros-drivers/gps_umd.git
 gzsim/gz_ros2_control	https://github.com/ros-controls/gz_ros2_control.git
 gzsim/mujoco_vendor	https://github.com/pal-robotics/mujoco_vendor.git
+moveit/OctoMap/octomap	https://github.com/OctoMap/octomap.git
 moveit/crane_plus	https://github.com/rt-net/crane_plus.git
 moveit/geometric_shapes	https://github.com/moveit/geometric_shapes.git
 moveit/moveit2	https://github.com/moveit/moveit2.git
 moveit/moveit_task_constructor	https://github.com/moveit/moveit_task_constructor.git
 moveit/pick_ik	https://github.com/PickNikRobotics/pick_ik.git
+ros-commondep/websocketpp	https://github.com/zaphoyd/websocketpp.git
 ros-drivers/arm/turtlebot3_applications	https://github.com/ROBOTIS-GIT/turtlebot3_applications.git
 ros-drivers/arm/ur_client_library	https://github.com/UniversalRobots/Universal_Robots_Client_Library.git
 ros-drivers/clips_executive	https://github.com/carologistics/clips_executive.git
@@ -46,6 +61,7 @@ ros-drivers/feetech_ros2_driver	https://github.com/ros-physical-ai/feetech_ros2_
 ros-drivers/imu_gnss/imu_pipeline	https://github.com/ros-perception/imu_pipeline.git
 ros-drivers/imu_gnss/rt_usb_9axisimu_driver	https://github.com/rt-net/rt_usb_9axisimu_driver.git
 ros-drivers/imu_gnss/ublox	https://github.com/KumarRobotics/ublox.git
+ros-drivers/libbno055_linux	https://github.com/lazytatzv/libbno055-linux.git
 ros-drivers/lidar/pointcloud_to_laserscan	https://github.com/ros-perception/pointcloud_to_laserscan.git
 ros-drivers/lidar/sick_safetyscanners_base	https://github.com/SICKAG/sick_safetyscanners_base.git
 ros-drivers/lidar/sick_scan_xd	https://github.com/SICKAG/sick_scan_xd.git
@@ -54,12 +70,14 @@ ros-drivers/mobile_base/leo_robot	https://github.com/LeoRover/leo_robot-ros2.git
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
 ros-drivers/off_highway_sensor_drivers	https://github.com/bosch-engineering/off_highway_sensor_drivers.git
 ros-drivers/transport_drivers	https://github.com/ros-drivers/transport_drivers.git
+ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
 ros-perception/vision/aruco_markers	https://github.com/namo-robotics/aruco_markers.git
 ros-perception/vision/event_camera_tools	https://github.com/ros-event-camera/event_camera_tools.git
 ros-perception/vision/event_image_reconstruction_fibar	https://github.com/ros-event-camera/event_image_reconstruction_fibar.git
 ros-perception/vision/rc_dynamics_api	https://github.com/roboception/rc_dynamics_api.git
 ros-perception/vision/rcdiscover	https://github.com/roboception/rcdiscover.git
 ros-planning/beluga	https://github.com/Ekumen-OS/beluga.git
+ros-planning/cartographer	https://github.com/ros2/cartographer.git
 ros-planning/cartographer_ros	https://github.com/ros2/cartographer_ros.git
 ros-planning/control_box_rst	https://github.com/rst-tu-dortmund/control_box_rst.git
 ros-planning/dependencies/BehaviorTree.ROS2	https://github.com/BehaviorTree/BehaviorTree.ROS2.git
@@ -84,6 +102,7 @@ ros-planning/mvsim	https://github.com/MRPT/mvsim.git
 ros-planning/navigation2	https://github.com/ros-navigation/navigation2.git
 ros-planning/pose_cov_ops	https://github.com/mrpt-ros-pkg/pose_cov_ops.git
 ros-planning/python_mrpt_ros	https://github.com/MRPT/python_mrpt_ros.git
+ros-planning/ros2_planning_system	https://github.com/PlanSys2/ros2_planning_system.git
 ros-planning/rtabmap_ros	https://github.com/introlab/rtabmap_ros.git
 ros-planning/slam_toolbox	https://github.com/SteveMacenski/slam_toolbox.git
 ros-planning/smacc2	https://github.com/robosoft-ai/SMACC2.git
@@ -100,6 +119,7 @@ ros2/interfaces/camera_aravis2	https://github.com/FraunhoferIOSB/camera_aravis2.
 ros2/interfaces/motion_capture_tracking	https://github.com/IMRCLab/motion_capture_tracking.git
 ros2/interfaces/ros2_eventdispatch	https://github.com/cyan-at/ros2_eventdispatch.git
 ros2/interfaces/ros_babel_fish	https://github.com/LOEWE-emergenCITY/ros_babel_fish.git
+ros2/rmw	https://github.com/ros2/rmw.git
 ros2/rosbag2	https://github.com/ros2/rosbag2.git
 ros2/rviz	https://github.com/ros2/rviz.git
 ros2/yaml_cpp_vendor	https://github.com/ros2/yaml_cpp_vendor.git
@@ -107,25 +127,6 @@ ros2_control/easynav	https://github.com/EasyNavigation/EasyNavigation.git
 ros2_control/husarion_controllers	https://github.com/husarion/husarion_controllers.git
 ros2_control/kuka_drivers	https://github.com/kroshu/kuka_drivers.git
 ros2_control/mujoco_ros2_control	https://github.com/ros-controls/mujoco_ros2_control.git
+ros2_control/realtime_tools	https://github.com/ros-controls/realtime_tools.git
 ros2_control/ros2_control	https://github.com/ros-controls/ros2_control.git
 ros2_control/ros2_control_cmake	https://github.com/ros-controls/ros2_control_cmake.git
-
-# NOT RECORDED -- GitHub reports no parent for these (created with
-# `gh repo create` + push rather than forked), so the true upstream is not
-# discoverable. Left out deliberately: the updater skips them exactly as it
-# does today. Add a line by hand only if you are certain of the upstream.
-#   ros-planning/dependencies/lua                (id_lua)
-#   ros-planning/mola_sm_loop_closure            (id_mola_sm_loop_closure)
-
-# Recovered by hand: GitHub reports no parent for these forks (created with
-# `gh repo create` + push), so the upstream was confirmed by finding a commit
-# shared between our branch and the candidate upstream, not by guessing names.
-# verified: shares commit 1489fc93 with ros2/cartographer on branch ros2
-ros-planning/cartographer	https://github.com/ros2/cartographer.git
-# verified: shares commit f8b2cca2 with ros2/rmw on branch kilted
-ros2/rmw	https://github.com/ros2/rmw.git
-ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
-ros-planning/ros2_planning_system	https://github.com/PlanSys2/ros2_planning_system.git
-ros2_control/realtime_tools	https://github.com/ros-controls/realtime_tools.git
-moveit/OctoMap/octomap	https://github.com/OctoMap/octomap.git
-ros-commondep/websocketpp	https://github.com/zaphoyd/websocketpp.git

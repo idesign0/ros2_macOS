@@ -1472,7 +1472,7 @@
 	branch = foxy-devel
 [submodule "ros-drivers/libbno055_linux"]
 	path = ros-drivers/libbno055_linux
-	url = https://github.com/lazytatzv/libbno055-linux.git
+	url = https://github.com/idesign0/id_libbno055_linux.git
 	branch = main
 [submodule "ros-drivers/libcaer_driver"]
 	path = ros-drivers/libcaer_driver
