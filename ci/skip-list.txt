@@ -370,7 +370,7 @@ kuka_external_control_sdk
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
 ros2launch_security_examples
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
-aruco_opencv
+# aruco_opencv: UN-SKIPPED 2026-12-14 (rolling's image_transport has the overload it needs; see the note at the end of this file)
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
@@ -713,3 +713,21 @@ rqt_gui_cpp
 # clean -- libscanner_serial.dylib, libsicks300_ros2_core.dylib and the node.
 # It had NO shard line (it was skipped when gen_shards last ran), so one was added to
 # dom_ros-drivers next to the other lidar drivers. PR to upstream pending (PRABLE list).
+
+# --- aruco_opencv un-skipped 2026-12-14 (lyrical) ---------------------------------------
+# The skip said aruco_tracker.cpp passes its LifecycleNode to
+# image_transport::create_publisher(rclcpp::Node*) and "needs an upstream image_transport
+# API addition; skip". That addition has since landed: image_common @ rolling declares
+#   Publisher create_publisher(RequiredInterfaces node_interfaces, const std::string &
+#                              base_topic, rclcpp::QoS custom_qos, ...)
+# i.e. it takes rclcpp::node_interfaces::NodeInterfaces<...>, which a LifecycleNode does
+# convert to. This tree builds image_transport from the rolling tip, so the overload is
+# there, and fictionlab's `ros2` branch (7.0.0, the one this submodule follows) is written
+# against exactly that API.
+# NOT verified locally: there is no lyrical keg, and the kilted keg carries kilted's
+# image_transport, whose single create_publisher(rclcpp::Node *) overload reproduces the
+# original error (checked 2026-12-14) -- which is why kilted instead moved its submodule to
+# upstream's `kilted` branch. aruco has no `lyrical` branch upstream; `ros2` is correct here.
+# A shard line was added to dom_ros-drivers (it had none: a skipped package is dropped from
+# the graph before gen_shards.py runs). If the domain shard fails on it, re-skip with the
+# real error.

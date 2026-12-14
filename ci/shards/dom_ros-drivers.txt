@@ -235,3 +235,6 @@ zed_msgs
 # generated; deps are core (rclcpp, rclcpp_components, rclcpp_lifecycle, sensor_msgs,
 # diagnostic_msgs), all in the base.
 sicks300_ros2
+# un-skipped 2026-12-14: no shard line, because it was skipped when the shards were
+# generated. Needs rolling's image_transport NodeInterfaces create_publisher overload.
+aruco_opencv
