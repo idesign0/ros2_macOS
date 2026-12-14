@@ -23,11 +23,11 @@ usb_cam
 v4l2_camera
 
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
-coin_d4_driver
-ld08_driver
+# coin_d4_driver: UN-SKIPPED 2026-12-14 (id_coin_d4_driver@main e5a0f212 (same branch kilted builds); see the note at the end of this file)
+# ld08_driver: UN-SKIPPED 2026-12-14 (id_ld08_driver@main 174ec88e (same branch kilted builds); see the note at the end of this file)
 # sicks300_ros2: UN-SKIPPED 2026-12-14 (fixed in id_sicks300_ros2@rolling; see the note at the end of this file)
-septentrio_gnss_driver
-rplidar_driver
+# septentrio_gnss_driver: UN-SKIPPED 2026-12-14 (id_septentrio_gnss_driver@master 3a0a3606 (same branch kilted/jazzy build); see the note at the end of this file)
+# rplidar_driver: UN-SKIPPED 2026-12-14 (id_rplidar_driver@main 10c3cd1c (same branch jazzy builds); see the note at the end of this file)
 
 # Other Linux-only kernel/sysfs interfaces.
 synapticon_ros2_control
@@ -79,7 +79,7 @@ rmw_gurumdds_cpp
 # ── Lane 7 sweep (2026-08-19): verified Linux-only (inspected real sources).
 # swri_serial_util: src/serial_port.cpp #include <linux/serial.h> + serial_struct
 # ASYNC_LOW_LATENCY ioctl — no macOS equivalent.
-swri_serial_util
+# swri_serial_util: UN-SKIPPED 2026-12-14 (id_marti_common@ros2-devel c2012843 (same branch kilted/jazzy build); see the note at the end of this file)
 # nobleo_socketcan_bridge: SocketCAN (linux/can.h) in src/socketcan_bridge.cpp —
 # no macOS SocketCAN.
 nobleo_socketcan_bridge
@@ -184,10 +184,10 @@ ign_rviz_common
 heaphook
 
 # metavision_driver: Prophesee Metavision SDK (openeb) — Linux-only event-camera SDK
-metavision_driver
+# metavision_driver: UN-SKIPPED 2026-12-14 (id_metavision_driver@release 82f4ef5d (same branch kilted/jazzy build); see the note at the end of this file)
 
 # depthai: Luxonis depthai-core via vcpkg — Linux/USB SDK, no macOS build
-depthai
+# depthai: UN-SKIPPED 2026-12-14 (id_depthai-core@ros-devel ff0a8564 (same branch kilted builds); see the note at the end of this file)
 
 # avt_vimba_camera: Allied Vision Vimba SDK — ships x86-64 Linux .so only (unknown file type on arm64)
 avt_vimba_camera
@@ -208,13 +208,13 @@ nao_meshes
 pepper_meshes
 
 # novatel_gps_driver: requires swri_serial_util (Linux serial, skipped) — cascade
-novatel_gps_driver
+# novatel_gps_driver: UN-SKIPPED 2026-12-14 (id_novatel_gps_driver@ros2-devel 564f7877 (same branch kilted/jazzy build); see the note at the end of this file)
 
 # novatel_oem7_driver: Novatel OEM7 driver — swri/serial Linux deps, no macOS build
-novatel_oem7_driver
+# novatel_oem7_driver: UN-SKIPPED 2026-12-14 (id_novatel_oem7_driver@kilted d86069d1 (same branch kilted builds); see the note at the end of this file)
 
 # ur_client_library: bundled 3rdparty httplib uses accept4() (Linux-only syscall)
-ur_client_library
+# ur_client_library: UN-SKIPPED 2026-12-14 (already on id_ur_client_library@master; the skip was stale; see the note at the end of this file)
 
 # magnetic_model: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
 magnetic_model
@@ -232,7 +232,7 @@ rqt_image_overlay
 #     macOS-unsupportable library, so it is a permanent cascade, not an own error. ===
 # ur_robot_driver: find_package(ur_client_library REQUIRED) — ur_client_library is
 # skip-listed (bundled httplib uses accept4, Linux-only).
-ur_robot_driver
+# ur_robot_driver: UN-SKIPPED 2026-12-14 (cascade of ur_client_library; see the note at the end of this file)
 # depthai_bridge: find_package(depthai) — Luxonis depthai-core SDK (skip-listed: Linux/USB vcpkg).
 depthai_bridge
 # spinnaker_synchronized_camera_driver: FLIR Spinnaker SDK, proprietary, no macOS/arm64
@@ -259,11 +259,11 @@ mapviz_plugins
 multires_image
 tile_map
 # ur_calibration: depends on ur_client_library (bundled httplib accept4, Linux-only, skipped).
-ur_calibration
+# ur_calibration: UN-SKIPPED 2026-12-14 (cascade of ur_client_library; see the note at the end of this file)
 # === D-H triage (2026-09-04) ===
 # feetech_ros2_driver: pkg_check_modules(libserial) -- libserial has no current Homebrew
 # formula (deleted) and no vendored source; HW serial driver, no macOS path.
-feetech_ros2_driver
+# feetech_ros2_driver: UN-SKIPPED 2026-12-14 (already on id_feetech_ros2_driver@main; the skip was stale; see the note at the end of this file)
 # cx_protobuf_plugin: find_package(ProtobufComm) -- Fawkes' ProtobufComm library, not in
 # this tree and no macOS build.
 cx_protobuf_plugin
@@ -319,7 +319,7 @@ ecal
 # orbbec_camera: bundled OrbbecSDK is a closed prebuilt with only Linux/Windows binaries
 # (SDK/lib/arm64 = Linux aarch64 .so, no macOS .dylib); its CMake arch check also mis-flags
 # macOS arm64 as arm32 ("uname -m"=arm64 matches "arm"). No macOS build path.
-orbbec_camera
+# orbbec_camera: UN-SKIPPED 2026-12-14 (id_OrbbecSDK_ROS2@v2-main 26f9c7ce (same branch jazzy builds); see the note at the end of this file)
 # warehouse_ros_mongo: cmake/FindMONGODB.cmake -> "MONGODB not found" (needs the legacy mongo
 # client libs, not available/vendored on macOS).
 # psdk_wrapper: CMakeLists.txt:80 message(FATAL) "Please confirm your platform" -- DJI Payload-SDK
@@ -717,3 +717,35 @@ rqt_gui_cpp
 #   schunk_svh_library, schunk_svh_simulation, sm_cl_px4_mr_test_1, sm_cl_px4_mr_test_2
 #   turtlebot4_base, turtlebot4_bringup, warehouse_ros_mongo
 # If any of them is ever added as a submodule it will simply build, and be triaged then.
+
+# --- lyrical parity with the 2026-12-13 un-skips (2026-12-14) ---------------------------
+# humble, jazzy and kilted un-skipped these on 2026-12-13 after fixing them in id_ forks,
+# each compile-tested against its own keg. lyrical was left behind: its .gitmodules still
+# pointed at UPSTREAM. Ten submodules are now repointed at the very fork BRANCH another
+# distro already builds in CI, so the code below is not new -- it is the same commit CI
+# compiles for kilted or jazzy:
+#   marti_common -> id_marti_common@ros2-devel c2012843        (kilted + jazzy)
+#   coin_d4_driver -> id_coin_d4_driver@main e5a0f212          (kilted)
+#   ld08_driver -> id_ld08_driver@main 174ec88e                (kilted)
+#   rplidar_driver -> id_rplidar_driver@main 10c3cd1c          (jazzy)
+#   septentrio_gnss_driver -> id_septentrio...@master 3a0a3606 (kilted + jazzy)
+#   metavision_driver -> id_metavision_driver@release 82f4ef5d (kilted + jazzy)
+#   orbbec_camera_v2 -> id_OrbbecSDK_ROS2@v2-main 26f9c7ce     (jazzy)
+#   novatel_gps_driver -> id_novatel_gps_driver@ros2-devel 564f7877   (kilted + jazzy)
+#   novatel_oem7_driver -> id_novatel_oem7_driver@kilted d86069d1     (kilted)
+#   depthai (core) -> id_depthai-core@ros-devel ff0a8564       (kilted)
+# feetech_ros2_driver and ur_client_library were ALREADY on their forks here and merely
+# still skip-listed -- stale entries. ur_robot_driver and ur_calibration are cascades of
+# ur_client_library and need nothing of their own.
+# NOT verified against a lyrical keg (there is none); the risk left is rolling-vs-kilted
+# API drift in the consumers, which the domain shards will show. Re-skip with the real
+# error if one fails -- do not re-skip on suspicion.
+# Shard lines added below (they had none: a skipped package is dropped from the graph
+# before gen_shards.py runs). swri_serial_util goes in dom_ros-perception with its swri_*
+# siblings AND in dom_ros-drivers, because novatel_gps_driver there depends on it and a
+# domain shard must carry its own cross-domain deps.
+# STILL SKIPPED, needing their own work: depthai_bridge/_examples/_ros_driver (our fix is
+# on id_depthai-ros kilted/jazzy, not on the `develop` branch lyrical follows),
+# libphidget22 + phidgets_* (same, fix is not on the fork's `lyrical` branch),
+# robotiq_driver + robotiq_hardware_tests (need the moveit/serial submodule, which lyrical
+# does not have at all).

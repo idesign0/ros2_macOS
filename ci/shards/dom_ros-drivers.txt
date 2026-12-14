@@ -238,3 +238,20 @@ sicks300_ros2
 # un-skipped 2026-12-14: no shard line, because it was skipped when the shards were
 # generated. Needs rolling's image_transport NodeInterfaces create_publisher overload.
 aruco_opencv
+# un-skipped 2026-12-14 (lyrical parity with the 2026-12-13 fork fixes): none of these had
+# a shard line, because a skipped package is dropped before gen_shards.py lays out the shards.
+# swri_serial_util is here as a cross-domain dep of novatel_gps_driver; it also sits in
+# dom_ros-perception with the other swri_* packages.
+coin_d4_driver
+ld08_driver
+rplidar_driver
+septentrio_gnss_driver
+metavision_driver
+orbbec_camera
+novatel_gps_driver
+novatel_oem7_driver
+feetech_ros2_driver
+ur_client_library
+ur_robot_driver
+ur_calibration
+swri_serial_util

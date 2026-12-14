@@ -84,3 +84,5 @@ yasmin_ros
 yasmin_viewer
 zdepth
 zdepth_image_transport
+# un-skipped 2026-12-14: swri_serial_util (marti_common), with its swri_* siblings.
+swri_serial_util
