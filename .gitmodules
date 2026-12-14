@@ -1556,7 +1556,7 @@
 	branch = master
 [submodule "ros-drivers/lidar/sicks300_ros2"]
 	path = ros-drivers/lidar/sicks300_ros2
-	url = https://github.com/ajtudela/sicks300_ros2.git
+	url = https://github.com/idesign0/id_sicks300_ros2.git
 	branch = humble
 [submodule "ros-drivers/lidar/tiago_navigation"]
 	path = ros-drivers/lidar/tiago_navigation

@@ -30,7 +30,7 @@ v4l2_camera
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
 # coin_d4_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # ld08_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
-sicks300_ros2
+# sicks300_ros2: UN-SKIPPED 2026-12-14 (fixed in id_sicks300_ros2@humble; see the note at the end of this file)
 # septentrio_gnss_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 # rplidar_driver: UN-SKIPPED 2026-12-13 (builds on macOS; see the note at the end of this file)
 
@@ -787,3 +787,25 @@ onnxruntime_vendor
 #   Both were skipped when gen_shards.py last ran, so neither had a shard line
 #   (a skipped package is removed from the graph before layering); lines added below.
 # Same change on the other distro branches. If one fails, re-skip it with the real error.
+
+# --- sicks300_ros2 un-skipped 2026-12-14 ------------------------------------------------
+# Skipped since the 2026-08-14 Lane 7 sweep as a Linux serial/ioctl driver. Fixed at the
+# source in idesign0/id_sicks300_ros2 @ humble 178c8f96, two commits on top of upstream
+# ajtudela/sicks300_ros2 @ humble ccd0d60:
+#   * src/common/SerialIO.cpp: <linux/serial.h>, the B460800..B1000000 baud codes (Darwin
+#     names rates only up to B230400), VSWTC and the struct serial_struct / TIOCSSERIAL
+#     custom-divisor path are all Linux-only. Each baud entry is now guarded by its own
+#     code so the two tables stay in step, and macOS sets an arbitrary rate with
+#     IOSSIOSPEED (<IOKit/serial/ioss.h>) AFTER tcsetattr, which would otherwise undo it.
+#     No new link dependency: IOSSIOSPEED is an ioctl constant, not an IOKit symbol.
+#   * include/.../ScannerSickS300.hpp: m_uiSumReadBytes and m_ReadBuf2 are declared and
+#     never used; clang's -Wunused-private-field + the package's own -Werror made each an
+#     error in turn.
+# Compile-tested locally (macOS 27.2 arm64, Apple clang 21) against the ros2-jazzy
+# 26.12.13.19 keg -- the installed ros2-humble keg cannot configure ANY overlay package
+# right now: rclcpp::rclcpp carries /opt/homebrew/lib/python3.11/site-packages/numpy/
+# _core/include, a path that exists only on the build runner, so CMake's generate step
+# fails before the package is reached. Old source: fatal error 'linux/serial.h' file not
+# found. Fixed source: libscanner_serial.dylib + libsicks300_ros2_core.dylib + the node
+# all link from a clean build. Shard line already present (dom_ros-drivers).
+# PR to ajtudela/sicks300_ros2 pending (PRABLE list).

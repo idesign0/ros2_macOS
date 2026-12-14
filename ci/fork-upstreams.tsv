@@ -48,6 +48,7 @@ ros-drivers/imu_gnss/ublox	https://github.com/KumarRobotics/ublox.git
 ros-drivers/lidar/pointcloud_to_laserscan	https://github.com/ros-perception/pointcloud_to_laserscan.git
 ros-drivers/lidar/sick_safetyscanners_base	https://github.com/SICKAG/sick_safetyscanners_base.git
 ros-drivers/lidar/sick_scan_xd	https://github.com/SICKAG/sick_scan_xd.git
+ros-drivers/lidar/sicks300_ros2	https://github.com/ajtudela/sicks300_ros2.git
 ros-drivers/mobile_base/husarion_ugv_ros	https://github.com/husarion/husarion_ugv_ros.git
 ros-drivers/mobile_base/leo_robot	https://github.com/LeoRover/leo_robot-ros2.git
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
