@@ -1875,35 +1875,17 @@ for _f in $(_rfind -path '*camera_aravis2/CMakeModules/FindARAVIS.cmake' -not -p
   fi
 done
 
-# --- yaml_cpp_vendor: the vendored yaml-cpp-config sets
-#     YAML_CPP_LIBRARIES="@EXPORT_TARGETS@" -> the BARE name "yaml-cpp", so every
-#     consumer using ${YAML_CPP_LIBRARIES} emits a fragile -lyaml-cpp AND clobbers the
-#     toolchain's absolute-path override. Patch yaml-cpp's config template to set
-#     YAML_CPP_LIBRARIES to the imported target yaml-cpp::yaml-cpp (carries the absolute
-#     .dylib path; both versions define it via install(EXPORT NAMESPACE yaml-cpp::)).
-#     humble (0.7.0 ExternalProject, unforked upstream): add a PATCH_COMMAND here.
-#     jazzy/kilted (0.8.0) carry the same change as patches/0002 IN the id_yaml_cpp_vendor
-#     fork (ament_vendor globs patches/). Tested: git apply -p1 clean on both tags. ---
-d="$(_pkg_dir yaml_cpp_vendor)"
-if [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ]; then
-  if grep -q 'ExternalProject_Add(yaml_cpp-0.7.0' "$d/CMakeLists.txt" && ! grep -q 'yaml-cpp-libraries-target' "$d/CMakeLists.txt"; then
-    mkdir -p "$d/patches"
-    cat > "$d/patches/0001-yaml-cpp-libraries-target.patch" <<'PATCHEOF'
-diff --git a/yaml-cpp-config.cmake.in b/yaml-cpp-config.cmake.in
-index 7b41e3f..a9f513e 100644
---- a/yaml-cpp-config.cmake.in
-+++ b/yaml-cpp-config.cmake.in
-@@ -11,4 +11,4 @@ set(YAML_CPP_INCLUDE_DIR "@CONFIG_INCLUDE_DIRS@")
- include("${YAML_CPP_CMAKE_DIR}/yaml-cpp-targets.cmake")
- 
- # These are IMPORTED targets created by yaml-cpp-targets.cmake
--set(YAML_CPP_LIBRARIES "@EXPORT_TARGETS@")
-+set(YAML_CPP_LIBRARIES yaml-cpp::yaml-cpp)
-PATCHEOF
-    perl -0pi -e 's{(\n[ \t]*URL_MD5 [0-9a-f]+\n)}{$1    PATCH_COMMAND git apply --whitespace=nowarn -p1 \$\{CMAKE_CURRENT_SOURCE_DIR\}/patches/0001-yaml-cpp-libraries-target.patch\n}' "$d/CMakeLists.txt"
-    echo "  yaml_cpp_vendor (0.7.0): +patches/0001 + PATCH_COMMAND (YAML_CPP_LIBRARIES -> yaml-cpp::yaml-cpp target)"
-  fi
-fi
+# --- yaml_cpp_vendor: the 0.7.0 config fix now lives in the fork, not here (2026-12-14).
+#     It used to be patched from this script, which set YAML_CPP_LIBRARIES to
+#     yaml-cpp::yaml-cpp on the assumption that "both versions define it via
+#     install(EXPORT NAMESPACE yaml-cpp::)". That is false for 0.7.0: its install(EXPORT)
+#     carries no NAMESPACE, so only the bare `yaml-cpp` target exists and every consumer
+#     linking ${YAML_CPP_LIBRARIES} failed at generate with "links to yaml-cpp::yaml-cpp
+#     but the target was not found". The submodule now points at idesign0/id_yaml_cpp_vendor
+#     @ humble, whose patches/0001 CREATES yaml-cpp::yaml-cpp as an INTERFACE target
+#     forwarding to `yaml-cpp` and then sets the variable to it, so both spellings work --
+#     the same end state as jazzy/kilted (upstream patches/0002, ros2/yaml_cpp_vendor#58
+#     and #59). Upstream PR for this branch: ros2/yaml_cpp_vendor#60. ---
 
 # --- ouster_ros: ouster_client bundles spdlog+fmt under ouster-sdk/thirdparty, but the
 #     toolchain's global `-isystem /opt/homebrew/include` (brew spdlog, EXTERNAL fmt) is

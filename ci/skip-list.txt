@@ -471,8 +471,7 @@ husarion_ugv_diagnostics
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
 ros2launch_security_examples
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
-# aruco_opencv: still skipped, but NOT for the reason above -- see the 2026-12-14 note at the end
-aruco_opencv
+# aruco_opencv: UN-SKIPPED 2026-12-14 (the keg's yaml-cpp target is fixed; see the note at the end of this file)
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
@@ -864,3 +863,24 @@ onnxruntime_vendor
 # the vendor, and this un-skips with no package change at all. See ~/TODO-ros2-macos.md.
 # jazzy un-skipped aruco_opencv on 2026-12-14 (7c02d86a9, builds unchanged); kilted did too
 # by following upstream's kilted branch (8f670f273); lyrical by rolling's new overload.
+
+# --- aruco_opencv un-skipped 2026-12-14 (humble), after fixing the vendor --------------
+# The blocker recorded above (yaml-cpp::yaml-cpp missing) is fixed at its source: the
+# submodule ros2/yaml_cpp_vendor now points at idesign0/id_yaml_cpp_vendor @ humble
+# 32ce99f8, whose patches/0001 creates yaml-cpp::yaml-cpp as an INTERFACE target
+# forwarding to the bare `yaml-cpp` that 0.7.0 exports, and sets YAML_CPP_LIBRARIES to it
+# (upstream PR ros2/yaml_cpp_vendor#60; jazzy/kilted already carry the mirror change as
+# upstream patches/0002, #58/#59). The old rewrite in ci/patches/apply_source_patches.sh
+# was removed in the same commit -- it would have added a second PATCH_COMMAND.
+# Verified end to end (macOS 27.2 arm64, Apple clang 21, ros2-humble 26.12.10.11 keg, no
+# inherited ROS variables): the patched vendor builds and installs yaml-cpp 0.7.0 as
+# before; find_package(yaml-cpp) then reports yaml-cpp::yaml-cpp EXISTS with
+# YAML_CPP_LIBRARIES set (it was MISSING and EMPTY); and aruco_opencv, which links
+# ${YAML_CPP_LIBRARIES}, builds clean where it previously failed at generate.
+# Shard line already present (dom_ros-drivers).
+# NOTE this is a BASE package change -- the per-package yaml-cpp fabrication patches in
+# apply_source_patches.sh (camera_aravis2, velodyne_pointcloud, nebula_velodyne_common,
+# husarion_ugv_lights/_diagnostics, mavros_extras, swri_transform_util, canopen_core,
+# ros2_medkit_cmake) are now redundant on humble but were deliberately LEFT IN PLACE: they
+# are idempotent and harmless, and should be retired one at a time once a humble run has
+# proved the vendor fix.
