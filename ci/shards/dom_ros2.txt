@@ -178,3 +178,6 @@ rosidlcpp_typesupport_fastrtps_c
 rosidlcpp_typesupport_fastrtps_cpp
 rosidlcpp_typesupport_introspection_c
 rosidlcpp_typesupport_introspection_cpp
+# un-skipped 2026-12-14: had no shard line because it was skipped when the shards
+# were generated; exec_depends desktop/perception/simulation (this shard) + ros_gz_sim_demos (base).
+desktop_full

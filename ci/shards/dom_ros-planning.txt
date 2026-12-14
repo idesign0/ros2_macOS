@@ -368,3 +368,6 @@ mrpt_topography
 mrpt_typemeta
 mrpt_viz
 mvsim
+# un-skipped 2026-12-14: had no shard line because it was skipped when the shards were
+# generated; every nav2_* dependency it declares is built on this branch.
+nav2_system_tests
