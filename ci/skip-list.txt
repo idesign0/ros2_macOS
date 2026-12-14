@@ -471,6 +471,7 @@ husarion_ugv_diagnostics
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
 ros2launch_security_examples
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
+# aruco_opencv: still skipped, but NOT for the reason above -- see the 2026-12-14 note at the end
 aruco_opencv
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
@@ -839,3 +840,27 @@ onnxruntime_vendor
 # STILL SKIPPED: schunk_svh_simulation (hardcoded MUJOCO_DIR=$HOME/mujoco-3.2.3 and
 # libmujoco.so -- needs repointing at the tree's mujoco_vendor, a separate job).
 # PR to SCHUNK-SE-Co-KG/schunk_svh_library pending (PRABLE list).
+
+# --- aruco_opencv on humble: the real blocker is the keg's yaml-cpp (2026-12-14) ---------
+# The recorded reason (LifecycleNode -> image_transport::create_publisher(rclcpp::Node*))
+# describes fictionlab's `ros2` branch. This submodule follows `humble` (2.4.2), which
+# publishes the debug image through image_transport but hits something else first:
+#   CMake Error at CMakeLists.txt:23 (target_link_libraries):
+#     Target "aruco_opencv" links to: yaml-cpp::yaml-cpp but the target was not found.
+# Cause (probed in a clean env against all three kegs, 2026-12-14): the humble keg's
+# vendored yaml-cpp is 0.7.0 and its yaml-cpp-targets.cmake exports the BARE target
+# `yaml-cpp`, while yaml-cpp-config.cmake -- as rewritten by our own
+# ci/patches/apply_source_patches.sh block "yaml_cpp_vendor (0.7.0)" -- sets
+#   set(YAML_CPP_LIBRARIES yaml-cpp::yaml-cpp)
+# a target that is never created on 0.7. jazzy and kilted vendor 0.8.0, which really does
+# export yaml-cpp::yaml-cpp, so only humble is affected:
+#   jazzy   yaml-cpp::yaml-cpp EXISTS (libyaml-cpp.0.8.0.dylib)  bare yaml-cpp also present
+#   kilted  yaml-cpp::yaml-cpp EXISTS (libyaml-cpp.0.8.0.dylib)  bare yaml-cpp also present
+#   humble  yaml-cpp::yaml-cpp MISSING                           bare yaml-cpp -> 0.7.0.dylib
+# Every humble consumer that links ${YAML_CPP_LIBRARIES} therefore fails at generate --
+# which is the whole family of per-package yaml-cpp fabrication patches in
+# apply_source_patches.sh (camera_aravis2, velodyne_pointcloud, nebula, husarion x2,
+# mavros_extras, swri_transform_util, canopen_core, ros2_medkit_cmake...). Fix it once, in
+# the vendor, and this un-skips with no package change at all. See ~/TODO-ros2-macos.md.
+# jazzy un-skipped aruco_opencv on 2026-12-14 (7c02d86a9, builds unchanged); kilted did too
+# by following upstream's kilted branch (8f670f273); lyrical by rolling's new overload.
