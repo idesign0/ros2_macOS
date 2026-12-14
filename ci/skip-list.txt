@@ -28,7 +28,7 @@ v4l2_camera
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
 coin_d4_driver
 ld08_driver
-sicks300_ros2
+# sicks300_ros2: UN-SKIPPED 2026-12-14 (fixed in id_sicks300_ros2@rolling; see the note at the end of this file)
 septentrio_gnss_driver
 rplidar_driver
 
@@ -692,3 +692,24 @@ rqt_gui_cpp
 #   Both were skipped when gen_shards.py last ran, so neither had a shard line
 #   (a skipped package is removed from the graph before layering); lines added below.
 # Same change on the other distro branches. If one fails, re-skip it with the real error.
+
+# --- sicks300_ros2 un-skipped 2026-12-14 ------------------------------------------------
+# Skipped since the 2026-08-14 Lane 7 sweep as a Linux serial/ioctl driver. Fixed at the
+# source in idesign0/id_sicks300_ros2 @ rolling ec3d9664, two commits on top of upstream
+# ajtudela/sicks300_ros2 @ rolling 86bbfd7 (the same two commits are on the fork's humble
+# branch for humble-devel):
+#   * src/common/SerialIO.cpp: <linux/serial.h>, the B460800..B1000000 baud codes (Darwin
+#     names rates only up to B230400), VSWTC and the struct serial_struct / TIOCSSERIAL
+#     custom-divisor path are Linux-only. Each baud entry is now guarded by its own code
+#     so the two tables stay in step, and macOS sets an arbitrary rate with IOSSIOSPEED
+#     (<IOKit/serial/ioss.h>) AFTER tcsetattr, which would otherwise undo it. No new link
+#     dependency: IOSSIOSPEED is an ioctl constant, not an IOKit symbol.
+#   * include/.../ScannerSickS300.hpp: m_uiSumReadBytes is declared and never used, and
+#     clang's -Wunused-private-field + the package's own -Werror make that an error.
+#     (The rolling branch no longer has the second dead field m_ReadBuf2 that humble has.)
+# Compile-tested locally (macOS 27.2 arm64, Apple clang 21, ros2-jazzy 26.12.13.19 keg,
+# colcon build --packages-select sicks300_ros2 -DCMAKE_BUILD_TYPE=Release): old source
+# fails at "'linux/serial.h' file not found" then on the dead field; fixed source builds
+# clean -- libscanner_serial.dylib, libsicks300_ros2_core.dylib and the node.
+# It had NO shard line (it was skipped when gen_shards last ran), so one was added to
+# dom_ros-drivers next to the other lidar drivers. PR to upstream pending (PRABLE list).
