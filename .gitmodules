@@ -2176,7 +2176,7 @@
 	branch = devel
 [submodule "ros-visualization/py_trees_ros_viewer"]
 	path = ros-visualization/py_trees_ros_viewer
-	url = https://github.com/splintered-reality/py_trees_ros_viewer.git
+	url = https://github.com/idesign0/id_py_trees_ros_viewer.git
 	branch = devel
 [submodule "ros-visualization/python_qt_binding"]
 	path = ros-visualization/python_qt_binding
@@ -2348,7 +2348,7 @@
 	branch = master
 [submodule "ros-visualization/turtle_nest"]
 	path = ros-visualization/turtle_nest
-	url = https://github.com/Jannkar/turtle_nest.git
+	url = https://github.com/idesign0/id_turtle_nest.git
 	branch = main
 [submodule "ros/backward_ros"]
 	path = ros/backward_ros
