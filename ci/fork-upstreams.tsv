@@ -19,30 +19,30 @@
 # FORMAT  <submodule path><TAB><upstream clone url>
 # Entries listed in ci/fork-no-autoupdate.txt are skipped regardless of what is here.
 aerial/mavros	https://github.com/mavlink/mavros.git
-aerial/webots_ros2	https://github.com/cyberbotics/webots_ros2.git
-ament/ros2_medkit	https://github.com/selfpatch/ros2_medkit.git
-autonomous_driving/autoware_core	https://github.com/autowarefoundation/autoware_core.git
-autonomous_driving/nebula	https://github.com/tier4/nebula.git
-eProsima/Fast-DDS	https://github.com/eProsima/Fast-DDS.git
-fleet/rmf_ros2	https://github.com/open-rmf/rmf_ros2.git
-fleet/rmf_traffic	https://github.com/open-rmf/rmf_traffic.git
-fleet/rmf_traffic_editor	https://github.com/open-rmf/rmf_traffic_editor.git
-gazebo-release/gz_dartsim_vendor	https://github.com/gazebo-release/gz_dartsim_vendor.git
-gazebo-release/gz_math_vendor	https://github.com/gazebo-release/gz_math_vendor.git
-gazebo-release/gz_ogre_next_vendor	https://github.com/gazebo-release/gz_ogre_next_vendor.git
-gzsim/fusioncore	https://github.com/manankharwar/fusioncore.git
 aerial/mavros	https://github.com/mavlink/mavros.git
 aerial/webots_ros2	https://github.com/cyberbotics/webots_ros2.git
+aerial/webots_ros2	https://github.com/cyberbotics/webots_ros2.git
+ament/ros2_medkit	https://github.com/selfpatch/ros2_medkit.git
 ament/ros2_medkit	https://github.com/selfpatch/ros2_medkit.git
 autonomous_driving/autoware_core	https://github.com/autowarefoundation/autoware_core.git
+autonomous_driving/autoware_core	https://github.com/autowarefoundation/autoware_core.git
+autonomous_driving/nebula	https://github.com/tier4/nebula.git
 autonomous_driving/nebula	https://github.com/tier4/nebula.git
 eProsima/Fast-DDS	https://github.com/eProsima/Fast-DDS.git
+eProsima/Fast-DDS	https://github.com/eProsima/Fast-DDS.git
+fleet/rmf_ros2	https://github.com/open-rmf/rmf_ros2.git
 fleet/rmf_ros2	https://github.com/open-rmf/rmf_ros2.git
 fleet/rmf_traffic	https://github.com/open-rmf/rmf_traffic.git
+fleet/rmf_traffic	https://github.com/open-rmf/rmf_traffic.git
+fleet/rmf_traffic_editor	https://github.com/open-rmf/rmf_traffic_editor.git
 fleet/rmf_traffic_editor	https://github.com/open-rmf/rmf_traffic_editor.git
 gazebo-release/gz_dartsim_vendor	https://github.com/gazebo-release/gz_dartsim_vendor.git
+gazebo-release/gz_dartsim_vendor	https://github.com/gazebo-release/gz_dartsim_vendor.git
+gazebo-release/gz_math_vendor	https://github.com/gazebo-release/gz_math_vendor.git
 gazebo-release/gz_math_vendor	https://github.com/gazebo-release/gz_math_vendor.git
 gazebo-release/gz_ogre_next_vendor	https://github.com/gazebo-release/gz_ogre_next_vendor.git
+gazebo-release/gz_ogre_next_vendor	https://github.com/gazebo-release/gz_ogre_next_vendor.git
+gzsim/fusioncore	https://github.com/manankharwar/fusioncore.git
 gzsim/fusioncore	https://github.com/manankharwar/fusioncore.git
 gzsim/gps_umd	https://github.com/ros-drivers/gps_umd.git
 gzsim/gz_ros2_control	https://github.com/ros-controls/gz_ros2_control.git
@@ -130,3 +130,4 @@ ros2_control/mujoco_ros2_control	https://github.com/ros-controls/mujoco_ros2_con
 ros2_control/realtime_tools	https://github.com/ros-controls/realtime_tools.git
 ros2_control/ros2_control	https://github.com/ros-controls/ros2_control.git
 ros2_control/ros2_control_cmake	https://github.com/ros-controls/ros2_control_cmake.git
+ros2_control/synapticon_ros2_control	https://github.com/synapticon/synapticon_ros2_control.git
