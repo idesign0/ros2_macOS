@@ -100,6 +100,7 @@ ros-visualization/plotjuggler_ros	https://github.com/PlotJuggler/plotjuggler-ros
 ros-visualization/py_trees_ros_viewer	https://github.com/splintered-reality/py_trees_ros_viewer.git
 ros-visualization/python_qt_binding	https://github.com/ros-visualization/python_qt_binding.git
 ros-visualization/rviz_2d_overlay_plugins	https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins.git
+ros-visualization/swri_console	https://github.com/swri-robotics/swri_console.git
 ros-visualization/turtle_nest	https://github.com/Jannkar/turtle_nest.git
 ros/backward_ros	https://github.com/pal-robotics/backward_ros.git
 ros2/geometry2	https://github.com/ros2/geometry2.git

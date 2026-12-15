@@ -996,3 +996,11 @@ shmem_buffer
 # keeps the shard honest instead of re-deriving the same chain every run.
 rqt_multiplot
 rqt_gnss_skyview
+
+# rqml_core: src/helpers/file_system_watcher.cpp is written directly on inotify --
+#   fatal error: 'sys/inotify.h' file not found
+# inotify is a Linux kernel interface; macOS watches the file system through FSEvents or
+# kqueue, which is a different model (no per-event file descriptors, coalesced directory
+# events), so this is a rewrite of the class rather than a shim. Skipped until upstream has a
+# portable watcher; the rest of rqml follows it.
+rqml_core

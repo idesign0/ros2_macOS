@@ -2332,7 +2332,7 @@
 	branch = rolling
 [submodule "ros-visualization/swri_console"]
 	path = ros-visualization/swri_console
-	url = https://github.com/swri-robotics/swri_console.git
+	url = https://github.com/idesign0/id_swri_console.git
 	branch = ros2-devel
 [submodule "ros-visualization/system_webview"]
 	path = ros-visualization/system_webview
