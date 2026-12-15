@@ -1027,3 +1027,13 @@ mir_actions
 mir_description
 mir_msgs
 sdc21x0
+
+# pfs: a C++ parser for Linux's /proc and /sys -- that is the whole library. It fails on the
+# first Linux-only type it needs ("error: unknown type name 'loff_t'; did you mean 'off_t'?")
+# and there is nothing to port it to: macOS has no procfs, and its process/VM information
+# comes from sysctl and libproc, a different interface with different fields.
+pfs
+# tuw_gamepad: #include <linux/joystick.h> -- the Linux joystick/evdev interface. macOS reads
+# game controllers through IOKit HID or GameController.framework, which is a different model
+# (no js_event stream), so this is a rewrite of the reader, not a shim.
+tuw_gamepad

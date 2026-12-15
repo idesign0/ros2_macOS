@@ -1580,7 +1580,7 @@
 	branch = develop
 [submodule "ros-planning/dependencies/libnabo"]
 	path = ros-planning/dependencies/libnabo
-	url = https://github.com/ethz-asl/libnabo.git
+	url = https://github.com/idesign0/id_libnabo.git
 	branch = master
 [submodule "ros-planning/dependencies/libpointmatcher"]
 	path = ros-planning/dependencies/libpointmatcher

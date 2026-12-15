@@ -80,6 +80,7 @@ ros-planning/beluga	https://github.com/Ekumen-OS/beluga.git
 ros-planning/cartographer	https://github.com/ros2/cartographer.git
 ros-planning/control_box_rst	https://github.com/rst-tu-dortmund/control_box_rst.git
 ros-planning/dependencies/ceres-solver	https://github.com/ceres-solver/ceres-solver.git
+ros-planning/dependencies/libnabo	https://github.com/ethz-asl/libnabo.git
 ros-planning/dependencies/vision_opencv	https://github.com/ros-perception/vision_opencv.git
 ros-planning/easynav_plugins	https://github.com/EasyNavigation/easynav_plugins.git
 ros-planning/grid_map	https://github.com/ANYbotics/grid_map.git
