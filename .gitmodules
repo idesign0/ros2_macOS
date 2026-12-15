@@ -1948,7 +1948,7 @@
 	branch = rolling
 [submodule "ros-tooling/hatchbed_common"]
 	path = ros-tooling/hatchbed_common
-	url = https://github.com/hatchbed/hatchbed_common.git
+	url = https://github.com/idesign0/id_hatchbed_common.git
 	branch = main
 [submodule "ros-tooling/hri"]
 	path = ros-tooling/hri

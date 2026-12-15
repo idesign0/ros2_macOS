@@ -86,6 +86,7 @@ ros-planning/pose_cov_ops	https://github.com/mrpt-ros-pkg/pose_cov_ops.git
 ros-planning/python_mrpt_ros	https://github.com/MRPT/python_mrpt_ros.git
 ros-planning/slam_toolbox	https://github.com/SteveMacenski/slam_toolbox.git
 ros-planning/spatio_temporal_voxel_layer	https://github.com/SteveMacenski/spatio_temporal_voxel_layer.git
+ros-tooling/hatchbed_common	https://github.com/hatchbed/hatchbed_common.git
 ros-visualization/etsi_its_messages	https://github.com/ika-rwth-aachen/etsi_its_messages.git
 ros-visualization/foxglove-sdk	https://github.com/foxglove/foxglove-sdk.git
 ros-visualization/play_motion_builder	https://github.com/pal-robotics/play_motion_builder.git
