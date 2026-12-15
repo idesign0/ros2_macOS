@@ -970,3 +970,20 @@ aws_robomaker_small_warehouse_world
 # that cannot be validated here. Its python sibling rmf_building_map_tools needs no Qt and
 # still builds -- that is the part rmf_demos_maps and the nav-graph generation depend on.
 rmf_traffic_editor
+
+# --- ros2 shard, run 49231294443 (2026-12-15) ---------------------------------------------
+# These five are ROS 1 packages: their CMakeLists do find_package(catkin REQUIRED), and catkin
+# does not exist in a ROS 2 workspace at all, so nothing about macOS is involved -- the branch
+# this tree checks out predates (or has no) ROS 2 port.
+#   CMake Error: Could not find a package configuration file provided by "catkin"
+# Drop any of them if its repo grows a ROS 2 branch we can point at.
+audio_to_spectrogram
+checkerboard_detector
+depth_image_publisher
+imagesift
+resized_image_transport
+# shmem_buffer: refuses to configure anywhere but Linux and Windows, by its own declaration --
+#   CMake Error at CMakeLists.txt:7 (message):
+#     shmem_buffer supports Linux and Windows only (CMAKE_SYSTEM_NAME='Darwin').
+# It is a shared-memory ring buffer built on Linux/Windows primitives; a port is upstream work.
+shmem_buffer

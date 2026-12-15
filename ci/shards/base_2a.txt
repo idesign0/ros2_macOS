@@ -227,6 +227,11 @@ ros2service
 ros2test
 ros2topic
 rosbag2_storage
+# zstd_vendor: was in no shard at all, so it never built; domain_bridge (dom_ros2) does
+# find_package(zstd_vendor REQUIRED) and failed on it. Same repo as rosbag2_storage.
+# (sqlite3_vendor is also unassigned, but nothing has failed for it:
+#  rosbag2_storage_default_plugins finds Homebrew sqlite3 directly. Left as is.)
+zstd_vendor
 rqt_console
 rqt_graph
 rqt_image_overlay_layer
