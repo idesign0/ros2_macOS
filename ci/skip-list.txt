@@ -1057,3 +1057,15 @@ camera_ros
 # the migration and stopped: it reaches across utils, aruco_markers and the detector, and the
 # upstream rolling branch has not been updated, so the work belongs there.
 aruco_markers
+
+# --- ros-drivers shard (2026-12-15) -------------------------------------------------------
+# socketcan_adapter, oscp_imu_driver: #include <linux/can.h>. SocketCAN is a Linux network
+# stack (PF_CAN sockets); macOS has no CAN stack at all, so these cannot be ported without a
+# different backend entirely. Same reason as the CAN cluster already skipped elsewhere.
+socketcan_adapter
+oscp_imu_driver
+# cob_actions: needs actionlib_msgs, a ROS 1 package. Its repo (4am-robotics/cob_common) is
+# tracked on the `foxy` branch here, and that branch's cob_actions still builds against
+# actionlib; there is no ROS 2 action equivalent to find.
+#   CMake Error: Could not find a package configuration file provided by "actionlib_msgs"
+cob_actions
