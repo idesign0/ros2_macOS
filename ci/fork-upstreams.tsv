@@ -64,6 +64,7 @@ ros-drivers/metavision_driver	https://github.com/ros-event-camera/metavision_dri
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
 ros-drivers/phidgets_drivers	https://github.com/ros-drivers/phidgets_drivers.git
 ros-drivers/transport_drivers	https://github.com/ros-drivers/transport_drivers.git
+ros-perception/laser_filters	https://github.com/ros-perception/laser_filters.git
 ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
 ros-perception/vision/event_camera_tools	https://github.com/ros-event-camera/event_camera_tools.git
 ros-perception/vision/event_image_reconstruction_fibar	https://github.com/ros-event-camera/event_image_reconstruction_fibar.git

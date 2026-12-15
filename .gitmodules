@@ -1236,7 +1236,7 @@
 	branch = lyrical
 [submodule "ros-perception/laser_filters"]
 	path = ros-perception/laser_filters
-	url = https://github.com/ros-perception/laser_filters.git
+	url = https://github.com/idesign0/id_laser_filters.git
 	branch = ros2
 [submodule "ros-perception/laser_geometry"]
 	path = ros-perception/laser_geometry
