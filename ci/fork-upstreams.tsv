@@ -66,6 +66,7 @@ ros-drivers/lidar/rplidar_driver	https://github.com/frozenreboot/rplidar_driver.
 ros-drivers/lidar/sick_safetyscanners_base	https://github.com/SICKAG/sick_safetyscanners_base.git
 ros-drivers/lidar/sicks300_ros2	https://github.com/ajtudela/sicks300_ros2.git
 ros-drivers/metavision_driver	https://github.com/ros-event-camera/metavision_driver.git
+ros-drivers/mocap4ros2_vicon	https://github.com/MOCAP4ROS2-Project/mocap4ros2_vicon.git
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
 ros-drivers/off_highway_sensor_drivers	https://github.com/bosch-engineering/off_highway_sensor_drivers.git
 ros-drivers/phidgets_drivers	https://github.com/ros-drivers/phidgets_drivers.git

@@ -1132,7 +1132,7 @@
 	branch = rolling
 [submodule "ros-drivers/mocap4ros2_vicon"]
 	path = ros-drivers/mocap4ros2_vicon
-	url = https://github.com/MOCAP4ROS2-Project/mocap4ros2_vicon.git
+	url = https://github.com/idesign0/id_mocap4ros2_vicon.git
 	branch = rolling
 [submodule "ros-drivers/nao_button_sim"]
 	path = ros-drivers/nao_button_sim
