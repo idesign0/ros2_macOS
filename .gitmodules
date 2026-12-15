@@ -2592,7 +2592,7 @@
 	branch = humble
 [submodule "ros2_control/synapticon_ros2_control"]
 	path = ros2_control/synapticon_ros2_control
-	url = https://github.com/synapticon/synapticon_ros2_control.git
+	url = https://github.com/idesign0/id_synapticon_ros2_control.git
 	branch = humble
 [submodule "ros2_control/talos_robot"]
 	path = ros2_control/talos_robot
