@@ -1156,7 +1156,7 @@
 	branch = main
 [submodule "ros-drivers/off_highway_sensor_drivers"]
 	path = ros-drivers/off_highway_sensor_drivers
-	url = https://github.com/bosch-engineering/off_highway_sensor_drivers.git
+	url = https://github.com/idesign0/id_off_highway_sensor_drivers.git
 	branch = rolling-devel
 [submodule "ros-drivers/openni2_camera"]
 	path = ros-drivers/openni2_camera
@@ -1188,7 +1188,7 @@
 	branch = main
 [submodule "ros-drivers/sensors/opensw"]
 	path = ros-drivers/sensors/opensw
-	url = https://github.com/hatchbed/opensw.git
+	url = https://github.com/idesign0/id_opensw.git
 	branch = main
 [submodule "ros-drivers/sensors/opensw_ros"]
 	path = ros-drivers/sensors/opensw_ros

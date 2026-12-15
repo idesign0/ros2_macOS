@@ -67,7 +67,9 @@ ros-drivers/lidar/sick_safetyscanners_base	https://github.com/SICKAG/sick_safety
 ros-drivers/lidar/sicks300_ros2	https://github.com/ajtudela/sicks300_ros2.git
 ros-drivers/metavision_driver	https://github.com/ros-event-camera/metavision_driver.git
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
+ros-drivers/off_highway_sensor_drivers	https://github.com/bosch-engineering/off_highway_sensor_drivers.git
 ros-drivers/phidgets_drivers	https://github.com/ros-drivers/phidgets_drivers.git
+ros-drivers/sensors/opensw	https://github.com/hatchbed/opensw.git
 ros-drivers/transport_drivers	https://github.com/ros-drivers/transport_drivers.git
 ros-perception/laser_filters	https://github.com/ros-perception/laser_filters.git
 ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
