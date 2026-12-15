@@ -30,6 +30,7 @@
 # verified: shares commit 1489fc93 with ros2/cartographer on branch ros2
 # verified: shares commit f8b2cca2 with ros2/rmw on branch kilted
 aerial/mavros	https://github.com/mavlink/mavros.git
+aerial/tobas	https://github.com/TobasFlightControl/tobas.git
 aerial/webots_ros2	https://github.com/cyberbotics/webots_ros2.git
 ament/nodl	https://github.com/ros-tooling/nodl.git
 ament/ros2_medkit	https://github.com/selfpatch/ros2_medkit.git

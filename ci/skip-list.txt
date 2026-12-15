@@ -929,3 +929,18 @@ rqt_gui_cpp
 dynamixel_hardware_interface
 dynamixel_hardware
 turtlebot3_manipulation_hardware
+
+# --- aerial shard, run 49231294443 (2026-12-15) -------------------------------------------
+# tobas_udev: pkg-config libudev. udev is the Linux device manager; there is no macOS port and
+# no equivalent to point it at (IOKit is a different model entirely). The package exists to
+# install udev rules for Tobas flight-control boards, which a Mac has no use for.
+#   CMake Error at FindPkgConfig.cmake:1250: The following required packages were not found:
+#     - libudev
+tobas_udev
+# webots_ros2_control: the same removed ros2_control handle API as the three drivers above --
+#   error: no matching constructor for initialization of 'hardware_interface::StateInterface'
+#   error: only virtual member functions can be marked 'override'
+# in Ros2ControlSystem.{hpp,cpp}, which still exports interfaces with the 3-argument
+# Handle(name, iface, double*) ctor and overrides signatures that changed with it. Same
+# upstream-migration case, same reasoning: not macOS-specific, not verifiable without Webots.
+webots_ros2_control

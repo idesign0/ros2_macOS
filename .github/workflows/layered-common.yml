@@ -1142,6 +1142,14 @@ jobs:
             --executor parallel --parallel-workers $(sysctl -n hw.ncpu) --continue-on-error \
             --cmake-args -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN_FILE}" -DCI_BUILD=TRUE \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee "build_${{ matrix.shard }}.log"
+          # --- selected but never started (see the base steps for why this exists) ---------
+          grep -vE '^\s*#|^\s*$' ci/skip-list.txt | sort -u > /tmp/ci_skipped.txt
+          printf '%s\n' $SEL | sort -u > /tmp/ci_selected.txt
+          grep -oE 'Starting >>> [^ ]+' "build_${{ matrix.shard }}.log" | sed 's/Starting >>> //' | sort -u > /tmp/ci_started.txt
+          comm -23 /tmp/ci_selected.txt /tmp/ci_started.txt | comm -23 - /tmp/ci_skipped.txt > /tmp/ci_unstarted.txt
+          if [ -s /tmp/ci_unstarted.txt ]; then
+            echo "::warning::${{ matrix.shard }}: $(wc -l < /tmp/ci_unstarted.txt | tr -d ' ') selected package(s) were never started by colcon (shard entry matches no package): $(tr '\n' ' ' < /tmp/ci_unstarted.txt)"
+          fi
           # --- transient-failure retry pass -------------------------------------------------
           # A few packages per run die with "make: *** [...] Alarm clock: 14" (SIGALRM killing a
           # make job, usually in rosidl typesupport generation under the parallel executor) --

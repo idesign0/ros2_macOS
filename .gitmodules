@@ -20,7 +20,7 @@
 	branch = ros2
 [submodule "aerial/tobas"]
 	path = aerial/tobas
-	url = https://github.com/TobasFlightControl/tobas.git
+	url = https://github.com/idesign0/id_tobas.git
 	branch = lyrical
 [submodule "aerial/webots_ros2"]
 	path = aerial/webots_ros2
