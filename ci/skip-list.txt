@@ -590,7 +590,7 @@ sm_husky_barrel_search_1
 # itself answers 404 as of 2026-11-24 -- and upstream main refuses Darwin outright
 # ("onnxruntime_vendor: macOS (Darwin) is not supported."). Nothing in the tree depends on it.
 # Homebrew has onnxruntime (1.32) if a consumer ever needs it. Same entry as jazzy-new f47c8980.
-onnxruntime_vendor
+# onnxruntime_vendor: UN-SKIPPED 2026-12-15 (the osx-arm64 archive does exist; see the note at the end of this file)
 
 # Lyrical: pinocchio, eigenpy, coal, ompl, proxsuite come from Homebrew (Python 3.15 exceptions; user
 # decision 2026-12-04). The in-tree copies were still in base_1 and failed there (lyrical 47640581775):
@@ -854,3 +854,23 @@ rqt_gui_cpp
 # ament_nodl,nodl_common_interfaces}/package.sh". nodl_observe, from the same repo, WAS
 # started, so the checkout is fine. Not yet explained; the next run (with the fork in place)
 # will show whether it persists.
+
+# --- onnxruntime_vendor un-skipped 2026-12-15 --------------------------------------------
+# The recorded reason -- "the pinned onnxruntime-osx-arm64-1.24.3.tgz asset returns 404" --
+# is not true today: that asset IS published in microsoft/onnxruntime v1.24.3 (30 MB,
+# sha256 c255663d40755f84b1b86373bdb9870bb65f3a2c3d779b3d7ae31aaa00cebb4f), with the same
+# include/ + lib/ layout as the Linux archives. Upstream's CMakeLists simply refuses Darwin
+# before trying ("onnxruntime_vendor: macOS (Darwin) is not supported").
+# Fixed at the source: idesign0/id_onnxruntime_vendor @ main 1337bf63 -- Darwin selects the
+# osx-arm64 archive the same way Linux picks aarch64 vs x64 (and still errors for
+# architectures upstream does not publish), and onnxruntime_vendor-extras.cmake stops
+# hardcoding libonnxruntime.so in IMPORTED_LOCATION, using ${CMAKE_SHARED_LIBRARY_SUFFIX}
+# instead, because the macOS archive ships libonnxruntime.dylib. The env hook is untouched:
+# its LD_LIBRARY_PATH line is inert on macOS and the extras already put -rpath,<libdir> in
+# the target's link interface.
+# Tested in a clean environment on macOS 27.2 arm64 / Apple clang 21 against ALL THREE kegs
+# (humble, jazzy, kilted): FATAL_ERROR before, builds in all three after, installing
+# libonnxruntime.dylib + libonnxruntime.1.24.3.dylib under opt/onnxruntime_vendor/lib; and a
+# probe project's find_package(onnxruntime_vendor) then gets onnxruntime::onnxruntime with an
+# IMPORTED_LOCATION that exists on disk. Nothing in the tree consumes it yet.
+# Upstream PR pending (PRABLE list).

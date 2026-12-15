@@ -99,6 +99,7 @@ ros2/interfaces/motion_capture_tracking	https://github.com/IMRCLab/motion_captur
 ros2/rmw	https://github.com/ros2/rmw.git
 ros2/rviz	https://github.com/ros2/rviz.git
 ros2_control/mujoco_ros2_control	https://github.com/ros-controls/mujoco_ros2_control.git
+ros2_control/onnxruntime_vendor	https://github.com/ros-controls/onnxruntime_vendor.git
 ros2_control/ros2_control	https://github.com/ros-controls/ros2_control.git
 ros2_control/ros2_control_cmake	https://github.com/ros-controls/ros2_control_cmake.git
 ros2_control/synapticon_ros2_control	https://github.com/synapticon/synapticon_ros2_control.git
