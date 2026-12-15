@@ -952,3 +952,10 @@ webots_ros2_control
 #   CMake Error at FindCUDAToolkit.cmake:965: Could not find `nvcc` executable in any searched
 #   paths
 cuda_buffer
+
+# aws_robomaker_small_warehouse_world: find_package(gazebo_ros) -- that is the ROS 2 wrapper
+# for Gazebo CLASSIC (gazebo_ros_pkgs), which is end-of-life and is not built anywhere in this
+# tree; this distro ships the modern gz stack instead. The package is a world/model asset for
+# Classic and has no gz equivalent here.
+#   CMake Error: Could not find a package configuration file provided by "gazebo_ros"
+aws_robomaker_small_warehouse_world
