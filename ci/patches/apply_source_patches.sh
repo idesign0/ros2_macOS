@@ -142,8 +142,11 @@ d="$(_pkg_dir sick_safetyscanners2)"; [ -n "$d" ] && for f in $(grep -rl 'addres
 # resolved -> "INTERFACE_QT_MAJOR_VERSION property of Qt5::Core does not agree with QT_MAJOR_VERSION
 # already determined". rviz_imu_plugin and the base rviz (rviz_common/rviz_rendering) are all Qt5, so
 # block Qt6 discovery in this package's configure to keep QT_MAJOR_VERSION=5. Idempotent (ci-imu-noqt6).
+# QT_MAJOR comes from ci/distro/<distro>.env via $GITHUB_ENV. On a Qt6 distro (lyrical) the
+# rviz stack IS Qt6, so blocking Qt6 here makes rviz_rendering's REQUIRED find_package fail:
+# "CMAKE_DISABLE_FIND_PACKAGE_Qt6 is enabled. A REQUIRED package cannot be disabled."
 d="$(_pkg_dir rviz_imu_plugin)"
-if [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ] && ! grep -q 'ci-imu-noqt6' "$d/CMakeLists.txt"; then
+if [ "${QT_MAJOR:-5}" = "5" ] && [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ] && ! grep -q 'ci-imu-noqt6' "$d/CMakeLists.txt"; then
   perl -0pi -e 's{(\nproject\(rviz_imu_plugin[^\n]*\)\n)}{$1# ci-imu-noqt6: keep this Qt5 plugin off the transitively-reachable brew Qt6 (QT_MAJOR_VERSION clash)\nset(CMAKE_DISABLE_FIND_PACKAGE_Qt6 ON)\n}' "$d/CMakeLists.txt"
   echo "  rviz_imu_plugin: block Qt6 discovery (CMAKE_DISABLE_FIND_PACKAGE_Qt6) in ${d#$ROOT/}"
 fi
@@ -151,11 +154,10 @@ fi
 # prebuilt with the SAME .tgz layout the Linux path uses (verified onnxruntime-osx-arm64-<ver>.tgz
 # exists on the v<ver> release). The vendor's copy/install is platform-agnostic (file(COPY) +
 # install(DIRECTORY lib/)), so only the download asset name needs a Darwin case. Not unsupported.
-d="$(_pkg_dir onnxruntime_vendor)"
-if [ -n "$d" ] && grep -q 'macOS (Darwin) is not supported' "$d/CMakeLists.txt" 2>/dev/null; then
-  sed "${SEDI[@]}" 's|.*message(FATAL_ERROR "onnxruntime_vendor: macOS (Darwin) is not supported.*|  set(ORT_ASSET_NAME "onnxruntime-osx-arm64-${ORT_VERSION}.tgz")|' "$d/CMakeLists.txt"
-  echo "  onnxruntime_vendor: Darwin -> osx-arm64 prebuilt"
-fi
+# Done in the fork since 2026-12-15 (idesign0/id_onnxruntime_vendor@main 1337bf63), which also
+# fixes what this sed could not: onnxruntime_vendor-extras.cmake hardcoded libonnxruntime.so in
+# IMPORTED_LOCATION, so every consumer would still have failed to link on macOS. Upstream PR
+# pending. Nothing to patch here any more.
 # ros2_medkit_cmake: medkit_find_yaml_cpp() does find_library(yaml-cpp) which fails on macOS (the
 # vendored yaml-cpp isn't on the default lib path) -> FATAL, blocking fmilibrary_vendor/clips_vendor
 # and other medkit consumers on humble. Add a fallback tier that uses the toolchain's vendored
