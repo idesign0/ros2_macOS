@@ -576,7 +576,7 @@ irobot_create_nodes
 # lib/libmujoco.so (Linux path + .so naming); that standalone MuJoCo tree does not exist on the
 # macOS runner (the workspace ships mujoco_vendor, a different layout) -> "'mujoco/mujoco.h' file
 # not found". Not macOS-portable as written; skip (could later be repointed at mujoco_vendor).
-schunk_svh_simulation
+# schunk_svh_simulation: UN-SKIPPED 2026-12-15 (mujoco_vendor + MuJoCo 3.12 API + GLFW target; see the note at the end of this file)
 
 # --- second-layer mrpt/mola cluster (re-skipped 2026-09-23) --------------------------------
 # All eight fail on the single missing mrpt-ros2bridge / mrpt_libros_bridge config, which is
@@ -945,3 +945,25 @@ plansys2
 # probe project's find_package(onnxruntime_vendor) then gets onnxruntime::onnxruntime with an
 # IMPORTED_LOCATION that exists on disk. Nothing in the tree consumes it yet.
 # Upstream PR pending (PRABLE list).
+
+# --- schunk_svh_simulation un-skipped 2026-12-15 -----------------------------------------
+# The recorded reason (hardcoded MUJOCO_DIR=$HOME/mujoco-3.2.3 and libmujoco.so) was only the
+# first of three problems. Fixed at the source in idesign0/id_schunk_svh_ros_driver @ ros2
+# 74d744f0 (one commit on upstream SCHUNK-SE-Co-KG/schunk_svh_ros_driver):
+#   1. MuJoCo now comes from the tree's mujoco_vendor when MUJOCO_DIR is not set -- its
+#      mujoco::mujoco target, or ${MUJOCO_LIB_DIR}/libmujoco${CMAKE_SHARED_LIBRARY_SUFFIX} --
+#      instead of an unpacked tarball with a hardcoded .so suffix. Passing MUJOCO_DIR still
+#      works exactly as before.
+#   2. The MuJoCo API moved: with the 3.12.0 that mujoco_vendor ships, mjv_moveCamera() lost
+#      its mjvScene argument ("candidate requires 5 arguments, but 6 were provided") and
+#      mju_error_s() was removed ("use of undeclared identifier"). mju_error() has been
+#      printf-like since MuJoCo 3.x.
+#   3. GLFW was linked by the bare name from its .pc file, which resolves only if glfw sits
+#      in a default linker path -- not under Homebrew ("ld: library 'glfw' not found"). Now
+#      pkg_search_module(... IMPORTED_TARGET glfw3) + PkgConfig::GLFW, which carries the
+#      library directory.
+# Compile-tested in a clean environment on macOS 27.2 arm64 / Apple clang 21 against the
+# ros2-humble 26.12.10.11 keg (its mujoco_vendor has MuJoCo 3.12.0), with brew glfw 3.5.1 and
+# glew 2.3.1: it fails at each of the three points in turn before, and builds clean after.
+# Runtime untested (needs a display plus hardware or a model). schunk_svh_simulation is in
+# humble's tree only. Upstream PR pending (PRABLE list).
