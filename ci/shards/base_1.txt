@@ -20,7 +20,12 @@ live555_vendor
 lua53
 magic_enum
 nanoflann_vendor
-octomap
+# octomap: colcon reports this repo as `octomap-distribution` -- id_octomap keeps the
+# upstream top-level CMakeLists, whose project() name wins, so a `octomap` entry here has
+# never matched any package and the library was silently never built. Consumers then fell
+# back to Homebrew octomap 2.x, which dropped the plain `octomap` target, which is how
+# moveit_core failed with "ld: library 'octomap' not found".
+octomap-distribution
 ompl
 osrf_pycommon
 osrf_testing_tools_cpp

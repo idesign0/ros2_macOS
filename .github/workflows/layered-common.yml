@@ -409,6 +409,21 @@ jobs:
             --merge-install --executor parallel --parallel-workers $(sysctl -n hw.ncpu) --continue-on-error \
             --cmake-args -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN_FILE}" -DCI_BUILD=TRUE \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee build_base1.log
+          # --- selected but never started -------------------------------------------------
+          # colcon silently ignores a --packages-select name it cannot match, so a shard entry
+          # that no longer names a real package disappears without a word -- and so does every
+          # consumer of it, which then fails in a LATER shard with "Failed to find ...
+          # package.sh" and no clue why. Lyrical lost ament_nodl, ros2nodl and
+          # nodl_common_interfaces this way in run 49231294443, and octomap (whose package is
+          # called octomap-distribution) has been missing on every distro since it was added.
+          # Skip-listed names are expected to be absent, so they are subtracted.
+          grep -vE '^\s*#|^\s*$' ci/skip-list.txt | sort -u > /tmp/ci_skipped.txt
+          printf '%s\n' $SEL | sort -u > /tmp/ci_selected.txt
+          grep -oE 'Starting >>> [^ ]+' build_base1.log | sed 's/Starting >>> //' | sort -u > /tmp/ci_started.txt
+          comm -23 /tmp/ci_selected.txt /tmp/ci_started.txt | comm -23 - /tmp/ci_skipped.txt > /tmp/ci_unstarted.txt
+          if [ -s /tmp/ci_unstarted.txt ]; then
+            echo "::warning::base-1: $(wc -l < /tmp/ci_unstarted.txt | tr -d ' ') selected package(s) were never started by colcon (shard entry matches no package): $(tr '\n' ' ' < /tmp/ci_unstarted.txt)"
+          fi
           # --- transient-failure retry pass -------------------------------------------------
           # A few packages per run die with "make: *** [...] Alarm clock: 14" (SIGALRM killing a
           # make job, usually in rosidl typesupport generation under the parallel executor) --
@@ -638,6 +653,21 @@ jobs:
             --merge-install --executor parallel --parallel-workers $(sysctl -n hw.ncpu) --continue-on-error \
             --cmake-args -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN_FILE}" -DCI_BUILD=TRUE \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee build_base2a.log
+          # --- selected but never started -------------------------------------------------
+          # colcon silently ignores a --packages-select name it cannot match, so a shard entry
+          # that no longer names a real package disappears without a word -- and so does every
+          # consumer of it, which then fails in a LATER shard with "Failed to find ...
+          # package.sh" and no clue why. Lyrical lost ament_nodl, ros2nodl and
+          # nodl_common_interfaces this way in run 49231294443, and octomap (whose package is
+          # called octomap-distribution) has been missing on every distro since it was added.
+          # Skip-listed names are expected to be absent, so they are subtracted.
+          grep -vE '^\s*#|^\s*$' ci/skip-list.txt | sort -u > /tmp/ci_skipped.txt
+          printf '%s\n' $SEL | sort -u > /tmp/ci_selected.txt
+          grep -oE 'Starting >>> [^ ]+' build_base2a.log | sed 's/Starting >>> //' | sort -u > /tmp/ci_started.txt
+          comm -23 /tmp/ci_selected.txt /tmp/ci_started.txt | comm -23 - /tmp/ci_skipped.txt > /tmp/ci_unstarted.txt
+          if [ -s /tmp/ci_unstarted.txt ]; then
+            echo "::warning::base-2a: $(wc -l < /tmp/ci_unstarted.txt | tr -d ' ') selected package(s) were never started by colcon (shard entry matches no package): $(tr '\n' ' ' < /tmp/ci_unstarted.txt)"
+          fi
           # --- transient-failure retry pass -------------------------------------------------
           # A few packages per run die with "make: *** [...] Alarm clock: 14" (SIGALRM killing a
           # make job, usually in rosidl typesupport generation under the parallel executor) --
@@ -853,6 +883,21 @@ jobs:
             --merge-install --executor parallel --parallel-workers $(sysctl -n hw.ncpu) --continue-on-error \
             --cmake-args -DCMAKE_TOOLCHAIN_FILE="${CMAKE_TOOLCHAIN_FILE}" -DCI_BUILD=TRUE \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee build_base2b.log
+          # --- selected but never started -------------------------------------------------
+          # colcon silently ignores a --packages-select name it cannot match, so a shard entry
+          # that no longer names a real package disappears without a word -- and so does every
+          # consumer of it, which then fails in a LATER shard with "Failed to find ...
+          # package.sh" and no clue why. Lyrical lost ament_nodl, ros2nodl and
+          # nodl_common_interfaces this way in run 49231294443, and octomap (whose package is
+          # called octomap-distribution) has been missing on every distro since it was added.
+          # Skip-listed names are expected to be absent, so they are subtracted.
+          grep -vE '^\s*#|^\s*$' ci/skip-list.txt | sort -u > /tmp/ci_skipped.txt
+          printf '%s\n' $SEL | sort -u > /tmp/ci_selected.txt
+          grep -oE 'Starting >>> [^ ]+' build_base2b.log | sed 's/Starting >>> //' | sort -u > /tmp/ci_started.txt
+          comm -23 /tmp/ci_selected.txt /tmp/ci_started.txt | comm -23 - /tmp/ci_skipped.txt > /tmp/ci_unstarted.txt
+          if [ -s /tmp/ci_unstarted.txt ]; then
+            echo "::warning::base-2b: $(wc -l < /tmp/ci_unstarted.txt | tr -d ' ') selected package(s) were never started by colcon (shard entry matches no package): $(tr '\n' ' ' < /tmp/ci_unstarted.txt)"
+          fi
           # --- transient-failure retry pass -------------------------------------------------
           # A few packages per run die with "make: *** [...] Alarm clock: 14" (SIGALRM killing a
           # make job, usually in rosidl typesupport generation under the parallel executor) --
