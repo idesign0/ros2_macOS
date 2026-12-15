@@ -2124,7 +2124,7 @@
 	branch = lyrical
 [submodule "ros-visualization/interactive_marker_twist_server"]
 	path = ros-visualization/interactive_marker_twist_server
-	url = https://github.com/ros-visualization/interactive_marker_twist_server.git
+	url = https://github.com/idesign0/id_interactive_marker_twist_server.git
 	branch = rolling
 [submodule "ros-visualization/interactive_markers"]
 	path = ros-visualization/interactive_markers

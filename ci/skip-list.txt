@@ -987,3 +987,12 @@ resized_image_transport
 #     shmem_buffer supports Linux and Windows only (CMAKE_SYSTEM_NAME='Darwin').
 # It is a shared-memory ring buffer built on Linux/Windows primitives; a port is upstream work.
 shmem_buffer
+
+# rqt_multiplot, rqt_gnss_skyview: both do find_package(qt_gui_cpp REQUIRED), and qt_gui_cpp
+# is skip-listed above (its Shiboken/PySide bindings do not build here), so neither can
+# configure:
+#   CMake Error: Could not find a package configuration file provided by "qt_gui_cpp"
+# They come back with qt_gui_cpp, not before it; skipping the dependents of a skipped package
+# keeps the shard honest instead of re-deriving the same chain every run.
+rqt_multiplot
+rqt_gnss_skyview

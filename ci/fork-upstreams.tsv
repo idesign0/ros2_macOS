@@ -94,6 +94,7 @@ ros-planning/spatio_temporal_voxel_layer	https://github.com/SteveMacenski/spatio
 ros-tooling/hatchbed_common	https://github.com/hatchbed/hatchbed_common.git
 ros-visualization/etsi_its_messages	https://github.com/ika-rwth-aachen/etsi_its_messages.git
 ros-visualization/foxglove-sdk	https://github.com/foxglove/foxglove-sdk.git
+ros-visualization/interactive_marker_twist_server	https://github.com/ros-visualization/interactive_marker_twist_server.git
 ros-visualization/play_motion_builder	https://github.com/pal-robotics/play_motion_builder.git
 ros-visualization/plotjuggler_ros	https://github.com/PlotJuggler/plotjuggler-ros-plugins.git
 ros-visualization/python_qt_binding	https://github.com/ros-visualization/python_qt_binding.git
