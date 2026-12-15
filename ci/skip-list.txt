@@ -1018,3 +1018,12 @@ plotjuggler
 # and a different frame model. Porting the CMake alone would only move the failure into the
 # compiler; the rewrite belongs upstream.
 qml_ros2_plugin
+
+# --- ros-planning shard, ROS 1 packages (2026-12-15) --------------------------------------
+# mir_actions, mir_description, mir_msgs (MiR robot support) and sdc21x0 (Neobotix motor
+# controller) are ROS 1: find_package(catkin REQUIRED), which does not exist in a ROS 2
+# workspace. Same case as the five in the ros2 shard; nothing about macOS is involved.
+mir_actions
+mir_description
+mir_msgs
+sdc21x0

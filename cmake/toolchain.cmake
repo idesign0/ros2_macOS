@@ -187,7 +187,10 @@ set(Python_INCLUDE_DIR "${Python3_INCLUDE_DIR}" CACHE PATH "" FORCE)
 # the vendored Boost for component "python3", which boost_vendor's CMake BoostConfig cannot map
 # ("Could not find ... boost_python3", lyrical 47687823349). roboplan_* reach eigenpy through
 # roboplan_core -> pinocchio.
-if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers|example-robot-data|example_robot_descriptions|roboplan_[a-z_]+)$")
+# crocoddyl, tsid and ndcurves (run 49231294443, ros-planning) reach eigenpy the same way:
+#   CMake Error at .../boost-1.89/lib/cmake/Boost-1.89.0/BoostConfig.cmake:67:
+#     Could not find a package configuration file provided by "boost_python3"
+if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers|example-robot-data|example_robot_descriptions|roboplan_[a-z_]+|crocoddyl|tsid|ndcurves)$")
     message(STATUS "Stitching Boost and Boost-Python for ${CMAKE_PROJECT_NAME}")
     set(Boost_INCLUDE_DIR "/opt/homebrew/opt/boost/include" CACHE PATH "" FORCE)
     # ci-boost-python-glob: brew bumps its python3 (3.11 -> 3.14 -> 3.15 -> ...) and rebuilds
