@@ -495,7 +495,7 @@ agnocast_e2e_test
 agnocast_sample_application
 
 # gpsd_client: depends on libgps -- no macOS Find module/formula in this tree. Skip.
-gpsd_client
+# gpsd_client: UN-SKIPPED 2026-12-15 (brew gpsd provides libgps; see the note at the end of this file)
 
 # irobot_create_gz_plugins: depends on gz_gui_vendor -- not a package in this tree. Skip.
 irobot_create_gz_plugins
@@ -967,3 +967,23 @@ plansys2
 # glew 2.3.1: it fails at each of the three points in turn before, and builds clean after.
 # Runtime untested (needs a display plus hardware or a model). schunk_svh_simulation is in
 # humble's tree only. Upstream PR pending (PRABLE list).
+
+# --- gpsd_client un-skipped 2026-12-15 ----------------------------------------------------
+# The reason on file was "depends on libgps -- no macOS Find module/formula in this tree".
+# Homebrew core HAS it: the `gpsd` formula (3.27.5 here, 3.28 in core) ships gps.h,
+# libgpsmm.h, libgps.dylib AND libgps.pc, is NOT keg-only, and links its pkgconfig file into
+# /opt/homebrew/lib/pkgconfig -- and the bottle is arm64_golden_gate, i.e. macOS 26, which is
+# what the runners use. The package needed no patch at all: id_gps_umd@ros2-devel's
+# gpsd_client/CMakeLists.txt already does find_library(libgps_LIBRARIES NAMES gps) with a
+# pkg-config fallback. So the only thing missing was the formula.
+# `gpsd` added to BREW_BASE in both workflows that define it (macos-humble-layered.yml and
+# package-smoke-humble.yml -- they must agree, or the smoke run builds against a different
+# base). Verified locally against the ros2-humble 26.12.10.11 keg with brew gpsd installed:
+# gps_msgs builds, then gpsd_client builds and installs libgpsd_client.dylib.
+# Caveat, deliberately recorded: that build used -DBUILD_TESTING=OFF. With tests on, the four
+# gtest executables upstream added in "Adding raw GPSd logging (#133)" fail to link in a bare
+# local environment (undefined testing::internal::MakeAndRegisterTestInfo) -- gtest resolves
+# through the keg's ament_cmake_gtest/gtest_vendor in CI, where other packages' tests do
+# build, so this is expected to be a harness artefact rather than a package problem. If the
+# domain shard fails on exactly those four test targets, that is what it is.
+# Shard line already present (dom_gzsim).
