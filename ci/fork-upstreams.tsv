@@ -127,6 +127,7 @@ ros2/rviz	https://github.com/ros2/rviz.git
 ros2/yaml_cpp_vendor	https://github.com/ros2/yaml_cpp_vendor.git
 ros2_control/kuka_drivers	https://github.com/kroshu/kuka_drivers.git
 ros2_control/mujoco_ros2_control	https://github.com/ros-controls/mujoco_ros2_control.git
+ros2_control/onnxruntime_vendor	https://github.com/ros-controls/onnxruntime_vendor.git
 ros2_control/realtime_tools	https://github.com/ros-controls/realtime_tools.git
 ros2_control/ros2_control	https://github.com/ros-controls/ros2_control.git
 ros2_control/ros2_control_cmake	https://github.com/ros-controls/ros2_control_cmake.git

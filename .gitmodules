@@ -2548,7 +2548,7 @@
 	branch = humble-devel
 [submodule "ros2_control/onnxruntime_vendor"]
 	path = ros2_control/onnxruntime_vendor
-	url = https://github.com/ros-controls/onnxruntime_vendor.git
+	url = https://github.com/idesign0/id_onnxruntime_vendor.git
 	branch = main
 [submodule "ros2_control/pal_gripper"]
 	path = ros2_control/pal_gripper
