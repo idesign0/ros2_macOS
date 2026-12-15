@@ -2168,7 +2168,7 @@
 	branch = main
 [submodule "ros-visualization/polygon_ros"]
 	path = ros-visualization/polygon_ros
-	url = https://github.com/MetroRobots/polygon_ros.git
+	url = https://github.com/idesign0/id_polygon_ros.git
 	branch = main
 [submodule "ros-visualization/py_trees_js"]
 	path = ros-visualization/py_trees_js
