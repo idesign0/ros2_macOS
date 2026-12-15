@@ -338,6 +338,8 @@ jobs:
           brew unlink ceres-solver || true
           for f in $BREW_UNLINK_EXTRA; do brew unlink "$f" || true; done
           echo "unlink done"
+      - name: Repair bottles with an absent baked SDK path
+        run: bash ci/fix-stale-sdk-paths.sh
       - name: Restore ccache
         uses: actions/cache@v4
         with:
@@ -615,6 +617,8 @@ jobs:
           brew unlink ceres-solver || true
           for f in $BREW_UNLINK_EXTRA; do brew unlink "$f" || true; done
           echo "unlink done"
+      - name: Repair bottles with an absent baked SDK path
+        run: bash ci/fix-stale-sdk-paths.sh
       - name: Restore ccache
         uses: actions/cache@v4
         with:
@@ -845,6 +849,8 @@ jobs:
           brew unlink ceres-solver || true
           for f in $BREW_UNLINK_EXTRA; do brew unlink "$f" || true; done
           echo "unlink done"
+      - name: Repair bottles with an absent baked SDK path
+        run: bash ci/fix-stale-sdk-paths.sh
       - name: Restore ccache
         uses: actions/cache@v4
         with:
@@ -1080,6 +1086,8 @@ jobs:
           brew unlink ceres-solver || true
           for f in $BREW_UNLINK_EXTRA; do brew unlink "$f" || true; done
           echo "unlink done"
+      - name: Repair bottles with an absent baked SDK path
+        run: bash ci/fix-stale-sdk-paths.sh
       - name: Restore ccache
         uses: actions/cache@v4
         with:
