@@ -887,3 +887,21 @@ rqt_gui_cpp
 # stack plus brew rtabmap. Its siblings rtabmap_conversions and rtabmap_ros are already in
 # dom_ros-planning and build; a shard line is added next to them. If it fails, re-skip with
 # the real error (and note that on humble/jazzy/kilted the original reason still stands).
+
+# --- adi_imu / adi_iio: reason corrected 2026-12-15 ---------------------------------------
+# Both were filed under "Linux serial / ioctls". Neither uses serial ioctls: they are
+# libiio clients. adi_imu (analogdevicesinc/imu_ros2) does `#include <iio.h>` in
+# include/adi_imu/iio_wrapper.h and `find_library(LIBIIO_LIBRARIES iio)`; adi_iio is the same
+# story. Checked 2026-12-15:
+#   * libiio is NOT in homebrew-core, but it is NOT Linux-only either -- upstream
+#     analogdevicesinc/libiio has a _macos-builds.yml CI workflow and ships macOS 13-arm64/14/15
+#     packages for v1.0. Built it here from the master tip with -DOSX_FRAMEWORK=OFF: it
+#     configures and `cmake --build --target iio` produces libiio.dylib (1.1.0) cleanly.
+#   * BUT libiio 1.x moved the header to include/iio/iio.h and offers the 0.x API only through
+#     a separate iio-compat library with its own iio-compat.h. These packages want plain
+#     <iio.h>, i.e. libiio 0.x. So vendoring would mean pinning the OLD major (v0.25 branch).
+#   * libiio's own install rules on macOS also drive `pkgbuild`/`installer` and fail outside a
+#     .pkg flow, so a vendor package would have to install the dylib and headers itself.
+# Verdict: possible, not impossible -- but it means vendoring an old major of a C library for
+# hardware that cannot be exercised on macOS CI anyway. Left skipped deliberately; revisit if
+# someone actually wants ADI IMU support on a Mac.
