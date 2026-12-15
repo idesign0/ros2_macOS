@@ -905,3 +905,27 @@ rqt_gui_cpp
 # Verdict: possible, not impossible -- but it means vendoring an old major of a C library for
 # hardware that cannot be exercised on macOS CI anyway. Left skipped deliberately; revisit if
 # someone actually wants ADI IMU support on a Mac.
+
+# --- ros2_control Rolling handle API: three hardware drivers not migrated (2026-12-15) ----
+# ros2_control's Rolling hardware_interface removed the three-argument
+#   Handle(name, interface_name, double * value_ptr)
+# constructors: handle.hpp now offers only Handle(const InterfaceDescription &) plus the
+# deprecated single-name forms, and the framework -- not the driver -- owns the value, which
+# is read and written through set_value()/get_optional(). Drivers that still export
+#   state_interfaces.emplace_back(StateInterface(name, iface, &my_double));
+# therefore fail to compile:
+#   error: no matching constructor for initialization of 'hardware_interface::CommandInterface'
+#   note: candidate constructor not viable: requires single argument, but 3 were provided
+# Verified in the sources of all three, and in the installed handle.hpp of this distro
+# (run 49231294443 base-2b for dynamixel_hardware_interface; the other two failed in the
+# ros-drivers and moveit shards of the same run):
+#   dynamixel_hardware_interface  (ROBOTIS-GIT)   47 uses of its value_ptr_vec storage
+#   dynamixel_hardware            (dynamixel-community)
+#   turtlebot3_manipulation_hardware (ROBOTIS-GIT, via id_turtlebot3_manipulation)
+# This is NOT a macOS problem -- each would fail the same way on Linux Rolling -- and the fix
+# is a real driver refactor onto InterfaceDescription, which cannot be validated without the
+# hardware. Skipped here with that reason rather than left as a recurring red; report upstream
+# and drop the entries when each project migrates.
+dynamixel_hardware_interface
+dynamixel_hardware
+turtlebot3_manipulation_hardware
