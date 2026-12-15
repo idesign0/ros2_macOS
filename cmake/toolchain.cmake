@@ -616,6 +616,15 @@ if(CI_QT_MAJOR STREQUAL "6")
   unset(Qt5_DIR CACHE)
   set(CMAKE_DISABLE_FIND_PACKAGE_Qt5 ON CACHE BOOL "Qt 6 distro" FORCE)
   set(CMAKE_PREFIX_PATH "${QT6_PREFIX};${QT_ADDITIONAL_PACKAGES_PREFIX_PATH};${CMAKE_PREFIX_PATH}" CACHE PATH "Qt CMake paths" FORCE)
+  # Say what Qt this configure will see. Several Qt6-distro packages failed in run
+  # 49231294443 at a *Qt5* fallback (rviz_2d_overlay_plugins, polygon_rviz_plugins,
+  # qml_ros2_plugin: "find_package for module Qt5 called with REQUIRED, but
+  # CMAKE_DISABLE_FIND_PACKAGE_Qt5 is enabled"), which they only reach when
+  # find_package(Qt6) has already failed -- and the same find succeeds under this toolchain
+  # locally. Without this line there is no way to tell from a job log whether Qt6 was
+  # reachable at all, so the next run records it per package.
+  message(STATUS "ci-qt: major=${CI_QT_MAJOR} QT6_PREFIX=${QT6_PREFIX} Qt6_DIR=${Qt6_DIR} "
+                 "extra=${QT_ADDITIONAL_PACKAGES_PREFIX_PATH}")
   set(ENV{PATH} "${QT6_PREFIX}/bin:${QT6_PREFIX}/share/qt/libexec:$ENV{PATH}")
 else()
 set(CMAKE_PREFIX_PATH "${QT5_PREFIX}/lib/cmake;${CMAKE_PREFIX_PATH}" CACHE PATH "Qt CMake paths" FORCE)
