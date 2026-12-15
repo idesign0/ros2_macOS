@@ -59,3 +59,7 @@ tracetools_acceleration
 tracetools_analysis
 unbag
 vitis_common
+# un-skipped 2026-12-15: the macro it needs (ament_nodl_register) comes from ros-tooling/nodl,
+# which only this tree carries; it had no shard line because skipped packages are dropped
+# before gen_shards.py runs.
+ros2launch_security_examples

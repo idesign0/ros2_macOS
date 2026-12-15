@@ -347,7 +347,7 @@ ecal
 # CMake macro is not provided (ament_nodl's cmake extension isn't registered on macOS) ->
 # "Unknown CMake command ament_nodl_register". Niche security EXAMPLE demonstrating NoDL-based
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
-ros2launch_security_examples
+# ros2launch_security_examples: UN-SKIPPED 2026-12-15 (this tree has the ament_nodl that provides the macro; see the note at the end of this file)
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
 # aruco_opencv: UN-SKIPPED 2026-12-14 (rolling's image_transport has the overload it needs; see the note at the end of this file)
 
@@ -827,3 +827,30 @@ rqt_gui_cpp
 # against its own keg (humble/jazzy; rolling against kilted, the closest available).
 # RUNTIME is untested: it needs a real EtherCAT slave, and pcap on macOS needs privileged
 # access to /dev/bpf*. Upstream PR pending (PRABLE list).
+
+# --- nodl work 2026-12-15 (lyrical) ------------------------------------------------------
+# 1. ament/nodl -> idesign0/id_nodl @ main 10acbce. nodl_observe was the ONLY failure of
+#    base-2a in run 49231294443 (246 packages), and it was a link flag:
+#      nodl_observe/CMakeLists.txt adds -Wl,--no-undefined for GCC *and* any Clang, but
+#      Apple's linker has no such option -> "ld: unknown options: --no-undefined" and
+#      libnodl_observe.dylib cannot link. The fork guards it with NOT APPLE; nothing is lost,
+#      since erroring on undefined symbols is Apple's default (its own spelling,
+#      -Wl,-undefined,error, only earns a "deprecated" warning). Verified directly on this
+#      toolchain: `clang t.c -Wl,--no-undefined` fails with that exact message.
+# 2. ros2launch_security_examples un-skipped HERE ONLY. Its recorded reason -- find_package
+#    (ament_nodl) succeeds but ament_nodl_register is not provided -- is a package-identity
+#    problem, not a macOS one: there are two different projects called ament_nodl.
+#    humble/jazzy/kilted carry ubuntu-robotics/ament_nodl, which provides
+#    nodl_export_node_description_file and NO ament_nodl_register; the macro lives in
+#    ros-tooling/nodl's ament_nodl (ament_nodl/cmake/ament_nodl_register.cmake), and THIS tree
+#    is the only one that carries ros-tooling/nodl. So the macro is available here.
+#    NOT verified by a build: the package needs ament_nodl + nodl_common_interfaces + ros2nodl
+#    installed, and no keg on this machine ships them. Shard line added to dom_ros-tooling
+#    next to ros2launch_security. Re-skip with the real error if it fails.
+# OPEN, lyrical: in run 49231294443 colcon never STARTED ament_nodl, ros2nodl or
+# nodl_common_interfaces, although all three are on their own lines in base_2a.txt (195, 219,
+# 253) and all three have a package.xml at the checked-out main tip -- which is why
+# nodl_generator_cpp/_py then failed in base-2b with "Failed to find ... share/{ros2nodl,
+# ament_nodl,nodl_common_interfaces}/package.sh". nodl_observe, from the same repo, WAS
+# started, so the checkout is fine. Not yet explained; the next run (with the fork in place)
+# will show whether it persists.

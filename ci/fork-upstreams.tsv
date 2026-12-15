@@ -31,6 +31,7 @@
 # verified: shares commit f8b2cca2 with ros2/rmw on branch kilted
 aerial/mavros	https://github.com/mavlink/mavros.git
 aerial/webots_ros2	https://github.com/cyberbotics/webots_ros2.git
+ament/nodl	https://github.com/ros-tooling/nodl.git
 ament/ros2_medkit	https://github.com/selfpatch/ros2_medkit.git
 eProsima/Fast-DDS	https://github.com/eProsima/Fast-DDS.git
 fleet/rmf_traffic_editor	https://github.com/open-rmf/rmf_traffic_editor.git

@@ -124,7 +124,7 @@
 	branch = master
 [submodule "ament/nodl"]
 	path = ament/nodl
-	url = https://github.com/ros-tooling/nodl.git
+	url = https://github.com/idesign0/id_nodl.git
 	branch = main
 [submodule "ament/open3d_vendor"]
 	path = ament/open3d_vendor
