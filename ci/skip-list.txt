@@ -1004,3 +1004,17 @@ rqt_gnss_skyview
 # events), so this is a rewrite of the class rather than a shim. Skipped until upstream has a
 # portable watcher; the rest of rqml follows it.
 rqml_core
+
+# --- Qt5 applications in a Qt6-only distro (2026-12-15) -----------------------------------
+# plotjuggler: a Qt5 application, not a plugin with a Qt5 line in it -- 99 Qt5 references, 19
+# of them in the top-level CMakeLists (qt5_wrap_cpp/qt5_wrap_ui throughout, and
+# find_package(Qt5 REQUIRED) in DataStreamFoxgloveBridge and DataStreamPlotJugglerBridge,
+# which is where this run stopped). Upstream's 3.x line is Qt5; their Qt6 work is a separate
+# effort. Nothing here can make it configure where Qt5 is deliberately unfindable.
+plotjuggler
+# qml_ros2_plugin: pins Qt5 in CMake (10 references, mechanical) BUT its image-transport to
+# QML path is built on QAbstractVideoSurface and QVideoSurfaceFormat (8 uses in
+# image_transport_subscription.cpp alone), which Qt 6 removed outright in favour of QVideoSink
+# and a different frame model. Porting the CMake alone would only move the failure into the
+# compiler; the rewrite belongs upstream.
+qml_ros2_plugin
