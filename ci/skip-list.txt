@@ -30,7 +30,7 @@ v4l2_camera
 # rplidar_driver: UN-SKIPPED 2026-12-14 (id_rplidar_driver@main 10c3cd1c (same branch jazzy builds); see the note at the end of this file)
 
 # Other Linux-only kernel/sysfs interfaces.
-synapticon_ros2_control
+# synapticon_ros2_control: UN-SKIPPED 2026-12-15 (SOEM macosx layer in id_synapticon_ros2_control; see the note at the end of this file)
 # libbno055_linux: UN-SKIPPED 2026-12-15 (clang + create_service fixes in id_libbno055_linux@main; see the note at the end of this file)
 adi_imu
 
@@ -808,3 +808,22 @@ rqt_gui_cpp
 # ros2-jazzy 26.12.13.19 (28.1) and ros2-kilted 26.12.10.29 (29.5): fails on all three before,
 # builds clean on all three after. No lyrical keg exists; kilted's rclcpp 29.5 is the closest and it builds there, so this one rests on that.
 # Upstream PR pending (PRABLE list).
+
+# --- synapticon_ros2_control un-skipped 2026-12-15 ---------------------------------------
+# Filed under "Linux serial / ioctls", which was not it: the package is EtherCAT, and it
+# vendors SOEM in src/soem with CMakeLists hardcoding `set(OS "linux")` +
+# `set(OS_LIBS pthread rt)`. On macOS that compiles SOEM's Linux platform layer (AF_PACKET
+# raw socket) and links librt -- neither exists there. SOEM 1.4.0, the vendored version,
+# ships its own macOS layer, and the package's GLOBs already pick the platform by ${OS}.
+# Fixed at the source in idesign0/id_synapticon_ros2_control (rolling 4bd4325f): the six SOEM v1.4.0
+# macosx files are vendored under src/osal/macosx and src/oshw/macosx (master has since
+# dropped the non-Linux layers, so they come from the tag), and the platform is chosen per
+# host -- APPLE -> OS=macosx with OS_LIBS=pthread pcap, everything else unchanged. The macOS
+# layer reaches the NIC through libpcap (pcap_open_live/pcap_sendpacket), which macOS has in
+# the base system.
+# Compile-tested in a clean environment (macOS 27.2 arm64, Apple clang 21) against
+# ros2-kilted 26.12.10.29: the Linux layer fails on <linux/if_packet.h> and -lrt, the macosx layer builds
+# synapticon_soem + synapticon_ros2_control clean. Each distro branch of the repo was tested
+# against its own keg (humble/jazzy; rolling against kilted, the closest available).
+# RUNTIME is untested: it needs a real EtherCAT slave, and pcap on macOS needs privileged
+# access to /dev/bpf*. Upstream PR pending (PRABLE list).

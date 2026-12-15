@@ -2948,7 +2948,7 @@
 	branch = main
 [submodule "ros2_control/synapticon_ros2_control"]
 	path = ros2_control/synapticon_ros2_control
-	url = https://github.com/synapticon/synapticon_ros2_control.git
+	url = https://github.com/idesign0/id_synapticon_ros2_control.git
 	branch = rolling
 [submodule "ros2_control/topic_based_hardware_interfaces"]
 	path = ros2_control/topic_based_hardware_interfaces

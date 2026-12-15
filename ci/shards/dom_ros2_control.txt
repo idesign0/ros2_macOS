@@ -28,3 +28,6 @@ ros2_controllers_test_nodes
 rqt_controller_manager
 rqt_joint_trajectory_controller
 soar_ros
+# un-skipped 2026-12-15: no shard line, because a skipped package is dropped from the graph
+# before gen_shards.py lays out the shards.
+synapticon_ros2_control
