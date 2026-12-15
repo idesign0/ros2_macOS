@@ -944,3 +944,11 @@ tobas_udev
 # Handle(name, iface, double*) ctor and overrides signatures that changed with it. Same
 # upstream-migration case, same reasoning: not macOS-specific, not verifiable without Webots.
 webots_ros2_control
+
+# cuda_buffer: FindCUDAToolkit cannot find nvcc, and never will -- NVIDIA ships no CUDA
+# toolkit for Apple silicon and none for macOS since 11.6 on Intel. The package is a CUDA
+# device-memory buffer backend; there is nothing to point it at (Metal/MPS is a different
+# API). Its dependents cuda_buffer_backend and cuda_buffer_py follow it.
+#   CMake Error at FindCUDAToolkit.cmake:965: Could not find `nvcc` executable in any searched
+#   paths
+cuda_buffer
