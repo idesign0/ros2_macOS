@@ -14,6 +14,11 @@ aruco_ros
 bag2_to_image
 camera_info_manager_py
 camera_ros
+# jsk_ros1_ros2_compat: eleven packages in this shard do find_package(jsk_ros1_ros2_compat)
+# and all of them failed on it -- the package lives in jsk-ros-pkg/jsk_common, which was not in
+# the tree at all. The repo is now a submodule; only this one package of it is listed, since a
+# shard is an allow-list and the rest of jsk_common is ROS 1.
+jsk_ros1_ros2_compat
 chaplus_ros
 emotion_analyzer
 event_camera_codecs

@@ -1406,6 +1406,10 @@
 	path = ros-perception/vision/image_transport_plugins
 	url = https://github.com/ros-perception/image_transport_plugins.git
 	branch = lyrical
+[submodule "ros-perception/vision/jsk_common"]
+	path = ros-perception/vision/jsk_common
+	url = https://github.com/jsk-ros-pkg/jsk_common.git
+	branch = master
 [submodule "ros-perception/vision/jsk_3rdparty"]
 	path = ros-perception/vision/jsk_3rdparty
 	url = https://github.com/jsk-ros-pkg/jsk_3rdparty.git

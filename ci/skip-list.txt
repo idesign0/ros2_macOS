@@ -1037,3 +1037,10 @@ pfs
 # game controllers through IOKit HID or GameController.framework, which is a different model
 # (no js_event stream), so this is a rewrite of the reader, not a shim.
 tuw_gamepad
+
+# respeaker_ros: its uv venv pulls pixel-ring -> spidev, which compiles against
+# <linux/spi/spidev.h>. SPI is exposed through /dev/spidev on Linux and not at all on macOS,
+# so the ReSpeaker LED ring cannot be driven here; the package is the only one of the eleven
+# jsk_ros1_ros2_compat consumers that does not build once that package is present.
+#   error: ... 'linux/spi/spidev.h' ... uv sync --frozen --no-dev failed for respeaker_ros
+respeaker_ros
