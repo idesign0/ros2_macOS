@@ -444,7 +444,7 @@ canopen_fake_slaves
 # process would be unsound even if it linked. This only became visible in run 35777232883 once
 # rtabmap_conversions itself started building (the VTK 9.7 Qt6::OpenGLWidgets stub). Skip until brew
 # rtabmap is Qt5-built or rtabmap_conversions stops exporting rtabmap::gui.
-rtabmap_rviz_plugins
+# rtabmap_rviz_plugins: UN-SKIPPED 2026-12-15 (this distro IS Qt6, so the conflict cannot arise; see the note at the end of this file)
 
 # --- second-order cascade from the mrpt/mola re-skips (observed in run 35983461657) -------
 # Skipping the 8 mrpt_libros_bridge consumers made THEIR consumers fail visibly. Note the
@@ -874,3 +874,16 @@ rqt_gui_cpp
 # probe project's find_package(onnxruntime_vendor) then gets onnxruntime::onnxruntime with an
 # IMPORTED_LOCATION that exists on disk. Nothing in the tree consumes it yet.
 # Upstream PR pending (PRABLE list).
+
+# --- rtabmap_rviz_plugins un-skipped 2026-12-15 (lyrical) --------------------------------
+# The recorded reason is explicitly about a Qt5 distro: brew ships a Qt6-built rtabmap whose
+# RTABMapConfig.cmake hard-requires Qt6, "Qt6 is deliberately disabled for this project in
+# cmake/toolchain.cmake", and "the base rviz stack here is Qt5", so the two were mutually
+# exclusive. Neither half holds on lyrical: ci/distro/lyrical.env sets QT_MAJOR=6, the rviz
+# stack is Qt6, and the toolchain's CMAKE_DISABLE_FIND_PACKAGE_Qt6 block is gated on
+# CI_QT_MAJOR STREQUAL "5" so it never fires here. A Qt6 plugin against a Qt6 rtabmap is
+# exactly the supported combination.
+# NOT verified by a build -- there is no lyrical keg, and reproducing it needs the Qt6 rviz
+# stack plus brew rtabmap. Its siblings rtabmap_conversions and rtabmap_ros are already in
+# dom_ros-planning and build; a shard line is added next to them. If it fails, re-skip with
+# the real error (and note that on humble/jazzy/kilted the original reason still stands).

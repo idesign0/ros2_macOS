@@ -371,3 +371,6 @@ mvsim
 # un-skipped 2026-12-14: had no shard line because it was skipped when the shards were
 # generated; every nav2_* dependency it declares is built on this branch.
 nav2_system_tests
+# un-skipped 2026-12-15: Qt6 distro, so the Qt5-vs-Qt6 rtabmap conflict does not apply here;
+# it had no shard line because a skipped package is dropped before gen_shards.py runs.
+rtabmap_rviz_plugins
