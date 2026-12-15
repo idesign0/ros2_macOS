@@ -684,7 +684,7 @@
 	branch = ros2
 [submodule "moveit/snowbot_operating_system"]
 	path = moveit/snowbot_operating_system
-	url = https://github.com/PickNikRobotics/snowbot_operating_system.git
+	url = https://github.com/idesign0/id_snowbot_operating_system.git
 	branch = ros2
 [submodule "moveit/srdfdom"]
 	path = moveit/srdfdom
