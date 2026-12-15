@@ -300,7 +300,7 @@
 	branch = lyrical
 [submodule "fleet/rmf_simulation"]
 	path = fleet/rmf_simulation
-	url = https://github.com/open-rmf/rmf_simulation.git
+	url = https://github.com/idesign0/id_rmf_simulation.git
 	branch = lyrical
 [submodule "fleet/rmf_task"]
 	path = fleet/rmf_task

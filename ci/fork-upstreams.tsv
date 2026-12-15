@@ -36,6 +36,7 @@ ament/nodl	https://github.com/ros-tooling/nodl.git
 ament/ros2_medkit	https://github.com/selfpatch/ros2_medkit.git
 ament/rosidl_buffer_backends	https://github.com/ros2/rosidl_buffer_backends.git
 eProsima/Fast-DDS	https://github.com/eProsima/Fast-DDS.git
+fleet/rmf_simulation	https://github.com/open-rmf/rmf_simulation.git
 fleet/rmf_traffic	https://github.com/open-rmf/rmf_traffic.git
 fleet/rmf_traffic_editor	https://github.com/open-rmf/rmf_traffic_editor.git
 gazebo-release/gz_ogre_next_vendor	https://github.com/gazebo-release/gz_ogre_next_vendor.git

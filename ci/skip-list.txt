@@ -959,3 +959,14 @@ cuda_buffer
 # Classic and has no gz equivalent here.
 #   CMake Error: Could not find a package configuration file provided by "gazebo_ros"
 aws_robomaker_small_warehouse_world
+
+# rmf_traffic_editor: find_package(Qt5 REQUIRED) in a Qt6-only distro. cmake/toolchain.cmake
+# makes Qt5 unfindable here on purpose (CI_QT_MAJOR=6: no Qt5 on the prefix path and no
+# Qt5_DIR), because every versionless find_package(QT NAMES Qt6 Qt5) in the tree has to land
+# on the same major as the base; the package cannot opt out of that:
+#   CMake Error: find_package for module Qt5 called with REQUIRED, but
+#   CMAKE_DISABLE_FIND_PACKAGE_Qt5 is enabled. A REQUIRED package cannot be disabled.
+# It is the desktop traffic-editor GUI (Qt Widgets), and porting it to Qt6 is upstream work
+# that cannot be validated here. Its python sibling rmf_building_map_tools needs no Qt and
+# still builds -- that is the part rmf_demos_maps and the nav-graph generation depend on.
+rmf_traffic_editor
