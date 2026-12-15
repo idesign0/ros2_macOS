@@ -2133,7 +2133,7 @@
 [submodule "ros-visualization/jsk_visualization"]
 	path = ros-visualization/jsk_visualization
 	url = https://github.com/jsk-ros-pkg/jsk_visualization.git
-	branch = master
+	branch = ros2
 [submodule "ros-visualization/log_view"]
 	path = ros-visualization/log_view
 	url = https://github.com/hatchbed/log_view.git
