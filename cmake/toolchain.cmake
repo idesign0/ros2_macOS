@@ -544,6 +544,17 @@ set(QT5_PREFIX "/opt/homebrew/opt/qt@5" CACHE PATH "Qt5 prefix path")
 
 # Qt6 path (for Ignition Gazebo)
 set(Qt6_DIR "/opt/homebrew/opt/qt/lib/cmake/Qt6" CACHE PATH "Qt6 CMake path")
+# ncurses is keg-only (provided_by_macos), and macOS's own curses is not the wide build:
+# a package that sets CURSES_NEED_NCURSES/CURSES_NEED_WIDE before find_package(Curses) gets
+# "Could NOT find Curses (missing: CURSES_INCLUDE_PATH)" even though the SDK has curses.h
+# (log_view, run 49231294443). Homebrew's ncurses is built --enable-widec and installs
+# include/ncursesw (symlinked as include/ncurses) plus ncursesw.pc, so putting the keg on the
+# prefix path is all FindCurses needs. EXISTS-guarded: without the formula nothing changes.
+if(EXISTS "/opt/homebrew/opt/ncurses/include")
+  set(CMAKE_PREFIX_PATH "/opt/homebrew/opt/ncurses;${CMAKE_PREFIX_PATH}"
+      CACHE PATH "keg-only ncurses (wide build) for CURSES_NEED_WIDE consumers" FORCE)
+endif()
+
 set(QT6_PREFIX "/opt/homebrew/opt/qt" CACHE PATH "Qt6 prefix path")
 
 # ci-qt6-keg: Homebrew MODULARISED Qt6 at 6.12.0, with two consequences.

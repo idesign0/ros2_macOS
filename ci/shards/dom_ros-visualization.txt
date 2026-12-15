@@ -48,6 +48,9 @@ fluent_rviz
 foxglove_bridge
 foxglove_msgs
 gsplat_publisher
+# gsplat_msgs: was in no shard, so it never built and gsplat_rviz_plugin could not find
+# it (same repo). Must come before the plugin.
+gsplat_msgs
 gsplat_rviz_plugin
 interactive_marker_twist_server
 jsk_visualization
