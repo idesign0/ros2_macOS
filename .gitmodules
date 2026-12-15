@@ -2880,8 +2880,8 @@
 	branch = main
 [submodule "ros2_control/easynav"]
 	path = ros2_control/easynav
-	url = https://github.com/EasyNavigation/EasyNavigation.git
-	branch = lyrical
+	url = https://github.com/idesign0/id_EasyNavigation.git
+	branch = pr-pluginswitcher-template-keyword-lyrical
 [submodule "ros2_control/filters"]
 	path = ros2_control/filters
 	url = https://github.com/ros/filters.git

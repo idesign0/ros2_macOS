@@ -98,6 +98,7 @@ ros2/interfaces/camera_aravis2	https://github.com/FraunhoferIOSB/camera_aravis2.
 ros2/interfaces/motion_capture_tracking	https://github.com/IMRCLab/motion_capture_tracking.git
 ros2/rmw	https://github.com/ros2/rmw.git
 ros2/rviz	https://github.com/ros2/rviz.git
+ros2_control/easynav	https://github.com/EasyNavigation/EasyNavigation.git
 ros2_control/mujoco_ros2_control	https://github.com/ros-controls/mujoco_ros2_control.git
 ros2_control/onnxruntime_vendor	https://github.com/ros-controls/onnxruntime_vendor.git
 ros2_control/ros2_control	https://github.com/ros-controls/ros2_control.git
