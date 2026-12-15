@@ -1044,3 +1044,16 @@ tuw_gamepad
 # jsk_ros1_ros2_compat consumers that does not build once that package is present.
 #   error: ... 'linux/spi/spidev.h' ... uv sync --frozen --no-dev failed for respeaker_ros
 respeaker_ros
+
+# camera_ros: pkg-config libcamera>=0.1. libcamera is the Linux camera stack -- it is built on
+# V4L2/media-controller and has no macOS port (AVFoundation is the platform's camera API and a
+# completely different model). Nothing to point the package at.
+camera_ros
+# aruco_markers: needs an OpenCV 4.7 migration, not a macOS fix -- it would fail the same way
+# on Linux with any OpenCV >= 4.7. The ArUco module moved into objdetect: opencv2/aruco/ no
+# longer has dictionary.hpp (4.13 keeps only aruco_calib.hpp and charuco.hpp),
+# cv::aruco::PREDEFINED_DICTIONARY_NAME is now PredefinedDictionaryType, and
+# DetectorParameters::create() is gone with Ptr<Dictionary> becoming a value type. I started
+# the migration and stopped: it reaches across utils, aruco_markers and the detector, and the
+# upstream rolling branch has not been updated, so the work belongs there.
+aruco_markers

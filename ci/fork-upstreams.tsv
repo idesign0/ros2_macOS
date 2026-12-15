@@ -73,8 +73,11 @@ ros-perception/laser_filters	https://github.com/ros-perception/laser_filters.git
 ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
 ros-perception/vision/event_camera_tools	https://github.com/ros-event-camera/event_camera_tools.git
 ros-perception/vision/event_image_reconstruction_fibar	https://github.com/ros-event-camera/event_image_reconstruction_fibar.git
+ros-perception/vision/jsk_3rdparty	https://github.com/jsk-ros-pkg/jsk_3rdparty.git
 ros-perception/vision/marti_common	https://github.com/swri-robotics/marti_common.git
 ros-perception/vision/rc_dynamics_api	https://github.com/roboception/rc_dynamics_api.git
+ros-perception/vision/rtsp_image_transport	https://github.com/fkie/rtsp_image_transport.git
+ros-perception/vision/turbojpeg_compressed_image_transport	https://github.com/wep21/turbojpeg_compressed_image_transport.git
 ros-planning/SMACC2	https://github.com/robosoft-ai/SMACC2.git
 ros-planning/beluga	https://github.com/Ekumen-OS/beluga.git
 ros-planning/cartographer	https://github.com/ros2/cartographer.git

@@ -1412,7 +1412,7 @@
 	branch = master
 [submodule "ros-perception/vision/jsk_3rdparty"]
 	path = ros-perception/vision/jsk_3rdparty
-	url = https://github.com/jsk-ros-pkg/jsk_3rdparty.git
+	url = https://github.com/idesign0/id_jsk_3rdparty.git
 	branch = master
 [submodule "ros-perception/vision/libcaer_vendor"]
 	path = ros-perception/vision/libcaer_vendor
@@ -1452,7 +1452,7 @@
 	branch = rolling
 [submodule "ros-perception/vision/rtsp_image_transport"]
 	path = ros-perception/vision/rtsp_image_transport
-	url = https://github.com/fkie/rtsp_image_transport.git
+	url = https://github.com/idesign0/id_rtsp_image_transport.git
 	branch = ros2
 [submodule "ros-perception/vision/soccer_interfaces"]
 	path = ros-perception/vision/soccer_interfaces
@@ -1460,7 +1460,7 @@
 	branch = rolling
 [submodule "ros-perception/vision/turbojpeg_compressed_image_transport"]
 	path = ros-perception/vision/turbojpeg_compressed_image_transport
-	url = https://github.com/wep21/turbojpeg_compressed_image_transport.git
+	url = https://github.com/idesign0/id_turbojpeg_compressed_image_transport.git
 	branch = rolling
 [submodule "ros-perception/vision/video_to_image_msg_publisher"]
 	path = ros-perception/vision/video_to_image_msg_publisher
