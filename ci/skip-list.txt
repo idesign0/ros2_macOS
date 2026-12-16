@@ -395,7 +395,16 @@ kuka_external_control_sdk
 # "Unknown CMake command ament_nodl_register". Niche security EXAMPLE demonstrating NoDL-based
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
 ros2launch_security_examples
-# aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
+# aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to
+# image_transport::create_publisher(*this, …), which takes an rclcpp::Node and has no Lifecycle
+# overload in this distro's image_transport:
+#   aruco_tracker.cpp:127:43: error: no viable conversion from 'aruco_opencv::ArucoTracker'
+#   to 'rclcpp::Node *'
+# This is specific to the branch kilted tracks (upstream's `ros2` development branch). On jazzy
+# and humble, which track release branches, the same publisher is a plain
+# create_publisher<sensor_msgs::msg::Image>("~/debug", 5) and the package builds -- both were
+# un-skipped on 2026-12-16 after being built against their kegs. Re-check here whenever the
+# tracked branch changes, or point kilted at a release branch once upstream makes one.
 aruco_opencv
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
