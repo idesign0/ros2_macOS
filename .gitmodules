@@ -1064,7 +1064,7 @@
 	branch = ros2
 [submodule "ros-drivers/lusb"]
 	path = ros-drivers/lusb
-	url = https://bitbucket.org/dataspeedinc/lusb.git
+	url = https://github.com/idesign0/id_lusb.git
 	branch = ros2
 [submodule "ros-drivers/metavision_driver"]
 	path = ros-drivers/metavision_driver

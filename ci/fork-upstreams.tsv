@@ -66,6 +66,7 @@ ros-drivers/libbno055_linux	https://github.com/lazytatzv/libbno055-linux.git
 ros-drivers/lidar/rplidar_driver	https://github.com/frozenreboot/rplidar_driver.git
 ros-drivers/lidar/sick_safetyscanners_base	https://github.com/SICKAG/sick_safetyscanners_base.git
 ros-drivers/lidar/sicks300_ros2	https://github.com/ajtudela/sicks300_ros2.git
+ros-drivers/lusb	https://bitbucket.org/dataspeedinc/lusb.git
 ros-drivers/metavision_driver	https://github.com/ros-event-camera/metavision_driver.git
 ros-drivers/mocap4ros2_vicon	https://github.com/MOCAP4ROS2-Project/mocap4ros2_vicon.git
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
