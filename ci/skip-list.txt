@@ -746,3 +746,8 @@ onnxruntime_vendor
 # skips because it queries the GitHub API. I cloned both to check rather than trusting the map's
 # silence -- worth repeating before deleting anything on this evidence.
 # Removed: adi_tmcl, clearpath_socketcan_interface, sicks300_ros2, adi_imu, cx_protobuf_plugin, kuka_rsi_driver, schunk_svh_library, qb_device_driver, psdk_wrapper, puma_motor_driver, lidar_situational_graphs, caret_trace, schunk_svh_simulation, warehouse_ros_mongo, rmf_building_sim_gz_classic_plugins, kuka_external_control_sdk
+# Correction: sixteen entries, not the seventeen the commit message says, and the count went
+# 173 -> 157. nerian_stereo was never in this branch's list -- it reached the probe report
+# because I passed it on the command line while testing the harness, the same way rqt_bag
+# did. The report is therefore not a pure reflection of the list; rows added by hand are
+# mixed in with rows read from it.
