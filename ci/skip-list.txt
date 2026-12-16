@@ -216,7 +216,6 @@ novatel_gps_driver
 novatel_oem7_driver
 
 # ur_client_library: bundled 3rdparty httplib uses accept4() (Linux-only syscall)
-ur_client_library
 
 # magnetic_model: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
 
@@ -231,7 +230,6 @@ rqt_image_overlay
 #     macOS-unsupportable library, so it is a permanent cascade, not an own error. ===
 # ur_robot_driver: find_package(ur_client_library REQUIRED) — ur_client_library is
 # skip-listed (bundled httplib uses accept4, Linux-only).
-ur_robot_driver
 # depthai_bridge: find_package(depthai) — Luxonis depthai-core SDK (skip-listed: Linux/USB vcpkg).
 depthai_bridge
 # spinnaker_synchronized_camera_driver: FLIR Spinnaker SDK, proprietary, no macOS/arm64
@@ -258,7 +256,6 @@ mapviz_plugins
 multires_image
 tile_map
 # ur_calibration: depends on ur_client_library (bundled httplib accept4, Linux-only, skipped).
-ur_calibration
 # === D-H triage (2026-09-04) ===
 # feetech_ros2_driver: pkg_check_modules(libserial) -- libserial has no current Homebrew
 # formula (deleted) and no vendored source; HW serial driver, no macOS path.
@@ -689,3 +686,14 @@ onnxruntime_vendor
 #   all fifteen packages build in one invocation (16 finished, 0 failed).
 # Submodule -> idesign0/id_phidgets_drivers @ kilted b36093c20.
 # Un-skipped: phidgets_api, phidgets_drivers, phidgets_accelerometer, phidgets_analog_inputs, phidgets_analog_outputs, phidgets_digital_inputs, phidgets_digital_outputs, phidgets_gyroscope, phidgets_high_speed_encoder, phidgets_ik, phidgets_magnetometer, phidgets_motors, phidgets_spatial, phidgets_stepper, phidgets_temperature
+
+# --- UN-SKIPPED 2026-12-16: the Universal Robots trio --------------------------------------
+# ur_client_library was skipped as "bundled 3rdparty httplib uses accept4() (Linux-only
+# syscall)", and ur_robot_driver and ur_calibration followed it as cascades. That cause was
+# removed on 2026-12-04 in our own fork -- idesign0/id_Universal_Robots_Client_Library @ master
+# 92b79ff, "fix(httplib): gate accept4 branch on __linux__ (macOS has no accept4)" -- which this
+# tree already points at. The skip simply outlived the fix, the same way the phidgets family did.
+#   Verified against the installed ros2-humble, ros2-jazzy and ros2-kilted kegs, each with its
+#   own branch's cmake/toolchain.cmake: ur_client_library builds on all three, and
+#   ur_robot_driver and ur_calibration build against it on all three.
+# Un-skipped: ur_client_library, ur_robot_driver, ur_calibration
