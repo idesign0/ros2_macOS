@@ -465,7 +465,6 @@ husarion_ugv_diagnostics
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
 ros2launch_security_examples
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
-aruco_opencv
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
@@ -789,3 +788,13 @@ onnxruntime_vendor
 #   own branch's cmake/toolchain.cmake: ur_client_library builds on all three, and
 #   ur_robot_driver and ur_calibration build against it on all three.
 # Un-skipped: ur_client_library, ur_robot_driver, ur_calibration
+
+# --- UN-SKIPPED 2026-12-16: aruco_opencv ---------------------------------------------------
+# The reason was 'aruco_tracker.cpp passes its LifecycleNode to
+# image_transport::create_publisher(rclcpp::Node*), which has no Lifecycle overload'. True of
+# upstream's `ros2` development branch; this distro tracks a release branch, where the same
+# publisher is a plain create_publisher<sensor_msgs::msg::Image>("~/debug", 5) and the problem
+# does not arise.
+#   Verified against the installed keg for this distro with its own toolchain: aruco_opencv
+#   builds. (It still fails on kilted, which tracks the `ros2` branch -- the entry stays there
+#   with that distinction recorded.)
