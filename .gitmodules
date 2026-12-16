@@ -1768,7 +1768,7 @@
 	branch = main
 [submodule "ros-drivers/phidgets_drivers"]
 	path = ros-drivers/phidgets_drivers
-	url = https://github.com/ros-drivers/phidgets_drivers.git
+	url = https://github.com/idesign0/id_phidgets_drivers.git
 	branch = humble
 [submodule "ros-drivers/raspimouse_description"]
 	path = ros-drivers/raspimouse_description

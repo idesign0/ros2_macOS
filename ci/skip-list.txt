@@ -135,21 +135,6 @@ kobuki_velocity_smoother
 # cluster cascades — same Lane 7 policy as usb_cam / rplidar_driver / rc_genicam_api.
 # phidgets_msgs is a pure message package with no HW dep -> deliberately NOT skipped.
 libphidget22
-phidgets_api
-phidgets_drivers
-phidgets_accelerometer
-phidgets_analog_inputs
-phidgets_analog_outputs
-phidgets_digital_inputs
-phidgets_digital_outputs
-phidgets_gyroscope
-phidgets_high_speed_encoder
-phidgets_ik
-phidgets_magnetometer
-phidgets_motors
-phidgets_spatial
-phidgets_stepper
-phidgets_temperature
 # ── Base reds triaged (2026-08-27):
 # rqt_image_view: find_package(qt_gui_cpp REQUIRED) — qt_gui_cpp is Qt-binding-skipped
 # above, so this is a permanent cascade, not an own error. Skip alongside it.
@@ -783,3 +768,16 @@ onnxruntime_vendor
 # another branch and never reached this one.
 #   Verified against the installed ros2-jazzy keg with that branch's toolchain: serial builds,
 #   and robotiq_driver builds against it.
+
+# --- UN-SKIPPED 2026-12-16: the phidgets cluster (15 packages) ------------------
+# The whole family was skipped because libphidget22's upstream source is the Linux tarball, which
+# has no macOS platform layer. That was true of the source, not of Phidgets: they publish macOS
+# builds as the Phidget22.dmg installer, and idesign0/id_phidgets_drivers downloads it
+# (SHA256-pinned), extracts Phidget22.framework without installing and builds against it. The fix
+# has been on the fork's kilted and lyrical branches since 2026-12-13 -- and on its humble
+# branch too -- while this tree still pointed at upstream, so lyrical has none of these entries
+# and this branch had all fifteen.
+#   Verified against the installed ros2-jazzy keg with this branch's toolchain: libphidget22 plus
+#   all fifteen packages build in one invocation (16 finished, 0 failed).
+# Submodule -> idesign0/id_phidgets_drivers @ humble 1500ec0c4.
+# Un-skipped: phidgets_api, phidgets_drivers, phidgets_accelerometer, phidgets_analog_inputs, phidgets_analog_outputs, phidgets_digital_inputs, phidgets_digital_outputs, phidgets_gyroscope, phidgets_high_speed_encoder, phidgets_ik, phidgets_magnetometer, phidgets_motors, phidgets_spatial, phidgets_stepper, phidgets_temperature
