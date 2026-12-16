@@ -241,7 +241,6 @@ plansys2_tools
 mapviz
 # robotiq_hardware_tests: find_package(serial REQUIRED) — wjwwood/serial not in tree
 # (robotiq_driver already skip-listed for the same missing dep).
-robotiq_hardware_tests
 # mqtt_client: find_library(PahoMqttC) — Eclipse Paho MQTT C/C++ has no current Homebrew
 # formula (paho-mqtt-c was deleted) and no vendored source; no macOS build path.
 mqtt_client
@@ -713,3 +712,11 @@ onnxruntime_vendor
 # On jazzy, where those packages do exist, they were cleared the same day by adding
 # ros-planning/px4_msgs and fixing two Linux-only interfaces in the agent watchdog.
 # Removed: cl_px4_mr, sm_cl_px4_mr_test_1, sm_cl_px4_mr_test_2
+
+# --- UN-SKIPPED 2026-12-16: robotiq_hardware_tests -----------------------------------------
+# It was skipped alongside robotiq_driver, which was cleared earlier today by adding
+# moveit/serial and pointing the repo at the fork that guards the libatomic link. With those in
+# place the test package builds too.
+#   Verified against the installed ros2-jazzy keg: serial, robotiq_driver and
+#   robotiq_hardware_tests build in one colcon invocation. (Checked once; the other distros use
+#   the same fork and the same serial package.)
