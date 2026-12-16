@@ -213,7 +213,6 @@ ign_rviz_common
 heaphook
 
 # metavision_driver: Prophesee Metavision SDK (openeb) — Linux-only event-camera SDK
-metavision_driver
 
 # depthai: Luxonis depthai-core via vcpkg — Linux/USB SDK, no macOS build
 depthai
@@ -848,3 +847,13 @@ onnxruntime_vendor
 # headers into "#include nested too deeply", which is exactly what the `brew unlink qtbase` in the
 # CI jobs prevents -- so the next run is the confirmation. Its seven dependents (multires_image,
 # tile_map and the rest) stay listed until mapviz is green there.
+
+# --- UN-SKIPPED 2026-12-16: metavision_driver -------------------------------------------------
+# Another fix we already owned and had never wired in. driver_ros2.cpp:404 passed the
+# trigger_out_period default as 100000L against an int64_t parameter; on Apple int64_t is
+# long long, not long, so template deduction failed ("deduced conflicting types for parameter
+# 'ParameterT'"). id_metavision_driver 82f4ef5 fixed that on the release branch, but .gitmodules
+# still pointed at the upstream repository, so CI kept building the unfixed code -- the same
+# pattern as the phidgets, UR and robotiq clusters earlier today. Repointed here.
+#   Verified against an installed ros2-jazzy keg: upstream fails to compile driver_ros2.cpp, the
+#   fork's release branch builds.
