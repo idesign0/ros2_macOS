@@ -241,13 +241,10 @@ novatel_oem7_driver
 ur_client_library
 
 # magnetic_model: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
-magnetic_model
 
 # magnetometer_pipeline: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
-magnetometer_pipeline
 
 # compass_interfaces: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
-compass_interfaces
 
 # rqt_image_overlay: depends on rqt_gui_cpp, which is already skip-listed
 # (needs Qt/python rqt bits not built in the brew base) -> cannot resolve its dep.
@@ -461,7 +458,6 @@ ign_rviz
 cx_bringup
 
 # compass_conversions: depends on compass_interfaces/magnetic_model (skip-listed) + cras_cpp_common (absent)
-compass_conversions
 
 # nebula_continental: depends on nebula_continental_hw_interfaces (skip-listed)
 nebula_continental
@@ -472,7 +468,6 @@ clearpath_diagnostics
 
 # magnetometer_compass: build-depends compass_conversions (skipped — needs compass_interfaces
 # -> cras_cpp_common, not in tree). Unsatisfiable cascade; skip.
-magnetometer_compass
 
 # agnocast_e2e_test / agnocast_sample_application: depend on agnocast_components + agnocastlib
 # (already skip-listed, Linux-only shared-mem IPC) -> cascade. Skip.
@@ -703,3 +698,17 @@ sm_cl_px4_mr_test_5
 # refuses Darwin outright ("onnxruntime_vendor: macOS (Darwin) is not supported."). Nothing in
 # the tree depends on it. Homebrew has onnxruntime (1.32) if a consumer ever needs it.
 onnxruntime_vendor
+
+# --- UN-SKIPPED 2026-12-16: the compass/magnetometer cluster ------------------------------
+# All five were skipped with "requires cras_cpp_common (ctu-vras common lib) which is not in
+# the tree -- cascade, cannot build". That was accurate and is now fixed by adding the library
+# rather than by skipping its consumers: ros2/interfaces/cras_ros_utils (idesign0/id_cras_ros_utils
+# @ ros2) carries cras_lint and cras_cpp_common, both of which build here -- the macOS fixes that
+# took (chrono durations, int64_t overloads, iconv, pthread_setname_np and three more) are in
+# that fork.
+# magnetic_model and compass_conversions additionally linked the bare name GeographicLib and
+# could not find its headers from a keg-only install; id_compass @ ros2 8a57b221 uses the
+# imported target and adds the find_package compass_conversions was missing.
+#   Verified against the installed ros2-jazzy keg with that distro's own toolchain: cras_lint,
+#   cras_cpp_common and all five compass packages build.
+# Un-skipped: compass_interfaces, compass_conversions, magnetic_model, magnetometer_pipeline, magnetometer_compass

@@ -14,6 +14,10 @@ camera_aravis2_msgs
 cheese
 cheese_interfaces
 compass_conversions
+# cras_lint, cras_cpp_common: the ctu-vras common library the five compass/magnetometer
+# packages need. It was simply not in the tree, which is what their skip said.
+cras_lint
+cras_cpp_common
 compass_interfaces
 composition
 cras_msgs
