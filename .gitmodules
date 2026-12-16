@@ -1324,7 +1324,7 @@
 	branch = kilted
 [submodule "ros-drivers/metavision_driver"]
 	path = ros-drivers/metavision_driver
-	url = https://github.com/ros-event-camera/metavision_driver.git
+	url = https://github.com/idesign0/id_metavision_driver.git
 	branch = release
 [submodule "micro_ros/micro_ros_diagnostics"]
 	path = micro_ros/micro_ros_diagnostics
