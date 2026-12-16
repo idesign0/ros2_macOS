@@ -27,8 +27,6 @@ rc_genicam_api
 #  plansys2_bringup [sched_setscheduler] — leave for a real macOS guard.)
 
 # SocketCAN (linux/can.h, linux/can/raw.h) — no macOS SocketCAN.
-adi_tmcl
-clearpath_socketcan_interface
 ds_dbw_can
 ros2_socketcan
 nebula_continental_hw_interfaces
@@ -40,14 +38,12 @@ v4l2_camera
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
 coin_d4_driver
 ld08_driver
-sicks300_ros2
 septentrio_gnss_driver
 rplidar_driver
 
 # Other Linux-only kernel/sysfs interfaces.
 synapticon_ros2_control
 libbno055_linux
-adi_imu
 
 # avahi-client (Linux D-Bus mDNS discovery) — no macOS Homebrew bottle for
 # avahi (Linux/systemd-only, confirmed via formulae.brew.sh: bottles only for
@@ -268,7 +264,6 @@ tile_map
 feetech_ros2_driver
 # cx_protobuf_plugin: find_package(ProtobufComm) -- Fawkes' ProtobufComm library, not in
 # this tree and no macOS build.
-cx_protobuf_plugin
 # nmea_hardware_interface: find_package(quaternion_operation REQUIRED) -- quaternion_operation
 # is NOT vendored in this tree (Tier IV package). Skip until it is added.
 nmea_hardware_interface
@@ -297,7 +292,6 @@ ign_rviz_plugins
 # kuka_{iiqka_eac,rsi,sunrise_fri}_driver: find_package(kuka-external-control-sdk), whose
 # provider kuka_external_control_sdk is skip-listed below (Linux epoll). Skip until it builds.
 kuka_iiqka_eac_driver
-kuka_rsi_driver
 kuka_sunrise_fri_driver
 # hri_rviz: find_package(hri) -- the ROS4HRI 'hri' package is not vendored in this tree. Skip.
 hri_rviz
@@ -322,33 +316,27 @@ ecal
 # === humble-D triage (2026-09-04) ===
 # schunk_svh_library: src/serial/Serial.cpp uses Linux termios/serial APIs (ioctl, CBAUD,
 # FIONREAD, ...) with no macOS path -- HW serial driver, same class as feetech_ros2_driver.
-schunk_svh_library
 # qb_device_driver: bundled qbdevice-api serial impl_unix.cpp uses Linux 'struct serial_struct'
 # / TIOCGSERIAL (linux/serial.h) -- no macOS equivalent. HW serial driver.
-qb_device_driver
 # orbbec_camera: bundled OrbbecSDK is a closed prebuilt with only Linux/Windows binaries
 # (SDK/lib/arm64 = Linux aarch64 .so, no macOS .dylib); its CMake arch check also mis-flags
 # macOS arm64 as arm32 ("uname -m"=arm64 matches "arm"). No macOS build path.
 orbbec_camera
 # warehouse_ros_mongo: cmake/FindMONGODB.cmake -> "MONGODB not found" (needs the legacy mongo
 # client libs, not available/vendored on macOS).
-warehouse_ros_mongo
 # psdk_wrapper: CMakeLists.txt:80 message(FATAL) "Please confirm your platform" -- DJI Payload-SDK
 # only supports Linux (x86_64/aarch64)/embedded; no macOS platform. Closed prebuilt SDK.
-psdk_wrapper
 # kuka_external_control_sdk_examples: find_package(kuka-external-control-sdk) not found -- the SDK
 # lib does not produce a usable macOS config here; examples package, low value. Skip.
 kuka_external_control_sdk_examples
 # puma_motor_driver: find_package(clearpath_socketcan_interface) -- SocketCAN is Linux-only
 # (no CAN sockets on macOS). No macOS path.
-puma_motor_driver
 # husarion_ugv_hardware_interfaces: SuperBuild ExternalProject builds ep_libgpiod (Linux GPIO
 # character-device library, no macOS) + ep_liblely; libgpiod has no macOS port. Robot HW interface,
 # Linux-only.
 husarion_ugv_hardware_interfaces
 # lidar_situational_graphs: find_package(ndt_omp) -- ndt_omp is not a standalone vendored package
 # in this tree (it only exists embedded inside autoware_ndt_scan_matcher). Skip until vendored.
-lidar_situational_graphs
 
 # === MRPT consolidation (2026-09-04): keep mrpt_ros v2.x (mrpt_lib*), drop mrpt3 v3.x ===
 # mrpt3 (ros-planning/mrpt3, v3.1.3 modules) and mrpt_ros (v2.15.21, mrpt_lib*) both install
@@ -395,7 +383,6 @@ mrpt_viz
 # kuka_external_control_sdk: utils os-core-udp-communication/secure_replier.cc #include <sys/epoll.h>
 # -- epoll is Linux-only (macOS uses kqueue); the SDK's UDP layer has no macOS path. (base pkg;
 # its examples were already skipped.)
-kuka_external_control_sdk
 # husarion_ugv_lights: apa102.hpp/apa102.cpp drive the APA102 LEDs over Linux SPI
 # -- <linux/spi/spidev.h>, SPI_IOC_WR_MODE32/BITS_PER_WORD/MAX_SPEED_HZ, spi_ioc_transfer,
 # SPI_IOC_MESSAGE -- a physical-SPI userspace API with no macOS equivalent. No macOS build.
@@ -417,7 +404,6 @@ foxglove_sdk_vendor
 
 # caret_trace: requires LTTngUST (Linux userspace tracing) with tracepoints embedded in its headers;
 # LTTng-UST does not build on macOS. Skip (same class as the LTTng agnostic skips).
-caret_trace
 
 # btcpp_ros2_samples: BehaviorTree.ROS2 example package, not needed.
 btcpp_ros2_samples
@@ -490,14 +476,12 @@ turtlebot3_gazebo
 
 # rmf_building_sim_gz_classic_plugins: find_package(gazebo) = Gazebo *classic* (gazebo11),
 # not available on macOS ARM (same class as turtlebot3_gazebo). Unsatisfiable.
-rmf_building_sim_gz_classic_plugins
 
 
 # schunk_svh_simulation: CMakeLists hardcodes MUJOCO_DIR=$HOME/mujoco-3.2.3 and links
 # lib/libmujoco.so (Linux path + .so naming); that standalone MuJoCo tree does not exist on the
 # macOS runner (the workspace ships mujoco_vendor, a different layout) -> "'mujoco/mujoco.h' file
 # not found". Not macOS-portable as written; skip (could later be repointed at mujoco_vendor).
-schunk_svh_simulation
 
 # --- second-layer mrpt/mola cluster (re-skipped 2026-09-23) --------------------------------
 # All eight fail on the single missing mrpt-ros2bridge / mrpt_libros_bridge config, which is
@@ -745,3 +729,20 @@ onnxruntime_vendor
 #   Verified against the installed ros2-jazzy keg with this branch's toolchain: px4_msgs builds
 #   (9m51s -- it is a large message set), then cl_px4_mr and all five test packages build.
 # Un-skipped: cl_px4_mr, sm_cl_px4_mr_test_1, sm_cl_px4_mr_test_2, sm_cl_px4_mr_test_3, sm_cl_px4_mr_test_4, sm_cl_px4_mr_test_5
+
+# --- REMOVED 2026-12-16: entries naming packages this tree does not contain ----------------
+# The skip-probe harness could not resolve 24 entries to any submodule. Checking each against a
+# package->submodule map built from every submodule's package.xml paths (626 of 635 repos; the
+# nine missing are non-ROS dependencies such as boost, xtl and urdfdom_headers), plus the ten
+# non-GitHub submodules by hand, leaves these seventeen with no package of that name anywhere in
+# the tree. Where a prefix family does exist it holds different packages -- warehouse_ros and
+# warehouse_ros_sqlite but no _mongo; kuka_external_control_sdk_iiqka/_kss/_examples but not the
+# bare name; clearpath_* but no clearpath_socketcan_interface; rmf_building_sim_gz_plugins but
+# not the gz_classic one.
+# An entry for a package that is not in the tree never reaches CI: it only lengthens the list.
+#
+# Two of the 24 are the opposite case and are KEPT: ds_dbw_can and dataspeed_can_usb do exist,
+# in Bitbucket repositories (dataspeedinc/dbw_ros and dataspeed_can) that the map deliberately
+# skips because it queries the GitHub API. I cloned both to check rather than trusting the map's
+# silence -- worth repeating before deleting anything on this evidence.
+# Removed: adi_tmcl, clearpath_socketcan_interface, sicks300_ros2, adi_imu, cx_protobuf_plugin, kuka_rsi_driver, schunk_svh_library, qb_device_driver, psdk_wrapper, puma_motor_driver, lidar_situational_graphs, caret_trace, schunk_svh_simulation, warehouse_ros_mongo, rmf_building_sim_gz_classic_plugins, kuka_external_control_sdk
