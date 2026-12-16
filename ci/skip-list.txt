@@ -3,7 +3,20 @@
 # gen_shards.py removes these from the dependency graph before layering, and the
 # workflow COLCON_IGNOREs them, so nothing is assigned to depend on them.
 
-# Migrated from the old workflow's --packages-ignore (Qt6 binding failure + cascade).
+# qt_gui_cpp: no Python binding generator exists for Qt5 on macOS/arm64, which is what its
+# CMakeLists requires ("No Python binding generator found." if neither SIP nor Shiboken is
+# available). Checked on 2026-12-16, not inherited:
+#   * the SIP route needs the SIP 4 generator -- this distro's sip_helper.cmake probes
+#     `import sipconfig` and then find_program(sip). SIP 5 replaced both with sip-build, and
+#     current PyPI/Homebrew sip (6.x) ships no `sip` executable and no sipconfig at all.
+#   * the Shiboken route needs PySide2/shiboken2 for Qt5. Neither is in homebrew-core
+#     (pyside@2, shiboken2, shiboken: none exist) and PyPI has no PySide2 for this interpreter
+#     and architecture ("No matching distribution found for PySide2").
+# On Lyrical, where the binding is PyQt6 and python_qt_binding uses sip-build, the same skip
+# WAS cleared on 2026-12-16 by adding PyQt6, PyQt-builder and sip to its pip list; that route
+# does not exist here, so this stays until Qt5 drops out of the tree or a generator appears.
+# (The previous note said only "Migrated from the old workflow's --packages-ignore (Qt6 binding
+# failure + cascade)", which named the wrong Qt major and no cause.)
 qt_gui_cpp
 rqt_gui_cpp
 nav2_system_tests
