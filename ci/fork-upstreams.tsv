@@ -60,6 +60,7 @@ ros-drivers/lidar/sick_safetyscanners_base	https://github.com/SICKAG/sick_safety
 ros-drivers/lidar/sick_scan_xd	https://github.com/SICKAG/sick_scan_xd.git
 ros-drivers/mobile_base/leo_robot	https://github.com/LeoRover/leo_robot-ros2.git
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
+ros-drivers/phidgets_drivers	https://github.com/ros-drivers/phidgets_drivers.git
 ros-drivers/transport_drivers	https://github.com/ros-drivers/transport_drivers.git
 ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
 ros-perception/vision/event_camera_tools	https://github.com/ros-event-camera/event_camera_tools.git
