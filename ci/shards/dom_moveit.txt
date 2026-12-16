@@ -44,6 +44,9 @@ picknik_twist_controller
 py_binding_tools
 robotiq_controllers
 robotiq_description
+# serial (tylerjw/serial): robotiq_driver does find_package(serial REQUIRED) and the package
+# was simply not in the tree, which is what its skip said. Same shard, so colcon orders them.
+serial
 robotiq_driver
 robotiq_hardware_tests
 rqt_moveit

@@ -1758,9 +1758,13 @@
 	path = ros2/interfaces/robot_calibration
 	url = https://github.com/mikeferguson/robot_calibration.git
 	branch = ros2
+[submodule "moveit/serial"]
+	path = moveit/serial
+	url = https://github.com/tylerjw/serial.git
+	branch = ros2
 [submodule "moveit/ros2_robotiq_gripper"]
 	path = moveit/ros2_robotiq_gripper
-	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
+	url = https://github.com/idesign0/id_ros2_robotiq_gripper.git
 	branch = main
 [submodule "autonomous_driving/ros2_socketcan"]
 	path = autonomous_driving/ros2_socketcan
