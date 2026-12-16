@@ -285,7 +285,6 @@ spinnaker_synchronized_camera_driver
 # plansys2_tools: find_package(qt_gui_cpp REQUIRED) — qt_gui_cpp is Qt-binding-skipped.
 plansys2_tools
 # mapviz: find_package(qt_gui_cpp REQUIRED) — same Qt-binding skip.
-mapviz
 # robotiq_hardware_tests: find_package(serial REQUIRED) — wjwwood/serial not in tree
 # (robotiq_driver already skip-listed for the same missing dep).
 # mqtt_client: find_library(PahoMqttC) — Eclipse Paho MQTT C/C++ has no current Homebrew
@@ -840,3 +839,12 @@ onnxruntime_vendor
 # first and Qt6 is reachable here on purpose.
 #
 # Verified against this distro's installed keg: python_qt_binding and qt_gui_cpp both build.
+
+# --- UN-SKIPPED 2026-12-16: mapviz ------------------------------------------------------------
+# The probe shows one unmet dependency and nothing else: "Could not find a package configuration
+# file provided by qt_gui_cpp". That package is un-skipped and building as of today, so mapviz's
+# own code was never the problem. It could not be built locally for a final check -- this machine
+# has brew qtbase linked, and the -I/opt/homebrew/include that gives it sends QtCore's forwarding
+# headers into "#include nested too deeply", which is exactly what the `brew unlink qtbase` in the
+# CI jobs prevents -- so the next run is the confirmation. Its seven dependents (multires_image,
+# tile_map and the rest) stay listed until mapviz is green there.
