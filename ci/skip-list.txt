@@ -1080,3 +1080,8 @@ wuji_sdk_vendor
 # package does not vendor it; the 0.x series it targets would have to be built by hand. Left
 # skipped until there is a vendored libiio to point it at.
 adi_iio
+
+# tuw_camera: pkg-config libcamera, the Linux camera stack -- the same reason camera_ros is
+# skipped. There is no macOS port of libcamera (AVFoundation is the platform API and a
+# different model), so there is nothing to point it at.
+tuw_camera
