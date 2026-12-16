@@ -1041,6 +1041,21 @@ jobs:
             exit 1
           }
           echo "colcon OK: $COLCON ($PY)"
+      - name: Python binding generator for the rqt stack (PyQt5 + sip)
+        # qt_gui_cpp generates its Python bindings with sip. SIP 4's sipconfig probe is gone in
+        # SIP 6, so python_qt_binding (backported #157) asks the interpreter for `sipbuild` and
+        # for PyQt5's .sip files via `import PyQt5.bindings`; without them the package stops at
+        # "No Python binding generator found" and takes rqt_gui_cpp, rqt_image_view,
+        # rqt_image_overlay, mapviz and plansys2_tools with it. Homebrew's pyqt is built for a
+        # different python than the one this build uses, so install into the pinned interpreter.
+        run: |
+          set -euo pipefail
+          # the interpreter the colcon shim uses, exactly as the infra guard above resolves it
+          COLCON=$(command -v colcon)
+          PY=$(head -1 "$COLCON" | sed 's|^#!||; s| .*||')
+          [ -x "$PY" ] || PY=python3
+          "$PY" -m pip install --quiet --break-system-packages --user PyQt5 PyQt-builder sip
+          "$PY" -c "import sipbuild, pyqtbuild, PyQt5.bindings as b; print('sip bindings:', b.__path__[0])"
       - name: Build shard ${{ matrix.shard }}
         continue-on-error: true
         run: |
