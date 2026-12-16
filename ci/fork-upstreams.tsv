@@ -72,6 +72,7 @@ ros-drivers/off_highway_sensor_drivers	https://github.com/bosch-engineering/off_
 ros-drivers/phidgets_drivers	https://github.com/ros-drivers/phidgets_drivers.git
 ros-drivers/sensors/opensw	https://github.com/hatchbed/opensw.git
 ros-drivers/transport_drivers	https://github.com/ros-drivers/transport_drivers.git
+ros-drivers/trimble_driver	https://github.com/trimble-oss/trimble_driver_ros.git
 ros-perception/laser_filters	https://github.com/ros-perception/laser_filters.git
 ros-perception/pointcloud/octomap_mapping	https://github.com/OctoMap/octomap_mapping.git
 ros-perception/vision/event_camera_tools	https://github.com/ros-event-camera/event_camera_tools.git
