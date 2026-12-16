@@ -874,3 +874,10 @@ endif()
 # generated compile lines, which otherwise shadows libc++'s headers).
 set(CMAKE_PROJECT_INCLUDE "${CMAKE_CURRENT_LIST_DIR}/project_include.cmake"
     CACHE FILEPATH "Workspace-wide per-project CMake hook")
+
+# CMake 4 removed compatibility with cmake_minimum_required(VERSION < 3.5) and errors out at the
+# first line of such a project: "Compatibility with CMake < 3.5 has been removed from CMake"
+# (acado_vendor, depthai, python_mrpt, tvm_vendor, husarion_ugv_diagnostics). This is CMake's own
+# escape hatch: it raises those projects to 3.5 policy behaviour instead of refusing them, and
+# does nothing to a project that already asks for 3.5 or newer.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "Floor for projects predating CMake 3.5")
