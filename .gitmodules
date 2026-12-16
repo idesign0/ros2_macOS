@@ -1172,7 +1172,7 @@
 	branch = lyrical
 [submodule "ros-drivers/protobuf_comm"]
 	path = ros-drivers/protobuf_comm
-	url = https://github.com/fawkesrobotics/protobuf_comm.git
+	url = https://github.com/idesign0/id_protobuf_comm.git
 	branch = main
 [submodule "ros-drivers/rc_genicam_driver"]
 	path = ros-drivers/rc_genicam_driver

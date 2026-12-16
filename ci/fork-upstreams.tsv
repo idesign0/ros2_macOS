@@ -72,6 +72,7 @@ ros-drivers/mocap4ros2_vicon	https://github.com/MOCAP4ROS2-Project/mocap4ros2_vi
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
 ros-drivers/off_highway_sensor_drivers	https://github.com/bosch-engineering/off_highway_sensor_drivers.git
 ros-drivers/phidgets_drivers	https://github.com/ros-drivers/phidgets_drivers.git
+ros-drivers/protobuf_comm	https://github.com/fawkesrobotics/protobuf_comm.git
 ros-drivers/sensors/mini_tof	https://github.com/uwgraphics/mini_tof.git
 ros-drivers/sensors/opensw	https://github.com/hatchbed/opensw.git
 ros-drivers/transport_drivers	https://github.com/ros-drivers/transport_drivers.git
