@@ -667,7 +667,6 @@ canopen_tests
 # no shard entry, not skip-listed). Unsatisfiable rather than broken, so it follows the same policy
 # as the other blocked-by-absent-dependency entries. Adding the PX4 message definitions as a new
 # submodule would be a scope decision, not a fix.
-cl_px4_mr
 
 # --- rtabmap_ros + mola_academic_datasets PINNED 2026-10-04 -------------------------------
 # Same tip-drift pattern as the other pins.
@@ -684,8 +683,6 @@ cl_px4_mr
 
 # sm_cl_px4_mr_test_1 / _2: find_package(cl_px4_mr), which is skip-listed above because px4_msgs
 # is not in this workspace at all. Cascade of that skip.
-sm_cl_px4_mr_test_1
-sm_cl_px4_mr_test_2
 
 # --- mvsim + mrpt_path_planning_apps 2026-10-15 -------------------------------------------
 # mvsim's GUI is not optional: modules/simulator/include/mvsim/World.h declares
@@ -798,3 +795,13 @@ onnxruntime_vendor
 #   Verified against the installed keg for this distro with its own toolchain: aruco_opencv
 #   builds. (It still fails on kilted, which tracks the `ros2` branch -- the entry stays there
 #   with that distinction recorded.)
+
+# --- REMOVED 2026-12-16: the PX4 entries were dead here ------------------------------------
+# cl_px4_mr and its two sm_cl_px4_mr_test_* state machines do not exist in this distro's tree at
+# all: the SMACC2 branch tracked here has no cl_px4_mr directory and no package.xml with any of
+# those names (checked in the submodule's own branch, not inferred). They were carried over from
+# the branch that does have them. A skip entry for a package that is not in the tree is invisible
+# to CI and only makes the list longer.
+# On jazzy, where those packages do exist, they were cleared the same day by adding
+# ros-planning/px4_msgs and fixing two Linux-only interfaces in the agent watchdog.
+# Removed: cl_px4_mr, sm_cl_px4_mr_test_1, sm_cl_px4_mr_test_2
