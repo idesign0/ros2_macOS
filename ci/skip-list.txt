@@ -235,13 +235,10 @@ novatel_oem7_driver
 ur_client_library
 
 # magnetic_model: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
-magnetic_model
 
 # magnetometer_pipeline: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
-magnetometer_pipeline
 
 # compass_interfaces: requires cras_cpp_common (ctu-vras common lib) which is not in the tree — cascade, cannot build
-compass_interfaces
 
 # rqt_image_overlay: depends on rqt_gui_cpp, which is already skip-listed
 # (needs Qt/python rqt bits not built in the brew base) -> cannot resolve its dep.
@@ -438,11 +435,9 @@ cx_bringup
 
 # compass_conversions: build-depends compass_interfaces (skipped above — needs cras_cpp_common,
 # not in tree). Unsatisfiable cascade; skip.
-compass_conversions
 
 # magnetometer_compass: build-depends compass_conversions (skipped — needs compass_interfaces
 # -> cras_cpp_common, not in tree). Unsatisfiable cascade; skip.
-magnetometer_compass
 
 # --- mrpt3 (v3.x) two-distribution cluster: the workspace builds mrpt_ros v2.x (mrpt_lib*) and
 # skip-lists the ~30 mrpt3 v3.x modules (mrpt_containers/mrpt_math/mrpt_maps/...) to avoid the
@@ -674,3 +669,14 @@ mrpt_imgui_vendor
 # ("onnxruntime_vendor: macOS (Darwin) is not supported."). Nothing in the tree depends on it.
 # Homebrew has onnxruntime (1.32) if a consumer ever needs it. Same entry as jazzy-new f47c8980.
 onnxruntime_vendor
+
+# --- UN-SKIPPED 2026-12-16: the compass/magnetometer cluster ------------------------------
+# All five were skipped because cras_cpp_common, the ctu-vras common library they need, was not
+# in the tree. It is now: ros2/interfaces/cras_ros_utils (idesign0/id_cras_ros_utils @ ros2)
+# provides cras_lint and cras_cpp_common, with the macOS fixes made on 2026-12-16.
+# magnetic_model and compass_conversions also linked the bare name GeographicLib and could not
+# find its headers from a keg-only install; id_compass @ ros2 8a57b221 uses the imported target
+# and adds the find_package compass_conversions was missing.
+#   Verified against the installed ros2-jazzy keg (same package versions as this distro) with
+#   that branch's toolchain: cras_lint, cras_cpp_common and all five compass packages build.
+# Un-skipped: compass_interfaces, compass_conversions, magnetic_model, magnetometer_pipeline, magnetometer_compass
