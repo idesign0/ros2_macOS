@@ -552,7 +552,7 @@
 	branch = humble
 [submodule "ros-visualization/qt_gui_core"]
 	path = ros-visualization/qt_gui_core
-	url = https://github.com/ros-visualization/qt_gui_core.git
+	url = https://github.com/idesign0/id_qt_gui_core.git
 	branch = humble
 [submodule "ros-visualization/rqt"]
 	path = ros-visualization/rqt

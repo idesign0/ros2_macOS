@@ -71,3 +71,5 @@ rqt_runtime_monitor
 rqt_tf_tree
 rviz_mbf_plugins
 rviz_satellite
+qt_gui_cpp
+rqt_gui_cpp
