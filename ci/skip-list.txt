@@ -758,3 +758,29 @@ onnxruntime_vendor
 #   Verified against the installed ros2-jazzy keg: serial, robotiq_driver and
 #   robotiq_hardware_tests build in one colcon invocation. (Checked once; the other distros use
 #   the same fork and the same serial package.)
+
+# --- MEASURED 2026-12-16: four entries the probe could not resolve, now tested -------------
+# These were among the 24 the skip-probe could not map to a submodule. Completing the
+# package->submodule map resolved them, and each was then built against the installed ros2-jazzy
+# keg. All four still fail, each for its own reason -- recorded here so the next audit does not
+# repeat the work:
+#
+#   husarion_ugv_lights               apa102.hpp includes <linux/spi/spidev.h>. The LED driver
+#                                     talks SPI through /dev/spidev, which macOS does not have.
+#   husarion_ugv_hardware_interfaces  builds liblely (CANopen) as an ExternalProject; its
+#                                     lely/libc/time.h redefines clockid_t and the CLOCK_*
+#                                     macros that macOS already provides
+#                                     ("typedef redefinition with different types",
+#                                     "'CLOCK_MONOTONIC' macro redefined"). Adding
+#                                     autoconf-archive to BREW_BASE gets past its configure step
+#                                     ("Unexpanded AX_ macro found") but not past liblely, and
+#                                     the driver needs SocketCAN in any case.
+#   husarion_ugv_diagnostics          links uprofile (getSystemMemory, getInstantCpuUsage) and
+#                                     nothing provides it: "Undefined symbols for architecture
+#                                     arm64".
+#   kuka_external_control_sdk_examples  its dependency kuka_external_control_sdk_iiqka2_eki_rsi
+#                                     builds, but the SDK's generated protobuf headers in the keg
+#                                     reject this keg's protobuf runtime: "Protobuf C++ gencode is
+#                                     built with an incompatible version of Protobuf C++
+#                                     headers/runtime". That is a keg-consistency problem worth a
+#                                     look of its own, not a property of the package.
