@@ -19,6 +19,9 @@ cl_mission_tracker
 cl_modbus_tcp_relay
 cl_moveit2z
 cl_nav2z
+# px4_msgs: cl_px4_mr does find_package(px4_msgs) and the package was not in the tree at
+# all. Same shard as the SMACC2 packages that use it, so colcon orders them.
+px4_msgs
 cl_px4_mr
 cl_ros2_timer
 clearpath_bms_broadcaster

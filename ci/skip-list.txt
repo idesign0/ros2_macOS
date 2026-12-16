@@ -588,7 +588,6 @@ canopen_tests
 # no shard entry, not skip-listed). Unsatisfiable rather than broken, so it follows the same policy
 # as the other blocked-by-absent-dependency entries. Adding the PX4 message definitions as a new
 # submodule would be a scope decision, not a fix.
-cl_px4_mr
 
 # --- rtabmap_ros + mola_academic_datasets PINNED 2026-10-04 -------------------------------
 # Same tip-drift pattern as the other pins.
@@ -605,8 +604,6 @@ cl_px4_mr
 
 # sm_cl_px4_mr_test_1 / _2: find_package(cl_px4_mr), which is skip-listed above because px4_msgs
 # is not in this workspace at all. Cascade of that skip.
-sm_cl_px4_mr_test_1
-sm_cl_px4_mr_test_2
 
 # --- mvsim + mrpt_path_planning_apps 2026-10-15 -------------------------------------------
 # mvsim's GUI is not optional: modules/simulator/include/mvsim/World.h declares
@@ -667,11 +664,8 @@ mrpt_imgui_vendor
 # plansys2: metapackage; depends on skip-listed plansys2_tools
 plansys2
 # sm_cl_px4_mr_test_3: depends on skip-listed cl_px4_mr
-sm_cl_px4_mr_test_3
 # sm_cl_px4_mr_test_4: depends on skip-listed cl_px4_mr
-sm_cl_px4_mr_test_4
 # sm_cl_px4_mr_test_5: depends on skip-listed cl_px4_mr
-sm_cl_px4_mr_test_5
 
 # onnxruntime_vendor: downloads a prebuilt onnxruntime per platform; the pinned
 # onnxruntime-osx-arm64-1.24.3.tgz asset returns 404 (jazzy 44117826051), and upstream main now
@@ -738,3 +732,16 @@ onnxruntime_vendor
 #   Verified against the installed keg for this distro with its own toolchain: aruco_opencv
 #   builds. (It still fails on kilted, which tracks the `ros2` branch -- the entry stays there
 #   with that distinction recorded.)
+
+# --- UN-SKIPPED 2026-12-16: the PX4 cluster ------------------------------------------------
+# cl_px4_mr was skipped as 'find_package(px4_msgs) -- and px4_msgs is not in this workspace at
+# all (no submodule, no shard entry, not skip-listed)', with its five sm_cl_px4_mr_test_*
+# state machines following it. The note said adding the PX4 message definitions would be the
+# fix, and that is what this does: ros-planning/px4_msgs -> PX4/px4_msgs @ main d1dd6566a, listed
+# in dom_ros-planning beside the SMACC2 packages that use it.
+# Two Linux-only interfaces in cl_px4_mr's agent watchdog had to go as well (id_smacc2 @ jazzy
+# cabef574): prctl(PR_SET_NAME) -> pthread_setname_np, and close_range(2) -> the loop it
+# superseded, bounded by sysconf(_SC_OPEN_MAX).
+#   Verified against the installed ros2-jazzy keg with this branch's toolchain: px4_msgs builds
+#   (9m51s -- it is a large message set), then cl_px4_mr and all five test packages build.
+# Un-skipped: cl_px4_mr, sm_cl_px4_mr_test_1, sm_cl_px4_mr_test_2, sm_cl_px4_mr_test_3, sm_cl_px4_mr_test_4, sm_cl_px4_mr_test_5
