@@ -40,3 +40,11 @@ pyproj
 rtree
 shapely
 requests
+# qt_gui_cpp's sip_helper.cmake needs three things from the interpreter the build uses
+# (python@3.14 here, forced by cmake/toolchain.cmake): `import sipbuild` (the sip package),
+# `import PyQt6.bindings` for Qt's .sip interface files (the PyQt6 wheel ships them), and
+# `pyqtbuild` for the generation step itself (PyQt-builder). Homebrew's pyqt/sip formulae are
+# built for python@3.15 and cannot serve 3.14, so these come from PyPI, which has arm64 wheels.
+PyQt6
+PyQt-builder
+sip
