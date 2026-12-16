@@ -87,6 +87,7 @@ ros-perception/vision/rc_dynamics_api	https://github.com/roboception/rc_dynamics
 ros-perception/vision/rtsp_image_transport	https://github.com/fkie/rtsp_image_transport.git
 ros-perception/vision/turbojpeg_compressed_image_transport	https://github.com/wep21/turbojpeg_compressed_image_transport.git
 ros-planning/SMACC2	https://github.com/robosoft-ai/SMACC2.git
+ros-planning/behaviortree_cpp_pluginlib	https://github.com/polymathrobotics/behaviortree_cpp_pluginlib.git
 ros-planning/beluga	https://github.com/Ekumen-OS/beluga.git
 ros-planning/cartographer	https://github.com/ros2/cartographer.git
 ros-planning/control_box_rst	https://github.com/rst-tu-dortmund/control_box_rst.git

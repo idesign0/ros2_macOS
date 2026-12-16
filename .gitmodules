@@ -1492,7 +1492,7 @@
 	branch = rolling
 [submodule "ros-planning/behaviortree_cpp_pluginlib"]
 	path = ros-planning/behaviortree_cpp_pluginlib
-	url = https://github.com/polymathrobotics/behaviortree_cpp_pluginlib.git
+	url = https://github.com/idesign0/id_behaviortree_cpp_pluginlib.git
 	branch = main
 [submodule "ros-planning/beluga"]
 	path = ros-planning/beluga
