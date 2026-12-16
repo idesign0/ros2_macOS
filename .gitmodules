@@ -1516,7 +1516,7 @@
 	branch = foxy-devel
 [submodule "ros-planning/cras_ros_utils"]
 	path = ros-planning/cras_ros_utils
-	url = https://github.com/ctu-vras/ros-utils.git
+	url = https://github.com/idesign0/id_cras_ros_utils.git
 	branch = ros2
 [submodule "ros-planning/dependencies/BehaviorTree.CPP"]
 	path = ros-planning/dependencies/BehaviorTree.CPP
