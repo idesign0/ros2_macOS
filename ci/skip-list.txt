@@ -217,7 +217,6 @@ depthai
 avt_vimba_camera
 
 # robotiq_driver: find_package(serial REQUIRED) wants wjwwood/serial (ships serialConfig.cmake); not in the tree, and brew "serial" is an unrelated CLI tool with no CMake config. No macOS build.
-robotiq_driver
 
 # acado_vendor: ACADO uses CMake policy CMP0042 (removed in CMake 4.x); dead solver, no macOS build
 acado_vendor
@@ -712,3 +711,15 @@ onnxruntime_vendor
 #   Verified against the installed ros2-jazzy keg with that distro's own toolchain: cras_lint,
 #   cras_cpp_common and all five compass packages build.
 # Un-skipped: compass_interfaces, compass_conversions, magnetic_model, magnetometer_pipeline, magnetometer_compass
+
+# --- UN-SKIPPED 2026-12-16: robotiq_driver ------------------------------------------------
+# The skip read 'find_package(serial REQUIRED) wants wjwwood/serial (ships serialConfig.cmake);
+# not in the tree, and brew "serial" is an unrelated formula'. Accurate, and fixed by adding the
+# package: moveit/serial (tylerjw/serial @ ros2, the maintained ROS 2 fork), listed in dom_moveit
+# next to robotiq_driver so colcon orders them.
+# moveit/ros2_robotiq_gripper also moves to idesign0/id_ros2_robotiq_gripper @ main a41d6a8e,
+# which already carried the other half of this -- robotiq_driver links libatomic, a GCC runtime
+# library that does not exist on macOS ("ld: library 'atomic' not found"). That fix was made for
+# another branch and never reached this one.
+#   Verified against the installed ros2-jazzy keg with that branch's toolchain: serial builds,
+#   and robotiq_driver builds against it.

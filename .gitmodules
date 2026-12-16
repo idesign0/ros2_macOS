@@ -2046,9 +2046,13 @@
 	path = ros-drivers/mobile_base/robot_upstart
 	url = https://github.com/clearpathrobotics/robot_upstart.git
 	branch = foxy-devel
+[submodule "moveit/serial"]
+	path = moveit/serial
+	url = https://github.com/tylerjw/serial.git
+	branch = ros2
 [submodule "moveit/ros2_robotiq_gripper"]
 	path = moveit/ros2_robotiq_gripper
-	url = https://github.com/PickNikRobotics/ros2_robotiq_gripper.git
+	url = https://github.com/idesign0/id_ros2_robotiq_gripper.git
 	branch = main
 [submodule "ament/ros2_medkit"]
 	path = ament/ros2_medkit
