@@ -748,7 +748,7 @@
 	branch = main
 [submodule "ros-drivers/arm/hebi_cpp_api"]
 	path = ros-drivers/arm/hebi_cpp_api
-	url = https://github.com/HebiRobotics/hebi_cpp_api_ros.git
+	url = https://github.com/idesign0/id_hebi_cpp_api_ros.git
 	branch = ros2
 [submodule "ros-drivers/arm/hebi_hardware"]
 	path = ros-drivers/arm/hebi_hardware
@@ -1184,7 +1184,7 @@
 	branch = rolling
 [submodule "ros-drivers/sensors/mini_tof"]
 	path = ros-drivers/sensors/mini_tof
-	url = https://github.com/uwgraphics/mini_tof.git
+	url = https://github.com/idesign0/id_mini_tof.git
 	branch = main
 [submodule "ros-drivers/sensors/opensw"]
 	path = ros-drivers/sensors/opensw

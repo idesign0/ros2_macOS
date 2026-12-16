@@ -1069,3 +1069,14 @@ oscp_imu_driver
 # actionlib; there is no ROS 2 action equivalent to find.
 #   CMake Error: Could not find a package configuration file provided by "actionlib_msgs"
 cob_actions
+
+# wuji_sdk_vendor: the SDK it downloads ships one library, lib/libwuji_sdk_c.so, and the vendor
+# verifies it with `readelf -h` and `nm -D` before use. There is no Mach-O build of the Wuji
+# SDK at all, so this is not a missing binutils on the runner -- there is nothing to vendor.
+#   CMake Error at CMakeLists.txt:69 (find_program): Could not find _wuji_sdk_readelf
+# Its dependents in this shard follow it.
+wuji_sdk_vendor
+# adi_iio: needs libiio (iio.h). Analog Devices' libiio is not in homebrew-core and the ROS
+# package does not vendor it; the 0.x series it targets would have to be built by hand. Left
+# skipped until there is a vendored libiio to point it at.
+adi_iio

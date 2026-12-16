@@ -49,6 +49,7 @@ moveit/ros2_robotiq_gripper	https://github.com/PickNikRobotics/ros2_robotiq_grip
 moveit/snowbot_operating_system	https://github.com/PickNikRobotics/snowbot_operating_system.git
 ros-commondep/websocketpp	https://github.com/zaphoyd/websocketpp.git
 ros-drivers/arm/coin_d4_driver	https://github.com/ROBOTIS-GIT/coin_d4_driver.git
+ros-drivers/arm/hebi_cpp_api	https://github.com/HebiRobotics/hebi_cpp_api_ros.git
 ros-drivers/arm/ld08_driver	https://github.com/ROBOTIS-GIT/ld08_driver.git
 ros-drivers/arm/ur_client_library	https://github.com/UniversalRobots/Universal_Robots_Client_Library.git
 ros-drivers/camera/depthai	https://github.com/luxonis/depthai-core.git
@@ -70,6 +71,7 @@ ros-drivers/mocap4ros2_vicon	https://github.com/MOCAP4ROS2-Project/mocap4ros2_vi
 ros-drivers/naoqi_libqi	https://github.com/ros-naoqi/libqi.git
 ros-drivers/off_highway_sensor_drivers	https://github.com/bosch-engineering/off_highway_sensor_drivers.git
 ros-drivers/phidgets_drivers	https://github.com/ros-drivers/phidgets_drivers.git
+ros-drivers/sensors/mini_tof	https://github.com/uwgraphics/mini_tof.git
 ros-drivers/sensors/opensw	https://github.com/hatchbed/opensw.git
 ros-drivers/transport_drivers	https://github.com/ros-drivers/transport_drivers.git
 ros-drivers/trimble_driver	https://github.com/trimble-oss/trimble_driver_ros.git
