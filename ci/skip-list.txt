@@ -14,8 +14,6 @@
 # On Lyrical, where the binding is PyQt6 and python_qt_binding uses sip-build, this same skip
 # WAS cleared on 2026-12-16 by adding PyQt6, PyQt-builder and sip to its pip list -- nine
 # entries. That route does not exist for Qt5, so this stays until Qt5 drops out of the tree.
-qt_gui_cpp
-rqt_gui_cpp
 nav2_system_tests
 
 # GenICam has no arm64 build -> rc_genicam_api fails "Unknown architecture".
@@ -731,3 +729,22 @@ onnxruntime_vendor
 #   instead of configuring the Linux autotools tarball, which is what used to print
 #   "configure: error: Unrecognized OS darwin27.2.0". The probe confirms it on humble and
 #   kilted; jazzy was rebuilt by hand and installs a real libphidget22.dylib plus phidget22.h.
+
+# --- UN-SKIPPED 2026-12-16: qt_gui_cpp, rqt_gui_cpp ------------------------------------------
+# qt_gui_cpp stopped at "No Python binding generator found" -- the heaviest block in this list,
+# since rqt_gui_cpp depends on it and through it rqt_image_view, rqt_image_overlay,
+# plansys2_tools and mapviz (which blocks seven more of its own).
+#
+# Its sip detection predates SIP 6: python_qt_binding probed SIP 4 (import sipconfig;
+# sipconfig.Configuration().sip_bin), then looked for a `sip` binary; SIP 6 ships neither. Both
+# repositories already have the answer upstream, so each fork carries the upstream change:
+#   id_python_qt_binding  backport of upstream #157, "Use sip-build and python3_add_library for
+#                         Qt5/Qt6"
+#   id_qt_gui_core        rolling's qt_gui_cpp_sip change: stop wrapping libraries in
+#                         $<TARGET_FILE:...>, invalid for an imported target with no location
+#                         ("Target tinyxml2::tinyxml2 is not an executable or library")
+# Plus PyQt5/PyQt-builder/sip for the build's own interpreter (new step in the domains job) and
+# python_qt_binding_QT_MAJOR_VERSION=5 in the toolchain, because the new extras file probes Qt6
+# first and Qt6 is reachable here on purpose.
+#
+# Verified against this distro's installed keg: python_qt_binding and qt_gui_cpp both build.

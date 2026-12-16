@@ -553,6 +553,13 @@ endif()
 # path + Qt6_DIR set, find_package(QT NAMES Qt6 Qt5) -> Qt5, and find_package(Qt6) -> FOUND.
 set(CMAKE_PREFIX_PATH "${QT5_PREFIX}/lib/cmake;${CMAKE_PREFIX_PATH}" CACHE PATH "Qt CMake paths" FORCE)
 
+# python_qt_binding's extras file probes Qt6 explicitly (find_package(Qt6 QUIET COMPONENTS
+# Widgets Core)) and only falls back to Qt5, so on this image it picks Qt6 -- Qt6 is reachable on
+# purpose through the Qt6_DIR cache var above -- and then sip_helper demands PyQt6 for a distro
+# whose entire base is Qt5. The variable is a plain CACHE STRING in that extras file, so setting
+# it here wins and the bindings are generated against PyQt5, matching the base.
+set(python_qt_binding_QT_MAJOR_VERSION 5 CACHE STRING "Qt major version for the sip bindings")
+
 # Add Qt5 and Qt6 binaries to PATH (for moc, uic, rcc)
 set(ENV{PATH} "${QT5_PREFIX}/bin:${QT6_PREFIX}/bin:$ENV{PATH}")  # Qt5 tools (moc/uic) first to match
 
