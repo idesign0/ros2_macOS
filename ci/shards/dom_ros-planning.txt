@@ -18,6 +18,13 @@ control_box_rst
 cras_bag_tools
 cras_cpp_common
 cras_lint
+# the compass/magnetometer five: they depend on cras_cpp_common, so they belong in the same
+# shard as it rather than in dom_ros2 with the rest of ros2/interfaces.
+compass_interfaces
+magnetic_model
+magnetometer_pipeline
+compass_conversions
+magnetometer_compass
 cras_py_common
 cras_topic_tools
 crocoddyl

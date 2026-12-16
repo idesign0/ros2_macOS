@@ -2468,7 +2468,7 @@
 	branch = main
 [submodule "ros2/interfaces/compass"]
 	path = ros2/interfaces/compass
-	url = https://github.com/ctu-vras/compass.git
+	url = https://github.com/idesign0/id_compass.git
 	branch = ros2
 [submodule "ros2/interfaces/cras_msgs"]
 	path = ros2/interfaces/cras_msgs
