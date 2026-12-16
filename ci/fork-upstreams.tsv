@@ -102,8 +102,10 @@ ros-planning/mvsim	https://github.com/MRPT/mvsim.git
 ros-planning/navigation2	https://github.com/ros-planning/navigation2.git
 ros-planning/pose_cov_ops	https://github.com/mrpt-ros-pkg/pose_cov_ops.git
 ros-planning/python_mrpt_ros	https://github.com/MRPT/python_mrpt_ros.git
+ros-planning/rtabmap_ros	https://github.com/introlab/rtabmap_ros.git
 ros-planning/slam_toolbox	https://github.com/SteveMacenski/slam_toolbox.git
 ros-planning/spatio_temporal_voxel_layer	https://github.com/SteveMacenski/spatio_temporal_voxel_layer.git
+ros-planning/tuw_robotics	https://github.com/tuw-robotics/tuw_robotics.git
 ros-tooling/hatchbed_common	https://github.com/hatchbed/hatchbed_common.git
 ros-visualization/etsi_its_messages	https://github.com/ika-rwth-aachen/etsi_its_messages.git
 ros-visualization/foxglove-sdk	https://github.com/foxglove/foxglove-sdk.git

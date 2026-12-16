@@ -1836,7 +1836,7 @@
 	branch = lyrical-devel
 [submodule "ros-planning/rtabmap_ros"]
 	path = ros-planning/rtabmap_ros
-	url = https://github.com/introlab/rtabmap_ros.git
+	url = https://github.com/idesign0/id_rtabmap_ros.git
 	branch = lyrical-devel
 [submodule "ros-planning/scenario_execution"]
 	path = ros-planning/scenario_execution
@@ -1868,7 +1868,7 @@
 	branch = lyrical
 [submodule "ros-planning/tuw_robotics"]
 	path = ros-planning/tuw_robotics
-	url = https://github.com/tuw-robotics/tuw_robotics.git
+	url = https://github.com/idesign0/id_tuw_robotics.git
 	branch = lyrical
 [submodule "ros-planning/warehouse_ros_sqlite"]
 	path = ros-planning/warehouse_ros_sqlite
