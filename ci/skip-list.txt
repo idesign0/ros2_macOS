@@ -1058,3 +1058,19 @@ kroshu_drivers
 #   Rebuilt from the correct branch against the installed ros2-humble keg: it builds.
 # The lesson is the harness one: a row produced before that fix can name a dependency that only
 # exists on another distro's branch, and reading it at face value produces a confident, wrong note.
+
+# --- 2026-12-17, two clarifications on humble evidence ----------------------------------------
+# 1. nav2_system_tests: the un-skip above stands, but be precise about why the old reason was
+#    wrong. The "nav2_minimal_tb3_sim" text came from a log written by the pre-fix probe run; the
+#    re-probed row itself just shows "Failed [0.04s, exited with code 1]", which is colcon aborting
+#    because the nav2_* siblings are absent from a one-package workspace. What settles it either way
+#    is the fresh build: id_navigation2 @humble, built against the installed keg, succeeds.
+#
+# 2. rmf_building_sim_gz_plugins / rmf_robot_sim_gz_plugins: the recorded blocker here was
+#    gz_sim_vendor, and that too came from another distro's checkout. On THIS branch the package
+#    asks for the Ignition Fortress stack --
+#      ign_find_package(ignition-gazebo6), ignition-gui6, ignition-common4, ignition-msgs8,
+#      ignition-transport11, ignition-plugin1
+#    none of which we build on macOS. So menge_vendor is NOT what holds these two here (it is on
+#    jazzy and kilted, where the newer gz vendors are used); Ignition 6 is. Vendoring tinyxml 1
+#    would not move them on humble.
