@@ -130,7 +130,6 @@ kobuki_velocity_smoother
 # ── Base reds triaged (2026-08-27):
 # rqt_image_view: find_package(qt_gui_cpp REQUIRED) — qt_gui_cpp is Qt-binding-skipped
 # above, so this is a permanent cascade, not an own error. Skip alongside it.
-rqt_image_view
 # dataspeed_can_usb: find_package(lusb REQUIRED) + links lusb::lusb — 'lusb' is not a
 # package in this tree and not a macOS-resolvable dep; it is a HW USB-CAN driver that
 # can't run on macOS anyway (same class as the SocketCAN drivers above).
@@ -232,7 +231,6 @@ depthai_bridge
 # (spinnaker_camera_driver already skip-listed for the same reason).
 spinnaker_synchronized_camera_driver
 # plansys2_tools: find_package(qt_gui_cpp REQUIRED) — qt_gui_cpp is Qt-binding-skipped.
-plansys2_tools
 # mapviz: find_package(qt_gui_cpp REQUIRED) — same Qt-binding skip.
 # robotiq_hardware_tests: find_package(serial REQUIRED) — wjwwood/serial not in tree
 # (robotiq_driver already skip-listed for the same missing dep).
@@ -844,3 +842,17 @@ onnxruntime_vendor
 # and a cascade of "Could not find a package configuration file provided by ..." in the next run.
 # It stays listed until kortex_driver can build. A "BUILDS" verdict from a one-package workspace
 # says nothing about the dependencies the shard will have to supply.
+
+# --- UN-SKIPPED 2026-12-17: rqt_image_view, plansys2_tools ------------------------------------
+# Both were waiting on the rqt C++ bindings and nothing else -- their probe logs name qt_gui_cpp
+# or rqt_gui_cpp as the only thing missing. With those building again (see the entry above) they
+# build too, verified against this distro's installed keg in one colcon run:
+#   qt_gui_cpp -> rqt_gui_cpp -> rqt_image_view, plansys2_tools
+#
+# Their siblings are deliberately left listed for now:
+#   rqt_image_overlay              needs ros_image_to_qimage, which is not in this branch's tree
+#                                  at all (it is on lyrical). Adding that submodule is the fix.
+#   mapviz_plugins, multires_image, tile_map
+#                                  wait on mapviz, which is itself only un-skipped today and
+#                                  cannot be built on a machine with brew qtbase linked. They
+#                                  move once a run proves mapviz.

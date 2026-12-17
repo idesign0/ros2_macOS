@@ -85,3 +85,4 @@ rviz_satellite
 soccer_vision_3d_rviz_markers
 qt_gui_cpp
 rqt_gui_cpp
+rqt_image_view
