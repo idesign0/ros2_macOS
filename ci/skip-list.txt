@@ -1031,3 +1031,18 @@ kroshu_drivers
 #     "Undefined symbols: _omp_set_lock, _omp_unset_lock". The fork links OpenMP::OpenMP_CXX.
 # With those two changes and the -Wno-error=dynamic-exception-spec this branch's toolchain already
 # carries, menge_vendor builds against the installed keg in about 45 seconds.
+
+# --- MEASURED 2026-12-17: the kobuki pair needs more than the ECL submodules ------------------
+# Adding ecl_tools / ecl_core / ecl_lite to this branch is necessary but not sufficient, and the
+# chain is worth writing down so nobody repeats the experiment:
+#   kobuki_core -> ecl_mobile_robot -> ecl_geometry -> ecl_linear_algebra
+# and ecl_linear_algebra is where it stops. Its sophus_helper includes <sophus/se3.hpp>, brew
+# sophus 1.24 declares std::optional parameters, and ECL compiles with -std=c++14, where
+# std::optional does not exist:
+#   error: no template named optional in namespace std
+# Forcing <optional> in does nothing -- the standard has to come up. So clearing the pair means
+# forking ecl_core to build ecl_linear_algebra as C++17 (sophus 1.24 is a C++17 library), on top of
+# adding the three submodules. I measured every other ECL package kobuki_core needs: ecl_build,
+# ecl_config, ecl_console, ecl_converters, ecl_devices, ecl_sigslots, ecl_threads, ecl_time and
+# ecl_command_line all build here. Only the ecl_linear_algebra branch of the chain fails.
+# (Earlier today I wrote that kobuki_core does not need ecl_linear_algebra. It does, transitively.)
