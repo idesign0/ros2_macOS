@@ -55,3 +55,5 @@ yasmin_ros
 yasmin_viewer
 zlib_point_cloud_transport
 zstd_point_cloud_transport
+ffmpeg_encoder_decoder
+foxglove_compressed_video_transport

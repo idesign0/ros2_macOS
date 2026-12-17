@@ -126,7 +126,6 @@ dataspeed_can_usb
 # ── More base reds (2026-08-27): missing external deps not in this tree.
 # foxglove_compressed_video_transport: find_package(ffmpeg_encoder_decoder) — that package
 # is not in the tree and has no macOS dep. (foxglove_bridge itself is fixed separately.)
-foxglove_compressed_video_transport
 
 # agnocast_cie_thread_configurator: Linux-only (linux/sched.h, sys/epoll.h, sys/eventfd.h, agnocast shared-mem IPC) — no macOS port.
 agnocast_cie_thread_configurator
@@ -1013,3 +1012,9 @@ mrpt_imgui_vendor
 #    Qt5 drops out of the tree". It exists: PyQt5 plus PyQt-builder and sip for the build interpreter,
 #    with upstream python_qt_binding #157 backported, builds qt_gui_cpp on Qt5. nav2_system_tests was
 #    cleared on that basis.
+
+# --- UN-SKIPPED 2026-12-17: foxglove_compressed_video_transport ------------------------------
+# Its reason was "find_package(ffmpeg_encoder_decoder) -- that package is not in the tree", which
+# was true here and false on lyrical, where the submodule has existed all along. Added the same
+# submodule to this branch (ros-perception/vision/ffmpeg_encoder_decoder @release) and both
+# packages build against this distro's installed keg.
