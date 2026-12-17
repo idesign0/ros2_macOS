@@ -98,8 +98,6 @@ rosidl_generator_rs
 # — the Yujin ECL suite (ecl_build/ecl_tools/ecl_lite/ecl_core/...) is NOT vendored in
 # this tree and has no macOS rosdep, so kobuki_core cannot configure. Skip until the ECL
 # stack is added; kobuki_velocity_smoother depends on kobuki_core so it cascades — skip both.
-kobuki_core
-kobuki_velocity_smoother
 # ── Lane 7 sweep (2026-08-20): confirmed no-macOS-build root.
 
 # libphidget22 + the phidgets_* USB hardware-driver cluster. libphidget22's upstream
@@ -1125,3 +1123,15 @@ tuw_camera
 # tuw_camera), the mrpt and canopen families, and the x86-only mesh installers. Two are their own
 # small fixes, not yet attempted: dynamixel_hardware_interface and webots_ros2_control both fail
 # with "only virtual member functions can be marked 'override'", which is upstream API drift.
+
+# --- UN-SKIPPED 2026-12-17: kobuki_core, kobuki_velocity_smoother -----------------------------
+# Both stopped inside a header of the keg, not in their own code: sophus/common.hpp writes
+# ", ##__VA_ARGS__" in SOPHUS_ENSURE, clang calls that a GNU extension, and the kobuki packages
+# compile with -Werror, so a warning about someone else's header was fatal.
+# cmake/toolchain.cmake now carries -Wno-error=gnu-zero-variadic-macro-arguments beside the other
+# -Wno-error entries, and both build against the installed ros2-lyrical keg with no other flag.
+#
+# They stay listed on jazzy, kilted and humble for a different reason, worth writing down: the
+# whole ECL stack (ecl_build and eight sibling submodules) exists only on this branch, so on those
+# three kobuki_core cannot even find ecl_build. Adding those submodules there is what would clear
+# it -- the compiler flag alone will not.

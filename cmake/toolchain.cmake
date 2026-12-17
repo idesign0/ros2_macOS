@@ -402,6 +402,11 @@ set(BUILD_CLOUD_CLIENT OFF CACHE BOOL "Disable cloud client")
 # Suppress warning as errors
 add_compile_options(
         -Wno-error=unused-command-line-argument
+        # sophus/common.hpp uses ", ##__VA_ARGS__" in SOPHUS_ENSURE; clang calls that a GNU
+        # extension and the kobuki packages compile with -Werror, so it is fatal there
+        -Wno-error=gnu-zero-variadic-macro-arguments
+        # Menge (menge_vendor) still declares throw() specifications, removed in C++17
+        -Wno-error=dynamic-exception-spec
         -Wno-error=pessimizing-move
         -Wno-error=unused-variable
         -Wno-error=unused-parameter
