@@ -1031,3 +1031,17 @@ mrpt_imgui_vendor
 #   btcpp_ros2_samples, clearpath_diagnostics, plansys2  no skipped dependencies at all
 #   nav2_system_tests    its recorded reason was the Python Qt bindings, which this branch's
 #                        qt_gui_cpp fix cleared today; thirty dependencies, none of them skipped
+
+# --- CORRECTIONS 2026-12-17 to reasons recorded earlier ---------------------------------------
+# 1. The <linux/serial.h> block calls the cluster unportable. Its root is not: id_marti_common
+#    carries "swri_serial_util: build on macOS (Linux-only serial ioctls)", and with that fork wired
+#    in swri_serial_util builds, which also unblocked novatel_gps_driver. The packages still listed
+#    under that block each have their own serial code.
+#
+# 2. nav2_system_tests is listed under the PyQt/shiboken block, and that reason is now wrong twice
+#    over. The Qt5 binding route does exist (PyQt5 + sip + the python_qt_binding #157 backport built
+#    qt_gui_cpp today, and nav2_system_tests was cleared on jazzy and kilted on that basis). On THIS
+#    branch it still cannot build, but for an unrelated reason measured today:
+#      Could not find a package configuration file provided by "nav2_minimal_tb3_sim"
+#    and that package is in no submodule of this branch's tree. Adding that repository is what would
+#    clear it here, not anything to do with Qt.
