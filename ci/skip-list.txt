@@ -17,7 +17,6 @@
 # does not exist here, so this stays until Qt5 drops out of the tree or a generator appears.
 # (The previous note said only "Migrated from the old workflow's --packages-ignore (Qt6 binding
 # failure + cascade)", which named the wrong Qt major and no cause.)
-nav2_system_tests
 
 # GenICam has no arm64 build -> rc_genicam_api fails "Unknown architecture".
 rc_genicam_api
@@ -1048,3 +1047,14 @@ kroshu_drivers
 # model_state library is gone, and the installed urdf recorded it when an older urdfdom was around.
 # Only this distro's keg has that stale reference (jazzy, kilted and lyrical do not), so rebuilding
 # urdf in a fresh run should settle it. Left listed until a run proves it either way.
+
+# --- UN-SKIPPED 2026-12-17: nav2_system_tests (correcting this morning's correction) ----------
+# Earlier today I recorded that this package cannot build here because find_package(
+# nav2_minimal_tb3_sim) names a package in no submodule of this branch. That evidence was tainted:
+# the probe row it came from was one of the fifty-one humble rows built from another distro's
+# checkout before the harness's per-distro clone cache was fixed. The humble branch of
+# id_navigation2 has no such find_package at all -- its nav2_system_tests/CMakeLists.txt asks only
+# for nav2_* packages, all of which are built.
+#   Rebuilt from the correct branch against the installed ros2-humble keg: it builds.
+# The lesson is the harness one: a row produced before that fix can name a dependency that only
+# exists on another distro's branch, and reading it at face value produces a confident, wrong note.
