@@ -300,7 +300,6 @@ ecal
 # orbbec_camera: bundled OrbbecSDK is a closed prebuilt with only Linux/Windows binaries
 # (SDK/lib/arm64 = Linux aarch64 .so, no macOS .dylib); its CMake arch check also mis-flags
 # macOS arm64 as arm32 ("uname -m"=arm64 matches "arm"). No macOS build path.
-orbbec_camera
 # warehouse_ros_mongo: cmake/FindMONGODB.cmake -> "MONGODB not found" (needs the legacy mongo
 # client libs, not available/vendored on macOS).
 # psdk_wrapper: CMakeLists.txt:80 message(FATAL) "Please confirm your platform" -- DJI Payload-SDK
@@ -968,3 +967,11 @@ plansys2
 # initialized/updated".
 #   Verified against this distro's installed keg: depthai, depthai_bridge, depthai_ros_driver and
 #   depthai_examples all build.
+
+# --- UN-SKIPPED 2026-12-17: orbbec_camera -----------------------------------------------------
+# id_OrbbecSDK_ROS2 @v2-main carries "Build orbbec_camera on macOS with Orbbec's macOS SDK" and
+# .gitmodules still named upstream, whose CMakeLists stops on the platform. Builds against this
+# distro's installed keg.
+#
+# Its siblings in the rmf_simulation fork do NOT move: rmf_building_sim_gz_plugins needs
+# menge_vendor, and rmf_robot_sim_gz_plugins needs that in turn, so the chain waits on tinyxml 1.
