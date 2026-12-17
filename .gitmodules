@@ -1336,11 +1336,11 @@
 	branch = main
 [submodule "ros-drivers/camera/depthai"]
 	path = ros-drivers/camera/depthai
-	url = https://github.com/luxonis/depthai-core.git
+	url = https://github.com/idesign0/id_depthai-core.git
 	branch = ros-release
 [submodule "ros-drivers/camera/depthai-ros"]
 	path = ros-drivers/camera/depthai-ros
-	url = https://github.com/luxonis/depthai-ros.git
+	url = https://github.com/idesign0/id_depthai-ros.git
 	branch = humble
 [submodule "ros-drivers/camera/flir_camera_driver"]
 	path = ros-drivers/camera/flir_camera_driver
