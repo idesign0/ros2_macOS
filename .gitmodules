@@ -2046,10 +2046,6 @@
 	path = ros-planning/mp2p_icp
 	url = https://github.com/idesign0/id_mp2p_icp.git
 	branch = develop
-[submodule "ros-planning/mrpt3"]
-	path = ros-planning/mrpt3
-	url = https://github.com/idesign0/id_mrpt3.git
-	branch = develop
 [submodule "ros-planning/mrpt_msgs"]
 	path = ros-planning/mrpt_msgs
 	url = https://github.com/mrpt-ros-pkg/mrpt_msgs.git
