@@ -14,7 +14,6 @@
 # On Lyrical, where the binding is PyQt6 and python_qt_binding uses sip-build, this same skip
 # WAS cleared on 2026-12-16 by adding PyQt6, PyQt-builder and sip to its pip list -- nine
 # entries. That route does not exist for Qt5, so this stays until Qt5 drops out of the tree.
-nav2_system_tests
 
 # GenICam has no arm64 build -> rc_genicam_api fails "Unknown architecture".
 rc_genicam_api
@@ -882,3 +881,13 @@ mrpt_imgui_vendor
 # Deliberately KEPT for that reason: hri_rviz, irobot_create_gz_toolbox, irobot_create_nodes, rplidar_driver
 # Also kept: acado_vendor and v4l2_camera, which come from GitLab submodules the map cannot see,
 # the same trap that nearly cost ds_dbw_can and dataspeed_can_usb on jazzy yesterday.
+
+# --- UN-SKIPPED 2026-12-17: entries the probe had already reported as building ----------------
+# These were sitting in the list with a BUILDS verdict against them. Each one's package.xml was
+# checked against the rest of this list first, because a metapackage that compiles says nothing
+# about what its dependencies will do in a shard -- that is the mistake kortex_bringup invites,
+# and kroshu_drivers stays listed for exactly that reason (kuka_iiqka_eac_driver and
+# kuka_sunrise_fri_driver are still skipped behind it).
+#   btcpp_ros2_samples, clearpath_diagnostics, plansys2  no skipped dependencies at all
+#   nav2_system_tests    its recorded reason was the Python Qt bindings, which this branch's
+#                        qt_gui_cpp fix cleared today; thirty dependencies, none of them skipped
