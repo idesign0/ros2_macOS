@@ -1368,7 +1368,7 @@
 	branch = default
 [submodule "ros-drivers/camera/orbbec_camera_v2"]
 	path = ros-drivers/camera/orbbec_camera_v2
-	url = https://github.com/orbbec/OrbbecSDK_ROS2.git
+	url = https://github.com/idesign0/id_OrbbecSDK_ROS2.git
 	branch = v2-main
 [submodule "ros-drivers/camera/realsense2_camera"]
 	path = ros-drivers/camera/realsense2_camera
