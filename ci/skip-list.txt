@@ -926,3 +926,11 @@ onnxruntime_vendor
 # and the package is no longer skipped.
 #   Verified against this distro's installed keg: ros_image_to_qimage, rqt_image_overlay_layer
 #   and rqt_image_overlay build in one colcon run on top of the restored rqt C++ bindings.
+
+# --- MEASURED 2026-12-17: heaphook -----------------------------------------------------------
+# find_package(tlsf) fails, and tlsf is neither missing from the tree nor skipped -- it builds
+# and installs nothing, because the package excludes this platform itself:
+#   "-- tlsf allocator does not target Windows, OSX or Android, skipping..."
+# So there is no tlsfConfig.cmake for heaphook to find, on any macOS machine, and heaphook cannot
+# be cleared until tlsf itself gains a macOS path. This is not the shard-ordering problem it
+# looks like from the log; heaphook does declare <depend>tlsf</depend>.
