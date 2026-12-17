@@ -25,24 +25,17 @@ rc_genicam_api
 #  plansys2_bringup [sched_setscheduler] — leave for a real macOS guard.)
 
 # SocketCAN (linux/can.h, linux/can/raw.h) — no macOS SocketCAN.
-adi_tmcl
-clearpath_socketcan_interface
-ds_dbw_can
 ros2_socketcan
-nebula_continental_hw_interfaces
 
 # V4L2 video (linux/videodev2.h) — no macOS V4L2.
 usb_cam
 v4l2_camera
 
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
-sicks300_ros2
 rplidar_driver
 
 # Other Linux-only kernel/sysfs interfaces.
-synapticon_ros2_control
 libbno055_linux
-adi_imu
 
 # avahi-client (Linux D-Bus mDNS discovery) — no macOS Homebrew bottle for
 # avahi (Linux/systemd-only, confirmed via formulae.brew.sh: bottles only for
@@ -50,7 +43,6 @@ adi_imu
 # calls the avahi-client dbus API directly; a macOS-native path would mean
 # porting Avahi discovery to Apple's Bonjour/dns_sd.h — a real API port, not
 # a mechanical fix. humble+jazzy only (same commit a91f86c); not in kilted's tree.
-ardrone_sdk
 
 # ardrone_sumo — sole consumer of ardrone_sdk in this tree; CMakeLists.txt
 # has a hard `find_package(ardrone_sdk REQUIRED)` + links
@@ -59,7 +51,6 @@ ardrone_sdk
 # not a self-clearing cascade — skip-listing directly so it doesn't resurface
 # every cycle as a "new" own-error root. Same commit a91f86c, humble+jazzy
 # only; not in kilted's tree.
-ardrone_sumo
 
 # husarion_asset_server downloads a prebuilt asset_server binary from GitHub
 # releases; upstream (husarion/husarion_asset_server) only ever publishes
@@ -68,7 +59,6 @@ ardrone_sumo
 # --print-architecture` (absent on macOS) to pick the arch suffix, so it
 # fails even before the download. No macOS binary to fetch -> not a mechanical
 # fix. jazzy only; not in humble/kilted's trees.
-husarion_asset_server
 
 # kortex_api (Kinova's closed-source Kortex API SDK) hard-gates itself:
 # CMakeLists.txt:22 `if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND
@@ -76,7 +66,6 @@ husarion_asset_server
 # System: currently support is for Linux x68_64" — a prebuilt vendor .so for
 # linux-x86_64 only, no arm64 Linux or macOS build exists upstream. humble +
 # jazzy (not in kilted's tree).
-kortex_api
 
 # GurumDDS RMW backend — needs the closed-source GurumDDS SDK (gurumdds-3.2, via
 # GURUMDDS_HOME); no macOS/arm64 build exists. rmw_gurumdds_cpp is a
@@ -129,7 +118,6 @@ kobuki_velocity_smoother
 # dataspeed_can_usb: find_package(lusb REQUIRED) + links lusb::lusb — 'lusb' is not a
 # package in this tree and not a macOS-resolvable dep; it is a HW USB-CAN driver that
 # can't run on macOS anyway (same class as the SocketCAN drivers above).
-dataspeed_can_usb
 # ── More base reds (2026-08-27): missing external deps not in this tree.
 # foxglove_compressed_video_transport: find_package(ffmpeg_encoder_decoder) — that package
 # is not in the tree and has no macOS dep. (foxglove_bridge itself is fixed separately.)
@@ -145,13 +133,10 @@ wiimote
 # closed-source SDK, prebuilt linux-x86_64-only .so, no arm64/macOS binary — see the
 # kortex_api entry above). Both hard find_package(kortex_api REQUIRED); skip alongside
 # it so they stop cascading instead of re-surfacing as "new" roots every cycle.
-kortex_driver
-kortex_bringup
 
 # turtlebot4_base: find_library(gpiod_library NAMES libgpiod.so) — libgpiod is a Linux
 # GPIO character-device userspace library (also hardcodes the .so extension, would fail
 # on macOS even if libgpiod existed). No macOS GPIO chardev equivalent.
-turtlebot4_base
 
 # spinnaker_camera_driver: cmake/DownloadSpinnaker.cmake requires `lsb_release` (Debian/
 # Ubuntu-only) to pick which vendor Spinnaker SDK archive to download; moot regardless
@@ -270,20 +255,14 @@ ign_rviz_plugins
 # --- humble+jazzy common, blocked by a skipped/absent dep (2026-09-07) ---
 # kuka_{iiqka_eac,rsi,sunrise_fri}_driver: find_package(kuka-external-control-sdk), whose
 # provider kuka_external_control_sdk is skip-listed below (Linux epoll). Skip until it builds.
-kuka_iiqka_eac_driver
-kuka_rsi_driver
-kuka_sunrise_fri_driver
 # hri_rviz: find_package(hri) -- the ROS4HRI 'hri' package is not vendored in this tree. Skip.
 hri_rviz
 # turtlebot4_bringup: depends on depthai_bridge (skip-listed; Linux depthai camera stack). Skip.
-turtlebot4_bringup
 # callback_isolated_executor: build-depends on cie_thread_configurator, skip-listed above as
 # Linux-only (error.h, CPU_SET/sched_setaffinity). Skip until it has a macOS port.
-callback_isolated_executor
 # agnocastlib: a Linux-kernel zero-copy transport -- needs the agnocast kernel module + epoll/
 # eventfd IPC and find_package(LTTngUST REQUIRED) with tracepoints embedded in its core headers.
 # No macOS path (same class as the agnocast_cie_thread_configurator skip). Skip.
-agnocastlib
 # === category I triage (2026-09-04) ===
 # canboat_vendor: ExternalProject builds upstream canboat, whose install step copies
 # rel/socketcan-serial -- a SocketCAN tool. SocketCAN is Linux-only (no CAN sockets on
@@ -296,33 +275,24 @@ ecal
 # === humble-D triage (2026-09-04) ===
 # schunk_svh_library: src/serial/Serial.cpp uses Linux termios/serial APIs (ioctl, CBAUD,
 # FIONREAD, ...) with no macOS path -- HW serial driver, same class as feetech_ros2_driver.
-schunk_svh_library
 # qb_device_driver: bundled qbdevice-api serial impl_unix.cpp uses Linux 'struct serial_struct'
 # / TIOCGSERIAL (linux/serial.h) -- no macOS equivalent. HW serial driver.
-qb_device_driver
 # orbbec_camera: bundled OrbbecSDK is a closed prebuilt with only Linux/Windows binaries
 # (SDK/lib/arm64 = Linux aarch64 .so, no macOS .dylib); its CMake arch check also mis-flags
 # macOS arm64 as arm32 ("uname -m"=arm64 matches "arm"). No macOS build path.
-orbbec_camera
 # warehouse_ros_mongo: cmake/FindMONGODB.cmake -> "MONGODB not found" (needs the legacy mongo
 # client libs, not available/vendored on macOS).
-warehouse_ros_mongo
 # psdk_wrapper: CMakeLists.txt:80 message(FATAL) "Please confirm your platform" -- DJI Payload-SDK
 # only supports Linux (x86_64/aarch64)/embedded; no macOS platform. Closed prebuilt SDK.
-psdk_wrapper
 # kuka_external_control_sdk_examples: find_package(kuka-external-control-sdk) not found -- the SDK
 # lib does not produce a usable macOS config here; examples package, low value. Skip.
-kuka_external_control_sdk_examples
 # puma_motor_driver: find_package(clearpath_socketcan_interface) -- SocketCAN is Linux-only
 # (no CAN sockets on macOS). No macOS path.
-puma_motor_driver
 # husarion_ugv_hardware_interfaces: SuperBuild ExternalProject builds ep_libgpiod (Linux GPIO
 # character-device library, no macOS) + ep_liblely; libgpiod has no macOS port. Robot HW interface,
 # Linux-only.
-husarion_ugv_hardware_interfaces
 # lidar_situational_graphs: find_package(ndt_omp) -- ndt_omp is not a standalone vendored package
 # in this tree (it only exists embedded inside autoware_ndt_scan_matcher). Skip until vendored.
-lidar_situational_graphs
 
 # === MRPT consolidation (2026-09-04): keep mrpt_ros v2.x (mrpt_lib*), drop mrpt3 v3.x ===
 # mrpt3 (ros-planning/mrpt3, v3.1.3 modules) and mrpt_ros (v2.15.21, mrpt_lib*) both install
@@ -369,7 +339,6 @@ mrpt_viz
 # kuka_external_control_sdk: utils os-core-udp-communication/secure_replier.cc #include <sys/epoll.h>
 # -- epoll is Linux-only (macOS uses kqueue); the SDK's UDP layer has no macOS path. (base pkg;
 # its examples were already skipped.)
-kuka_external_control_sdk
 # ros2launch_security_examples: find_package(ament_nodl) succeeds but the ament_nodl_register
 # CMake macro is not provided (ament_nodl's cmake extension isn't registered on macOS) ->
 # "Unknown CMake command ament_nodl_register". Niche security EXAMPLE demonstrating NoDL-based
@@ -389,11 +358,9 @@ aruco_opencv
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
-foxglove_sdk_vendor
 
 # caret_trace: requires LTTngUST (Linux userspace tracing) with tracepoints embedded in its headers;
 # LTTng-UST does not build on macOS. Skip (same class as the LTTng agnostic skips).
-caret_trace
 
 # ign_rviz: metapackage over ign_rviz_common/ign_rviz_plugins (both skipped — classic
 # ignition-math6 / gz vendor packages unavailable on macOS). Consumer cascades; skip.
@@ -457,7 +424,6 @@ irobot_create_nodes
 # lib/libmujoco.so (Linux path + .so naming); that standalone MuJoCo tree does not exist on the
 # macOS runner (the workspace ships mujoco_vendor, a different layout) -> "'mujoco/mujoco.h' file
 # not found". Not macOS-portable as written; skip (could later be repointed at mujoco_vendor).
-schunk_svh_simulation
 
 # --- second-layer mrpt/mola cluster (re-skipped 2026-09-23) --------------------------------
 # All eight fail on the single missing mrpt-ros2bridge / mrpt_libros_bridge config, which is
@@ -512,7 +478,6 @@ canopen_402_driver
 canopen_proxy_driver
 canopen_ros2_control
 canopen_ros2_controllers
-canopen_inventus_driver
 canopen
 canopen_tests
 
@@ -906,3 +871,14 @@ mrpt_imgui_vendor
 # initialized/updated".
 #   Verified against this distro's installed keg: depthai, depthai_bridge, depthai_ros_driver and
 #   depthai_examples all build.
+
+# --- REMOVED 2026-12-17: entries that match no package in THIS branch's tree ------------------
+# Method, because it matters for trusting the result: a name was removed only when (a) no package
+# of that name appears in this branch's package map, (b) the submodule that provides it on another
+# branch has no path in this branch's .gitmodules, and (c) no submodule path here contains the
+# name's first two significant tokens. Anything that failed (c) was kept, even though (a) and (b)
+# said "dead" -- that is what stopped me from deleting live entries whose repositories my map
+# simply never covered.
+# Deliberately KEPT for that reason: hri_rviz, irobot_create_gz_toolbox, irobot_create_nodes, rplidar_driver
+# Also kept: acado_vendor and v4l2_camera, which come from GitLab submodules the map cannot see,
+# the same trap that nearly cost ds_dbw_can and dataspeed_can_usb on jazzy yesterday.
