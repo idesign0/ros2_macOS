@@ -34,8 +34,6 @@ usb_cam
 v4l2_camera
 
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
-coin_d4_driver
-ld08_driver
 septentrio_gnss_driver
 rplidar_driver
 
@@ -645,7 +643,6 @@ plansys2
 # onnxruntime-osx-arm64-1.24.3.tgz asset returns 404 (jazzy 44117826051), and upstream main now
 # refuses Darwin outright ("onnxruntime_vendor: macOS (Darwin) is not supported."). Nothing in
 # the tree depends on it. Homebrew has onnxruntime (1.32) if a consumer ever needs it.
-onnxruntime_vendor
 
 # --- UN-SKIPPED 2026-12-16: the compass/magnetometer cluster ------------------------------
 # All five were skipped with "requires cras_cpp_common (ctu-vras common lib) which is not in
@@ -943,3 +940,13 @@ onnxruntime_vendor
 # repository, so CI kept building unfixed code.
 #   Verified against an installed ros2-jazzy keg: the fork's branch builds the whole chain,
 #   vendored EDIE decoder included, in about a minute.
+
+# --- UN-SKIPPED 2026-12-17: ld08_driver, coin_d4_driver, onnxruntime_vendor -------------------
+# Three more entries that were waiting on .gitmodules, not on anyone's work. Each fork already
+# carries the macOS commit and this branch was still pointing at the upstream repository:
+#   id_ld08_driver        "Find the LDS-02 through IOKit on macOS (no libudev)"
+#   id_coin_d4_driver     "Build on macOS (IOSSIOSPEED baud, timed lock/condition fallbacks)"
+#   id_onnxruntime_vendor "Support macOS arm64: the osx-arm64 archive is published" -- the
+#                         upstream version refuses Darwin in its own CMakeLists, which is why the
+#                         probe reported a flat platform refusal for it
+# All three build against this distro's installed keg, verified one package at a time.
