@@ -1556,7 +1556,7 @@
 	branch = ros2
 [submodule "fleet/menge_vendor"]
 	path = fleet/menge_vendor
-	url = https://github.com/open-rmf/menge_vendor.git
+	url = https://github.com/idesign0/id_menge_vendor.git
 	branch = jazzy
 [submodule "ros-drivers/metavision_driver"]
 	path = ros-drivers/metavision_driver
