@@ -36,7 +36,6 @@ v4l2_camera
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
 
 # Other Linux-only kernel/sysfs interfaces.
-synapticon_ros2_control
 libbno055_linux
 
 # avahi-client (Linux D-Bus mDNS discovery) — no macOS Homebrew bottle for
@@ -975,3 +974,17 @@ plansys2
 #
 # Its siblings in the rmf_simulation fork do NOT move: rmf_building_sim_gz_plugins needs
 # menge_vendor, and rmf_robot_sim_gz_plugins needs that in turn, so the chain waits on tinyxml 1.
+
+# --- UN-SKIPPED 2026-12-17 (last fork batch) --------------------------------------------------
+# The remainder of the fork audit. Each fork carries its own macOS or portability commit and
+# .gitmodules still named upstream:
+#   id_synapticon_ros2_control, id_dolly, id_schunk_svh_library, id_schunk_svh_ros_driver,
+#   id_sicks300_ros2 ("Drop the unused m_uiSumReadBytes field (clang -Werror)")
+# Each listed package here was built against this distro's installed keg before being removed.
+#
+# Two from the audit stay listed, with reasons:
+#   rmf_building_sim_gz_plugins, rmf_robot_sim_gz_plugins -- the fork is fine, but they need
+#     menge_vendor, which needs tinyxml 1; the chain cannot move until that does.
+#   aruco_markers (lyrical) -- id_aruco_markers ports to the OpenCV 4.7+ ArUco/objdetect API, but
+#     brew now ships OpenCV 5, where the headers moved again, so utils.hpp still fails on the
+#     include. The fork is a step forward, not a fix for this image.

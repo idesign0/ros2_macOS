@@ -2272,7 +2272,7 @@
 	branch = ros2-devel
 [submodule "ros2_control/synapticon_ros2_control"]
 	path = ros2_control/synapticon_ros2_control
-	url = https://github.com/synapticon/synapticon_ros2_control.git
+	url = https://github.com/idesign0/id_synapticon_ros2_control.git
 	branch = jazzy
 [submodule "autonomous_driving/sync_tooling_msgs"]
 	path = autonomous_driving/sync_tooling_msgs
