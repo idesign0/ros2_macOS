@@ -1208,3 +1208,20 @@ tuw_camera
 # So there is no tlsfConfig.cmake for heaphook to find, on any macOS machine, and heaphook cannot
 # be cleared until tlsf itself gains a macOS path. This is not the shard-ordering problem it
 # looks like from the log; heaphook does declare <depend>tlsf</depend>.
+
+# --- MEASURED 2026-12-17: rolling removed ament_target_dependencies() -------------------------
+# Rolling deleted the macro itself: ament_cmake/ament_cmake_target_dependencies still exists as a
+# package (2.9.4) but cmake/ament_target_dependencies.cmake is gone upstream (HTTP 404), and this
+# branch's keg has the package directory without that file. Any package still calling it stops with
+#   CMake Error: Unknown CMake command "ament_target_dependencies".
+# Ten packages in the checked-out part of this tree still call it:
+#   kortex_driver, rmw_unix_socket_cpp, hri_rviz, ros2_socketcan, ign_rviz, ign_rviz_common,
+#   ign_rviz_plugins, nmea_hardware_interface, webots_ros2_driver, webots_ros2_control
+# This is what the "Replace ament_target_dependencies with target_link_libraries" PR series is for,
+# and on this branch it is not a cleanup -- it is the difference between building and not building.
+# Where such a package is also listed for another reason, that reason is recorded separately:
+# hri_rviz additionally calls qt5_wrap_cpp while this branch disables Qt5, and webots_ros2_control
+# still implements the pre-rolling export_*_interfaces signatures.
+#
+# nmea_hardware_interface is the clean case: quaternion_operation (its only unmet dependency) and
+# hri both build here, so once the macro call is replaced the package should follow.
