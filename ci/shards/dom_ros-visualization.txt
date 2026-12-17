@@ -73,3 +73,4 @@ rviz_mbf_plugins
 rviz_satellite
 qt_gui_cpp
 rqt_gui_cpp
+rqt_image_view
