@@ -74,3 +74,5 @@ rviz_satellite
 qt_gui_cpp
 rqt_gui_cpp
 rqt_image_view
+ros_image_to_qimage
+rqt_image_overlay_layer
