@@ -237,7 +237,6 @@ pepper_meshes
 novatel_gps_driver
 
 # novatel_oem7_driver: Novatel OEM7 driver — swri/serial Linux deps, no macOS build
-novatel_oem7_driver
 
 # ur_client_library: bundled 3rdparty httplib uses accept4() (Linux-only syscall)
 
@@ -962,3 +961,13 @@ onnxruntime_vendor
 # So there is no tlsfConfig.cmake for heaphook to find, on any macOS machine, and heaphook cannot
 # be cleared until tlsf itself gains a macOS path. This is not the shard-ordering problem it
 # looks like from the log; heaphook does declare <depend>tlsf</depend>.
+
+# --- UN-SKIPPED 2026-12-17: novatel_oem7_driver -----------------------------------------------
+# The sixth entry today that was waiting on wiring rather than on work. Both forks already carry
+# every fix: id_novatel_oem7_driver's branch for this distro has the macOS commit (socket flags,
+# Boost 1.87 asio, int64 parameters) AND already points its ExternalProject at
+# id_novatel_edie @ dev-ros_install_prefix, whose 91493e6c builds the stream interface with clang
+# (struct stat64, constructor default arguments). .gitmodules simply still named the upstream
+# repository, so CI kept building unfixed code.
+#   Verified against an installed ros2-jazzy keg: the fork's branch builds the whole chain,
+#   vendored EDIE decoder included, in about a minute.
