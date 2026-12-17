@@ -1200,3 +1200,11 @@ tuw_camera
 #   lib/libOpen3D.0.19.0.dylib (Mach-O, not ELF) and open3d_conversions links against it.
 # It stays listed on jazzy, kilted and humble -- open3d_vendor is not in those trees at all, so
 # there is no Open3D for it to use there.
+
+# --- MEASURED 2026-12-17: heaphook -----------------------------------------------------------
+# find_package(tlsf) fails, and tlsf is neither missing from the tree nor skipped -- it builds
+# and installs nothing, because the package excludes this platform itself:
+#   "-- tlsf allocator does not target Windows, OSX or Android, skipping..."
+# So there is no tlsfConfig.cmake for heaphook to find, on any macOS machine, and heaphook cannot
+# be cleared until tlsf itself gains a macOS path. This is not the shard-ordering problem it
+# looks like from the log; heaphook does declare <depend>tlsf</depend>.
