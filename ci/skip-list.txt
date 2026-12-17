@@ -820,3 +820,12 @@ onnxruntime_vendor
 #                         runs, so rc_reason_clients.generated never exists in time. Creating the
 #                         directory early is not enough on its own; the ordering needs an
 #                         upstream-shaped fix in setup.py.
+
+# --- MEASURED 2026-12-17: kobuki_core, kobuki_velocity_smoother ------------------------------
+# These build on lyrical as of today, and the reason they cannot here is not their code: the
+# whole ECL stack -- ecl_build plus eight sibling submodules -- is present only on the lyrical
+# branch, so kobuki_core stops at find_package(ecl_build) before compiling anything. Adding those
+# submodules to this branch is what would clear the pair.
+# (The second half of the lyrical fix is already in this branch's toolchain:
+# -Wno-error=gnu-zero-variadic-macro-arguments, because sophus/common.hpp writes ", ##__VA_ARGS__"
+# in SOPHUS_ENSURE and kobuki compiles with -Werror, so a warning about a keg header was fatal.)
