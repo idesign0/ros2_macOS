@@ -1225,3 +1225,22 @@ tuw_camera
 #
 # nmea_hardware_interface is the clean case: quaternion_operation (its only unmet dependency) and
 # hri both build here, so once the macro call is replaced the package should follow.
+
+# --- STRUCTURE OF WHAT REMAINS on this branch (2026-12-17) ------------------------------------
+# Every entry here has a measured verdict now. Grouped by what actually blocks them:
+#   ROS 1 packages (catkin)            audio_to_spectrogram, checkerboard_detector,
+#                                      depth_image_publisher, imagesift, resized_image_transport,
+#                                      mir_actions, mir_description, mir_msgs, sdc21x0
+#   Gazebo Classic (gazebo, gazebo_ros, ignition)  aws_robomaker_small_warehouse_world,
+#                                      sm_husky_barrel_search_1, ign_rviz, ign_rviz_common,
+#                                      ign_rviz_plugins -- rolling dropped Classic for ros_gz
+#   Qt5-only (this branch disables Qt5) plotjuggler, hri_rviz, ign_rviz_common
+#   mrpt / mola two-distribution policy  fourteen entries
+#   SocketCAN (lely/io2/linux/can.hpp) canopen_core and the nine packages behind it
+#   Vendor binaries with no macOS build  rc_genicam_driver (RC_GENICAM_API), kortex_api and
+#                                      kortex_driver behind it, ardrone_sdk and ardrone_sumo
+#   rolling API drift                  dynamixel_hardware, dynamixel_hardware_interface,
+#                                      webots_ros2_control (export_*_interfaces), and the ten
+#                                      packages still calling ament_target_dependencies()
+# Nothing in that list is waiting on a fix we already own -- the fork audit found exactly one such
+# case on this branch (aruco_markers), and that fork targets OpenCV 4.7+ while brew ships 5.
