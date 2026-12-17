@@ -958,3 +958,10 @@ endif()
 # generated compile lines, which otherwise shadows libc++'s headers).
 set(CMAKE_PROJECT_INCLUDE "${CMAKE_CURRENT_LIST_DIR}/project_include.cmake"
     CACHE FILEPATH "Workspace-wide per-project CMake hook")
+
+# CMake 4 removed compatibility with cmake_minimum_required(VERSION < 3.5) and stops at the first
+# line of such a project. Same floor as the other branches. On this branch it turns nine hard
+# errors into deprecation warnings, though it clears no entry on its own: seven of those nine turn
+# out to be ROS 1 packages (see the skip-list note), and acado_vendor then trips its own
+# CMAKE_POLICY call.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "Floor for projects predating CMake 3.5")

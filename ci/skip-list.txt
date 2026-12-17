@@ -138,7 +138,6 @@ dataspeed_can_usb
 # ── More base reds (2026-08-27): missing external deps not in this tree.
 # foxglove_compressed_video_transport: find_package(ffmpeg_encoder_decoder) — that package
 # is not in the tree and has no macOS dep. (foxglove_bridge itself is fixed separately.)
-foxglove_compressed_video_transport
 
 # --- autofix cycle 2026-08-28 ---
 # wiimote: wiimote-extras.cmake hard-requires libbluetooth (BlueZ, Linux-only) and
@@ -1100,3 +1099,29 @@ tuw_camera
 # The five are added to dom_ros-planning, the shard that holds cras_cpp_common -- putting them in
 # dom_ros2 would reproduce the cross-shard "Failed to find ... package.sh" failure.
 # Un-skipped: compass_interfaces, compass_conversions, magnetic_model, magnetometer_pipeline, magnetometer_compass
+
+# ============================================================================================
+# First measured pass over this branch's list, 2026-12-17 (the other three were done yesterday).
+# All 118 entries were built one at a time against the installed ros2-lyrical keg.
+#
+# UN-SKIPPED: foxglove_compressed_video_transport. It was listed on 2026-08-27 because
+# find_package(ffmpeg_encoder_decoder) named a package that was "not in the tree". That package is
+# in the tree now and is not itself skipped, so the reason has simply expired. It builds.
+#
+# ROS 1 PACKAGES -- nine entries, and they exist in no other distro's list, so they arrived with
+# repositories added to this branch. They fail with: Could not find a package configuration file
+# provided by "catkin". They are ROS 1 packages sitting in ROS 2 repositories and can never build
+# here; they are not work waiting to be done, and should be counted apart from the rest:
+#   audio_to_spectrogram  checkerboard_detector  depth_image_publisher  imagesift
+#   resized_image_transport  mir_actions  mir_description  mir_msgs  sdc21x0
+#
+# The other five that build are not clearances: eigenpy, coal and ompl are in
+# brew-packages/matched_packages.txt on purpose, so consumers get the Homebrew builds; canopen is
+# a metapackage whose drivers all need SocketCAN.
+#
+# The rest of this branch's failures match the other distros almost exactly -- SocketCAN
+# (nobleo_socketcan_bridge, oscp_imu_driver, ros2_socketcan, socketcan_adapter), V4L2 (usb_cam,
+# v4l2_camera), pkg-config for libcamera/OpenNI2/udev (camera_ros, openni2_camera, tobas_udev,
+# tuw_camera), the mrpt and canopen families, and the x86-only mesh installers. Two are their own
+# small fixes, not yet attempted: dynamixel_hardware_interface and webots_ros2_control both fail
+# with "only virtual member functions can be marked 'override'", which is upstream API drift.
