@@ -817,4 +817,11 @@ set(CMAKE_PROJECT_INCLUDE "${CMAKE_CURRENT_LIST_DIR}/project_include.cmake"
 # (acado_vendor, depthai, python_mrpt, tvm_vendor, husarion_ugv_diagnostics). This is CMake's own
 # escape hatch: it raises those projects to 3.5 policy behaviour instead of refusing them, and
 # does nothing to a project that already asks for 3.5 or newer.
+#
+# 2026-12-17: setting it HERE is not enough and never was. CMake reads a toolchain file at the
+# first project() call, and these projects die earlier than that -- at cmake_minimum_required
+# on line 1. depthai proved it: with this cache variable in place it still stopped with "Or,
+# add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway". The flag has to reach
+# cmake as a command-line cache entry, so it is now on every colcon --cmake-args line in the
+# workflow as well. This stays for nested builds that read the toolchain early enough.
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5 CACHE STRING "Floor for projects predating CMake 3.5")
