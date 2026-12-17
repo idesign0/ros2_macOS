@@ -165,7 +165,6 @@ spinnaker_camera_driver
 openni2_camera
 
 # open3d_conversions: needs Open3D (large 3D lib, not in the macOS brew set)
-open3d_conversions
 
 # rc_genicam_driver: needs RC_GENICAM_API (Roboception GenICam SDK, proprietary, no macOS)
 rc_genicam_driver
@@ -1188,3 +1187,16 @@ tuw_camera
 # and a cascade of "Could not find a package configuration file provided by ..." in the next run.
 # It stays listed until kortex_driver can build. A "BUILDS" verdict from a one-package workspace
 # says nothing about the dependencies the shard will have to supply.
+
+# --- UN-SKIPPED 2026-12-17: open3d_conversions ------------------------------------------------
+# It failed at link with "ld: unknown file type in .../lib/libOpen3D.so.0.19.0", and the file was
+# exactly what it sounds like: open3d_vendor pinned O3D_URL to
+# open3d-devel-linux-x86_64-cxx11-abi-cuda and downloaded it on macOS too. The archive unpacks
+# happily, so the mistake only surfaced at the link step of whatever used it -- and 761 MB of
+# x86-64 Linux objects (libOpen3D.so plus the libtbb.so set) were going into the shipped keg.
+# id_open3d_colcon now picks the archive that matches the platform; the darwin-arm64 one is 35 MB
+# against the 198 MB CUDA build, so the keg loses three quarters of a gigabyte of dead weight.
+#   Verified against the installed ros2-lyrical keg: open3d_vendor installs
+#   lib/libOpen3D.0.19.0.dylib (Mach-O, not ELF) and open3d_conversions links against it.
+# It stays listed on jazzy, kilted and humble -- open3d_vendor is not in those trees at all, so
+# there is no Open3D for it to use there.
