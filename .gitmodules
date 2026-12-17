@@ -1512,7 +1512,7 @@
 	branch = kilted
 [submodule "ros-drivers/imu_gnss/novatel_gps_driver"]
 	path = ros-drivers/imu_gnss/novatel_gps_driver
-	url = https://github.com/swri-robotics/novatel_gps_driver.git
+	url = https://github.com/idesign0/id_novatel_gps_driver.git
 	branch = ros2-devel
 [submodule "ros-drivers/imu_gnss/novatel_oem7_driver"]
 	path = ros-drivers/imu_gnss/novatel_oem7_driver
@@ -1888,7 +1888,7 @@
 	branch = rolling
 [submodule "ros-drivers/imu_gnss/septentrio_gnss_driver"]
 	path = ros-drivers/imu_gnss/septentrio_gnss_driver
-	url = https://github.com/septentrio-gnss/septentrio_gnss_driver.git
+	url = https://github.com/idesign0/id_septentrio_gnss_driver.git
 	branch = master
 [submodule "ros-drivers/lidar/sick_safetyscanners2"]
 	path = ros-drivers/lidar/sick_safetyscanners2
@@ -1948,7 +1948,7 @@
 	branch = main
 [submodule "ros-perception/vision/marti_common"]
 	path = ros-perception/vision/marti_common
-	url = https://github.com/swri-robotics/marti_common.git
+	url = https://github.com/idesign0/id_marti_common.git
 	branch = ros2-devel
 [submodule "teleop/teleop_twist_joy"]
 	path = teleop/teleop_twist_joy
