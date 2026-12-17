@@ -1842,6 +1842,10 @@
 	path = ros-perception/pointcloud/yasmin
 	url = https://github.com/uleroboticsgroup/yasmin.git
 	branch = main
+[submodule "ros-perception/vision/ffmpeg_encoder_decoder"]
+	path = ros-perception/vision/ffmpeg_encoder_decoder
+	url = https://github.com/ros-misc-utilities/ffmpeg_encoder_decoder.git
+	branch = release
 [submodule "ros-perception/vision/apriltag"]
 	path = ros-perception/vision/apriltag
 	url = https://github.com/AprilRobotics/apriltag.git

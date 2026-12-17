@@ -134,7 +134,6 @@ dataspeed_can_usb
 # ── More base reds (2026-08-27): missing external deps not in this tree.
 # foxglove_compressed_video_transport: find_package(ffmpeg_encoder_decoder) — that package
 # is not in the tree and has no macOS dep. (foxglove_bridge itself is fixed separately.)
-foxglove_compressed_video_transport
 
 # sdformat_urdf (humble only): find_package(sdformat_vendor REQUIRED) fails —
 # humble does NOT vendor sdformat_vendor (jazzy/kilted carry it as gazebo-release/
@@ -1045,3 +1044,9 @@ mrpt_imgui_vendor
 #      Could not find a package configuration file provided by "nav2_minimal_tb3_sim"
 #    and that package is in no submodule of this branch's tree. Adding that repository is what would
 #    clear it here, not anything to do with Qt.
+
+# --- UN-SKIPPED 2026-12-17: foxglove_compressed_video_transport ------------------------------
+# Its reason was "find_package(ffmpeg_encoder_decoder) -- that package is not in the tree", which
+# was true here and false on lyrical, where the submodule has existed all along. Added the same
+# submodule to this branch (ros-perception/vision/ffmpeg_encoder_decoder @release) and both
+# packages build against this distro's installed keg.
