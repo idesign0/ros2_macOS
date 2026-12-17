@@ -232,7 +232,6 @@ nmea_hardware_interface
 # menge_vendor: needs tinyxml (v1) via pkg-config; tinyxml is NOT a homebrew-core
 # formula (only osrf/simulation/tinyxml1, an untrusted tap). Do NOT add to BREW_BASE
 # -- an invalid formula name hard-fails the whole base brew install. Skip instead.
-menge_vendor
 # rmf_building_sim_gz_plugins: build-depends on menge_vendor (skipped above).
 rmf_building_sim_gz_plugins
 # === common-root triage (2026-09-07): blocked by an already-skipped or unavailable dep ===
@@ -893,3 +892,19 @@ mvsim
 #     name) together with mrpt_maps, mrpt_tfest, mrpt_topography and mrpt_imgui (v3 names).
 # ci/fork-no-autoupdate.txt and ci/fork-upstreams.tsv keep their id_mrpt3 lines on purpose: the fork
 # still exists and the lyrical branch builds from it, so its auto-update guard has to stay.
+
+# --- UN-SKIPPED 2026-12-17: menge_vendor ------------------------------------------------------
+# I had this one wrong twice. The recorded reason was that Menge needs tinyxml 1, which
+# homebrew-core dropped, and I sized the fix as vendoring about five thousand lines of third-party
+# source. Neither part was true:
+#   - tinyxml IS in the workspace. tinyxml_vendor installs libtinyxml.dylib and tinyxml.h into the
+#     prefix. What failed was pkg_check_modules(tinyxml REQUIRED tinyxml), which found a leftover
+#     tinyxml.pc from a removed system package and handed the linker -L/opt/homebrew/opt/tinyxml/lib
+#     -ltinyxml: "ld: library 'tinyxml' not found", with the real library in the same prefix as
+#     everything else. The fork now asks for the package, then the library by absolute path, and
+#     only then falls back to pkg-config.
+#   - the second failure was OpenMP, not XML at all. Menge's OpenMP block only sets
+#     CMAKE_EXE_LINKER_FLAGS_RELEASE, so the shared library never linked the runtime:
+#     "Undefined symbols: _omp_set_lock, _omp_unset_lock". The fork links OpenMP::OpenMP_CXX.
+# With those two changes and the -Wno-error=dynamic-exception-spec this branch's toolchain already
+# carries, menge_vendor builds against the installed keg in about 45 seconds.
