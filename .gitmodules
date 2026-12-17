@@ -1326,6 +1326,10 @@
 	path = ros2/interfaces/hri_msgs
 	url = https://github.com/ros4hri/hri_msgs.git
 	branch = humble-devel
+[submodule "ros-tooling/hri"]
+	path = ros-tooling/hri
+	url = https://github.com/ros4hri/libhri.git
+	branch = humble-devel
 [submodule "ros-visualization/hri_rviz"]
 	path = ros-visualization/hri_rviz
 	url = https://github.com/ros4hri/hri_rviz.git

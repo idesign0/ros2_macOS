@@ -1001,3 +1001,18 @@ kroshu_drivers
 #     name) together with mrpt_maps, mrpt_tfest, mrpt_topography and mrpt_imgui (v3 names).
 # ci/fork-no-autoupdate.txt and ci/fork-upstreams.tsv keep their id_mrpt3 lines on purpose: the fork
 # still exists and the lyrical branch builds from it, so its auto-update guard has to stay.
+
+# --- MEASURED 2026-12-17: hri_rviz, and the hri dependency it was missing ---------------------
+# hri_rviz was listed as needing "hri", which was not in this branch's tree. Two things were wrong
+# with leaving it there:
+#   - hri itself needs magic_enum, which nothing installed. brew has it (0.10.0); it is now in
+#     BREW_BASE, and with it hri builds against this distro's installed keg.
+#   - the hri submodule is now in this branch (ros4hri/libhri @humble-devel), so the dependency
+#     exists at all.
+# hri_rviz still does not build HERE, and the reason is a keg artefact rather than the package:
+#   CMake Error at share/urdf/cmake/urdfExport.cmake: the link interface of target "urdf::urdf"
+#   contains urdfdom::urdfdom_model_state, but the target was not found
+# brew urdfdom 6.0.2 ships urdf_parser, urdfdom_model, urdfdom_sensor and urdfdom_world -- the
+# model_state library is gone, and the installed urdf recorded it when an older urdfdom was around.
+# Only this distro's keg has that stale reference (jazzy, kilted and lyrical do not), so rebuilding
+# urdf in a fresh run should settle it. Left listed until a run proves it either way.
