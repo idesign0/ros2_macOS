@@ -256,7 +256,6 @@ tile_map
 feetech_ros2_driver
 # cx_protobuf_plugin: find_package(ProtobufComm) -- Fawkes' ProtobufComm library, not in
 # this tree and no macOS build.
-cx_protobuf_plugin
 # nmea_hardware_interface: find_package(quaternion_operation REQUIRED) -- quaternion_operation
 # is NOT vendored in this tree (Tier IV package). Skip until it is added.
 nmea_hardware_interface
@@ -829,3 +828,9 @@ onnxruntime_vendor
 # (The second half of the lyrical fix is already in this branch's toolchain:
 # -Wno-error=gnu-zero-variadic-macro-arguments, because sophus/common.hpp writes ", ##__VA_ARGS__"
 # in SOPHUS_ENSURE and kobuki compiles with -Werror, so a warning about a keg header was fatal.)
+
+# --- REMOVED 2026-12-17: cx_protobuf_plugin ---------------------------------------------------
+# No package of that name exists anywhere in this branch's tree. clips_executive, which provides
+# the cx_* family, ships nineteen of them and this is not one; it was already removed from jazzy
+# yesterday for the same reason. A listed name that matches no package does nothing except make
+# the list look longer than the work.
