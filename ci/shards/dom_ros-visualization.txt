@@ -100,3 +100,4 @@ soccer_vision_3d_rviz_markers
 data_tamer_msgs
 qt_gui_cpp
 rqt_gui_cpp
+rqt_image_view
