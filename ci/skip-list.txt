@@ -706,7 +706,6 @@ kroshu_drivers
 # mrpt_imgui_vendor: mrpt3 module; mrpt3 is skipped (we keep mrpt_ros v2)
 mrpt_imgui_vendor
 # plansys2: metapackage; depends on skip-listed plansys2_tools
-plansys2
 
 # onnxruntime_vendor: downloads a prebuilt onnxruntime per platform; the pinned
 # onnxruntime-osx-arm64-1.24.3.tgz asset returns 404 (jazzy 44117826051, kilted 45173777871; same pinned asset on humble) -- github.com/microsoft/onnxruntime
@@ -1022,3 +1021,13 @@ plansys2
 # which build and are no longer skipped. On jazzy it builds directly; on humble the local check
 # only shows it waiting for those three to be installed in the same workspace, which the shard
 # supplies -- all four packages are in dom_ros-drivers there.
+
+# --- UN-SKIPPED 2026-12-17: entries the probe had already reported as building ----------------
+# These were sitting in the list with a BUILDS verdict against them. Each one's package.xml was
+# checked against the rest of this list first, because a metapackage that compiles says nothing
+# about what its dependencies will do in a shard -- that is the mistake kortex_bringup invites,
+# and kroshu_drivers stays listed for exactly that reason (kuka_iiqka_eac_driver and
+# kuka_sunrise_fri_driver are still skipped behind it).
+#   btcpp_ros2_samples, clearpath_diagnostics, plansys2  no skipped dependencies at all
+#   nav2_system_tests    its recorded reason was the Python Qt bindings, which this branch's
+#                        qt_gui_cpp fix cleared today; thirty dependencies, none of them skipped
