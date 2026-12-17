@@ -834,3 +834,13 @@ onnxruntime_vendor
 # the cx_* family, ships nineteen of them and this is not one; it was already removed from jazzy
 # yesterday for the same reason. A listed name that matches no package does nothing except make
 # the list look longer than the work.
+
+# --- MEASURED 2026-12-17: kortex_bringup is NOT a clearance --------------------------------
+# The probe reports it as building, on three of the four distros, and that is true in isolation:
+# it is launch files, configs and a xacro. But its package.xml <depend>s on kortex_driver, which
+# is listed here and fails because kortex_api needs the Kinova SDK (CMakeLists.txt:26 refuses the
+# platform outright). Un-skipping the bringup alone would reproduce exactly what happened with
+# the phidgets cluster: fifteen packages un-skipped above a dependency that was still listed,
+# and a cascade of "Could not find a package configuration file provided by ..." in the next run.
+# It stays listed until kortex_driver can build. A "BUILDS" verdict from a one-package workspace
+# says nothing about the dependencies the shard will have to supply.
