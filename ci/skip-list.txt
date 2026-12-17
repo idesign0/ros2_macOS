@@ -298,42 +298,6 @@ ecal
 # mrpt_ros v2.x build. mrpt3 has ZERO external consumers; the entire mola / mrpt_navigation /
 # mvsim / mp2p_icp / mrpt_sensors / mrpt_path_planning ecosystem (~65 pkgs) depends on mrpt_ros v2.x.
 # Decision (user 2026-09-04): keep the v2.x ecosystem, skip the orphan mrpt3 v3.x modules.
-mrpt_apps_cli
-mrpt_apps_gui
-mrpt_bayes
-mrpt_common
-mrpt_comms
-mrpt_config
-mrpt_containers
-mrpt_core
-mrpt_data
-mrpt_examples_cpp
-mrpt_expr
-mrpt_graphs
-mrpt_graphslam
-mrpt_gui
-mrpt_hwdrivers
-mrpt_img
-mrpt_imgui
-mrpt_io
-mrpt_kinematics
-mrpt_libapps_cli
-mrpt_libapps_gui
-mrpt_maps
-mrpt_math
-mrpt_nav
-mrpt_obs
-mrpt_opengl
-mrpt_poses
-mrpt_random
-mrpt_rtti
-mrpt_serialization
-mrpt_slam
-mrpt_system
-mrpt_tfest
-mrpt_topography
-mrpt_typemeta
-mrpt_viz
 # kuka_external_control_sdk: utils os-core-udp-communication/secure_replier.cc #include <sys/epoll.h>
 # -- epoll is Linux-only (macOS uses kqueue); the SDK's UDP layer has no macOS path. (base pkg;
 # its examples were already skipped.)
@@ -591,7 +555,6 @@ mvsim
 # ---- shard-coverage audit 2026-11-08: colcon finds these, no shard built them, and they
 # must NOT build. Reasons on their own lines: the skip step reads each line whole.
 # mrpt_imgui_vendor: mrpt3 module; mrpt3 is skipped (we keep mrpt_ros v2)
-mrpt_imgui_vendor
 
 # onnxruntime_vendor: downloads a prebuilt onnxruntime per platform; the pinned
 # onnxruntime-osx-arm64-1.24.3.tgz asset returns 404 (jazzy 44117826051, kilted 45173777871) -- github.com/microsoft/onnxruntime
@@ -910,3 +873,23 @@ mrpt_imgui_vendor
 # was true here and false on lyrical, where the submodule has existed all along. Added the same
 # submodule to this branch (ros-perception/vision/ffmpeg_encoder_decoder @release) and both
 # packages build against this distro's installed keg.
+
+# --- REMOVED 2026-12-17: the mrpt3 submodule and its 37 entries --------------------------------
+# The tree carried two generations of MRPT at once: id_mrpt_ros (library 2.15.21, packages named
+# mrpt_lib*) and id_mrpt3 (a fork of MRPT/mrpt itself, modules at 3.8.0, packages named mrpt_core,
+# mrpt_maps, mrpt_poses, ...). Both install the same mrpt/*.h headers into one prefix, so only one
+# can be built; this branch builds v2, and every v3 module was therefore listed here.
+#
+# Listing 37 packages of a repository we have decided not to build is the wrong way to say it. The
+# submodule is gone from this branch instead, its 36 names are out of dom_ros-planning, and the
+# entries are no longer needed. Nothing changes about what gets built.
+#
+# Three things worth knowing before anyone reverses this:
+#   - The v3 line is NOT unbuildable on macOS. The lyrical branch makes the opposite choice and its
+#     keg ships thirty v3 packages (mrpt_core, mrpt_maps, mrpt_poses, ...) with no mrpt_lib* at all.
+#   - The September note said mrpt3 had zero external consumers. It has five now, all still listed
+#     here: mvsim, mola_gnss_to_markers, mola_input_rosbag1, gtsam2mrpt_serial, python_mrpt.
+#   - mvsim cannot be satisfied by either choice: its package.xml asks for mrpt_libros_bridge (a v2
+#     name) together with mrpt_maps, mrpt_tfest, mrpt_topography and mrpt_imgui (v3 names).
+# ci/fork-no-autoupdate.txt and ci/fork-upstreams.tsv keep their id_mrpt3 lines on purpose: the fork
+# still exists and the lyrical branch builds from it, so its auto-update guard has to stay.
