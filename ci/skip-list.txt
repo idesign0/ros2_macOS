@@ -256,7 +256,6 @@ tile_map
 # feetech_ros2_driver: UN-SKIPPED 2026-12-14 (already on id_feetech_ros2_driver@main; the skip was stale; see the note at the end of this file)
 # cx_protobuf_plugin: find_package(ProtobufComm) -- Fawkes' ProtobufComm library, not in
 # this tree and no macOS build.
-cx_protobuf_plugin
 # nmea_hardware_interface: find_package(quaternion_operation REQUIRED) -- quaternion_operation
 # is NOT vendored in this tree (Tier IV package). Skip until it is added.
 nmea_hardware_interface
@@ -1165,3 +1164,18 @@ tuw_camera
 #                         'override'"). They need the current ros2_control interface API.
 #   dynamixel_hardware    "no matching function for call to '__construct_at'" -- libc++ is stricter
 #                         than libstdc++ about the value type being constructible in place.
+
+# --- REMOVED 2026-12-17: cx_protobuf_plugin ---------------------------------------------------
+# No package of that name in this tree; clips_executive ships nineteen cx_* packages and this is
+# not one. Removed from jazzy, kilted and humble today for the same reason.
+#
+# --- MEASURED: aws_robomaker_small_warehouse_world --------------------------------------------
+# find_package(gazebo_ros) -- Gazebo Classic, which rolling dropped in favour of ros_gz. Nothing
+# to port here; the world would have to be moved to ros_gz upstream.
+#
+# On the probe's fifteen "repo not resolved" rows: eleven of those names ARE in the package map
+# (ardrone_sdk, ardrone_sumo, kortex_api, kortex_driver, kortex_bringup, gurumdds_cmake_module,
+# rmw_gurumdds_cpp, rosidl_generator_rs, wiimote, spinnaker_camera_driver, open3d_conversions),
+# so the harness failed to check them out rather than the tree lacking them -- do not read those
+# rows as "dead entry". Of the remaining four, ds_dbw_can and dataspeed_can_usb live in the two
+# Bitbucket submodules the map skips by design, and the other two are handled above.
