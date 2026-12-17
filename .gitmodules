@@ -1516,7 +1516,7 @@
 	branch = ros2-devel
 [submodule "ros-drivers/imu_gnss/novatel_oem7_driver"]
 	path = ros-drivers/imu_gnss/novatel_oem7_driver
-	url = https://github.com/novatel/novatel_oem7_driver.git
+	url = https://github.com/idesign0/id_novatel_oem7_driver.git
 	branch = kilted
 [submodule "ros-drivers/ntpd_driver"]
 	path = ros-drivers/ntpd_driver
