@@ -2186,6 +2186,10 @@
 	path = ros-visualization/foxglove_compressed_video_transport
 	url = https://github.com/ros-misc-utilities/foxglove_compressed_video_transport.git
 	branch = release
+[submodule "ros-tooling/hri"]
+	path = ros-tooling/hri
+	url = https://github.com/ros4hri/libhri.git
+	branch = humble-devel
 [submodule "ros-visualization/hri_rviz"]
 	path = ros-visualization/hri_rviz
 	url = https://github.com/ros4hri/hri_rviz.git
