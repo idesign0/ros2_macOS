@@ -932,7 +932,7 @@
 	branch = foxy
 [submodule "ros-drivers/arm/coin_d4_driver"]
 	path = ros-drivers/arm/coin_d4_driver
-	url = https://github.com/ROBOTIS-GIT/coin_d4_driver.git
+	url = https://github.com/idesign0/id_coin_d4_driver.git
 	branch = main
 [submodule "ros2/interfaces/cras_ros_utils"]
 	path = ros2/interfaces/cras_ros_utils
@@ -1244,7 +1244,7 @@
 	branch = master
 [submodule "ros-drivers/arm/ld08_driver"]
 	path = ros-drivers/arm/ld08_driver
-	url = https://github.com/ROBOTIS-GIT/ld08_driver.git
+	url = https://github.com/idesign0/id_ld08_driver.git
 	branch = main
 [submodule "teleop/leo_common"]
 	path = teleop/leo_common
@@ -1548,7 +1548,7 @@
 	branch = main
 [submodule "ros2_control/onnxruntime_vendor"]
 	path = ros2_control/onnxruntime_vendor
-	url = https://github.com/ros-controls/onnxruntime_vendor.git
+	url = https://github.com/idesign0/id_onnxruntime_vendor.git
 	branch = main
 [submodule "ros-perception/perception_open3d"]
 	path = ros-perception/perception_open3d
