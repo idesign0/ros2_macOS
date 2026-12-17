@@ -40,8 +40,6 @@ v4l2_camera
 
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
 sicks300_ros2
-septentrio_gnss_driver
-rplidar_driver
 
 # Other Linux-only kernel/sysfs interfaces.
 synapticon_ros2_control
@@ -96,7 +94,6 @@ demo_nodes_cpp_native_gurumdds
 # the real sources / inspected the real artifacts before skipping).
 # swri_serial_util: src/serial_port.cpp #include <linux/serial.h> + serial_struct
 # ASYNC_LOW_LATENCY ioctl — no macOS equivalent (Bonjour/termios can't provide it).
-swri_serial_util
 # qb_softhand_industry_driver: CMakeLists links prebuilt libs/libqbrobotics_driver_IN.a
 # + libs/libSerial.a — Linux ELF static archives (lipo rejects them, no arm64/macOS
 # build published upstream). Cannot link on macOS-arm64.
@@ -152,7 +149,6 @@ sdformat_urdf
 agnocast_cie_thread_configurator
 
 # cie_thread_configurator: Linux-only (error.h, CPU_SET/sched_setaffinity CPU-affinity) — no macOS port.
-cie_thread_configurator
 
 # andino_base: LibSerial/SerialPort (Linux serial lib, not vendored on macOS) — no macOS port.
 andino_base
@@ -232,7 +228,6 @@ nao_meshes
 pepper_meshes
 
 # novatel_gps_driver: requires swri_serial_util (Linux serial, skipped) — cascade
-novatel_gps_driver
 
 # novatel_oem7_driver: Novatel OEM7 driver — swri/serial Linux deps, no macOS build
 
@@ -978,3 +973,14 @@ plansys2
 #                         upstream version refuses Darwin in its own CMakeLists, which is why the
 #                         probe reported a flat platform refusal for it
 # All three build against this distro's installed keg, verified one package at a time.
+
+# --- UN-SKIPPED 2026-12-17 (second fork batch) ------------------------------------------------
+# Same story as the batch above: the forks carry the fixes, .gitmodules did not point at them.
+#   id_marti_common            "swri_serial_util: build on macOS (Linux-only serial ioctls)" --
+#                              swri_serial_util is the root of the <linux/serial.h> cluster
+#   id_septentrio_gnss_driver  "Build on macOS (Linux-only serial ioctl, TCP_KEEPALIVE, ...)"
+#   id_novatel_gps_driver      "Build the pcap reader on macOS (Linux-layout ethhdr/iphdr/tcphdr)"
+#                              -- it also needed swri_serial_util, so the two had to move together
+#   id_rplidar_driver          "Build on macOS with the SDK's arch/macOS layer"
+#   id_callback_isolated_executor  "Build on macOS (portable thread id, scheduling no-op off Linux)"
+# Verified against this distro's installed keg, one package per workspace.

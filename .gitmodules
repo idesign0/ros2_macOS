@@ -804,7 +804,7 @@
 	branch = main
 [submodule "autonomous_driving/callback_isolated_executor"]
 	path = autonomous_driving/callback_isolated_executor
-	url = https://github.com/tier4/callback_isolated_executor.git
+	url = https://github.com/idesign0/id_callback_isolated_executor.git
 	branch = main
 [submodule "autonomous_driving/caret_analyze"]
 	path = autonomous_driving/caret_analyze
@@ -1448,7 +1448,7 @@
 	branch = main
 [submodule "ros-drivers/imu_gnss/novatel_gps_driver"]
 	path = ros-drivers/imu_gnss/novatel_gps_driver
-	url = https://github.com/swri-robotics/novatel_gps_driver.git
+	url = https://github.com/idesign0/id_novatel_gps_driver.git
 	branch = ros2-devel
 [submodule "ros-drivers/imu_gnss/novatel_oem7_driver"]
 	path = ros-drivers/imu_gnss/novatel_oem7_driver
@@ -1468,7 +1468,7 @@
 	branch = master
 [submodule "ros-drivers/imu_gnss/septentrio_gnss_driver"]
 	path = ros-drivers/imu_gnss/septentrio_gnss_driver
-	url = https://github.com/septentrio-gnss/septentrio_gnss_driver.git
+	url = https://github.com/idesign0/id_septentrio_gnss_driver.git
 	branch = master
 [submodule "ros-drivers/imu_gnss/ublox"]
 	path = ros-drivers/imu_gnss/ublox
@@ -1528,7 +1528,7 @@
 	branch = humble
 [submodule "ros-drivers/lidar/rplidar_driver"]
 	path = ros-drivers/lidar/rplidar_driver
-	url = https://github.com/frozenreboot/rplidar_driver.git
+	url = https://github.com/idesign0/id_rplidar_driver.git
 	branch = main
 [submodule "ros-drivers/lidar/rplidar_ros"]
 	path = ros-drivers/lidar/rplidar_ros
@@ -1924,7 +1924,7 @@
 	branch = release
 [submodule "ros-perception/vision/marti_common"]
 	path = ros-perception/vision/marti_common
-	url = https://github.com/swri-robotics/marti_common.git
+	url = https://github.com/idesign0/id_marti_common.git
 	branch = ros2-devel
 [submodule "ros-perception/vision/nicla_vision_ros2"]
 	path = ros-perception/vision/nicla_vision_ros2
