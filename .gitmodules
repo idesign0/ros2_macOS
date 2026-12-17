@@ -1220,7 +1220,7 @@
 	branch = humble
 [submodule "ros-drivers/arm/coin_d4_driver"]
 	path = ros-drivers/arm/coin_d4_driver
-	url = https://github.com/ROBOTIS-GIT/coin_d4_driver.git
+	url = https://github.com/idesign0/id_coin_d4_driver.git
 	branch = humble
 [submodule "ros-drivers/arm/dynamixel_interfaces"]
 	path = ros-drivers/arm/dynamixel_interfaces
@@ -1256,7 +1256,7 @@
 	branch = master
 [submodule "ros-drivers/arm/ld08_driver"]
 	path = ros-drivers/arm/ld08_driver
-	url = https://github.com/ROBOTIS-GIT/ld08_driver.git
+	url = https://github.com/idesign0/id_ld08_driver.git
 	branch = humble
 [submodule "ros-drivers/arm/libfranka"]
 	path = ros-drivers/arm/libfranka
@@ -2552,7 +2552,7 @@
 	branch = humble-devel
 [submodule "ros2_control/onnxruntime_vendor"]
 	path = ros2_control/onnxruntime_vendor
-	url = https://github.com/ros-controls/onnxruntime_vendor.git
+	url = https://github.com/idesign0/id_onnxruntime_vendor.git
 	branch = main
 [submodule "ros2_control/pal_gripper"]
 	path = ros2_control/pal_gripper
