@@ -992,7 +992,7 @@
 	branch = main
 [submodule "gzsim/dolly"]
 	path = gzsim/dolly
-	url = https://github.com/chapulina/dolly.git
+	url = https://github.com/idesign0/id_dolly.git
 	branch = galactic
 [submodule "gzsim/fusioncore"]
 	path = gzsim/fusioncore
@@ -1264,7 +1264,7 @@
 	branch = main
 [submodule "ros-drivers/arm/schunk_svh_library"]
 	path = ros-drivers/arm/schunk_svh_library
-	url = https://github.com/SCHUNK-GmbH-Co-KG/schunk_svh_library.git
+	url = https://github.com/idesign0/id_schunk_svh_library.git
 	branch = main
 [submodule "ros-drivers/arm/turtlebot3_applications"]
 	path = ros-drivers/arm/turtlebot3_applications
@@ -1560,7 +1560,7 @@
 	branch = master
 [submodule "ros-drivers/lidar/sicks300_ros2"]
 	path = ros-drivers/lidar/sicks300_ros2
-	url = https://github.com/ajtudela/sicks300_ros2.git
+	url = https://github.com/idesign0/id_sicks300_ros2.git
 	branch = humble
 [submodule "ros-drivers/lidar/tiago_navigation"]
 	path = ros-drivers/lidar/tiago_navigation
@@ -2596,7 +2596,7 @@
 	branch = humble
 [submodule "ros2_control/synapticon_ros2_control"]
 	path = ros2_control/synapticon_ros2_control
-	url = https://github.com/synapticon/synapticon_ros2_control.git
+	url = https://github.com/idesign0/id_synapticon_ros2_control.git
 	branch = humble
 [submodule "ros2_control/talos_robot"]
 	path = ros2_control/talos_robot
@@ -2664,7 +2664,7 @@
 	branch = main
 [submodule "ros-drivers/arm/schunk_svh_ros_driver"]
 	path = ros-drivers/arm/schunk_svh_ros_driver
-	url = https://github.com/SCHUNK-GmbH-Co-KG/schunk_svh_ros_driver.git
+	url = https://github.com/idesign0/id_schunk_svh_ros_driver.git
 	branch = ros2
 [submodule "geometry/sdformat_urdf"]
 	path = geometry/sdformat_urdf

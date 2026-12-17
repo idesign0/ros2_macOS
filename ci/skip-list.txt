@@ -39,10 +39,8 @@ usb_cam
 v4l2_camera
 
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
-sicks300_ros2
 
 # Other Linux-only kernel/sysfs interfaces.
-synapticon_ros2_control
 libbno055_linux
 adi_imu
 
@@ -240,7 +238,6 @@ pepper_meshes
 #     gazebo_dev/gazebo_ros which can never resolve on macOS. humble-only (jazzy/
 #     kilted already dropped classic-gazebo). ---
 bcr_arm_gazebo
-dolly_gazebo
 franka_gazebo_hardware
 gazebo_no_physics_plugin
 gazebo_ros
@@ -355,7 +352,6 @@ ecal
 # === humble-D triage (2026-09-04) ===
 # schunk_svh_library: src/serial/Serial.cpp uses Linux termios/serial APIs (ioctl, CBAUD,
 # FIONREAD, ...) with no macOS path -- HW serial driver, same class as feetech_ros2_driver.
-schunk_svh_library
 # qb_device_driver: bundled qbdevice-api serial impl_unix.cpp uses Linux 'struct serial_struct'
 # / TIOCGSERIAL (linux/serial.h) -- no macOS equivalent. HW serial driver.
 qb_device_driver
@@ -492,7 +488,6 @@ robotont_driver
 rosbag2_bag_v2_plugins
 
 # schunk_svh_driver: depends on schunk_svh_library (already skip-listed, Linux termios/serial). Skip.
-schunk_svh_driver
 
 # rqt_mocap4r2_control: depends on rqt_gui_cpp/qt_gui_cpp (already skip-listed, Qt rqt GUI on macOS)
 # -> cascade. Skip.
@@ -553,7 +548,6 @@ irobot_create_nodes
 # lib/libmujoco.so (Linux path + .so naming); that standalone MuJoCo tree does not exist on the
 # macOS runner (the workspace ships mujoco_vendor, a different layout) -> "'mujoco/mujoco.h' file
 # not found". Not macOS-portable as written; skip (could later be repointed at mujoco_vendor).
-schunk_svh_simulation
 
 # --- second-layer mrpt/mola cluster (re-skipped 2026-09-23) --------------------------------
 # All eight fail on the single missing mrpt-ros2bridge / mrpt_libros_bridge config, which is
@@ -1003,3 +997,17 @@ plansys2
 #
 # Its siblings in the rmf_simulation fork do NOT move: rmf_building_sim_gz_plugins needs
 # menge_vendor, and rmf_robot_sim_gz_plugins needs that in turn, so the chain waits on tinyxml 1.
+
+# --- UN-SKIPPED 2026-12-17 (last fork batch) --------------------------------------------------
+# The remainder of the fork audit. Each fork carries its own macOS or portability commit and
+# .gitmodules still named upstream:
+#   id_synapticon_ros2_control, id_dolly, id_schunk_svh_library, id_schunk_svh_ros_driver,
+#   id_sicks300_ros2 ("Drop the unused m_uiSumReadBytes field (clang -Werror)")
+# Each listed package here was built against this distro's installed keg before being removed.
+#
+# Two from the audit stay listed, with reasons:
+#   rmf_building_sim_gz_plugins, rmf_robot_sim_gz_plugins -- the fork is fine, but they need
+#     menge_vendor, which needs tinyxml 1; the chain cannot move until that does.
+#   aruco_markers (lyrical) -- id_aruco_markers ports to the OpenCV 4.7+ ArUco/objdetect API, but
+#     brew now ships OpenCV 5, where the headers moved again, so utils.hpp still fails on the
+#     include. The fork is a step forward, not a fix for this image.
