@@ -1135,3 +1135,33 @@ tuw_camera
 # whole ECL stack (ecl_build and eight sibling submodules) exists only on this branch, so on those
 # three kobuki_core cannot even find ecl_build. Adding those submodules there is what would clear
 # it -- the compiler flag alone will not.
+
+# --- MEASURED 2026-12-17, second lyrical pass ------------------------------------------------
+# Packages that refuse this platform in their own words -- nothing to port, nothing to wait for:
+#   rcl_logging_journal   "requires Linux with systemd-journald; detected CMAKE_SYSTEM_NAME=Darwin"
+#   foxglove_sdk_vendor   "currently only supports Linux hosts"
+#   cuda_buffer           needs nvcc; there is no CUDA toolkit for Apple silicon
+#
+# Blocked by something the tree does not have:
+#   cob_actions           find_package(actionlib_msgs) -- a ROS 1 package, absent from this tree
+#   data_tamer_tools      find_package(data_tamer_cpp), but the moveit/data_tamer submodule's tip
+#                         now declares <name>data_tamer_v2</name>: upstream renamed the package
+#                         and data_tamer_tools was not updated. CI builds branch tips, so this
+#                         fails there too. Clearing it means patching data_tamer_tools to the new
+#                         name, or pinning that submodule before the rename.
+#
+# Needing a real port, each sized from its own error:
+#   plotjuggler           find_package(Qt5 REQUIRED) while this branch's toolchain sets
+#                         CMAKE_DISABLE_FIND_PACKAGE_Qt5 -- lyrical is Qt6-only by design. The
+#                         submodule tracks main-3.x; a Qt6-capable upstream version is the way in,
+#                         not a patch here.
+#   aruco_markers         #include <opencv2/aruco/dictionary.hpp>. OpenCV 5 moved ArUco into
+#                         objdetect, so this needs the new header and namespace.
+#   dynamixel_hardware_interface, webots_ros2_control
+#                         both implement export_state_interfaces() and
+#                         export_command_interfaces() returning the old vector types and mark them
+#                         override; rolling's ros2_control changed those signatures, so they
+#                         override nothing ("only virtual member functions can be marked
+#                         'override'"). They need the current ros2_control interface API.
+#   dynamixel_hardware    "no matching function for call to '__construct_at'" -- libc++ is stricter
+#                         than libstdc++ about the value type being constructible in place.
