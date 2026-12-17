@@ -968,11 +968,11 @@
 	branch = master
 [submodule "ros-drivers/camera/depthai"]
 	path = ros-drivers/camera/depthai
-	url = https://github.com/luxonis/depthai-core.git
+	url = https://github.com/idesign0/id_depthai-core.git
 	branch = ros-devel
 [submodule "ros-drivers/camera/depthai-ros"]
 	path = ros-drivers/camera/depthai-ros
-	url = https://github.com/luxonis/depthai-ros.git
+	url = https://github.com/idesign0/id_depthai-ros.git
 	branch = kilted
 [submodule "ros-drivers/lidar/depthimage_to_laserscan"]
 	path = ros-drivers/lidar/depthimage_to_laserscan
