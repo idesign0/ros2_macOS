@@ -2573,3 +2573,7 @@
 	path = ros-planning/tf_transformations
 	url = https://github.com/DLu/tf_transformations.git
 	branch = main
+[submodule "ros-perception/vision/ros_image_to_qimage"]
+	path = ros-perception/vision/ros_image_to_qimage
+	url = https://github.com/idesign0/id_ros_image_to_qimage.git
+	branch = rolling

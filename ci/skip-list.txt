@@ -222,7 +222,6 @@ novatel_oem7_driver
 
 # rqt_image_overlay: depends on rqt_gui_cpp, which is already skip-listed
 # (needs Qt/python rqt bits not built in the brew base) -> cannot resolve its dep.
-rqt_image_overlay
 # === §1 common-33 skips (2026-09-03): each depends on an already-skip-listed or
 #     macOS-unsupportable library, so it is a permanent cascade, not an own error. ===
 # ur_robot_driver: find_package(ur_client_library REQUIRED) — ur_client_library is
@@ -920,3 +919,10 @@ onnxruntime_vendor
 #                                  wait on mapviz, which is itself only un-skipped today and
 #                                  cannot be built on a machine with brew qtbase linked. They
 #                                  move once a run proves mapviz.
+
+# --- UN-SKIPPED 2026-12-17: rqt_image_overlay (and its helper added to the tree) --------------
+# It needed ros_image_to_qimage, which simply was not in this branch's tree -- the lyrical branch
+# has had it all along, pointing at our fork. Added here as a submodule so the dependency exists,
+# and the package is no longer skipped.
+#   Verified against this distro's installed keg: ros_image_to_qimage, rqt_image_overlay_layer
+#   and rqt_image_overlay build in one colcon run on top of the restored rqt C++ bindings.
