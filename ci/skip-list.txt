@@ -1370,3 +1370,13 @@ tuw_camera
 # git.code.sf.net/p/qwt/git, which no longer resolves -- that is what broke "Update forked submodules"
 # and the humble monolith on 2026-12-20, and what the build action already tolerates by ignoring the
 # host. Until eCAL drops or re-hosts that submodule, adding ecaludp would only move the failure.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: nmea_hardware_interface --------------------------
+# The dependency story is settled -- quaternion_operation is in this tree and the package now comes
+# from id_nmea_hardware_interface, which fixes the distro-macro detection, the removed
+# boost::asio::io_service, the renamed realtime_tools headers, the ControllerInterface::init
+# override and the removed ament_target_dependencies. That is enough for humble, jazzy and kilted.
+# Two rolling API changes remain, both measured here: LoanedStateInterface::get_value() is now
+# get_optional(), and RealtimePublisher's trylock()/msg_/unlockAndPublish() trio has become
+# try_publish(). Both are small, and both touch the plugin's hot path, so they want testing rather
+# than a blind edit.
