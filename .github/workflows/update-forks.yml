@@ -192,13 +192,23 @@ jobs:
 
       - name: Check out submodules
         run: |
-          git submodule sync --recursive
+          # Top level only, deliberately. Every fork this workflow rebases is a top-level entry in
+          # the root .gitmodules; nested third-party submodules are never ours and are not needed
+          # to rebase anything. Recursing into them is what broke this workflow on 2026-12-20: all
+          # six update jobs failed with
+          #   fatal: repository 'https://git.code.sf.net/p/qwt/git/' not found
+          #   fatal: Failed to recurse into submodule path 'middleware/ecal'
+          # eCAL nests qwt from SourceForge, that URL is gone, and ecal is in ci/skip-list.txt on
+          # every branch anyway. The build jobs already tolerate exactly this (see
+          # .github/actions/setup-ros2-macos, which treats git.code.sf.net and forge.etsi.org as
+          # non-blocking); this workflow had no such tolerance and died on a package we do not build.
+          git submodule sync
           n=0
-          until git submodule update --init --recursive --jobs 8; do
+          until git submodule update --init --jobs 8; do
             n=$((n+1))
             if [ "$n" -ge 6 ]; then echo "::error::submodule update failed after $n attempts"; exit 1; fi
             echo "attempt $n failed (transient); retrying in $((n*20))s"
-            git submodule sync --recursive || true
+            git submodule sync || true
             sleep $((n*20))
           done
 
