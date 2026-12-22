@@ -170,7 +170,6 @@ openni2_camera
 rc_genicam_driver
 
 # rc_reason_clients: Roboception rc_visard SDK client (proprietary, no macOS)
-rc_reason_clients
 
 # ign_rviz_common: needs classic ignition-math6; tree vendors gz-* only (classic ignition unsupported on macOS)
 ign_rviz_common
@@ -1295,3 +1294,16 @@ cx_protobuf_plugin
 #   tobas_udev             udev; macOS has IOKit instead.
 #   wuji_sdk_vendor        find_program(readelf, llvm-readelf) -- it unpacks a Linux ELF SDK, so
 #                          even with llvm's readelf the artifacts would be the wrong platform.
+
+# --- UN-SKIPPED 2026-12-22: rc_reason_clients -------------------------------------------------
+# Two separate things, both now fixed. The package generates its gRPC stubs from protos/ at build
+# time with `python -m grpc_tools.protoc`, so grpcio-tools has to be available to the interpreter
+# that runs setup.py -- added for this branch. And setup() lists rc_reason_clients.generated in
+# `packages`, which setuptools resolves while setup() is still running, before the BuildPyWithProtos
+# hook can create anything, so the build stopped with
+#     error: package directory 'rc_reason_clients/generated' does not exist
+# even with the generator installed. id_rc_reason_clients_ros2 aea6e07 creates the package directory
+# unconditionally (no build dependency needed, so `setup.py clean` without grpc_tools still works,
+# which is why the hooks existed) and generates into it when grpc_tools is importable.
+#   Verified against the installed keg: the package builds and installs image_interface_pb2.py and
+#   image_interface_pb2_grpc.py.
