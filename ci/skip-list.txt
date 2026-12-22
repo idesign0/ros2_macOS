@@ -1093,3 +1093,19 @@ kroshu_drivers
 #   "Failed to find .../cx_protobuf_plugin/package.sh" -- so clearing cx_bringup needs
 #   ProtobufComm too, not just its own fix.
 cx_protobuf_plugin
+
+# ============================================================================================
+# The "unclassified" sweep, 2026-12-22 -- causes for the entries on this branch that had none:
+#   cx_bringup             colcon stops it with "Failed to find .../cx_protobuf_plugin/package.sh";
+#                          see the cx_protobuf_plugin note, which needs Fawkes' ProtobufComm.
+#   mqtt_client            find_library hardcodes libpaho-mqtt3as.so.1 / libpaho-mqttpp3.so.1. brew
+#                          has the C library (libpaho-mqtt); the C++ wrapper has no formula.
+#   nebula_continental_hw_interfaces
+#                          includes nebula_core_hw_interfaces/connections/can -- SocketCAN.
+#   rc_reason_clients      needs grpcio-tools to generate its gRPC stubs, and then still fails
+#                          because setuptools resolves `packages` before the generator hook runs.
+#   rqt_play_motion_builder
+#                          not the package: moveit_core's exported target names
+#                          urdfdom::urdfdom_model_state, which brew urdfdom 6.0.2 no longer ships.
+#                          That is brew drift frozen into the installed keg -- the same reference
+#                          that blocks hri_rviz on humble -- and a rebuild should clear it.
