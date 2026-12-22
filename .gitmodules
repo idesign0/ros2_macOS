@@ -1508,7 +1508,7 @@
 	branch = ros2
 [submodule "ros-drivers/mobile_base/nobleo_socketcan_bridge"]
 	path = ros-drivers/mobile_base/nobleo_socketcan_bridge
-	url = https://github.com/nobleo/nobleo_socketcan_bridge.git
+	url = https://github.com/idesign0/id_nobleo_socketcan_bridge.git
 	branch = main
 [submodule "ros-tooling/nodl_to_policy"]
 	path = ros-tooling/nodl_to_policy

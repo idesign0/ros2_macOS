@@ -4,6 +4,9 @@
 #pragma once
 #include <stdint.h>
 #include <sys/socket.h>
+// Linux's header chain reaches <unistd.h> through its kernel types; consumers rely on read(), write()
+// and close() being declared once they include this.
+#include <unistd.h>
 
 typedef uint32_t canid_t;
 typedef uint32_t can_err_mask_t;
@@ -25,7 +28,12 @@ typedef uint32_t can_err_mask_t;
 
 struct can_frame {
   canid_t can_id;
-  uint8_t can_dlc;
+  // Linux 5.11 turned the length byte into a union: can_dlc is the historical name and len the
+  // current one, and packages use both.
+  union {
+    uint8_t len;
+    uint8_t can_dlc;
+  };
   uint8_t __pad;
   uint8_t __res0;
   uint8_t __res1;
