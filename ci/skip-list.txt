@@ -447,7 +447,6 @@ rtabmap_rviz_plugins
 # That include is unconditional -- the CAN master IS Linux SocketCAN. Not macOS-portable. The
 # CI patches for it are kept (correct in themselves, and idempotent) but the package and its
 # consumers are skipped.
-canopen_inventus_driver
 
 # --- mrpt_ros_bridge PINNED 2026-09-25, cluster un-skipped -------------------------------
 # The submodule now points at idesign0/id_mrpt_ros_bridge @ ros2, held at upstream 2c1a384.
@@ -1427,3 +1426,7 @@ kroshu_drivers
 # What this is: the CAN side is lely's virtual bus, which is exactly what canopen_fake_slaves and
 # canopen_tests are built for. Hardware needs a user-space backend behind the same interface -- an
 # SLCAN adapter or a remote socketcand -- and nothing here pretends otherwise.
+
+# --- UN-SKIPPED 2026-12-22: canopen_inventus_driver -------------------------------------------
+# Clearpath's Inventus BMS driver, which only ever waited on the canopen stack it builds against.
+# With that stack building it needs nothing of its own: verified against the installed keg.
