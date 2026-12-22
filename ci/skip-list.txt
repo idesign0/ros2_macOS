@@ -1286,3 +1286,28 @@ kroshu_drivers
 # is gone in rolling. id_nmea_hardware_interface d3db093 handles all five.
 #   Verified against the installed keg on jazzy, kilted and humble. Rolling needs two more API
 #   changes, recorded on the lyrical branch, so it stays skipped there.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: turtlebot4_base ---------------------------------
+# find_library(gpiod_library NAMES libgpiod.so): libgpiod speaks to the Linux GPIO character device
+# (/dev/gpiochip*), which has no macOS counterpart and no homebrew formula. The package reads the
+# Create 3's HMI buttons through it, so there is nothing to substitute. Unsatisfiable, like the rest
+# of the Linux device-node group.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: the four create3_sim entries ---------------------
+# irobot_create_toolbox, irobot_create_nodes, irobot_create_gz_toolbox and irobot_create_gz_plugins
+# are not four problems but one, and it is a gap in this branch's tree rather than in the packages.
+# create3_sim is tracked at @main here (CI builds branch tips), so the packages are the harmonic-era
+# gz ones and they ask for gz_math_vendor and gz_gui_vendor. This branch carries only the two
+# Fortress-era wrappers, gz_cmake2_vendor and gz_math6_vendor, while kilted carries the full
+# harmonic set of seventeen -- gz_cmake_vendor, gz_utils_vendor, gz_math_vendor, gz_common_vendor,
+# gz_gui_vendor, gz_msgs_vendor, gz_sim_vendor, sdformat_vendor and the rest. humble's gz job does
+# build harmonic, so those wrappers would find it rather than rebuild it.
+# The same gap is what blocks sdformat_urdf here (it wants sdformat_vendor, which jazzy, kilted and
+# lyrical all carry). Closing it means adding the harmonic vendor set to this branch: a base-layer
+# change on the branch that releases automatically, and one that cannot be tested locally at all,
+# because the humble keg ships no gz or ignition CMake config of any kind. It wants its own run.
+#
+# --- STILL SKIPPED, cause refined 2026-12-22: turtlebot4_ignition_gui_plugins ------------------
+# buildtool_depend on ignition-gui6 -- Ignition Fortress, like the rmf gz plugins on this branch.
+# This tree builds gz harmonic (GZ_VERSION in the workflow), so Fortress config files are never
+# there to find. Same decision as rmf: build Fortress alongside harmonic, or move the package.
