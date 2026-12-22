@@ -381,7 +381,6 @@ rmf_building_sim_gz_classic_plugins
 # Unsatisfiable cascade (new in the 2026-09-23 run, once mola built deeper).
 # canopen_fake_slaves: #includes <lely/io2/linux/can.hpp> (Linux SocketCAN) -> not available on
 # macOS. Linux-only.
-canopen_fake_slaves
 
 # rtabmap_rviz_plugins: a Qt5 rviz plugin (find_package(Qt5 QUIET COMPONENTS Widgets)) whose
 # transitive dependency chain re-runs brew's RTABMapConfig.cmake, which hard-requires Qt6:
@@ -414,15 +413,6 @@ rtabmap_rviz_plugins
 # That include is unconditional -- the CAN master IS Linux SocketCAN. Not macOS-portable. The
 # CI patches for it are kept (correct in themselves, and idempotent) but the package and its
 # consumers are skipped.
-canopen_core
-canopen_base_driver
-canopen_master_driver
-canopen_402_driver
-canopen_proxy_driver
-canopen_ros2_control
-canopen_ros2_controllers
-canopen
-canopen_tests
 
 # --- mrpt_ros_bridge PINNED 2026-09-25, cluster un-skipped -------------------------------
 # The submodule now points at idesign0/id_mrpt_ros_bridge @ ros2, held at upstream 2c1a384.
@@ -1254,3 +1244,26 @@ sm_husky_barrel_search_1
 # constructs one, so that is a second thing to settle); sys/io.c had to stop defining io_init/io_fini
 # once posix/io.c did; and io2/macos/can.hpp provides CanController and CanChannel over lely's virtual
 # bus, since macOS has no CAN interfaces to name.
+
+# --- UN-SKIPPED 2026-12-22: the canopen stack -------------------------------------------------
+# 10 entries: canopen_fake_slaves, canopen_core, canopen_master_driver, canopen_base_driver, canopen_proxy_driver, canopen_402_driver, canopen, canopen_ros2_control, canopen_ros2_controllers, canopen_tests
+# The whole family is built and verified against the installed keg -- thirteen packages including
+# lely_core_libraries, with no failures. It was never a SocketCAN problem: the blocker was lely-core,
+# which did not build on macOS at all. id_lely_core @v2.3.5-macos now carries that port (its own
+# configure.ac never matched *darwin*, so the library believed the platform had no POSIX time,
+# threads or sys/types and redefined struct timespec and the CLOCK_* identifiers over the SDK's; its
+# posix fd/io/poll implementations compiled to literally nothing; -Wl,--as-needed is GNU ld only; and
+# a system_clock::time_point was built from nanoseconds, which only works where that clock counts
+# nanoseconds), plus two pieces of new platform code:
+#   * io2/macos/can.hpp -- CanController and CanChannel over lely's virtual bus, since macOS has no
+#     CAN interfaces to name.
+#   * io2/macos/timer.c -- Darwin has no POSIX timers at all, so instead of reimplementing the timer
+#     on kqueue this drives lely's own user-defined timer, which already owns the state machine, from
+#     a helper thread that sleeps until the next expiry and advances its clock. Measured: a 50 ms
+#     periodic timer fires every 50 ms with 1-5 ms latency and its waits reach the submitting
+#     executor.
+# id_ros2_canopen 5986704 picks the macOS CAN header in the three files that named the Linux one, and
+# adds the template keyword to two dependent .as<T>() calls that clang rejects and GCC does not.
+# What this is: the CAN side is lely's virtual bus, which is exactly what canopen_fake_slaves and
+# canopen_tests are built for. Hardware needs a user-space backend behind the same interface -- an
+# SLCAN adapter or a remote socketcand -- and nothing here pretends otherwise.
