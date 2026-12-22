@@ -1776,7 +1776,7 @@
 	branch = main
 [submodule "autonomous_driving/ros2_socketcan"]
 	path = autonomous_driving/ros2_socketcan
-	url = https://github.com/autowarefoundation/ros2_socketcan.git
+	url = https://github.com/idesign0/id_ros2_socketcan.git
 	branch = main
 [submodule "ros-tooling/ros2launch_security"]
 	path = ros-tooling/ros2launch_security
