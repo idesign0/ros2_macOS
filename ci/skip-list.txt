@@ -85,7 +85,6 @@ demo_nodes_cpp_native_gurumdds
 # ASYNC_LOW_LATENCY ioctl — no macOS equivalent.
 # nobleo_socketcan_bridge: SocketCAN (linux/can.h) in src/socketcan_bridge.cpp —
 # no macOS SocketCAN.
-nobleo_socketcan_bridge
 
 # rosidl_generator_rs (ros2-rust): the Rust message generator needs a Rust/cargo
 # toolchain that is not installed on the macOS CI, so it never builds and produces
@@ -1321,3 +1320,16 @@ kroshu_drivers
 # other CAN entries stay skipped until they get the same treatment; for the canopen half the backend
 # may not even be needed, since lely-core ships io2/vcan.h and the stack names io2/linux/can.hpp in
 # only three files.
+
+# --- UN-SKIPPED 2026-12-22: nobleo_socketcan_bridge ----------------------
+# Same route as ros2_socketcan: the shim in ci/macos/can-shim supplies the SocketCAN types and
+# constants (it grew linux/can/error.h for the error-frame classes, <unistd.h> for the read/write/
+# close these packages expect from the Linux header chain, and the can_frame length union that
+# Linux 5.11 introduced -- len and can_dlc are both in use), and a fork carries the BSD difference.
+#   nobleo_socketcan_bridge: ifr.ifr_ifindex does not exist on BSD, so id_nobleo_socketcan_bridge
+#     1abc943 resolves the interface with if_nametoindex() instead.
+#   socketcan_adapter: both of its libraries passed -Wl,-no-undefined, which Apple's linker rejects
+#     ("ld: unknown options: -no-undefined"); id_socketcan_adapter 10ba7bd skips it on APPLE, where
+#     Mach-O requires full symbol resolution anyway.
+#   Verified against the installed keg on every distro that carries them.
+# Still compilation rather than a bus, as with ros2_socketcan.
