@@ -28,7 +28,6 @@ rc_genicam_api
 
 # SocketCAN (linux/can.h, linux/can/raw.h) — no macOS SocketCAN.
 adi_tmcl
-clearpath_socketcan_interface
 ds_dbw_can
 nebula_continental_hw_interfaces
 
@@ -351,7 +350,6 @@ psdk_wrapper
 kuka_external_control_sdk_examples
 # puma_motor_driver: find_package(clearpath_socketcan_interface) -- SocketCAN is Linux-only
 # (no CAN sockets on macOS). No macOS path.
-puma_motor_driver
 # husarion_ugv_hardware_interfaces: SuperBuild ExternalProject builds ep_libgpiod (Linux GPIO
 # character-device library, no macOS) + ep_liblely; libgpiod has no macOS port. Robot HW interface,
 # Linux-only.
@@ -1466,3 +1464,17 @@ kroshu_drivers
 # That means CANopen on macOS would run against a virtual bus, which is what canopen_fake_slaves and
 # canopen_tests are built for, and not against hardware -- worth deciding deliberately rather than
 # discovering after the fact.
+
+# --- UN-SKIPPED 2026-12-22: clearpath_socketcan_interface, puma_motor_driver -------------------
+# The CAN part was settled by ci/macos/can-shim; what was left was Boost. The package is written
+# against an Asio that no longer exists -- Boost 1.87 removed io_service and everything hanging off
+# it -- so it failed against both Boosts in reach (the vendored 1.89 and brew's 1.92; neither ships
+# asio/io_service.hpp, so routing it elsewhere would not have helped). Updating the source was the
+# answer, and every replacement has been available since Boost 1.66:
+#     io_service -> io_context, reset() -> restart(), work -> make_work_guard(),
+#     strand::post(h) -> boost::asio::post(strand, h), run(error_code&) -> run() with the throw
+#     caught so the function stays non-throwing and setErrorCode() still sees the error.
+# id_puma_motor_driver 7f71305 carries those plus the if_nametoindex() path for the interface index,
+# since BSD has neither ioctl(SIOCGIFINDEX) nor ifreq::ifr_ifindex.
+#   Verified against the installed keg: clearpath_socketcan_interface and puma_motor_driver both
+#   build. As with the rest of the CAN group this is compilation, not a bus.
