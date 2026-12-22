@@ -1338,3 +1338,24 @@ kroshu_drivers
 # Its three siblings stay: husarion_ugv_hardware_interfaces builds ep_libgpiod, husarion_ugv_lights
 # drives APA102 LEDs over Linux SPI, and husarion_asset_server fetches a binary that upstream only
 # publishes for linux-amd64/arm64.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: acado_vendor, tvm_vendor ------------------------
+# Measured this time, because "CMake 4 rejects < 3.5" suggested the policy floor we already pass on
+# every colcon command would be enough. It is not, for either of them.
+#
+# acado_vendor configures ACADO, which downloads hpmpc as a nested ExternalProject and configures it
+# itself -- without forwarding CMAKE_POLICY_VERSION_MINIMUM, so hpmpc's own CMakeLists.txt:1 still
+# fails with "Compatibility with CMake < 3.5 has been removed from CMake". Even with that forwarded,
+# ACADO's CMakeLists sets CMP0026 and CMP0028 to OLD at lines 161 and 164, and CMake 4 refuses OLD
+# for both outright. Fixing it means patching ACADO and hpmpc, which have been archived since 2019
+# (the project's own successor is acados), and then meeting whatever a 2015-era numerical codebase
+# makes of Apple clang 21. acado_vendor is a leaf here: nothing in the tree builds on it.
+#
+# tvm_vendor builds Apache TVM v0.10.0 (2022) from source, and the Vulkan note is only the first
+# obstacle -- its ROS 2 patch sets USE_VULKAN ON and USE_LLVM, neither of which macOS provides as
+# standard. Past that, the package imports its results by filename:
+#     add_library(tvm SHARED IMPORTED IMPORTED_LOCATION ${SOURCE_DIR}/libtvm.so)
+#     add_library(tvm_runtime SHARED IMPORTED IMPORTED_LOCATION ${SOURCE_DIR}/libtvm_runtime.so)
+# and copies the same two names on install. macOS builds libtvm.dylib, so the import would point at
+# files that cannot exist even if TVM itself compiled. A port means a macOS config patch, the dylib
+# names, and getting a three-year-old deep-learning compiler through Apple clang 21.
