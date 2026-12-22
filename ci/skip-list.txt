@@ -1123,3 +1123,35 @@ cx_protobuf_plugin
 # Its only unmet dependency was qt_gui_cpp, which the rqt bindings fix restored on this branch, so
 # this entry was waiting on work already done. Built against the installed ros2-humble keg on top
 # of python_qt_binding -> qt_gui_cpp: it builds.
+
+# ============================================================================================
+# The "unclassified" sweep, 2026-12-22. Every entry on this branch that had no recorded cause now
+# has one, measured against the installed keg rather than inferred:
+#
+#   andino_base            #include <libserial/SerialPort.h>. homebrew-core has no libserial;
+#                          libserialport is a different library with a different API.
+#   mqtt_client            find_library hardcodes the Linux sonames (libpaho-mqtt3as.so.1,
+#                          libpaho-mqttpp3.so.1). brew has the C library as libpaho-mqtt, but the
+#                          C++ wrapper paho.mqtt.cpp has no formula at all.
+#   nebula_continental     colcon aborts it in 0.02s because its siblings are absent from a
+#                          one-package workspace; the real blocker is
+#                          nebula_continental_hw_interfaces below.
+#   nebula_continental_hw_interfaces
+#                          includes nebula_core_hw_interfaces/connections/can -- SocketCAN.
+#   rc_reason_clients      generates its gRPC stubs at build time, so it needs grpcio-tools for
+#                          the build interpreter; with that installed it still fails, because
+#                          setuptools resolves `packages` before the generator hook runs.
+#   robotont_driver        find_package(robotont_msgs), and no submodule of this branch provides
+#                          that package.
+#   rtabmap_rviz_plugins   caught between two Qt versions; see the jazzy note of the same date --
+#                          the rtabmap in our keg is a Qt6 build, rviz_common is Qt5, and neither
+#                          setting of CMAKE_DISABLE_FIND_PACKAGE_Qt6 can satisfy both.
+#   sdformat_urdf          find_package(sdformat_vendor). jazzy, kilted and lyrical carry that
+#                          submodule; this branch does not, because humble builds sdformat inside
+#                          the gz job instead. Its other reported blocker, sdformat_test_files, is
+#                          a sibling in the same repo and builds fine.
+#   warehouse_ros_mongo    cmake/FindMONGODB.cmake wants mongo/client/dbclient.h and
+#                          libmongoclient -- the legacy MongoDB C++ driver, discontinued in 2016.
+#                          brew ships mongo-cxx-driver r4.6.2, which is the mongocxx/bsoncxx API
+#                          and shares no headers with it. The ROS ecosystem moved to
+#                          warehouse_ros_sqlite, which this tree already builds.
