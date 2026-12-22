@@ -608,7 +608,6 @@ mrpt_libtclap
 # cx_tutorial_agents: build-depends cx_bringup (skipped); unsatisfiable on macOS.
 cx_tutorial_agents
 # data_tamer_tools: build-depends foxglove_sdk_vendor (Linux-only prebuilt, skipped); unsatisfiable on macOS.
-data_tamer_tools
 
 # rmw_unix_socket_cpp (Lyrical-only, benaliabderrahmane/rmw_unix_socket_cpp) -- a
 # Linux-only RMW: registry.cpp uses posix_fallocate and SOCK_NONBLOCK, which macOS
@@ -1307,3 +1306,10 @@ cx_protobuf_plugin
 # which is why the hooks existed) and generates into it when grpc_tools is importable.
 #   Verified against the installed keg: the package builds and installs image_interface_pb2.py and
 #   image_interface_pb2_grpc.py.
+
+# --- REMOVED 2026-12-22: data_tamer_tools (dead entry) ----------------------------------------
+# The entry said it needed data_tamer_cpp. PickNikRobotics/data_tamer @main -- the branch tip CI
+# builds -- now holds exactly two packages, data_tamer_msgs and data_tamer_v2: data_tamer_cpp was
+# renamed in place and data_tamer_tools no longer exists at all. The shard entry in
+# dom_ros-tooling.txt went with it. data_tamer_v2 is already placed in dom_moveit.txt on every
+# branch, so nothing else is affected.

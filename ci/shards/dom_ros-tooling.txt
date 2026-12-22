@@ -7,7 +7,6 @@ bob_llm
 broll
 btick
 classic_bags
-data_tamer_tools
 dynmsg_demo
 dynmsg_msgs
 fkie_message_filters
