@@ -378,7 +378,6 @@ husarion_ugv_lights
 # husarion_ugv_diagnostics: system_monitor_node links cppuprofile, whose
 # uprofile::getSystemMemory()/getInstantCpuUsage() read Linux /proc and are not
 # compiled on macOS -> Undefined symbols. No macOS system-introspection path.
-husarion_ugv_diagnostics
 # ros2launch_security_examples: find_package(ament_nodl) succeeds but the ament_nodl_register
 # CMake macro is not provided (ament_nodl's cmake extension isn't registered on macOS) ->
 # "Unknown CMake command ament_nodl_register". Niche security EXAMPLE demonstrating NoDL-based
@@ -1321,3 +1320,21 @@ kroshu_drivers
 #   ign_rviz_plugins are the next three behind the same change; they are left skipped until this is
 #   proven. turtlebot4_base (libgpiod) and turtlebot4_ignition_gui_plugins (Fortress) are unrelated
 #   and stay.
+
+# --- UN-SKIPPED 2026-12-22: husarion_ugv_diagnostics ------------------------------------------
+# The note said uprofile::getSystemMemory()/getInstantCpuUsage() read Linux /proc and are not
+# compiled on macOS, so there was no system-introspection path. Half right, and the half that was
+# wrong is the half that mattered. The link error came from cppuprofile's api.h, which picks UPROFAPI
+# from _WIN32 or __linux__: on macOS the macro expands to nothing while the library is still built
+# with -fvisibility=hidden, so its entire public API is hidden and any consumer fails with
+# "Undefined symbols ... uprofile::getSystemMemory".
+# Behind that the two functions really were empty on macOS -- __linux__ with no other branch -- so
+# fixing only the visibility would have given a node reporting zeros. macOS does have the equivalent
+# counters: hw.memsize with host_statistics64(HOST_VM_INFO64) for memory, host_processor_info
+# (PROCESSOR_CPU_LOAD_INFO) for per-core load, both in the same units as their /proc counterparts.
+#   id_cppuprofile @1.1.1-macos carries all three changes, id_husarion_ugv_ros 0cd2125 points the
+#   SuperBuild at it, and a standalone check prints 16777216 kB total on a 16 GB machine with eight
+#   per-core figures. The package builds against the installed keg on jazzy and humble.
+# Its three siblings stay: husarion_ugv_hardware_interfaces builds ep_libgpiod, husarion_ugv_lights
+# drives APA102 LEDs over Linux SPI, and husarion_asset_server fetches a binary that upstream only
+# publishes for linux-amd64/arm64.
