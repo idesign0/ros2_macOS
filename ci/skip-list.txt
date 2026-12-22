@@ -1080,3 +1080,16 @@ kroshu_drivers
 # The coherent fix is one level up: build rtabmap itself with Qt5 (disable Qt6 discovery for the
 # rtabmap project, not for its consumer) so its config requires Qt5 and the plugin matches rviz.
 # That is a base-package change and wants its own run, so it is not folded in here.
+
+# --- RE-ADDED 2026-12-22: cx_protobuf_plugin (my removal on 2026-12-16 was wrong) -------------
+# I removed this entry saying "no package of that name exists anywhere in this branch's tree". It
+# does: clips_executive provides it at cx_plugins/protobuf_plugin, and my package map simply never
+# listed it -- that repo holds thirty cx_* packages and the map recorded nineteen. The name-token
+# safety test did not catch the gap either, because the submodule path is ros-drivers/clips_executive
+# and contains neither "protobuf" nor "cx".
+# Measured now, properly: it stops at find_package(ProtobufComm), the Fawkes protobuf_comm library,
+# which is in no submodule of this tree.
+#   cx_bringup is listed for the same reason, one step removed: colcon stops it with
+#   "Failed to find .../cx_protobuf_plugin/package.sh" -- so clearing cx_bringup needs
+#   ProtobufComm too, not just its own fix.
+cx_protobuf_plugin
