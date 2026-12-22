@@ -1226,3 +1226,9 @@ kroshu_drivers
 # is gone in rolling. id_nmea_hardware_interface d3db093 handles all five.
 #   Verified against the installed keg on jazzy, kilted and humble. Rolling needs two more API
 #   changes, recorded on the lyrical branch, so it stays skipped there.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: turtlebot4_base ---------------------------------
+# find_library(gpiod_library NAMES libgpiod.so): libgpiod speaks to the Linux GPIO character device
+# (/dev/gpiochip*), which has no macOS counterpart and no homebrew formula. The package reads the
+# Create 3's HMI buttons through it, so there is nothing to substitute. Unsatisfiable, like the rest
+# of the Linux device-node group.
