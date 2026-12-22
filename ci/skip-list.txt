@@ -1089,3 +1089,20 @@ kroshu_drivers
 # ecl_config, ecl_console, ecl_converters, ecl_devices, ecl_sigslots, ecl_threads, ecl_time and
 # ecl_command_line all build here. Only the ecl_linear_algebra branch of the chain fails.
 # (Earlier today I wrote that kobuki_core does not need ecl_linear_algebra. It does, transitively.)
+
+# --- MEASURED 2026-12-22: ros2launch_security_examples needs a different nodl ----------------
+# The recorded reason said "ament_nodl's cmake extension isn't registered on macOS". It is not a macOS
+# problem at all -- there are two unrelated projects called ament_nodl, and this branch ships the
+# other one:
+#   ubuntu-robotics/ament_nodl @master   <- what ament/ament_nodl points at here. Provides
+#                                           nodl_export_node_description_file, and no
+#                                           ament_nodl_register anywhere in the installed keg.
+#   ros-tooling/nodl                     <- provides an ament_nodl with ament_nodl_register, plus
+#                                           nodl_python and ros2nodl. The lyrical branch carries a
+#                                           fork of it as ament/nodl (idesign0/id_nodl).
+# ros2launch_security_examples (osrf/ros2launch_security @main) calls ament_nodl_register, so it
+# wants the second lineage. Nothing in this branch's tree calls the first lineage's macro, so the
+# clean fix is to replace the submodule rather than add the second one -- two packages named
+# ament_nodl in one workspace would collide the way mrpt v2 and v3 did. Not done here: ament_nodl
+# sits in base_1, so swapping it is a base change and deserves its own run rather than being folded
+# into a skip-list pass.
