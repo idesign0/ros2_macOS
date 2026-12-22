@@ -1038,3 +1038,11 @@ mvsim
 # after the CLIPS include.
 #   Verified against the installed keg on all four distros: protobuf_comm builds, cx_protobuf_plugin
 #   builds, and cx_bringup and cx_tutorial_agents build behind it.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: ecal --------------------------------------------
+# Two blockers, and the second is the expensive one. eclipse-ecal/ecaludp is a real standalone
+# repository, but it ships no package.xml, so colcon will not build it as a package: adding it means
+# writing a vendor wrapper, not just a submodule line. And eCAL nests qwt from
+# git.code.sf.net/p/qwt/git, which no longer resolves -- that is what broke "Update forked submodules"
+# and the humble monolith on 2026-12-20, and what the build action already tolerates by ignoring the
+# host. Until eCAL drops or re-hosts that submodule, adding ecaludp would only move the failure.
