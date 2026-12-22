@@ -241,3 +241,6 @@ rosx_introspection
 # rosx_introspection, both of which live in this half (rosx_introspection was moved
 # base_2a -> base_2b by b7b8271c), so building it in base_2a aborted at configure.
 foxglove_bridge
+nodl
+nodl_generator_cpp
+nodl_generator_py

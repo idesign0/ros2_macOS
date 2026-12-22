@@ -56,7 +56,6 @@ ament_lint_auto
 ament_lint_cmake
 ament_lint_common
 ament_mypy
-ament_nodl
 ament_package
 ament_pep257
 ament_pycodestyle
@@ -252,3 +251,5 @@ zstd_vendor
 # tf_transformations (DLu, pure Python): needed at runtime by nav2_loopback_sim, turtlebot3_example,
 # turtlebot3_automatic_parking, leo_follow_aruco, hitch_estimation_apriltag_array, webots_ros2_crazyflie.
 tf_transformations
+nodl_schema
+nodl_generator_common

@@ -38,3 +38,12 @@ ros2_medkit_topic_beacon
 small_gicp_vendor
 sol_vendor
 tinyspline_vendor
+nodl_docgen
+nodl_runtime_cpp
+nodl_tutorial_basics
+nodl_tutorial_dummy_robot
+nodl_tutorial_lifecycle_migration
+nodl_tutorial_services_without_blocking
+test_ament_nodl
+test_nodl_generators
+test_nodl_generators_downstream

@@ -331,7 +331,6 @@ husarion_ugv_diagnostics
 # CMake macro is not provided (ament_nodl's cmake extension isn't registered on macOS) ->
 # "Unknown CMake command ament_nodl_register". Niche security EXAMPLE demonstrating NoDL-based
 # access policy; no consumers. Skip until ament_nodl's cmake integration builds on macOS.
-ros2launch_security_examples
 # aruco_opencv: aruco_tracker.cpp passes its LifecycleNode to image_transport::create_publisher(rclcpp::Node*), which has no LifecycleNode/NodeInterfaces overload in this image_transport -> 'no viable conversion from ArucoTracker to rclcpp::Node*'. Needs an upstream image_transport API addition; skip.
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
@@ -1121,3 +1120,14 @@ cx_protobuf_plugin
 # which is why the hooks existed) and generates into it when grpc_tools is importable.
 #   Verified against the installed keg: the package builds and installs image_interface_pb2.py and
 #   image_interface_pb2_grpc.py.
+
+# --- UN-SKIPPED 2026-12-22: ros2launch_security_examples --------------------------------------
+# It wanted ament_nodl_register, and this branch carried ubuntu-robotics/ament_nodl, which is a
+# different project that happens to share the package name and has no such macro. The macro lives in
+# the ros-tooling lineage, which lyrical has carried as ament/nodl since 2026-12-15; this branch now
+# carries it too, as id_nodl @main (21 packages instead of 1, hence the shard placement).
+#   Verified against the installed keg: the whole lineage builds, and so does osrf's
+#   ros2launch_security_examples on top of it. nodl_to_policy, which is the other consumer in this
+#   tree, still builds unchanged. Two of the new packages need jsonschema, pydantic and ruamel.yaml,
+#   now in the shared pip list -- the same jsonschema gap that failed nodl_common_interfaces in
+#   lyrical's 17 December base-2a.
