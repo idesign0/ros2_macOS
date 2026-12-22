@@ -279,3 +279,5 @@ phidgets_temperature
 # un-skipped 2026-12-15: had no shard line, because a skipped package is dropped from the
 # graph before gen_shards.py lays out the shards.
 libbno055_linux
+kobuki_core
+kobuki_velocity_smoother
