@@ -396,6 +396,7 @@ python_qt_binding
 qt_dotgraph
 qt_gui
 qt_gui_py_common
+quaternion_operation
 random_numbers
 range_sensor_broadcaster
 raph

@@ -1730,9 +1730,13 @@
 	path = fleet/nlohmann_json_schema_validator_vendor
 	url = https://github.com/open-rmf/nlohmann_json_schema_validator_vendor.git
 	branch = jazzy
+[submodule "ros-planning/dependencies/quaternion_operation"]
+	path = ros-planning/dependencies/quaternion_operation
+	url = https://github.com/idesign0/id_quaternion_operation.git
+	branch = ros2
 [submodule "ros2_control/nmea_hardware_interface"]
 	path = ros2_control/nmea_hardware_interface
-	url = https://github.com/OUXT-Polaris/nmea_hardware_interface.git
+	url = https://github.com/idesign0/id_nmea_hardware_interface.git
 	branch = master
 [submodule "ros-drivers/nmea_msgs"]
 	path = ros-drivers/nmea_msgs
