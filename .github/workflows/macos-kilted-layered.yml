@@ -828,6 +828,9 @@ jobs:
           PY=$(head -1 "$COLCON" | sed 's|^#!||; s| .*||')
           [ -x "$PY" ] || PY=python3
           "$PY" -m pip install --quiet --break-system-packages --user PyQt5 PyQt-builder sip
+          # rc_reason_clients runs `python -m grpc_tools.protoc` from its setup.py to generate the
+          # gRPC stubs it then installs; without grpcio-tools that package comes out empty.
+          "$PY" -m pip install --quiet --break-system-packages --user grpcio-tools
           "$PY" -c "import sipbuild, pyqtbuild, PyQt5.bindings as b; print('sip bindings:', b.__path__[0])"
       - name: Build shard ${{ matrix.shard }}
         continue-on-error: true
