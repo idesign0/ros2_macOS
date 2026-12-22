@@ -1432,3 +1432,16 @@ tuw_camera
 #   image_transport_subscription.{hpp,cpp}. Qt 6 removed both in favour of QVideoSink and a different
 #   frame model; this is an upstream rewrite, not a build fix.
 # rmf_traffic_editor: Qt5 application, recorded earlier today.
+
+# --- STILL SKIPPED, measured 2026-12-22: the MRPT 2 packages on this branch --------------------
+# mrpt_apps and the twelve mrpt_lib* entries are the cost of this branch building MRPT 3, and the
+# cost is unavoidable rather than accidental: both generations install mrpt/*.h, so only one can be
+# in the prefix. ros-planning/mrpt_ros provides exactly these thirteen packages and nothing else --
+# no ROS bridge, checked against upstream MRPT/mrpt_ros @main as well as our fork -- so they are
+# dead weight here, not a blocked dependency of anything. Nothing in this branch's keg depends on a
+# single mrpt_lib* package.
+# They cannot simply be dropped with the submodule, though, the way mrpt3 was dropped from the other
+# three branches: mrpt_libros_bridge, which mvsim and eight packages across mola, mrpt_navigation and
+# mrpt_path_planning still name, comes from ros-planning/mrpt_ros_bridge rather than from either
+# library generation, and this branch tracks its ros2 branch for the MRPT 3 names. Removing
+# ros-planning/mrpt_ros would be tidy but changes nothing that builds.
