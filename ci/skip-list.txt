@@ -1374,3 +1374,22 @@ kroshu_drivers
 # stops with "Unsupported or not found required component: gui". It is a one-for-one trade on each
 # of these three branches -- RTAB-Map displays inside RViz, or RTAB-Map's own standalone viewer.
 # Left as it is until that call is made.
+
+# --- STILL SKIPPED, measured 2026-12-22: mvsim, mola_gnss_to_markers, mola_input_rosbag1, -----
+# --- gtsam2mrpt_serial ------------------------------------------------------------------------
+# Not "the v3 modules are orphans" any more. Each of these four was read at the tip this tree builds,
+# and every one of them needs MRPT 3 module names that a v2 tree does not have:
+#   mvsim                  mrpt_imgui, mrpt_imgui_vendor, mrpt_maps, mrpt_topography, mrpt_tfest
+#   mola_gnss_to_markers   mrpt_topography
+#   mola_input_rosbag1     mrpt_obs, mrpt_maps
+#   gtsam2mrpt_serial      mrpt_io, mrpt_serialization, mrpt_system, mrpt_rtti, mrpt_containers
+# This branch builds MRPT 2, whose packages are mrpt_libmaps, mrpt_libobs and so on, and the two
+# generations cannot coexist because both install mrpt/*.h. So these four are the exact, measured
+# price of the September decision to keep v2 -- not a build problem anyone can fix here.
+# Worth recording next to them: upstream has finished moving. mrpt_navigation's own ros2 tip now
+# depends on mrpt_containers, mrpt_graphs, mrpt_gui, mrpt_maps, mrpt_nav, mrpt_obs, mrpt_opengl,
+# mrpt_poses, mrpt_slam, mrpt_system, mrpt_topography and mrpt_viz -- all v3 -- and only
+# mrpt_libros_bridge from the old naming. The 36 mrpt packages this keg ships survive solely because
+# every consumer fork is frozen in ci/fork-no-autoupdate.txt. Migrating this branch to MRPT 3 would
+# clear these four and follow upstream; it would also move the thirteen mrpt_lib* entries here from
+# lyrical, and it should wait until a lyrical run shows the v3 ecosystem building on macOS.
