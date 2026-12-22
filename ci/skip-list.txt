@@ -1270,3 +1270,18 @@ kroshu_drivers
 # and copies the same two names on install. macOS builds libtvm.dylib, so the import would point at
 # files that cannot exist even if TVM itself compiled. A port means a macOS config patch, the dylib
 # names, and getting a three-year-old deep-learning compiler through Apple clang 21.
+
+# --- STILL SKIPPED, cause measured 2026-12-22: rtabmap_rviz_plugins ---------------------------
+# Measured properly at last, and it comes down to a choice rather than a fix.
+# The plugin itself is well behaved: it asks for Qt5 first, with the comment "Make sure it is first
+# to prevent Qt6 from claiming the generic versionless targets first", and it needs only
+# rtabmap_conversions and rtabmap_msgs -- not rtabmap's GUI. The Qt6 reaches it through
+# rtabmap_conversions, which links the rtabmap core library, which is built with Qt because
+# WITH_QT defaults ON; with brew's VTK built against Qt6 there is no way to build that core as Qt5
+# (locally it fails outright in VTK's QVTKOpenGLNativeWidget.h, which includes QOpenGLWidget).
+# Building the core with -DWITH_QT=OFF -DBUILD_APP=OFF -DBUILD_TOOLS=OFF does work: rtabmap,
+# rtabmap_conversions and rtabmap_rviz_plugins all build against the installed keg, verified today.
+# The cost is exact and also verified: RTABMapConfig then exports no gui component, so rtabmap_viz
+# stops with "Unsupported or not found required component: gui". It is a one-for-one trade on each
+# of these three branches -- RTAB-Map displays inside RViz, or RTAB-Map's own standalone viewer.
+# Left as it is until that call is made.
