@@ -244,3 +244,4 @@ vrpn_mocap
 wireless_watcher
 zbar_ros
 robotont_msgs
+lusb

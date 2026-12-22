@@ -394,6 +394,7 @@ lifecycle_msgs
 linear_feedback_controller_msgs
 logging_demo
 lua53
+lusb
 map_msgs
 mapoi_interfaces
 mapviz_interfaces

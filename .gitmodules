@@ -2310,6 +2310,10 @@
 	path = ros2/interfaces/camera_aravis2
 	url = https://github.com/idesign0/id_camera_aravis2.git
 	branch = main
+[submodule "ros-drivers/lusb"]
+	path = ros-drivers/lusb
+	url = https://github.com/idesign0/id_lusb.git
+	branch = ros2
 [submodule "ros2/interfaces/dataspeed_can"]
 	path = ros2/interfaces/dataspeed_can
 	url = https://bitbucket.org/dataspeedinc/dataspeed_can.git
