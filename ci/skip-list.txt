@@ -348,7 +348,6 @@ cie_sample_application
 ign_rviz
 
 # cx_bringup: depends on cx_protobuf_plugin (skip-listed)
-cx_bringup
 
 # compass_conversions: depends on compass_interfaces/magnetic_model (skip-listed) + cras_cpp_common (absent)
 
@@ -1083,7 +1082,6 @@ kroshu_drivers
 #   cx_bringup is listed for the same reason, one step removed: colcon stops it with
 #   "Failed to find .../cx_protobuf_plugin/package.sh" -- so clearing cx_bringup needs
 #   ProtobufComm too, not just its own fix.
-cx_protobuf_plugin
 
 # ============================================================================================
 # The "unclassified" sweep, 2026-12-22 -- causes for the entries on this branch that had none:
@@ -1181,3 +1179,19 @@ cx_protobuf_plugin
 # kobuki_core itself needed nothing: release/1.4.x already calls ecl_enable_cxx17_compiler().
 #   Verified against the installed keg on jazzy, kilted and humble: the whole suite plus
 #   kobuki_core and kobuki_velocity_smoother build, with no failures on any of the three.
+
+# --- UN-SKIPPED 2026-12-22: cx_protobuf_plugin, cx_bringup ---------------
+# Two things were missing, and the first one hid the second.
+# ProtobufComm comes from Fawkes, and fawkesrobotics/protobuf_comm is a standalone repository with a
+# package.xml and a ProtobufComm:: export -- it simply was not in this tree. It is now, as
+# id_protobuf_comm @main, in the base layer: our fork carries a protobuf 22+ fix of its own, since
+# Descriptor::full_name() and Message::GetTypeName() return absl::string_view there and no longer
+# convert to the std::string its maps are keyed by, and google::protobuf::FatalException was removed
+# in 4.22.0.
+# With the dependency present, the plugin still failed: CLIPS' constant.h defines LHS and RHS as
+# object-like macros, communicator.hpp includes clips_ns/clips.h two lines before
+# protobuf_comm/server.h, and protobuf's arena.h declares "template <typename LHS, typename RHS>",
+# so the macros rewrote protobuf's template parameters. id_clips_executive e02cadad undefines both
+# after the CLIPS include.
+#   Verified against the installed keg on all four distros: protobuf_comm builds, cx_protobuf_plugin
+#   builds, and cx_bringup and cx_tutorial_agents build behind it.

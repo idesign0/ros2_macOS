@@ -389,6 +389,7 @@ point_cloud_msg_wrapper
 point_cloud_transport
 pose_broadcaster
 position_controllers
+protobuf_comm
 py_trees_ros_interfaces
 python_cmake_module
 python_qt_binding
