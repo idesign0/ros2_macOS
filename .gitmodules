@@ -1956,7 +1956,7 @@
 	branch = master
 [submodule "ros-perception/vision/rc_reason_clients"]
 	path = ros-perception/vision/rc_reason_clients
-	url = https://github.com/roboception/rc_reason_clients_ros2.git
+	url = https://github.com/idesign0/id_rc_reason_clients_ros2.git
 	branch = master
 [submodule "ros-perception/vision/rcdiscover"]
 	path = ros-perception/vision/rcdiscover
