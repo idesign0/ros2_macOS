@@ -269,3 +269,4 @@ clearpath_generator_common
 # find its package.sh from the base half. Its dependents (clearpath_viz, clearpath_gz)
 # are in this shard as well.
 clearpath_common
+lusb

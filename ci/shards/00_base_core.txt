@@ -254,6 +254,7 @@ lifecycle_msgs
 logging_demo
 lttngpy
 lua53
+lusb
 magnetometer_broadcaster
 map_msgs
 marine_acoustic_msgs

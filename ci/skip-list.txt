@@ -118,7 +118,6 @@ rosidl_generator_rs
 # dataspeed_can_usb: find_package(lusb REQUIRED) + links lusb::lusb — 'lusb' is not a
 # package in this tree and not a macOS-resolvable dep; it is a HW USB-CAN driver that
 # can't run on macOS anyway (same class as the SocketCAN drivers above).
-dataspeed_can_usb
 # ── More base reds (2026-08-27): missing external deps not in this tree.
 # foxglove_compressed_video_transport: find_package(ffmpeg_encoder_decoder) — that package
 # is not in the tree and has no macOS dep. (foxglove_bridge itself is fixed separately.)
@@ -1430,3 +1429,14 @@ kroshu_drivers
 # --- UN-SKIPPED 2026-12-22: canopen_inventus_driver -------------------------------------------
 # Clearpath's Inventus BMS driver, which only ever waited on the canopen stack it builds against.
 # With that stack building it needs nothing of its own: verified against the installed keg.
+
+# --- UN-SKIPPED 2026-12-22: dataspeed_can_usb -------------------------------------------------
+# find_package(lusb) had nothing to find: Dataspeed's libusb wrapper is a separate repository and was
+# not in this tree (lyrical has carried it as ros-drivers/lusb for a while). It is here now, from
+# id_lusb @ros2, which also needed a fix of its own: the package linked PkgConfig::libusb, an imported
+# target pkg_check_modules() creates in its own scope, and exported it in lusb::lusb's interface, so
+# every consumer stopped with "the link interface of target lusb::lusb contains PkgConfig::libusb but
+# the target was not found". It now exports the absolute paths from ${libusb_LINK_LIBRARIES} together
+# with libusb's include directories, which consumers need because include/lusb/UsbDevice.hpp uses
+# libusb types in its declarations.
+#   Verified against the installed keg: lusb, dataspeed_can_msgs and dataspeed_can_usb all build.

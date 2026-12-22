@@ -1078,6 +1078,10 @@
 	path = moveit/data_tamer
 	url = https://github.com/PickNikRobotics/data_tamer.git
 	branch = main
+[submodule "ros-drivers/lusb"]
+	path = ros-drivers/lusb
+	url = https://github.com/idesign0/id_lusb.git
+	branch = ros2
 [submodule "ros2/interfaces/dataspeed_can"]
 	path = ros2/interfaces/dataspeed_can
 	url = https://bitbucket.org/dataspeedinc/dataspeed_can.git
