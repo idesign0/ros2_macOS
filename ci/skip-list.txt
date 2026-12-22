@@ -301,7 +301,6 @@ nmea_hardware_interface
 # menge_vendor: needs tinyxml (v1) via pkg-config; tinyxml is NOT a homebrew-core
 # formula (only osrf/simulation/tinyxml1, an untrusted tap). Do NOT add to BREW_BASE
 # -- an invalid formula name hard-fails the whole base brew install. Skip instead.
-menge_vendor
 # rmf_building_sim_gz_plugins: build-depends on menge_vendor (skipped above).
 rmf_building_sim_gz_plugins
 # === common-root triage (2026-09-07): blocked by an already-skipped or unavailable dep ===
@@ -311,7 +310,6 @@ rmf_building_sim_gz_plugins
 rqt_play_motion_builder
 # rmf_traffic_editor_test_maps: find_package(menge_vendor) REQUIRED, but menge_vendor is
 # skip-listed above (tinyxml). Skip until menge_vendor builds.
-rmf_traffic_editor_test_maps
 # rmf_robot_sim_gz_plugins: target_link_libraries against gz-sim plugin targets from the
 # gz/Fortress stack that are not built as ROS workspace packages here (same family as
 # rmf_building_sim_gz_plugins above). Skip until the gz plugin targets are provided.
@@ -435,7 +433,6 @@ irobot_create_toolbox
 turtlebot4_ignition_gui_plugins
 
 # rmf_building_sim_common: depends on menge_vendor (already skip-listed) -> cascade. Skip.
-rmf_building_sim_common
 
 # robotont_driver: depends on robotont_msgs -- not a package in this tree. Skip.
 robotont_driver
@@ -1177,3 +1174,32 @@ cx_protobuf_plugin
 #   tree, still builds unchanged. Two of the new packages need jsonschema, pydantic and ruamel.yaml,
 #   now in the shared pip list -- the same jsonschema gap that failed nodl_common_interfaces in
 #   lyrical's 17 December base-2a.
+
+# --- UN-SKIPPED 2026-12-22: menge_vendor ------------------------------------------------------
+# The note below was right that tinyxml (v1) is not a homebrew-core formula, but wrong that this
+# needs one: tinyxml_vendor already builds libtinyxml and tinyxml.h into the workspace prefix. What
+# broke the build was pkg_check_modules finding a leftover tinyxml.pc from a removed formula and
+# emitting -L/opt/homebrew/opt/tinyxml/lib -ltinyxml, so the link failed with "library 'tinyxml' not
+# found" while the library sat a few directories away. Behind that was a second failure: the OpenMP
+# block only put its flags on CMAKE_EXE_LINKER_FLAGS_RELEASE, so this shared library never linked
+# libomp and failed on _omp_set_lock/_omp_unset_lock.
+#   id_menge_vendor @humble fixes both -- find the library by path, link OpenMP::OpenMP_CXX -- and the
+#   package builds against the installed keg. jazzy and kilted have carried the same fix since
+#   2026-12-16; this is the same change on this branch's upstream branch.
+# --- UN-SKIPPED 2026-12-22: rmf_traffic_editor_test_maps --------------------------------------
+# It was skipped for find_package(menge_vendor) REQUIRED while menge_vendor was skipped. menge_vendor
+# builds now, and so does this: verified against the installed keg on all four distros. It generates
+# its .world files by running building_map_generator, so it needs the Python geo stack (fiona,
+# pyproj, rtree, shapely, requests) for whichever interpreter runs that script -- all five are
+# already in this branch's pip list, which is why this needed no CI change.
+# --- UN-SKIPPED 2026-12-22: rmf_building_sim_common -------------------------------------------
+# Also skipped only because menge_vendor was. Builds against the installed keg now that it is not.
+# Its two consumers, rmf_building_sim_gz_plugins and rmf_building_sim_gz_classic_plugins, stay
+# skipped for Gazebo reasons of their own, recorded below.
+# --- STILL SKIPPED, cause refined 2026-12-22: rmf_*_sim_gz_plugins ----------------------------
+# Not menge any more, and not the protobuf trap the jazzy note describes either. On this branch they
+# ask for ignition-gazebo6 and ignition-plugin1 -- Ignition Fortress, which is what rmf_simulation's
+# humble branch targets. This tree builds gz harmonic (GZ_VERSION in the workflow), so those config
+# files will never be found. Clearing these means either building Fortress alongside harmonic or
+# moving to an rmf_simulation branch that speaks harmonic, both of which are bigger than a skip-list
+# entry.
