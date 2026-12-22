@@ -367,3 +367,6 @@ autoware_utils_launch
 # shard) depends on them and colcon --packages-select does not build deps; duplicate build is harmless.
 ros2lifecycle
 ros2lifecycle_test_fixtures
+nodl
+nodl_generator_cpp
+nodl_generator_py

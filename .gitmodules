@@ -710,10 +710,10 @@
 	path = ament/ament_download
 	url = https://github.com/samsung-ros/ament_download.git
 	branch = ros2
-[submodule "ament/ament_nodl"]
-	path = ament/ament_nodl
-	url = https://github.com/ubuntu-robotics/ament_nodl.git
-	branch = master
+[submodule "ament/nodl"]
+	path = ament/nodl
+	url = https://github.com/idesign0/id_nodl.git
+	branch = main
 [submodule "ament/ament_vitis"]
 	path = ament/ament_vitis
 	url = https://github.com/ros-acceleration/ament_vitis.git

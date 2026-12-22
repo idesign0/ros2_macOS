@@ -357,3 +357,8 @@ controller_interface
 # orbbec_camera, is not in base_1 either. (jazzy already builds it in dom_ros-drivers; kilted
 # does not build it at all -- this was humble-only.)
 orbbec_camera_msgs
+ament_nodl
+nodl_common_interfaces
+nodl_observe
+nodl_runtime_py
+ros2nodl

@@ -33,3 +33,12 @@ ros2_medkit_topic_beacon
 sol_vendor
 tinyspline_vendor
 ros_industrial_cmake_boilerplate
+nodl_docgen
+nodl_runtime_cpp
+nodl_tutorial_basics
+nodl_tutorial_dummy_robot
+nodl_tutorial_lifecycle_migration
+nodl_tutorial_services_without_blocking
+test_ament_nodl
+test_nodl_generators
+test_nodl_generators_downstream
