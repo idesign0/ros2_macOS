@@ -259,3 +259,4 @@ rcss3d_agent_msgs
 resource_retriever_interfaces
 # added 2026-12-07 (Lyrical dependency-graph check): previously unsharded / qt_gui_cpp + rqt_gui_cpp un-skipped
 qt_gui_cpp
+protobuf_comm

@@ -345,7 +345,6 @@ ign_rviz
 
 # cx_bringup: build-depends cx_protobuf_plugin (skipped above — needs Fawkes ProtobufComm,
 # not in tree). Unsatisfiable cascade; skip.
-cx_bringup
 
 # compass_conversions: build-depends compass_interfaces (skipped above — needs cras_cpp_common,
 # not in tree). Unsatisfiable cascade; skip.
@@ -601,7 +600,6 @@ mrpt_libposes
 mrpt_libslam
 mrpt_libtclap
 # cx_tutorial_agents: build-depends cx_bringup (skipped); unsatisfiable on macOS.
-cx_tutorial_agents
 # data_tamer_tools: build-depends foxglove_sdk_vendor (Linux-only prebuilt, skipped); unsatisfiable on macOS.
 
 # rmw_unix_socket_cpp (Lyrical-only, benaliabderrahmane/rmw_unix_socket_cpp) -- a
@@ -1248,7 +1246,6 @@ tuw_camera
 #   cx_bringup is listed for the same reason, one step removed: colcon stops it with
 #   "Failed to find .../cx_protobuf_plugin/package.sh" -- so clearing cx_bringup needs
 #   ProtobufComm too, not just its own fix.
-cx_protobuf_plugin
 
 # --- UN-SKIPPED 2026-12-22: rcl_logging_rcutils -----------------------------------------------
 # Not a macOS problem: rcl_logging_interface gained a file_name_prefix argument and this backend
@@ -1349,3 +1346,19 @@ cx_protobuf_plugin
 #   On this branch they were also absent from every shard, mapviz itself included, so nothing in the
 #   family would have been built even with the skip entries gone. All five names are now in
 #   dom_ros2.txt, where the other three branches keep them.
+
+# --- UN-SKIPPED 2026-12-22: cx_protobuf_plugin, cx_bringup, cx_tutorial_agents ---------------
+# Two things were missing, and the first one hid the second.
+# ProtobufComm comes from Fawkes, and fawkesrobotics/protobuf_comm is a standalone repository with a
+# package.xml and a ProtobufComm:: export -- it simply was not in this tree. It is now, as
+# id_protobuf_comm @main, in the base layer: our fork carries a protobuf 22+ fix of its own, since
+# Descriptor::full_name() and Message::GetTypeName() return absl::string_view there and no longer
+# convert to the std::string its maps are keyed by, and google::protobuf::FatalException was removed
+# in 4.22.0.
+# With the dependency present, the plugin still failed: CLIPS' constant.h defines LHS and RHS as
+# object-like macros, communicator.hpp includes clips_ns/clips.h two lines before
+# protobuf_comm/server.h, and protobuf's arena.h declares "template <typename LHS, typename RHS>",
+# so the macros rewrote protobuf's template parameters. id_clips_executive e02cadad undefines both
+# after the CLIPS include.
+#   Verified against the installed keg on all four distros: protobuf_comm builds, cx_protobuf_plugin
+#   builds, and cx_bringup and cx_tutorial_agents build behind it.
