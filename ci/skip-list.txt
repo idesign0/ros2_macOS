@@ -1201,3 +1201,31 @@ sm_husky_barrel_search_1
 #    CAN controller, and ros2_canopen names io2/linux/can.hpp in exactly three files, so once lely
 #    compiles the stack can run on a virtual bus -- which is what canopen_fake_slaves and
 #    canopen_tests are built for.
+
+# --- CANOPEN PROGRESS 2026-12-22: lely-core now builds on macOS --------------------------------
+# The canopen family was never blocked by SocketCAN; it was blocked by lely-core, and lely-core now
+# builds. idesign0/id_lely_core @v2.3.5-macos is release 9e3267d2 with the changes it needed, and
+# id_ros2_canopen points lely_core_libraries at it; the vendor package builds in a colcon workspace
+# against the installed keg, installing liblely-can, liblely-co, liblely-coapp and liblely-io2.
+# What lely needed, for the record, because most of it was one mistake repeated: configure.ac never
+# matched *darwin*, so the library concluded the platform had no POSIX time, threads or sys/types
+# and its own pre-C11 headers redefined struct timespec and the CLOCK_* identifiers the SDK already
+# declares. The asymmetries mattered -- macOS has timespec and the clocks but no POSIX timer API at
+# all, so struct itimerspec still comes from lely and TIMER_ABSTIME has to be defined separately;
+# <uchar.h> does not exist there despite the C11 claim, so __has_include decides; threads.h read
+# _POSIX_THREADS without including <unistd.h> and defined thread_local as a macro, which clang 21
+# rejects now that C23 has the keyword; daemon.c gated its whole POSIX implementation the same way
+# and left two symbols undefined at link. Three were not guards: -Wl,--as-needed is GNU ld only (now
+# an AS_NEEDED_LDFLAGS substitution across ten Makefile.am files), and a system_clock::time_point was
+# built straight from nanoseconds, which works on libstdc++ and not on libc++, where the clock counts
+# microseconds.
+# What remains is one design decision rather than a port. The stack names lely/io2/linux/can.hpp in
+# three files -- canopen_core/node_canopen_master.hpp and two canopen_fake_slaves headers -- and uses
+# lely::io::CanController(interface_name) with lely::io::CanChannel. macOS has no CAN interfaces to
+# name, so the substitute is lely's own virtual bus: VirtualCanController(clock) and
+# VirtualCanChannel(ctx, exec), with the members typed as CanControllerBase/CanChannelBase. The
+# io::Timer alongside them also needs checking, since it wraps POSIX timer_create, which Darwin does
+# not have; lely ships io2/user and io2/sys timers as alternatives.
+# That means CANopen on macOS would run against a virtual bus, which is what canopen_fake_slaves and
+# canopen_tests are built for, and not against hardware -- worth deciding deliberately rather than
+# discovering after the fact.
