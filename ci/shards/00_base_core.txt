@@ -266,6 +266,7 @@ lifecycle_msgs
 logging_demo
 lttngpy
 lua53
+lusb
 lz4_cmake_module
 magic_enum
 magnetometer_broadcaster
