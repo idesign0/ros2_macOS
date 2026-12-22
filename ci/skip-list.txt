@@ -1380,3 +1380,22 @@ tuw_camera
 # get_optional(), and RealtimePublisher's trylock()/msg_/unlockAndPublish() trio has become
 # try_publish(). Both are small, and both touch the plugin's hot path, so they want testing rather
 # than a blind edit.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: the rolling hardware_interface value change -------
+# dynamixel_hardware, dynamixel_hardware_interface, turtlebot3_manipulation_hardware and
+# webots_ros2_control all fail the same way, inside libc++'s __construct_at, and the cause is not a
+# renamed symbol but a change of ownership. In rolling, hardware_interface::Handle keeps the value
+# itself -- its constructors are (prefix, interface, data_type, initial_value) and
+# (InterfaceDescription), with no overload taking a double* -- so the familiar
+#   std::make_shared<StateInterface>(joint.name, HW_IF_POSITION, &joints_[i].state.position)
+# no longer compiles anywhere. A component can no longer hand out pointers into its own structs; it
+# has to push values with set_state() and read them with get_optional().
+# That is a behavioural port of each driver's read() and write(), not a build fix, and none of these
+# four can be exercised without the hardware. dynamixel_hardware already carries a DXL_HAS_ON_EXPORT
+# guard, so its maintainers are tracking the API and simply have not caught up with this step --
+# worth re-testing their rolling branch before writing the port ourselves.
+#
+# --- STILL SKIPPED, cause refined 2026-12-22: aruco_markers ------------------------------------
+# <opencv2/aruco/dictionary.hpp> with the free detectMarkers/estimatePoseSingleMarkers functions.
+# OpenCV 5 moved ArUco into objdetect behind ArucoDetector, and brew now ships 5.x. id_aruco_markers
+# targets the 4.7+ API, which is one generation short.
