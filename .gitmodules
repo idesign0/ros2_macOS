@@ -2688,7 +2688,7 @@
 	branch = lyrical
 [submodule "ros2/rcl_logging_rcutils"]
 	path = ros2/rcl_logging_rcutils
-	url = https://github.com/sloretz/rcl_logging_rcutils.git
+	url = https://github.com/idesign0/id_rcl_logging_rcutils.git
 	branch = master
 [submodule "ros2/rcl_logging_syslog"]
 	path = ros2/rcl_logging_syslog

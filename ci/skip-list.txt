@@ -628,7 +628,6 @@ rcl_logging_journal
 # rcl_logging_rcutils (sloretz/rcl_logging_rcutils@master): written against the older
 # rcl_logging_interface; "conflicting types for 'rcl_logging_external_initialize'" against
 # Lyrical's interface. Optional third-party backend (the default is rcl_logging_spdlog).
-rcl_logging_rcutils
 # qt_gui_cpp: sip_helper.cmake:81 "PyQt6 SIP bindings are required but were not found" --
 # the same Qt-binding skip jazzy/humble/kilted carry; rqt_gui_cpp depends on it.
 
@@ -1257,3 +1256,12 @@ tuw_camera
 #   "Failed to find .../cx_protobuf_plugin/package.sh" -- so clearing cx_bringup needs
 #   ProtobufComm too, not just its own fix.
 cx_protobuf_plugin
+
+# --- UN-SKIPPED 2026-12-22: rcl_logging_rcutils -----------------------------------------------
+# Not a macOS problem: rcl_logging_interface gained a file_name_prefix argument and this backend
+# still declared the two-argument form, so the translation unit was rejected outright --
+#   error: conflicting types for 'rcl_logging_external_initialize'
+# It is also not an upstream ROS package: ros2/rcl_logging ships interface, implementation, noop and
+# spdlog, and this rcutils backend lives in sloretz/rcl_logging_rcutils. id_rcl_logging_rcutils
+# ac5afe5 adds the parameter (the backend logs through rcutils, which has no file to name, so it is
+# ignored) and the package builds against the installed keg.
