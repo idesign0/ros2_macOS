@@ -298,6 +298,14 @@ set(YAML_CPP_LIBRARIES "${ROS_WORKSPACE_INSTALL}/opt/yaml_cpp_vendor/lib/libyaml
 # -- which links locally AND exports cleanly to consumers (a fabricated target name does not).
 set(CI_YAML_CPP_LIB "${ROS_WORKSPACE_INSTALL}/opt/yaml_cpp_vendor/lib/libyaml-cpp.dylib"
     CACHE FILEPATH "Absolute path to the vendored yaml-cpp (never overwritten by find_package)")
+# SocketCAN headers for macOS. The directory holds nothing but linux/can.h, linux/can/raw.h and
+# linux/sockios.h, and macOS has no system "linux" include directory at all, so this cannot shadow
+# anything; a package that does not include those headers never sees it. ci/macos/can-shim/README.md
+# says what it does and does not provide -- in short, CAN code compiles, but cannot open a bus.
+if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/../ci/macos/can-shim/include/linux/can.h")
+  include_directories(SYSTEM "${CMAKE_CURRENT_LIST_DIR}/../ci/macos/can-shim/include")
+endif()
+
 include_directories(${YAML_CPP_INCLUDE_DIRS})
 set(CMAKE_EXE_LINKER_FLAGS "${backward_ros_full_path_LIBRARIES} ${CMAKE_EXE_LINKER_FLAGS}" CACHE STRING "Linker flags" FORCE)
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
