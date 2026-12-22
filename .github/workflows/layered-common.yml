@@ -387,6 +387,22 @@ jobs:
             echo "Boost submodule checkout attempt $n failed; retrying in $((n*20))s"; sleep $((n*20))
           done
           echo "Boost source: $(git -C ros-commondep/boost_vendor/boost describe --tags --always)  Python: ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}"
+          # brew's eigenpy bakes the Boost.Python component name into its own config file --
+          # eigenpyConfig.cmake calls SEARCH_FOR_BOOST_PYTHON(REQUIRED NAME python3NN) with the
+          # version literal of whatever python brew built it against -- so every consumer of brew
+          # eigenpy needs a boost_python of exactly that version, which is the only reason the
+          # toolchain routes some projects to brew's Boost instead of the vendored one. Read the
+          # version out of the config and build it here, so the vendored Boost can answer and the
+          # value follows brew instead of going stale.
+          _eigenpy_cfg=/opt/homebrew/opt/eigenpy/lib/cmake/eigenpy/eigenpyConfig.cmake
+          if [ -f "$_eigenpy_cfg" ]; then
+            _v=$(sed -n 's/.*SEARCH_FOR_BOOST_PYTHON(REQUIRED NAME python\([0-9]\)\([0-9][0-9]*\)).*/\1.\2/p' "$_eigenpy_cfg" | head -1)
+            case " ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION} " in
+              *" $_v "*) ;;
+              *) [ -n "$_v" ] && BOOST_PYTHON_VERSIONS="${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION} $_v" \
+                   && echo "boost_vendor: adding Python $_v for brew eigenpy" ;;
+            esac
+          fi
           for v in ${BOOST_PYTHON_VERSIONS:-$PYTHON_VERSION}; do
             [ -x "/opt/homebrew/opt/python@$v/bin/python$v" ] || brew install "python@$v"
           done
