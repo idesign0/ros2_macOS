@@ -229,9 +229,6 @@ mqtt_client
 # its sibling stopped failing at config. Skip alongside the parent.
 # depthai_examples, depthai_ros_driver: depend on depthai_bridge (Luxonis depthai SDK, skipped).
 # mapviz_plugins, multires_image, tile_map: depend on mapviz + qt_gui_cpp (both skipped).
-mapviz_plugins
-multires_image
-tile_map
 # ur_calibration: depends on ur_client_library (bundled httplib accept4, Linux-only, skipped).
 # === D-H triage (2026-09-04) ===
 # feetech_ros2_driver: pkg_check_modules(libserial) -- libserial has no current Homebrew
@@ -1147,3 +1144,17 @@ cx_protobuf_plugin
 # workspace protobuf, so this particular failure cannot happen there. They are the best candidates
 # in this group for the next run: un-skip them once a keg with a matching protobuf can be tested, or
 # accept one red shard to find out.
+
+# --- UN-SKIPPED 2026-12-22: mapviz_plugins, multires_image, tile_map --------------------------
+# The whole family was skipped as a cascade behind mapviz and qt_gui_cpp. Both of those are built
+# again -- qt_gui_cpp since the python_qt_binding sip-build backport, mapviz since the dependency
+# review on 16 December -- so the stated cause is gone and these three go with it.
+#   Not verified locally, and the reason is worth recording: on this machine every package in the
+#   family dies in brew Qt 6.11's forwarding headers, where -isystem /opt/homebrew/include makes
+#   /opt/homebrew/include/QtCore/qtcoreglobal.h reach itself through __has_include_next and clang
+#   reports "#include nested too deeply". CI unlinks brew qt in every job but gz, so that directory
+#   does not exist there and the loop cannot form. rmf_traffic_editor hits the same wall here.
+#   The four packages share one repository and one fate: mapviz was already un-skipped and shard
+#   placed, so its shard's result is tied to mapviz either way and adding the other three costs
+#   nothing in risk. The family builds against Qt5 and Qt6 both -- each CMakeLists branches on the
+#   Qt major version -- so this is not the Qt5-only trap that blocks rmf_traffic_editor on lyrical.
