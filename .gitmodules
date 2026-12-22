@@ -1657,7 +1657,7 @@
 [submodule "ros-planning/mrpt_ros_bridge"]
 	path = ros-planning/mrpt_ros_bridge
 	url = https://github.com/idesign0/id_mrpt_ros_bridge.git
-	branch = ros2
+	branch = ros2-mrpt2
 [submodule "ros-planning/mrpt_navigation"]
 	path = ros-planning/mrpt_navigation
 	url = https://github.com/idesign0/id_mrpt_navigation.git
