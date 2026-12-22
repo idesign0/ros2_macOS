@@ -16,7 +16,6 @@ rc_genicam_api
 
 # SocketCAN (linux/can.h, linux/can/raw.h) — no macOS SocketCAN.
 ds_dbw_can
-ros2_socketcan
 
 # V4L2 video (linux/videodev2.h) — no macOS V4L2.
 usb_cam
@@ -1445,3 +1444,21 @@ tuw_camera
 # mrpt_path_planning still name, comes from ros-planning/mrpt_ros_bridge rather than from either
 # library generation, and this branch tracks its ros2 branch for the MRPT 3 names. Removing
 # ros-planning/mrpt_ros would be tidy but changes nothing that builds.
+
+# --- UN-SKIPPED 2026-12-22: ros2_socketcan ----------------------------------------------------
+# "SocketCAN is Linux-only" is true of the kernel subsystem and was taken to settle the whole CAN
+# group. Measured, the package needs about a dozen symbols from it: CAN_RAW, can_filter, can_frame,
+# canfd_frame, CAN_EFF_FLAG, CAN_RTR_FLAG, PF_CAN/AF_CAN, SIOCGIFINDEX and SIOCGSTAMP.
+# ci/macos/can-shim now declares exactly those -- a directory containing nothing but linux/can.h,
+# linux/can/raw.h and linux/sockios.h, which cannot shadow anything because macOS has no system
+# "linux" include directory -- and id_ros2_socketcan bdbbd4c carries the two BSD differences:
+# if_nametoindex() in place of the ioctl(SIOCGIFINDEX)/ifr_ifindex pair, and macOS's one-argument
+# pthread_setname_np.
+#   Verified on all four distros against their installed kegs: the package compiles and links, where
+#   before it stopped at the first include.
+# The limit, stated plainly: this is compilation, not a bus. socket(PF_CAN, SOCK_RAW, CAN_RAW) still
+# cannot succeed on macOS -- AF_CAN is claimed as 29, an unassigned hole in Darwin's <sys/socket.h>,
+# so a user-space backend (SLCAN over a USB adapter, or UDP for tests) can service it later. The
+# other CAN entries stay skipped until they get the same treatment; for the canopen half the backend
+# may not even be needed, since lely-core ships io2/vcan.h and the stack names io2/linux/can.hpp in
+# only three files.
