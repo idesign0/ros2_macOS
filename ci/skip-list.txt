@@ -322,7 +322,6 @@ hri_rviz
 # turtlebot4_bringup: depends on depthai_bridge (skip-listed; Linux depthai camera stack). Skip.
 # callback_isolated_executor: build-depends on cie_thread_configurator, skip-listed above as
 # Linux-only (error.h, CPU_SET/sched_setaffinity). Skip until it has a macOS port.
-callback_isolated_executor
 # agnocastlib: a Linux-kernel zero-copy transport -- needs the agnocast kernel module + epoll/
 # eventfd IPC and find_package(LTTngUST REQUIRED) with tracepoints embedded in its core headers.
 # No macOS path (same class as the agnocast_cie_thread_configurator skip). Skip.
@@ -1244,3 +1243,11 @@ kroshu_drivers
 # jazzy, kilted and lyrical, where clips_executive is in the tree, and there it has just been cleared
 # by adding protobuf_comm and the CLIPS LHS/RHS fix. Should humble ever gain clips_executive, those
 # two changes come with it.
+
+# --- UN-SKIPPED 2026-12-22: callback_isolated_executor ----------------------------------------
+# A stale cascade. It was skipped behind cie_thread_configurator, which was itself skipped as
+# Linux-only (error.h, CPU_SET/sched_setaffinity) -- but that was fixed in id_callback_isolated
+# _executor during the driver pass and cie_thread_configurator has not been skip-listed since.
+# Nobody went back for the dependent entry.
+#   Verified against the installed keg on this distro: cie_thread_configurator builds, and
+#   callback_isolated_executor builds behind it.
