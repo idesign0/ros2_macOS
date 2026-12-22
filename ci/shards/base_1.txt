@@ -255,3 +255,4 @@ nodl_schema
 nodl_generator_common
 open3d_vendor
 protobuf_comm
+radar_msgs

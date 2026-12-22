@@ -1046,6 +1046,10 @@
 	path = ros-perception/vision/image_transport_plugins
 	url = https://github.com/ros-perception/image_transport_plugins.git
 	branch = jazzy
+[submodule "ros-perception/radar_msgs"]
+	path = ros-perception/radar_msgs
+	url = https://github.com/ros-perception/radar_msgs.git
+	branch = ros2
 [submodule "autonomous_driving/nebula"]
 	path = autonomous_driving/nebula
 	url = https://github.com/idesign0/id_nebula.git
