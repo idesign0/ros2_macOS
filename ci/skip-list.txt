@@ -1420,3 +1420,15 @@ tuw_camera
 # and copies the same two names on install. macOS builds libtvm.dylib, so the import would point at
 # files that cannot exist even if TVM itself compiled. A port means a macOS config patch, the dylib
 # names, and getting a three-year-old deep-learning compiler through Apple clang 21.
+
+# --- STILL SKIPPED, verified 2026-12-22: the Qt entries on this branch -------------------------
+# plotjuggler: the ROS-packaged PlotJuggler is the 3.x line, and main-3.x has no Qt6 path at all --
+#   find_package(Qt5 REQUIRED) and Qt5::Core/Widgets/PrintSupport, zero references to Qt6. Upstream's
+#   main branch is PlotJuggler 4 and does build on Qt6, but it is no longer a ROS package: there is
+#   no package.xml anywhere in it, and plotjuggler_ros (which is not skipped here) builds against the
+#   3.x plugin API. So switching branches would trade one skipped package for a broken one.
+# qml_ros2_plugin: confirmed against the lyrical branch this tree actually builds -- 19 uses of
+#   QAbstractVideoSurface and QVideoSurfaceFormat across image_transport_manager.hpp,
+#   image_transport_subscription.{hpp,cpp}. Qt 6 removed both in favour of QVideoSink and a different
+#   frame model; this is an upstream rewrite, not a build fix.
+# rmf_traffic_editor: Qt5 application, recorded earlier today.
