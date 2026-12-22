@@ -341,7 +341,6 @@ agnocast_components
 raph_oak
 
 # cie_sample_application: depends on cie_thread_configurator (skip-listed, Linux-only agnocast)
-cie_sample_application
 
 # ign_rviz: depends on ign_rviz_common/ign_rviz_plugins (skip-listed, gz Fortress not built as ROS pkgs)
 ign_rviz
@@ -1210,3 +1209,8 @@ kroshu_drivers
 # git.code.sf.net/p/qwt/git, which no longer resolves -- that is what broke "Update forked submodules"
 # and the humble monolith on 2026-12-20, and what the build action already tolerates by ignoring the
 # host. Until eCAL drops or re-hosts that submodule, adding ecaludp would only move the failure.
+
+# --- UN-SKIPPED 2026-12-22: cie_sample_application --------------------------------------------
+# The third package of id_callback_isolated_executor, left behind when cie_thread_configurator was
+# fixed and callback_isolated_executor cleared earlier today. Builds against the installed keg on
+# this distro with no change at all.
