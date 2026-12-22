@@ -1058,3 +1058,13 @@ mvsim
 # is gone in rolling. id_nmea_hardware_interface d3db093 handles all five.
 #   Verified against the installed keg on jazzy, kilted and humble. Rolling needs two more API
 #   changes, recorded on the lyrical branch, so it stays skipped there.
+
+# --- STILL SKIPPED, cause refined 2026-12-22: aruco_opencv -------------------------------------
+# aruco_tracker.cpp:127 calls image_transport::create_publisher(*this, "~/debug", rclcpp::QoS(5)),
+# and this distro's free function is
+#   Publisher create_publisher(rclcpp::Node * node, const std::string &, rmw_qos_profile_t, ...)
+# while ArucoTracker is a LifecycleNode, which is not an rclcpp::Node. The node-interfaces overload
+# the package relies on arrived later, so there is no way to build an image_transport::Publisher from
+# a lifecycle node here: clearing it means either publishing the debug image through a plain
+# rclcpp::Publisher<sensor_msgs::msg::Image>, which gives up the transport plugins, or backporting
+# the overload into image_transport. A choice, not a fix.
