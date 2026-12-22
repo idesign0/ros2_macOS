@@ -339,6 +339,14 @@ set(CI_YAML_CPP_LIB "${YAML_CPP_PREFIX}/lib/libyaml-cpp.dylib"
     CACHE FILEPATH "Absolute path to the vendored yaml-cpp (never overwritten by find_package)")
 
 # Make headers visible globally (optional)
+# SocketCAN headers for macOS. The directory holds nothing but linux/can.h, linux/can/raw.h and
+# linux/sockios.h, and macOS has no system "linux" include directory at all, so this cannot shadow
+# anything; a package that does not include those headers never sees it. ci/macos/can-shim/README.md
+# says what it does and does not provide -- in short, CAN code compiles, but cannot open a bus.
+if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/../ci/macos/can-shim/include/linux/can.h")
+  include_directories(SYSTEM "${CMAKE_CURRENT_LIST_DIR}/../ci/macos/can-shim/include")
+endif()
+
 include_directories(${YAML_CPP_INCLUDE_DIRS})
 
 # Backward ROS
