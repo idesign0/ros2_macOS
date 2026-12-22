@@ -892,7 +892,7 @@
 	branch = dashing-devel
 [submodule "ament/canboat_vendor"]
 	path = ament/canboat_vendor
-	url = https://github.com/robotic-esp/canboat_vendor.git
+	url = https://github.com/idesign0/id_canboat_vendor.git
 	branch = master
 [submodule "ros2_control/ros2_canopen"]
 	path = ros2_control/ros2_canopen

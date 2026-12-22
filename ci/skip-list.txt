@@ -254,7 +254,6 @@ hri_rviz
 # rel/socketcan-serial -- a SocketCAN tool. SocketCAN is Linux-only (no CAN sockets on
 # macOS), so that binary is never built and cmake_install.cmake:41 fails "file INSTALL
 # cannot find .../rel/socketcan-serial". No macOS path.
-canboat_vendor
 # ecal: core/CMakeLists.txt find_package(ecaludp REQUIRED) -- ecaludp is not vendored in
 # this tree (separate eclipse-ecal/ecaludp repo). Skip until it is added.
 ecal
@@ -1267,3 +1266,14 @@ sm_husky_barrel_search_1
 # What this is: the CAN side is lely's virtual bus, which is exactly what canopen_fake_slaves and
 # canopen_tests are built for. Hardware needs a user-space backend behind the same interface -- an
 # SLCAN adapter or a remote socketcand -- and nothing here pretends otherwise.
+
+# --- UN-SKIPPED 2026-12-22: canboat_vendor ----------------------------------------------------
+# The note was accurate and the conclusion too broad. Of canboat's thirteen tools exactly two need
+# SocketCAN -- socketcan-serial and socketcan-writer -- so upstream's build never produces them on
+# macOS and the install step failed on the first, taking the other eleven with it. Those eleven are
+# serial and NMEA tools (actisense-serial, analyzer, analyzer-j1939, candump2analyzer,
+# command-group-function, ikonvert-serial, iptee, maretron-ipg, nmea0183-serial,
+# request-group-function, replay) and have nothing to do with CAN.
+# id_canboat_vendor 68cc2c8 lists the two only when not building for Apple, in the external project's
+# byproducts and in the install list; Linux is unchanged.
+#   Verified against the installed keg: the package builds and installs the eleven binaries.
