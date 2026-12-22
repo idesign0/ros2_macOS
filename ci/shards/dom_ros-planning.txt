@@ -324,3 +324,4 @@ ecl_threads
 ecl_time
 ecl_type_traits
 ecl_utilities
+quaternion_operation
