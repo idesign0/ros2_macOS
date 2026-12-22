@@ -1173,3 +1173,31 @@ sm_husky_barrel_search_1
 #     Mach-O requires full symbol resolution anyway.
 #   Verified against the installed keg on every distro that carries them.
 # Still compilation rather than a bus, as with ros2_socketcan.
+
+# --- GROUP B PROGRESS, 2026-12-22: what is left of the CAN group and what it needs ------------
+# The shim in ci/macos/can-shim cleared ros2_socketcan everywhere, plus nobleo_socketcan_bridge and
+# socketcan_adapter. What the remaining entries need was measured today rather than assumed:
+#
+#  * clearpath_ros2_socketcan_interface builds with the shim and no patch at all (it was never
+#    listed; recorded here because it is evidence the approach generalises).
+#  * clearpath_socketcan_interface and puma_motor_driver behind it: not CAN any more but Boost. The
+#    package uses three facilities Boost 1.87 removed -- boost::asio::io_service (now io_context),
+#    io_service::reset() (now restart(), since 1.66) and io_service::work (now
+#    make_work_guard/executor_work_guard). The first two are done locally; the third wants the
+#    work-guard idiom rather than a rename, which is a change of shape in a Clearpath repo that has
+#    not moved in years. Worth one sitting, not worth blocking on.
+#  * oscp_imu_driver: its CAN code is no longer the obstacle. The local build now stops in
+#    oscp_imu_msgs' exported config on a missing fastrtps_cmake_module, which is a limitation of the
+#    one-off workspace rather than of the package -- CI has it. Needs re-measuring inside a run.
+#  * the canopen family (ten packages per branch, the largest single block left): the blocker is
+#    lely-core, not SocketCAN. It builds with autotools, and autoreconf and configure both succeed on
+#    macOS; the build then fails in lely's own pre-C11 compatibility headers, which decide the
+#    platform lacks POSIX facilities unless _POSIX_C_SOURCE, _POSIX_TIMERS or _POSIX_THREADS is
+#    advertised. macOS advertises none of them while providing all of them, so lely redefines
+#    struct timespec and the CLOCK_* identifiers that the SDK already declares. Twelve headers under
+#    include/lely/libc carry that pattern (time.h, threads.h, stdlib.h, unistd.h, string.h, stdio.h,
+#    strings.h, sys/types.h and more); the time.h guard is fixed locally, 21 errors remain.
+#    The good news is that nothing kernel-side is needed afterwards: lely ships io2/vcan.h, a virtual
+#    CAN controller, and ros2_canopen names io2/linux/can.hpp in exactly three files, so once lely
+#    compiles the stack can run on a virtual bus -- which is what canopen_fake_slaves and
+#    canopen_tests are built for.
