@@ -291,7 +291,6 @@ feetech_ros2_driver
 # this tree and no macOS build.
 # nmea_hardware_interface: find_package(quaternion_operation REQUIRED) -- quaternion_operation
 # is NOT vendored in this tree (Tier IV package). Skip until it is added.
-nmea_hardware_interface
 # menge_vendor: needs tinyxml (v1) via pkg-config; tinyxml is NOT a homebrew-core
 # formula (only osrf/simulation/tinyxml1, an untrusted tap). Do NOT add to BREW_BASE
 # -- an invalid formula name hard-fails the whole base brew install. Skip instead.
@@ -1274,3 +1273,16 @@ kroshu_drivers
 # The third package of id_callback_isolated_executor, left behind when cie_thread_configurator was
 # fixed and callback_isolated_executor cleared earlier today. Builds against the installed keg on
 # this distro with no change at all.
+
+# --- UN-SKIPPED 2026-12-22: nmea_hardware_interface -------------------------------------------
+# The note said quaternion_operation was not vendored, which was true -- it is now, from
+# id_quaternion_operation @ros2, the same submodule lyrical already carried -- but it was only the
+# first of five problems. The package switches between the foxy BaseInterface/init API and the
+# modern SensorInterface/on_init one on GALACTIC or HUMBLE being defined, and set those from
+# $ENV{ROS_DISTRO} against a list ending at humble, so newer distros silently took the old path and
+# failed on the removed hardware_interface/base_interface.hpp; on the modern path its controller
+# still overrode the non-virtual ControllerInterface::init; realtime_tools renamed its headers to
+# .hpp after jazzy; boost::asio::io_service was removed in Boost 1.87; and ament_target_dependencies
+# is gone in rolling. id_nmea_hardware_interface d3db093 handles all five.
+#   Verified against the installed keg on jazzy, kilted and humble. Rolling needs two more API
+#   changes, recorded on the lyrical branch, so it stays skipped there.

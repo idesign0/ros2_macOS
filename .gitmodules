@@ -2550,9 +2550,13 @@
 	path = ros2_control/mujoco_ros2_control
 	url = https://github.com/idesign0/id_mujoco_ros2_control.git
 	branch = main
+[submodule "ros-planning/dependencies/quaternion_operation"]
+	path = ros-planning/dependencies/quaternion_operation
+	url = https://github.com/idesign0/id_quaternion_operation.git
+	branch = ros2
 [submodule "ros2_control/nmea_hardware_interface"]
 	path = ros2_control/nmea_hardware_interface
-	url = https://github.com/OUXT-Polaris/nmea_hardware_interface.git
+	url = https://github.com/idesign0/id_nmea_hardware_interface.git
 	branch = master
 [submodule "ros2_control/omni_base_robot"]
 	path = ros2_control/omni_base_robot

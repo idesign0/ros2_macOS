@@ -610,6 +610,7 @@ qb_softhand_industry_srvs
 qt_dotgraph
 qt_gui
 qt_gui_py_common
+quaternion_operation
 r2r_spl_test_interfaces
 rai_interfaces
 random_numbers
