@@ -367,8 +367,6 @@ rmf_building_sim_gz_classic_plugins
 # irobot_create_gz_toolbox / irobot_create_nodes: both find_package(irobot_create_toolbox),
 # which is itself skip-listed (gz_math_vendor cascade) -> they can never configure. Skip the
 # dependents that are blocked by a skip-listed dep.
-irobot_create_gz_toolbox
-irobot_create_nodes
 
 # schunk_svh_simulation: CMakeLists hardcodes MUJOCO_DIR=$HOME/mujoco-3.2.3 and links
 # lib/libmujoco.so (Linux path + .so naming); that standalone MuJoCo tree does not exist on the
@@ -1068,3 +1066,11 @@ mvsim
 # a lifecycle node here: clearing it means either publishing the debug image through a plain
 # rclcpp::Publisher<sensor_msgs::msg::Image>, which gives up the transport plugins, or backporting
 # the overload into image_transport. A choice, not a fix.
+
+# --- REMOVED 2026-12-22: irobot_create_gz_toolbox, irobot_create_nodes (dead entries) ----------
+# Neither package exists on this branch. kilted carries no create3_sim and no turtlebot4 submodule at
+# all -- only ros2/interfaces/irobot_create_msgs -- so there is nothing for these names to match.
+# Checked four ways before removing, after getting this wrong with cx_protobuf_plugin last week: the
+# submodule list, the shard files (no shard names any irobot_create_* but the messages), this
+# branch's own package map (one irobot row, irobot_create_msgs), and the installed keg. The entries
+# are live on humble, where create3_sim is in the tree.
