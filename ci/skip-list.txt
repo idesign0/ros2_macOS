@@ -136,7 +136,6 @@ dataspeed_can_usb
 # humble does NOT vendor sdformat_vendor (jazzy/kilted carry it as gazebo-release/
 # sdformat_vendor and build sdformat_urdf fine). Real fix = vendor sdformat_vendor
 # into humble (heavy, gz-dependent); skip until then so it stops cascading.
-sdformat_urdf
 
 # agnocast_cie_thread_configurator: Linux-only (linux/sched.h, sys/epoll.h, sys/eventfd.h, agnocast shared-mem IPC) — no macOS port.
 agnocast_cie_thread_configurator
@@ -415,10 +414,8 @@ agnocast_sample_application
 gpsd_client
 
 # irobot_create_gz_plugins: depends on gz_gui_vendor -- not a package in this tree. Skip.
-irobot_create_gz_plugins
 
 # irobot_create_toolbox: buildtool_depends gz_math_vendor -- not a package in this tree. Skip.
-irobot_create_toolbox
 
 # turtlebot4_ignition_gui_plugins: buildtool_depends ignition-gui6 -- gz/Fortress, not built. Skip.
 turtlebot4_ignition_gui_plugins
@@ -482,8 +479,6 @@ rmf_building_sim_gz_classic_plugins
 # irobot_create_gz_toolbox / irobot_create_nodes: both find_package(irobot_create_toolbox),
 # which is itself skip-listed (gz_math_vendor cascade) -> they can never configure. Skip the
 # dependents that are blocked by a skip-listed dep.
-irobot_create_gz_toolbox
-irobot_create_nodes
 
 # schunk_svh_simulation: CMakeLists hardcodes MUJOCO_DIR=$HOME/mujoco-3.2.3 and links
 # lib/libmujoco.so (Linux path + .so naming); that standalone MuJoCo tree does not exist on the
@@ -1311,3 +1306,18 @@ kroshu_drivers
 # buildtool_depend on ignition-gui6 -- Ignition Fortress, like the rmf gz plugins on this branch.
 # This tree builds gz harmonic (GZ_VERSION in the workflow), so Fortress config files are never
 # there to find. Same decision as rmf: build Fortress alongside harmonic, or move the package.
+
+# --- UN-SKIPPED 2026-12-22: the create3_sim four and sdformat_urdf ----------------------------
+# One change behind all five: this branch now carries the harmonic gz vendor wrappers.
+# It had only the two Fortress-era ones, gz_cmake2_vendor and gz_math6_vendor, so every package
+# asking for gz_math_vendor, gz_gui_vendor or sdformat_vendor had nothing to find -- even though the
+# gz job builds harmonic from idesign0/gz-macOS and installs it into the prefix. jazzy is the right
+# template rather than kilted, because jazzy builds harmonic too (kilted is on ionic), so the
+# eighteen submodules come from jazzy's branches verbatim, and the package names go into
+# 01_base_vendors.txt and base_1.txt exactly where jazzy keeps them: the wrappers find the gz that is
+# already there instead of rebuilding it.
+#   Not verifiable locally -- the humble keg ships no gz or ignition CMake config at all -- so this
+#   rides on the next run. If the wrappers do their job, ign_rviz, ign_rviz_common and
+#   ign_rviz_plugins are the next three behind the same change; they are left skipped until this is
+#   proven. turtlebot4_base (libgpiod) and turtlebot4_ignition_gui_plugins (Fortress) are unrelated
+#   and stay.
