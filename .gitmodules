@@ -2604,7 +2604,7 @@
 	branch = ros2
 [submodule "ros2_control/ros2_canopen"]
 	path = ros2_control/ros2_canopen
-	url = https://github.com/ros-industrial/ros2_canopen.git
+	url = https://github.com/idesign0/id_ros2_canopen.git
 	branch = humble
 [submodule "ros2_control/synapticon_ros2_control"]
 	path = ros2_control/synapticon_ros2_control
