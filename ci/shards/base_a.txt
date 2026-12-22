@@ -124,7 +124,6 @@ gz_tools_vendor
 rmf_utils
 ament_cmake_ros_core
 ament_index_cpp
-ament_nodl
 keyboard_handler
 launch_frontend_py
 lttngpy
@@ -282,3 +281,5 @@ easynav_interfaces
 # tf_transformations (DLu, pure Python): needed at runtime by nav2_loopback_sim, turtlebot3_example,
 # turtlebot3_automatic_parking, leo_follow_aruco, hitch_estimation_apriltag_array, webots_ros2_crazyflie.
 tf_transformations
+nodl_schema
+nodl_generator_common

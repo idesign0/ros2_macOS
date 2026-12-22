@@ -278,3 +278,11 @@ rqt_common_plugins
 moveit_servo
 pilz_industrial_motion_planner
 moveit_planners
+ament_nodl
+nodl_common_interfaces
+nodl_observe
+nodl_runtime_py
+ros2nodl
+nodl
+nodl_generator_cpp
+nodl_generator_py
