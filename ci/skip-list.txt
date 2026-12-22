@@ -936,3 +936,19 @@ mvsim
 #   "Failed to find .../cx_protobuf_plugin/package.sh" -- so clearing cx_bringup needs
 #   ProtobufComm too, not just its own fix.
 cx_protobuf_plugin
+
+# ============================================================================================
+# The "unclassified" sweep, 2026-12-22 -- causes for the entries on this branch that had none:
+#   aruco_opencv           aruco_tracker.cpp:127 calls image_transport::create_publisher(*this, ...)
+#                          and this distro's image_transport takes rclcpp::Node * there, while the
+#                          tracker is a LifecycleNode: "no viable conversion from
+#                          aruco_opencv::ArucoTracker to rclcpp::Node *". Upstream API drift between
+#                          the package and image_transport, one small port.
+#   cx_bringup             waits on cx_protobuf_plugin -> Fawkes' ProtobufComm; see that note.
+#   hri_rviz               like rqt_play_motion_builder below: an exported target names
+#                          urdfdom::urdfdom_model_state, which brew urdfdom 6.0.2 dropped.
+#   mqtt_client            the paho C++ wrapper has no brew formula; only the C library does.
+#   rc_reason_clients      needs grpcio-tools, then still fails on setup.py ordering.
+#   rqt_play_motion_builder
+#                          moveit_core's export names urdfdom::urdfdom_model_state -- brew drift
+#                          frozen into the keg, not the package. A rebuild should clear it.
