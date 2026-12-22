@@ -326,3 +326,4 @@ gz_transport_vendor
 sdformat_vendor
 gz_ogre_next_vendor
 gz_dartsim_vendor
+radar_msgs

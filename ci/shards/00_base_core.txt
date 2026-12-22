@@ -630,6 +630,7 @@ qt_gui
 qt_gui_py_common
 quaternion_operation
 r2r_spl_test_interfaces
+radar_msgs
 rai_interfaces
 random_numbers
 range_sensor_broadcaster

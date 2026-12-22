@@ -838,6 +838,10 @@
 	path = autonomous_driving/lanelet2
 	url = https://github.com/fzi-forschungszentrum-informatik/lanelet2.git
 	branch = master
+[submodule "ros-perception/radar_msgs"]
+	path = ros-perception/radar_msgs
+	url = https://github.com/ros-perception/radar_msgs.git
+	branch = ros2
 [submodule "autonomous_driving/nebula"]
 	path = autonomous_driving/nebula
 	url = https://github.com/idesign0/id_nebula.git
