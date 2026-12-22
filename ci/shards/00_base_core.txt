@@ -536,6 +536,7 @@ omni_base_controller_configuration
 omni_base_description
 omni_base_laser_sensors
 omni_base_rgbd_sensors
+open3d_vendor
 opennav_docking_msgs
 opennav_following_msgs
 openni2_camera
