@@ -1229,3 +1229,28 @@ sm_husky_barrel_search_1
 # That means CANopen on macOS would run against a virtual bus, which is what canopen_fake_slaves and
 # canopen_tests are built for, and not against hardware -- worth deciding deliberately rather than
 # discovering after the fact.
+
+# --- CANOPEN, 2026-12-22 (second pass): one function short -------------------------------------
+# Where this stands after taking lely as far as it goes. id_lely_core @v2.3.5-macos now carries ten
+# commits on top of release 9e3267d2 and the library builds and installs; canopen_core COMPILES
+# against it, which it never did before. Two symbols are still missing at link:
+#     "_io_timer_create", "_io_timer_destroy"
+# and the reason is not a guard this time. lely's POSIX timer is built on timer_create/timer_settime/
+# timer_delete, and Darwin has no POSIX timers at all -- timer_create is declared nowhere in the SDK.
+# Enabling src/io2/posix/timer.c there would only move the failure from compile to link.
+# Two designs fit, both honest, neither written yet:
+#   * kqueue with EVFILT_TIMER. A kqueue is a descriptor, so the select()-based poll this port already
+#     enabled can wait on it; this mirrors what posix/timer.c does with a signal.
+#   * a helper thread that advances lely's own io_user_timer, which exists and is tested on every
+#     platform and takes a setnext callback telling the driver when the next expiry is due.
+# The second is the smaller of the two and reuses tested code; either is a few hundred lines of
+# careful concurrent C in a vendored library, and writing it without being able to run lely's own
+# test suite is how a timing bug gets baked in -- so it is left for a sitting of its own.
+# What the ten commits fixed along the way, for whoever picks this up: configure.ac never matched
+# *darwin*, so lely treated macOS as having no POSIX time, threads or sys/types; io2/posix/{fd,io,
+# poll}.c compiled to literally nothing for the same reason (the object for poll.c held one symbol);
+# posix/poll.c's one use of sigtimedwait() became sigpending()+sigwait(); posix/sigset.c is excluded
+# because sigtimedwait is its core (io::SignalSet is therefore absent on macOS, and the CANopen master
+# constructs one, so that is a second thing to settle); sys/io.c had to stop defining io_init/io_fini
+# once posix/io.c did; and io2/macos/can.hpp provides CanController and CanChannel over lely's virtual
+# bus, since macOS has no CAN interfaces to name.
