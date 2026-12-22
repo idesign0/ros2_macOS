@@ -379,6 +379,22 @@ jobs:
           # the Boost.Python versions the committed boost-1.89 tree ships: 3.11 + 3.13 (libfranka)
           BOOST_PYTHON_VERSIONS: "3.11 3.13"
         run: |
+          # brew's eigenpy bakes the Boost.Python component name into its own config file --
+          # eigenpyConfig.cmake calls SEARCH_FOR_BOOST_PYTHON(REQUIRED NAME python315) with the
+          # version literal of whatever python brew built it against. No pin on our side changes
+          # that, so every consumer of brew eigenpy needs a boost_python of exactly that version,
+          # which is the only reason the toolchain has a brew-boost branch at all. Reading the
+          # version out of the config and building it here lets the vendored Boost answer instead,
+          # and follows brew when it moves rather than going stale like a hardcoded list.
+          _eigenpy_cfg=/opt/homebrew/opt/eigenpy/lib/cmake/eigenpy/eigenpyConfig.cmake
+          if [ -f "$_eigenpy_cfg" ]; then
+            _v=$(sed -n 's/.*SEARCH_FOR_BOOST_PYTHON(REQUIRED NAME python\([0-9]\)\([0-9][0-9]*\)).*/\1.\2/p' "$_eigenpy_cfg" | head -1)
+            case " $BOOST_PYTHON_VERSIONS " in
+              *" $_v "*) ;;
+              *) [ -n "$_v" ] && BOOST_PYTHON_VERSIONS="$BOOST_PYTHON_VERSIONS $_v" \
+                   && echo "boost_vendor: adding Python $_v for brew eigenpy" ;;
+            esac
+          fi
           mkdir -p install && ln -sfn "$GITHUB_WORKSPACE/install" "$ROS2_PREFIX"
           test -f ros-commondep/boost_vendor/boost/bootstrap.sh \
             || { echo "::error::ros-commondep/boost_vendor/boost (boostorg/boost submodule) is not checked out"; exit 1; }
