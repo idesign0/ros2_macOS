@@ -133,6 +133,13 @@ endif()
 set(BUILD_TESTING OFF CACHE BOOL "Disable building tests" FORCE)
 set(BUILD_UNIT_TESTS OFF CACHE BOOL "Disable building tests" FORCE)
 set(BUILD_TESTS OFF CACHE BOOL "Disable building tests" FORCE)
+# octovis is octomap's standalone Qt viewer, and this branch is Qt6-only: its moc output loses the
+# destructor thunks of the Qt5 classes and the library fails to link -- "Undefined symbols:
+# non-virtual thunk to ViewerSettings::~ViewerSettings()" and five more -- which took
+# octomap-distribution down with it in base-1 of run 50078404479. jazzy, kilted and humble have
+# carried this exact line for a long time; this branch simply never got it. Nothing outside the
+# octomap repository uses octovis; consumers link octomap and octomath.
+set(BUILD_OCTOVIS_SUBPROJECT OFF CACHE BOOL "Disable building octovis" FORCE)
 
 # Make sure all workspace-installed packages are visible.
 # ci-install-prefix: CI builds INTO the formula's prefix, /opt/homebrew/opt/ros2-<distro>

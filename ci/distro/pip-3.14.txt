@@ -48,3 +48,10 @@ requests
 PyQt6
 PyQt-builder
 sip
+
+# ament_nodl validates every nodl description at build time by running ros2nodl, whose
+# nodl_schema/loader.py does `from jsonschema import ValidationError`. Without it the validation
+# step dies with ModuleNotFoundError and takes the package with it -- that is what failed
+# nodl_common_interfaces in base-2a of run 50078404479, and it is also why the six nodl packages
+# have been sitting in the skip list. PyPI has a pure-Python wheel, so 3.14 is served.
+jsonschema
