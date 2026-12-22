@@ -403,7 +403,6 @@ ros1_rosbag_storage_vendor
 agnocast_components
 
 # cie_sample_application: depends on cie_thread_configurator (skip-listed, Linux-only agnocast)
-cie_sample_application
 
 # ign_rviz: depends on ign_rviz_common/ign_rviz_plugins (skip-listed, gz Fortress)
 ign_rviz
@@ -1270,3 +1269,8 @@ kroshu_drivers
 # and ROS 1 on master, snt-arg/ndt_omp (the s_graphs fork) has only a master branch of the same
 # lineage, and in this tree the code exists solely inside autoware_ndt_scan_matcher, which does not
 # export it. Clearing this means packaging ndt_omp for ROS 2 first.
+
+# --- UN-SKIPPED 2026-12-22: cie_sample_application --------------------------------------------
+# The third package of id_callback_isolated_executor, left behind when cie_thread_configurator was
+# fixed and callback_isolated_executor cleared earlier today. Builds against the installed keg on
+# this distro with no change at all.
