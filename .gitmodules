@@ -2585,3 +2585,15 @@
 	path = ament/open3d_vendor
 	url = https://github.com/idesign0/id_open3d_colcon.git
 	branch = main
+[submodule "ros-planning/dependencies/ecl_tools"]
+	path = ros-planning/dependencies/ecl_tools
+	url = https://github.com/stonier/ecl_tools.git
+	branch = devel
+[submodule "ros-planning/dependencies/ecl_lite"]
+	path = ros-planning/dependencies/ecl_lite
+	url = https://github.com/stonier/ecl_lite.git
+	branch = release/1.2.x
+[submodule "ros-planning/dependencies/ecl_core"]
+	path = ros-planning/dependencies/ecl_core
+	url = https://github.com/idesign0/id_ecl_core.git
+	branch = release/1.2.x

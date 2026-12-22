@@ -102,8 +102,6 @@ rosidl_generator_rs
 # — the Yujin ECL suite (ecl_build/ecl_tools/ecl_lite/ecl_core/...) is NOT vendored in
 # this tree and has no macOS rosdep, so kobuki_core cannot configure. Skip until the ECL
 # stack is added; kobuki_velocity_smoother depends on kobuki_core so it cascades — skip both.
-kobuki_core
-kobuki_velocity_smoother
 # ── Lane 7 sweep (2026-08-20): confirmed no-macOS-build root.
 
 # libphidget22 + the phidgets_* USB hardware-driver cluster. libphidget22's upstream
@@ -1168,3 +1166,18 @@ cx_protobuf_plugin
 # colcon cannot order the two, and the vendor has to be installed before any domain shard starts.
 #   Verified against the installed keg on this distro: open3d_vendor builds (Open3D 0.19.0,
 #   110 MB installed) and open3d_conversions builds against it.
+
+# --- UN-SKIPPED 2026-12-22: kobuki_core, kobuki_velocity_smoother -----------------------------
+# The note above was right: the Yujin ECL suite was not in this tree, so find_package(ecl_build)
+# had nowhere to look. It is now -- ecl_tools, ecl_lite and ecl_core, the three repositories lyrical
+# has carried since its own kobuki work, 36 packages placed in dom_ros-planning.txt.
+# ecl_core is our fork, because the suite does not build on macOS as it stands:
+#   * six packages ask ecl_build for a C++14 compiler and then include <sophus/so3.hpp>, which has
+#     been C++17 since logAndTheta took a std::optional -- "no template named 'optional' in
+#     namespace 'std'". ecl_build already offers ecl_enable_cxx17_compiler(), so it is one line each.
+#   * ecl_devices excludes SocketClient/SocketServer on Apple, but ecl_streams wrapped them behind a
+#     plain ECL_IS_POSIX guard (macOS is POSIX), so every consumer of <ecl/streams.hpp> failed; and
+#     ecl_core_apps built its two socket demos unconditionally.
+# kobuki_core itself needed nothing: release/1.4.x already calls ecl_enable_cxx17_compiler().
+#   Verified against the installed keg on jazzy, kilted and humble: the whole suite plus
+#   kobuki_core and kobuki_velocity_smoother build, with no failures on any of the three.
