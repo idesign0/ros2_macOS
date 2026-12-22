@@ -687,6 +687,7 @@ robot_controllers_msgs
 robot_localization
 robot_state_publisher
 robotiq_description
+robotont_msgs
 ros1_bridge
 ros2_control
 ros2_control_cmake

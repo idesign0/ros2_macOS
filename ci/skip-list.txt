@@ -428,7 +428,6 @@ turtlebot4_ignition_gui_plugins
 # rmf_building_sim_common: depends on menge_vendor (already skip-listed) -> cascade. Skip.
 
 # robotont_driver: depends on robotont_msgs -- not a package in this tree. Skip.
-robotont_driver
 
 # rosbag2_bag_v2_plugins: depends on ros1_bridge (already skip-listed, no ROS 1 on macOS) -> cascade. Skip.
 rosbag2_bag_v2_plugins
@@ -1251,3 +1250,9 @@ kroshu_drivers
 # Nobody went back for the dependent entry.
 #   Verified against the installed keg on this distro: cie_thread_configurator builds, and
 #   callback_isolated_executor builds behind it.
+
+# --- UN-SKIPPED 2026-12-22: robotont_driver ---------------------------------------------------
+# find_package(robotont_msgs) had nothing to find: the driver submodule was here, its message
+# package was not. robotont/robotont_msgs is a separate repository with per-distro branches, so
+# humble-devel joins the tree beside the driver it belongs to.
+#   Verified against the installed keg: robotont_msgs builds and robotont_driver builds against it.

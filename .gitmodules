@@ -1670,6 +1670,10 @@
 	path = ros-drivers/mobile_base/robot_upstart
 	url = https://github.com/clearpathrobotics/robot_upstart.git
 	branch = foxy-devel
+[submodule "ros-drivers/mobile_base/robotont_msgs"]
+	path = ros-drivers/mobile_base/robotont_msgs
+	url = https://github.com/robotont/robotont_msgs.git
+	branch = humble-devel
 [submodule "ros-drivers/mobile_base/robotont_driver"]
 	path = ros-drivers/mobile_base/robotont_driver
 	url = https://github.com/robotont/robotont_driver.git
