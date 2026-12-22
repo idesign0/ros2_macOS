@@ -332,9 +332,6 @@ ign_rviz
 # find_package() the v3.x module names, so they cannot build until the two MRPT distributions
 # are consolidated (upstream/maintainer task). Skip until then. (mrpt_libros_bridge was in this
 # list by mistake -- it is v2; see its entry below.)
-mola_gnss_to_markers
-mola_input_rosbag1
-gtsam2mrpt_serial
 # mrpt_libros_bridge: RE-SKIPPED 2026-09-23. The 2026-09-22 un-skip was wrong and the run proved
 # it on all three distros identically:
 #   CMakeLists.txt:30 (find_package): "mrpt_maps" (requested version 3.0) not found
@@ -520,7 +517,6 @@ sm_husky_barrel_search_1
 # MRPT_INSTALL_CONFIG_HEADERS=ON). That is a piece of work in its own right, and getting
 # it wrong fails mrpt_libgui or mrpt_libbase, which would cascade across the ~30 mrpt
 # packages in this shard. Not attempted blind; skipped until it can be built and verified.
-mvsim
 # mrpt_path_planning_apps: UN-SKIPPED 2026-10-18. The 2026-10-15 skip said
 # "find_package(mvsim) -- the only package depending on mvsim", but mvsim is OPTIONAL here:
 #   mrpt_path_planning_apps/CMakeLists.txt  find_package(mvsim-simulator QUIET)
@@ -1129,3 +1125,22 @@ mvsim
 # every consumer fork is frozen in ci/fork-no-autoupdate.txt. Migrating this branch to MRPT 3 would
 # clear these four and follow upstream; it would also move the thirteen mrpt_lib* entries here from
 # lyrical, and it should wait until a lyrical run shows the v3 ecosystem building on macOS.
+
+# --- MIGRATED TO MRPT 3, 2026-12-22: mvsim, mola_gnss_to_markers, mola_input_rosbag1, --------
+# --- gtsam2mrpt_serial ------------------------------------------------------------------------
+# These four needed MRPT 3 module names that a v2 tree cannot provide, so this branch now builds
+# MRPT 3: ros-planning/mrpt_ros (the thirteen mrpt_lib* packages) is gone, ros-planning/mrpt3
+# @develop takes its place, mrpt_ros_bridge goes back to its ros2 branch for the v3 names, and the
+# six consumer forks -- mola, mp2p_icp, mrpt_sensors, mrpt_navigation, mrpt_path_planning, mvsim --
+# move from the frozen v2-era branches to new v3 branches at their upstream tips.
+# What made this cheap: of the six forks, mrpt_sensors and mrpt_path_planning carried nothing at all
+# over upstream, mvsim's ten commits were five macOS fixes and the five reverts that followed them
+# upstream, mola's and mp2p_icp's macOS dlopen/.dylib work is upstream now (upstream mola defines
+# DLL_EXT "dylib" itself), and mrpt_navigation's one patch is obsolete -- upstream declares
+# mrpt_path_planning_core directly, which is what that patch worked around. Only the deliberate
+# "pin back to the MRPT 2.x tree" commits are being dropped on purpose.
+# kilted goes first on purpose: fewest entries, smallest downstream surface, and no run in flight.
+# jazzy and humble stay on MRPT 2 until a kilted run shows the v3 ecosystem building on macOS -- the
+# 36 mrpt packages in each keg are the stake, and nothing local can test this: the lyrical keg is a
+# base-only build missing mrpt_nav and mrpt_slam, and mrpt3's nested submodules (imgui, libfyaml) are
+# not in a shallow clone.

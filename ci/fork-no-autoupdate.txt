@@ -19,10 +19,7 @@ ros-planning/mola_imu_preintegration
 ros-planning/mola_lidar_odometry
 ros-planning/mola_sm_loop_closure
 ros-planning/mola_state_estimation
-ros-planning/mrpt_navigation
-ros-planning/mrpt_path_planning
 ros-planning/mrpt_ros_bridge
-ros-planning/mrpt_sensors
 # ros-planning/rtabmap_ros: UNPINNED 2026-12-05 on kilted. The pin guarded against "an RTABMap
 # version brew does not ship", but the core is now built in-tree from introlab/rtabmap
 # kilted-devel, which is not pinned: it renamed g2o/PixelVariance -> Optimizer/PixelVariance
@@ -47,8 +44,6 @@ ros-planning/mrpt_sensors
 # set back to the gitlinks this superproject records (mola c0d293c4, mp2p_icp a58aa943),
 # both of which carry our own macOS patches. The five sibling mola_* repos above were
 # already pinned for this same split; these two had been missed, which is why they drifted.
-ros-planning/mola
-ros-planning/mp2p_icp
 # aerial/mavros: PINNED 2026-10-25. mavros upstream keeps adopting MAVLink fields that the
 # vendored MAVLink (mavlink-gbp-release, release/rolling/mavlink) does not define yet, and
 # that branch's tip == our gitlink, so there is no newer MAVLink to take. opaque_id on
@@ -68,7 +63,11 @@ aerial/mavros
 # Sunday cron cannot redo it. Same class as the mola / mp2p_icp pins above.
 ros-planning/mola_input_ouster
 # MRPT family (user, 2026-12-06): mrpt_ros, mrpt3, mvsim, python_mrpt_ros stay pinned like the rest
-ros-planning/mrpt_ros
 ros-planning/mrpt3
-ros-planning/mvsim
 ros-planning/python_mrpt_ros
+
+# 2026-12-22: this branch moved to MRPT 3, so mola, mp2p_icp, mrpt_sensors, mrpt_navigation,
+# mrpt_path_planning and mvsim follow upstream again and are no longer frozen here; their v3
+# branches are plain upstream tips. mrpt_ros (the MRPT 2 packages) is no longer a submodule.
+# mrpt_ros_bridge stays listed: its ros2 branch is the MRPT 3 line this branch wants, and the pin
+# keeps the updater from moving it somewhere else.
