@@ -49,3 +49,5 @@ rmf_visualization_rviz2_plugins
 rmf_visualization_schedule
 rmf_websocket
 rmf_workcell_msgs
+menge_vendor
+rmf_traffic_editor_test_maps
