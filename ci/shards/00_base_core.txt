@@ -361,6 +361,7 @@ octomap_ros
 octomap_rviz_plugins
 octomap_server
 omni_wheel_drive_controller
+open3d_vendor
 opennav_docking
 opennav_docking_bt
 opennav_docking_core

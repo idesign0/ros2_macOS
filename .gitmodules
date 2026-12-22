@@ -2581,3 +2581,7 @@
 	path = ros-perception/vision/ros_image_to_qimage
 	url = https://github.com/idesign0/id_ros_image_to_qimage.git
 	branch = rolling
+[submodule "ament/open3d_vendor"]
+	path = ament/open3d_vendor
+	url = https://github.com/idesign0/id_open3d_colcon.git
+	branch = main
