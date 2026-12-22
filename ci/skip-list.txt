@@ -449,7 +449,6 @@ rosbag2_bag_v2_plugins
 
 # rqt_mocap4r2_control: depends on rqt_gui_cpp/qt_gui_cpp (already skip-listed, Qt rqt GUI on macOS)
 # -> cascade. Skip.
-rqt_mocap4r2_control
 
 # nebula_continental: depends on nebula_continental_hw_interfaces (already skip-listed) -> cascade. Skip.
 nebula_continental
@@ -1119,3 +1118,8 @@ kroshu_drivers
 #   "Failed to find .../cx_protobuf_plugin/package.sh" -- so clearing cx_bringup needs
 #   ProtobufComm too, not just its own fix.
 cx_protobuf_plugin
+
+# --- UN-SKIPPED 2026-12-22: rqt_mocap4r2_control ----------------------------------------------
+# Its only unmet dependency was qt_gui_cpp, which the rqt bindings fix restored on this branch, so
+# this entry was waiting on work already done. Built against the installed ros2-humble keg on top
+# of python_qt_binding -> qt_gui_cpp: it builds.
