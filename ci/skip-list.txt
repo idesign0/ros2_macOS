@@ -1265,3 +1265,33 @@ cx_protobuf_plugin
 # spdlog, and this rcutils backend lives in sloretz/rcl_logging_rcutils. id_rcl_logging_rcutils
 # ac5afe5 adds the parameter (the backend logs through rcutils, which has no file to name, so it is
 # ignored) and the package builds against the installed keg.
+
+# ============================================================================================
+# The "unclassified" sweep, 2026-12-22 -- causes for the thirteen entries that had none here:
+#   aruco_markers          <opencv2/aruco/dictionary.hpp>. OpenCV 5 moved ArUco into objdetect and
+#                          dropped the free functions the package uses (detectMarkers,
+#                          estimatePoseSingleMarkers). id_aruco_markers ports to the 4.7+ API, which
+#                          is a step short of what brew now ships.
+#   cuda_buffer            needs nvcc; there is no CUDA toolkit for Apple silicon.
+#   cx_bringup,            both wait on cx_protobuf_plugin, which needs Fawkes' ProtobufComm; see
+#   cx_tutorial_agents     that note. colcon reports them as 0.02-second aborts, not build errors.
+#   dynamixel_hardware     std::make_shared<hardware_interface::StateInterface>(name, type, ptr):
+#                          rolling's StateInterface only has explicit StateInterface(const
+#                          InterfaceDescription &), so libc++ reports no matching __construct_at.
+#                          Needs the rolling hardware_interface port, like the two packages in the
+#                          "rolling API drift" group.
+#   ecal                   find_package(ecaludp) -- that package is in no submodule of this tree.
+#                          (eCAL is also where the dead SourceForge qwt submodule lives, which broke
+#                          the fork updater and the brew pin refresh on 2026-12-20.)
+#   mqtt_client            the paho C++ wrapper (paho.mqtt.cpp) has no brew formula; only the C
+#                          library does, as libpaho-mqtt.
+#   rc_reason_clients      needs grpcio-tools for the build interpreter to generate its gRPC stubs,
+#                          and then still fails because setuptools resolves `packages` before the
+#                          generator hook runs.
+#   rmw_unix_socket_cpp    <sys/eventfd.h>; macOS has kqueue instead. A real port.
+#   rqml_core              <sys/inotify.h>; macOS has FSEvents/kqueue instead. A real port.
+#   shmem_buffer           says so itself: "shmem_buffer supports Linux and Windows only
+#                          (CMAKE_SYSTEM_NAME='Darwin')".
+#   tobas_udev             udev; macOS has IOKit instead.
+#   wuji_sdk_vendor        find_program(readelf, llvm-readelf) -- it unpacks a Linux ELF SDK, so
+#                          even with llvm's readelf the artifacts would be the wrong platform.
