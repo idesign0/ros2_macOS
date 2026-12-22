@@ -914,6 +914,10 @@
 	path = ament/catch_ros2
 	url = https://github.com/ngmor/catch_ros2.git
 	branch = kilted
+[submodule "ros-drivers/protobuf_comm"]
+	path = ros-drivers/protobuf_comm
+	url = https://github.com/idesign0/id_protobuf_comm.git
+	branch = main
 [submodule "ros-drivers/clips_executive"]
 	path = ros-drivers/clips_executive
 	url = https://github.com/idesign0/id_clips_executive.git
