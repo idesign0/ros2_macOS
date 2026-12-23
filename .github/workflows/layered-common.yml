@@ -438,7 +438,7 @@ jobs:
           # lost yaml_cpp_vendor that way in base-1 and ~150 packages downstream with it.
           RETRY=$(grep -E 'Failed +<<<' build_base1.log 2>/dev/null | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u | while read -r _p; do
             awk -v p="$_p" '$0=="--- stderr: "p{f=1} f{print} f&&/^(Failed|Finished) +<<< /{exit}' build_base1.log \
-              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error' && echo "$_p"
+              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error|download failed \([67]\)|download failed \(28\)|download failed \(35\)|download failed \(56\)|Couldn.t resolve host|Could not resolve host|Connection timed out|Timeout was reached|Connection reset by peer|Failed to connect' && echo "$_p"
           done | tr '\n' ' ')
           if [ -n "${RETRY// /}" ]; then
             echo "::warning::retrying transient failures: $RETRY"
@@ -684,7 +684,7 @@ jobs:
           # lost yaml_cpp_vendor that way in base-1 and ~150 packages downstream with it.
           RETRY=$(grep -E 'Failed +<<<' build_base2a.log 2>/dev/null | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u | while read -r _p; do
             awk -v p="$_p" '$0=="--- stderr: "p{f=1} f{print} f&&/^(Failed|Finished) +<<< /{exit}' build_base2a.log \
-              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error' && echo "$_p"
+              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error|download failed \([67]\)|download failed \(28\)|download failed \(35\)|download failed \(56\)|Couldn.t resolve host|Could not resolve host|Connection timed out|Timeout was reached|Connection reset by peer|Failed to connect' && echo "$_p"
           done | tr '\n' ' ')
           if [ -n "${RETRY// /}" ]; then
             echo "::warning::retrying transient failures: $RETRY"
@@ -916,7 +916,7 @@ jobs:
           # lost yaml_cpp_vendor that way in base-1 and ~150 packages downstream with it.
           RETRY=$(grep -E 'Failed +<<<' build_base2b.log 2>/dev/null | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u | while read -r _p; do
             awk -v p="$_p" '$0=="--- stderr: "p{f=1} f{print} f&&/^(Failed|Finished) +<<< /{exit}' build_base2b.log \
-              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error' && echo "$_p"
+              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error|download failed \([67]\)|download failed \(28\)|download failed \(35\)|download failed \(56\)|Couldn.t resolve host|Could not resolve host|Connection timed out|Timeout was reached|Connection reset by peer|Failed to connect' && echo "$_p"
           done | tr '\n' ' ')
           if [ -n "${RETRY// /}" ]; then
             echo "::warning::retrying transient failures: $RETRY"
@@ -1162,7 +1162,7 @@ jobs:
           # lost yaml_cpp_vendor that way in base-1 and ~150 packages downstream with it.
           RETRY=$(grep -E 'Failed +<<<' "build_${{ matrix.shard }}.log" 2>/dev/null | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u | while read -r _p; do
             awk -v p="$_p" '$0=="--- stderr: "p{f=1} f{print} f&&/^(Failed|Finished) +<<< /{exit}' "build_${{ matrix.shard }}.log" \
-              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error' && echo "$_p"
+              | grep -qE 'Alarm clock|Resource temporarily unavailable|Killed: 9|-stamp/[^ ]*-download\] Error|download failed \([67]\)|download failed \(28\)|download failed \(35\)|download failed \(56\)|Couldn.t resolve host|Could not resolve host|Connection timed out|Timeout was reached|Connection reset by peer|Failed to connect' && echo "$_p"
           done | tr '\n' ' ')
           if [ -n "${RETRY// /}" ]; then
             echo "::warning::retrying transient failures: $RETRY"
