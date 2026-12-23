@@ -1,6 +1,10 @@
-color_util
+# (a different shard/runner) -> "Failed to find data_tamer_cpp/package.sh". Build it here too.
+# data_tamer_cpp: plotjuggler build-depends on it but it lived only in dom_moveit
 cloudini_lib
 cloudini_ros
+color_util
+data_tamer_msgs
+data_tamer_v2
 etsi_its_cam_coding
 etsi_its_cam_conversion
 etsi_its_cam_ts_coding
@@ -32,6 +36,7 @@ etsi_its_vam_ts_coding
 etsi_its_vam_ts_conversion
 fluent_rviz
 foxglove_bridge
+hri
 hri_rviz
 imu_complementary_filter
 imu_tools
@@ -48,10 +53,6 @@ mbf_test_utility
 mbf_utility
 move_base_flex
 play_motion_builder
-# data_tamer_cpp: plotjuggler build-depends on it but it lived only in dom_moveit
-# (a different shard/runner) -> "Failed to find data_tamer_cpp/package.sh". Build it here too.
-data_tamer_v2
-data_tamer_msgs
 plotjuggler
 plotjuggler_ros
 polygon_demos
@@ -59,21 +60,20 @@ polygon_rviz_plugins
 polygon_utils
 qt_gui_app
 qt_gui_core
+qt_gui_cpp
 roadmap_explorer
 roadmap_explorer_rviz_plugins
+ros_image_to_qimage
 rqt
 rqt_dotgraph
 rqt_gauges
+rqt_gui_cpp
 rqt_image_overlay
+rqt_image_overlay_layer
+rqt_image_view
 rqt_play_motion_builder
 rqt_robot_dashboard
 rqt_runtime_monitor
 rqt_tf_tree
 rviz_mbf_plugins
 rviz_satellite
-qt_gui_cpp
-rqt_gui_cpp
-rqt_image_view
-ros_image_to_qimage
-rqt_image_overlay_layer
-hri

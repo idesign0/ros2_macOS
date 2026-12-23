@@ -305,7 +305,6 @@ kuka_iiqka_eac_driver
 kuka_rsi_driver
 kuka_sunrise_fri_driver
 # hri_rviz: find_package(hri) -- the ROS4HRI 'hri' package is not vendored in this tree. Skip.
-hri_rviz
 # turtlebot4_bringup: depends on depthai_bridge (skip-listed; Linux depthai camera stack). Skip.
 # callback_isolated_executor: build-depends on cie_thread_configurator, skip-listed above as
 # Linux-only (error.h, CPU_SET/sched_setaffinity). Skip until it has a macOS port.
@@ -1665,3 +1664,13 @@ kroshu_drivers
 #     this one was simply never noticed, because the package has always been skipped.
 #   Verified against the installed humble keg: libfranka_gz_hardware_plugins.dylib builds and links
 #   libgz-sim8, libgz-common5 and libgz-msgs10 from that keg, referencing no ignition library.
+
+# --- UN-SKIPPED 2026-12-23: hri_rviz ----------------------------------------------------------
+# The note was right -- find_package(hri) and the ROS4HRI 'hri' package was not vendored -- so it is
+# now: ros4hri/libhri at ros-visualization/libhri, which is where dom_ros-visualization picks it up.
+# Only one of its branches is ROS 2: main and devel both build with catkin, and humble-devel is the
+# one carrying hri/ and pyhri/ as ament packages. hri_msgs was already a submodule and already in the
+# base shard, so it needed nothing.
+#   Verified against the installed jazzy keg: hri builds, then hri_rviz builds on top of it.
+# hri is listed in the same shard as hri_rviz on purpose: colcon --packages-select does not build
+# dependencies, so a dep in no shard is never built at all.
