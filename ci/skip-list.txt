@@ -224,7 +224,6 @@ pepper_meshes
 #     gazebo_dev/gazebo_ros which can never resolve on macOS. humble-only (jazzy/
 #     kilted already dropped classic-gazebo). ---
 bcr_arm_gazebo
-franka_gazebo_hardware
 gazebo_no_physics_plugin
 gazebo_ros
 gazebo_ros2_control_demos
@@ -1651,3 +1650,18 @@ kroshu_drivers
 # InternalExtend is absent from the former. CI runs `brew unlink protobuf` before building for
 # exactly this reason, so the collision cannot arise there. Both sit in domain shards --
 # dom_ros-drivers and dom_fleet -- so if that reasoning is wrong the failure stays in one shard.
+
+# --- UN-SKIPPED 2026-12-23: franka_gazebo_hardware --------------------------------------------
+# Three separate causes, only one of which was about gz:
+#   * its sources already include gz/sim headers, but the CMakeLists still did
+#     find_package(ignition-gazebo6) and linked ignition-gazebo6::core -- id_franka_ros2 4da31fe
+#     asks for gz-sim8, which is what the code uses.
+#   * gz_ros2_control exported no definitions, so its installed gz_system_interface.hpp sent every
+#     consumer down the ignition branch of its #ifdef (id_gz_ros2_control a2e3dde).
+#   * it reaches brew eigenpy through pinocchio, and eigenpyConfig.cmake asks for a Boost python
+#     component named after whatever Python it found: "Could NOT find Boost (missing: python315)
+#     (found version 1.89.0)" against the vendored Boost. Added to the toolchain's brew-boost
+#     routing list beside libfranka and franka_example_controllers, which were already there --
+#     this one was simply never noticed, because the package has always been skipped.
+#   Verified against the installed humble keg: libfranka_gz_hardware_plugins.dylib builds and links
+#   libgz-sim8, libgz-common5 and libgz-msgs10 from that keg, referencing no ignition library.

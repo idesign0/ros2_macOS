@@ -161,7 +161,7 @@ set(Python_INCLUDE_DIR "${Python3_INCLUDE_DIR}" CACHE PATH "" FORCE)
 # kinematics_interface_pinocchio, linear_feedback_controller, franka_example_controllers). Route ONLY those projects to brew
 # boost + brew boost-python314; everyone else keeps the vendored boost-1.89 (mirrors the
 # kilted/jazzy toolchain guard).
-if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers)$")
+if("${CMAKE_PROJECT_NAME}" MATCHES "^(kinematics_interface_pinocchio|linear_feedback_controller|libfranka|franka_example_controllers|franka_gazebo_hardware)$")
     message(STATUS "Stitching Boost and Boost-Python (brew python314) for ${CMAKE_PROJECT_NAME}")
     set(Boost_INCLUDE_DIR "/opt/homebrew/opt/boost/include" CACHE PATH "" FORCE)
     # ci-boost-python-glob: brew bumps its python3 (3.11 -> 3.14 -> 3.15 -> ...) and rebuilds
