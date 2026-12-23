@@ -234,7 +234,6 @@ rqt_play_motion_builder
 # kuka_{iiqka_eac,rsi,sunrise_fri}_driver: find_package(kuka-external-control-sdk), whose
 # provider kuka_external_control_sdk is skip-listed below (Linux epoll). Skip until it builds.
 # hri_rviz: find_package(hri) -- the ROS4HRI 'hri' package is not vendored in this tree. Skip.
-hri_rviz
 # turtlebot4_bringup: depends on depthai_bridge (skip-listed; Linux depthai camera stack). Skip.
 # callback_isolated_executor: build-depends on cie_thread_configurator, skip-listed above as
 # Linux-only (error.h, CPU_SET/sched_setaffinity). Skip until it has a macOS port.
@@ -1315,3 +1314,12 @@ sm_husky_barrel_search_1
 #   NOT build-verified locally: only the humble keg ships the gz libraries (kilted's has 28 gz-named
 #   dylibs against humble's 397), so there is no local prefix to compile these against. Both sit in
 #   dom_fleet, a domain shard, so if something else is wrong the blast radius is that shard alone.
+
+# --- REMOVED 2026-12-23: hri_rviz was a dead entry on kilted ----------------------------------
+# Not a fix: kilted has no such package to skip. Four-way check -- no submodule in .gitmodules
+# (jazzy, humble and lyrical all have ros-visualization/hri_rviz; kilted does not), not selected in
+# any shard, and no package-map row. The only other mention anywhere under ci/ is a COMMENT in
+# apply_source_patches.sh listing it among the rviz_2d_overlay_plugins Qt5/Qt6 cascade, which is
+# prose, not a build input.
+# On the other three branches hri_rviz is now built, with ros4hri/libhri vendored for its
+# find_package(hri). If kilted ever gains the submodule it will need libhri too.
