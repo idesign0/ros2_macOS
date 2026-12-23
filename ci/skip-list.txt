@@ -1019,7 +1019,6 @@ aruco_markers
 # socketcan_adapter, oscp_imu_driver: #include <linux/can.h>. SocketCAN is a Linux network
 # stack (PF_CAN sockets); macOS has no CAN stack at all, so these cannot be ported without a
 # different backend entirely. Same reason as the CAN cluster already skipped elsewhere.
-oscp_imu_driver
 # cob_actions: needs actionlib_msgs, a ROS 1 package. Its repo (4am-robotics/cob_common) is
 # tracked on the `foxy` branch here, and that branch's cob_actions still builds against
 # actionlib; there is no ROS 2 action equivalent to find.
@@ -1587,3 +1586,12 @@ tuw_camera
 # id_canboat_vendor 68cc2c8 lists the two only when not building for Apple, in the external project's
 # byproducts and in the install list; Linux is unchanged.
 #   Verified against the installed keg: the package builds and installs the eleven binaries.
+
+# --- UN-SKIPPED 2026-12-23: oscp_imu_driver ---------------------------------------------------
+# The CAN types and constants come from ci/macos/can-shim, and the one BSD difference is the
+# interface index: id_oscp_ros2_driver d56b13a resolves it with if_nametoindex() instead of the
+# ioctl(SIOCGIFINDEX)/ifr_ifindex pair.
+#   Verified against the installed keg: oscp_imu_msgs, oscp_imu_libraries, magcal_wrapper and
+#   oscp_imu_driver all build. The earlier note blamed a missing fastrtps_cmake_module, which was an
+#   artefact of the one-off workspace rather than anything in the package.
+# Compilation, not a bus, as with the rest of this group.
