@@ -24,6 +24,18 @@ permissions:
   contents: read
 
 env:
+  # package.xml conditions are evaluated against the environment, and a dual ROS 1 / ROS 2 package
+  # gates its ament deps and its group membership on $ROS_VERSION -- e.g. event_camera_msgs says
+  #   <member_of_group condition="$ROS_VERSION == 2">rosidl_interface_packages</member_of_group>
+  # With ROS_VERSION unset the condition is false, the group membership disappears, and the build
+  # dies in rosidl_generate_interfaces.cmake with "Packages installing interfaces must include
+  # '<member_of_group>rosidl_interface_packages</member_of_group>'" (kilted base-a of 51318832256).
+  # ros_environment ships the hook that normally sets this, and it is in the same shard -- but
+  # nothing depends on it, so colcon is free to build the consumer first, and whether a package
+  # works then comes down to build order. Setting it here makes that irrelevant. It also only
+  # states what is already true: these are ROS 2 builds on Python 3.
+  ROS_VERSION: "2"
+  ROS_PYTHON_VERSION: "3"
   # ci-install-prefix: build INTO the formula's prefix (a symlink to install/, made before
   # each colcon build) so compiled-in paths, exported configs and env hooks never name the
   # runner's checkout. The prefix maps rewrite __FILE__ / debug paths of sources and build
