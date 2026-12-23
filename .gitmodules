@@ -1128,7 +1128,7 @@
 	branch = jazzy
 [submodule "teleop/dbw_ros"]
 	path = teleop/dbw_ros
-	url = https://bitbucket.org/dataspeedinc/dbw_ros.git
+	url = https://github.com/idesign0/id_dbw_ros.git
 	branch = ros2
 [submodule "ros-drivers/lidar/dual_laser_merger"]
 	path = ros-drivers/lidar/dual_laser_merger
