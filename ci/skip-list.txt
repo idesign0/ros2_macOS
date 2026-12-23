@@ -1277,3 +1277,22 @@ sm_husky_barrel_search_1
 # id_canboat_vendor 68cc2c8 lists the two only when not building for Apple, in the external project's
 # byproducts and in the install list; Linux is unchanged.
 #   Verified against the installed keg: the package builds and installs the eleven binaries.
+
+# === GAZEBO-CLASSIC: measured 2026-12-23, permanently unbuildable =============================
+# Every entry below roots in ONE package, gazebo_dev, whose whole substance is
+#   find_package(gazebo REQUIRED)
+# and whose package.xml names the system dependency gazebo11 / libgazebo11-dev. Nothing downstream
+# can configure without it: gazebo_ros depends on gazebo_dev, and the rest depend on one or both.
+#
+# gazebo-classic is gone from Homebrew, not merely awkward on macOS:
+#   * osrf/homebrew-simulation disabled gazebo11 on 2026-10-26 and REMOVED the formula on
+#     2026-11-07 ("Remove formulae disabled on 2026-10-26", osrf/homebrew-simulation#3632).
+#   * its dependency chain went with it -- ignition-transport8, ignition-msgs5, ignition-common3,
+#     ignition-fuel-tools4 and sdformat9 are all 404 in that tap today. Only ignition-math6
+#     survives, because the Fortress stack still uses it.
+#   * gazebo-classic reached upstream end-of-life in January 2025.
+# Vendoring it the way we vendor gz would therefore mean building six end-of-life libraries plus
+# the simulator itself from source, for a simulator nobody ships any more. Not worth it, and these
+# packages' own upstreams have moved to gz.
+#
+# These stay skipped. This is the cause, not a guess, and it will not change.
