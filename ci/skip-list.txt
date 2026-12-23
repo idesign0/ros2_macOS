@@ -1673,3 +1673,16 @@ tuw_camera
 # have a second copy of (the workspace protobuf is what every generated .pb.h is built against, and
 # a second abseil is what cost us rc_dynamics). eCAL's own macOS support is one APPLE mention in its
 # top-level CMakeLists. Four entries is not worth that risk; revisit only if eCAL is wanted.
+
+# === MEASURED 2026-12-23: the mrpt_lib* entries, which carried no reason at all ================
+#   mrpt_libapps mrpt_libhwdrivers mrpt_libmaps mrpt_libmath mrpt_libnav mrpt_libobs
+#   mrpt_libopengl mrpt_libposes mrpt_libslam mrpt_libtclap
+# These are MRPT **v2** library packages, from the mrpt_ros submodule. This branch also carries
+# mrpt3, and both generations install mrpt/*.h, so only one of them can be in a prefix -- the same
+# conflict that forced the kilted migration. Measured here rather than assumed: this branch's
+# dom_ros-planning shard selects the v3 package names (mrpt_poses, mrpt_maps, mrpt_obs, ...), and
+# mrpt_libros_bridge is NOT in this list, so v3 is what consumers actually build against and these
+# ten are the v2 libraries being kept out of the way deliberately.
+# So this is a correct exclusion, not an unsolved failure -- it simply had nothing written beside it.
+# If mrpt_ros is ever dropped from this branch the way it was from kilted, these ten go with it;
+# until then they stay, and the reason is now on the page.
