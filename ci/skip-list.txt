@@ -288,7 +288,6 @@ feetech_ros2_driver
 # formula (only osrf/simulation/tinyxml1, an untrusted tap). Do NOT add to BREW_BASE
 # -- an invalid formula name hard-fails the whole base brew install. Skip instead.
 # rmf_building_sim_gz_plugins: build-depends on menge_vendor (skipped above).
-rmf_building_sim_gz_plugins
 # === common-root triage (2026-09-07): blocked by an already-skipped or unavailable dep ===
 # rqt_play_motion_builder: build-depends on rqt_gui_cpp (skip-listed above; the Qt gui C++
 # binding does not build on macOS) -> "rqt_gui_cpp/plugin.h file not found". Same class as
@@ -1613,3 +1612,24 @@ kroshu_drivers
 #   libgz-common5 and libgz-rendering8, and no ignition library is referenced anywhere.
 # Taking Fortress from osrf/homebrew-simulation instead is a dead end: every Fortress formula there
 # carries deprecate! date: "2027-01-10", and gazebo11 was disabled 2026-10-26 and removed 12 days on.
+
+# --- UN-SKIPPED 2026-12-23: rmf_building_sim_gz_plugins ---------------------------------------
+# Two causes, and the recorded one was stale. The note said "build-depends on menge_vendor (skipped
+# above)", but menge_vendor has been on id_menge_vendor and building on every branch for days.
+# Underneath it, humble's rmf_simulation targets FORTRESS -- ignition-gazebo6, ignition-cmake2 --
+# which no prefix carrying gz provides. id_rmf_simulation @humble fda1fff renames to Harmonic
+# (ignition-gazebo6 -> gz-sim8, ignition::gazebo -> gz::sim), drops ignition-cmake2 since plain
+# find_package() covers config-mode finds, and includes the generated gz-msgs headers explicitly.
+#   Verified against the installed humble keg: menge_vendor, rmf_building_sim_common,
+#   rmf_robot_sim_common and rmf_building_sim_gz_plugins all build.
+# Fortress from osrf/homebrew-simulation was the alternative and is a dead end: every Fortress
+# formula there carries deprecate! date: "2027-01-10", and gazebo11 was disabled 2026-10-26 and
+# removed twelve days later.
+#
+# rmf_robot_sim_gz_plugins (still skipped, just below): the same rename plus four real defects, all
+# fixed in that fork -- a declared-but-undefined moc slot, the gz-sim gui component not linked,
+# sdf Get<size_t> (Apple size_t is not uint64_t), and protobuf not linked although slotcar.cpp uses
+# it. It now compiles and reaches its final link, stopping only because THIS machine has brew's
+# protobuf linked: libprotobuf.36.2.0.dylib lands on the link line while the keg's gz-msgs10 was
+# built against the keg's protobuf 32. CI unlinks brew protobuf, so that cannot happen there -- but
+# the link is unverified locally, so it stays skipped until a run proves it.
