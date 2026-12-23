@@ -72,8 +72,13 @@ kortex_api
 # GURUMDDS_HOME); no macOS/arm64 build exists. rmw_gurumdds_cpp is a
 # <member_of_group>rmw_implementation_packages</member_of_group>, so when it can't
 # build, rmw_implementation (a BASE package) fails and ~779 kilted packages abort
-# behind it. Skip the whole gurumdds cluster -> rmw_implementation builds with
-# zenoh/fastrtps. kilted-only (absent from humble/jazzy trees; no-op there).
+# behind it. Skip the whole gurumdds cluster -- rmw_gurumdds_cpp,
+# gurumdds_cmake_module and demo_nodes_cpp_native_gurumdds, each named so the list can be
+# checked entry by entry -> rmw_implementation builds with
+# zenoh/fastrtps. NOT kilted-only: that claim was checked on
+# 2026-12-23 and is wrong. The middleware/gurumdds submodule is present on all four
+# branches, and jazzy and humble additionally select these packages in their shards, so the
+# entries are live there rather than no-ops. Do not delete them as dead.
 gurumdds_cmake_module
 rmw_gurumdds_cpp
 demo_nodes_cpp_native_gurumdds
