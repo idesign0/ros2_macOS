@@ -27,7 +27,6 @@ rc_genicam_api
 #  plansys2_bringup [sched_setscheduler] — leave for a real macOS guard.)
 
 # SocketCAN (linux/can.h, linux/can/raw.h) — no macOS SocketCAN.
-adi_tmcl
 
 # V4L2 video (linux/videodev2.h) — no macOS V4L2.
 usb_cam
@@ -1692,3 +1691,21 @@ kroshu_drivers
 # have a second copy of (the workspace protobuf is what every generated .pb.h is built against, and
 # a second abseil is what cost us rc_dynamics). eCAL's own macOS support is one APPLE mention in its
 # top-level CMakeLists. Four entries is not worth that risk; revisit only if eCAL is wanted.
+
+# --- UN-SKIPPED 2026-12-23: adi_tmcl ----------------------------------------------------------
+# A CAN package the CAN group missed, because nothing in its name says so: the SocketCAN code is in
+# src/socket_can_wrapper.cpp, under a package called adi_tmcl. It had no recorded cause at all.
+# Two fixes, in id_tmcl_ros2 f99d951:
+#   * ioctl(SIOCGIFINDEX) + ifreq::ifr_ifindex -> if_nametoindex(), the same substitution that
+#     cleared ros2_socketcan, nobleo_socketcan_bridge, puma_motor_driver, nebula, ds_dbw_can and
+#     oscp_imu_driver. Everything else it needs -- PF_CAN, AF_CAN, CAN_RAW, linux/can/raw.h --
+#     already comes from ci/macos/can-shim.
+#   * tmcl_interpreter.cpp initialises a uint8_t array from two enums; a braced initializer forbids
+#     the narrowing conversion, so GCC warns and clang refuses. Explicit casts, since these are
+#     single bytes on the wire by definition.
+#   Verified against the installed humble keg: adi_tmcl builds.
+# Compilation, not a bus: macOS has no CAN socket family.
+#
+# adi_imu (still skipped, and now with a reason): it depends on libiio-dev and does
+# find_package(LIBIIO). libiio is not in homebrew-core. It does build on macOS upstream, so this is
+# vendorable rather than impossible -- one vendor package for one driver, if it is ever wanted.

@@ -1220,7 +1220,7 @@
 	branch = humble
 [submodule "ros-drivers/adi_tmcl"]
 	path = ros-drivers/adi_tmcl
-	url = https://github.com/analogdevicesinc/tmcl_ros2.git
+	url = https://github.com/idesign0/id_tmcl_ros2.git
 	branch = humble
 [submodule "ros-drivers/arm/coin_d4_driver"]
 	path = ros-drivers/arm/coin_d4_driver
