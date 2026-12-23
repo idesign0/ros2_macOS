@@ -1655,3 +1655,21 @@ tuw_camera
 #   Verified against the installed jazzy keg: hri builds, then hri_rviz builds on top of it.
 # hri is listed in the same shard as hri_rviz on purpose: colcon --packages-select does not build
 # dependencies, so a dep in no shard is never built at all.
+
+# === MEASURED 2026-12-23: three that stay, with the reason sharpened ==========================
+#
+# nao_meshes, pepper_meshes -- the note said "x86-only installer", which invites the obvious reply
+# of running it under Rosetta. It is worse than that. The file the CMakeLists downloads,
+# naomeshes-0.6.7-linux-x64-installer.run, is a statically-linked x86-64 *Linux ELF executable*, not
+# a makeself shell archive -- Rosetta translates x86-64 macOS binaries, not Linux ELF, so there is
+# nothing on macOS that can run it. Extracting the payload instead does not work either: it carries
+# no 7z, zip or xz container, and of the 180 two-byte gzip signatures in it not one decompresses to
+# as much as 100 KB, so the data sits in InstallBuilder's own compressed format. The meshes are also
+# licensed material the installer exists to gate, so prising them out is not the right move either.
+#
+# ecal -- "ecaludp is not vendored in this tree (separate eclipse-ecal/ecaludp repo)" is true but
+# reads like one missing submodule. ecaludp is one of TWENTY-THREE nested submodules under eCAL's
+# thirdparty/, and that set includes protobuf and abseil -- the two libraries this build must not
+# have a second copy of (the workspace protobuf is what every generated .pb.h is built against, and
+# a second abseil is what cost us rc_dynamics). eCAL's own macOS support is one APPLE mention in its
+# top-level CMakeLists. Four entries is not worth that risk; revisit only if eCAL is wanted.
