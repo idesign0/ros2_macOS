@@ -2960,7 +2960,7 @@
 	branch = main
 [submodule "teleop/dbw_ros"]
 	path = teleop/dbw_ros
-	url = https://bitbucket.org/dataspeedinc/dbw_ros.git
+	url = https://github.com/idesign0/id_dbw_ros.git
 	branch = ros2
 [submodule "teleop/joy_tester"]
 	path = teleop/joy_tester
