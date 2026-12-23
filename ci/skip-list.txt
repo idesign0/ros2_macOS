@@ -28,7 +28,6 @@ rc_genicam_api
 
 # SocketCAN (linux/can.h, linux/can/raw.h) — no macOS SocketCAN.
 adi_tmcl
-ds_dbw_can
 
 # V4L2 video (linux/videodev2.h) — no macOS V4L2.
 usb_cam
@@ -1538,3 +1537,17 @@ kroshu_drivers
 #   nebula_continental_hw_interfaces build. nebula_continental itself still fails in a one-off
 #   workspace, because the keg ships an older nebula_core_hw_interfaces header that wins over the
 #   patched one; inside a run everything is built from source and that cannot happen.
+
+# --- UN-SKIPPED 2026-12-23: ds_dbw_can --------------------------------------------------------
+# Four problems, three of them nothing to do with CAN, all in id_dbw_ros @ros2 (a mirror, since
+# upstream is on Bitbucket):
+#   * the package asks for C++20 only when nothing else has set CMAKE_CXX_STANDARD -- which our
+#     toolchain does, globally, at 17 -- so it was silently downgraded and failed on
+#     std::map::contains(). Its requirement is not conditional, so the set() no longer is either.
+#   * dispatch.hpp writes typeof(*this) in 312 offsetof() expressions. typeof is a GNU keyword that
+#     clang takes in C++ only with -fgnu-keywords, which -std=c++20 turns off and GCC does not need.
+#   * thirteen case labels read a static constexpr through a member object (case msg_steer_cmd_.ID:),
+#     which involves this and is not a constant expression; they now name the type instead.
+#   * and the CAN part: ifr.ifr_ifindex does not exist on BSD, so the Apple path uses
+#     if_nametoindex(). SIOCGIFFLAGS, used just below, exists on both.
+#   Verified against the installed keg: the package builds.
