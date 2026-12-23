@@ -412,7 +412,7 @@
 	branch = ros2-devel
 [submodule "gzsim/gz_ros2_control"]
 	path = gzsim/gz_ros2_control
-	url = https://github.com/ros-controls/gz_ros2_control.git
+	url = https://github.com/idesign0/id_gz_ros2_control.git
 	branch = humble
 [submodule "gzsim/actuator_msgs"]
 	path = gzsim/actuator_msgs
