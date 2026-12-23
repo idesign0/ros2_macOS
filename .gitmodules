@@ -2118,6 +2118,10 @@
 	path = ros-visualization/foxglove_sdk_vendor
 	url = https://gitlab.com/jlack/foxglove_sdk_vendor.git
 	branch = main
+[submodule "ros-visualization/libhri"]
+	path = ros-visualization/libhri
+	url = https://github.com/ros4hri/libhri.git
+	branch = humble-devel
 [submodule "ros-visualization/hri_rviz"]
 	path = ros-visualization/hri_rviz
 	url = https://github.com/ros4hri/hri_rviz.git
