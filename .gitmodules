@@ -1088,7 +1088,7 @@
 	branch = humble
 [submodule "gzsim/turtlebot4_simulator"]
 	path = gzsim/turtlebot4_simulator
-	url = https://github.com/turtlebot/turtlebot4_simulator.git
+	url = https://github.com/idesign0/id_turtlebot4_simulator.git
 	branch = humble
 [submodule "gzsim/velodyne_simulator"]
 	path = gzsim/velodyne_simulator

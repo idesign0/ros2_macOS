@@ -411,7 +411,6 @@ gpsd_client
 # irobot_create_toolbox: buildtool_depends gz_math_vendor -- not a package in this tree. Skip.
 
 # turtlebot4_ignition_gui_plugins: buildtool_depends ignition-gui6 -- gz/Fortress, not built. Skip.
-turtlebot4_ignition_gui_plugins
 
 # rmf_building_sim_common: depends on menge_vendor (already skip-listed) -> cascade. Skip.
 
@@ -1589,3 +1588,16 @@ kroshu_drivers
 # So these are fixable, unlike the 14 above. Left skipped pending a decision on whether humble
 # should carry Fortress from the tap alongside the harmonic gz set it now vendors: two gz
 # generations in one prefix is the trap that mrpt_ros/mrpt3 and Qt5/Qt6 already taught us.
+
+# --- UN-SKIPPED 2026-12-23: turtlebot4_ignition_gui_plugins -----------------------------------
+# Ignition-named, but Harmonic only RENAMED those libraries: ignition-gui6 -> gz-gui8,
+# ignition-common4 -> gz-common5, plus gz-msgs10 / gz-transport13 which it used to get implicitly.
+# id_turtlebot4_simulator 80477a4 names them the new way, links the imported targets instead of the
+# *_LIBRARIES / *_INCLUDE_DIRS variables Harmonic does not set, and renames ignition:: to gz:: in
+# the sources.
+#   Verified against the installed humble keg: libTurtlebot4Hmi.dylib links libgz-gui8,
+#   libgz-common5, libgz-msgs10 and libgz-transport13 from the keg, 39 exported symbols, no
+#   ignition library referenced.
+# Taking Fortress from osrf/homebrew-simulation instead is a dead end: every Fortress formula there
+# carries deprecate! date: "2027-01-10", and gazebo11 was disabled 2026-10-26 and removed twelve
+# days later.
