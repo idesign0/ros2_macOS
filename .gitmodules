@@ -1172,7 +1172,7 @@
 	branch = rolling-devel
 [submodule "gzsim/ign_rviz"]
 	path = gzsim/ign_rviz
-	url = https://github.com/ignitionrobotics/ign-rviz.git
+	url = https://github.com/idesign0/id_ign_rviz.git
 	branch = main
 [submodule "ros-visualization/imu_tools"]
 	path = ros-visualization/imu_tools
