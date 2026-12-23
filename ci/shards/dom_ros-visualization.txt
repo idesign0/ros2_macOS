@@ -1,7 +1,14 @@
-color_util
+# (a different shard/runner) -> "Failed to find data_tamer_cpp/package.sh". Build it here too.
+# but its msgs package was only listed in dom_moveit, so this shard aborted on the missing
+# data_tamer_cpp: plotjuggler build-depends on it but it lived only in dom_moveit
+# data_tamer_msgs/package.sh. A duplicate build of a tiny msgs package is harmless.
+# data_tamer_msgs: added 2026-09-22 -- data_tamer_cpp is built in this shard too (line ~70)
 battery_state_rviz_overlay
 cloudini_lib
 cloudini_ros
+color_util
+data_tamer_msgs
+data_tamer_v2
 etsi_its_cam_coding
 etsi_its_cam_conversion
 etsi_its_cam_msgs
@@ -46,6 +53,7 @@ etsi_its_vam_ts_msgs
 fluent_rviz
 foxglove_compressed_video_transport
 foxglove_sdk_vendor
+hri
 hri_rviz
 imu_complementary_filter
 imu_tools
@@ -68,9 +76,6 @@ navmap_examples
 navmap_rviz_plugin
 play_motion_builder
 play_motion_builder_msgs
-# data_tamer_cpp: plotjuggler build-depends on it but it lived only in dom_moveit
-# (a different shard/runner) -> "Failed to find data_tamer_cpp/package.sh". Build it here too.
-data_tamer_v2
 plotjuggler
 plotjuggler_msgs
 plotjuggler_ros
@@ -80,10 +85,15 @@ polygon_rviz_plugins
 polygon_utils
 qt_gui_app
 qt_gui_core
+qt_gui_cpp
+ros_image_to_qimage
 rqt
 rqt_dotgraph
 rqt_gauges
+rqt_gui_cpp
 rqt_image_overlay
+rqt_image_overlay_layer
+rqt_image_view
 rqt_play_motion_builder
 rqt_robot_dashboard
 rqt_robot_steering
@@ -94,13 +104,3 @@ rviz_2d_overlay_plugins
 rviz_mbf_plugins
 rviz_satellite
 soccer_vision_3d_rviz_markers
-# data_tamer_msgs: added 2026-09-22 -- data_tamer_cpp is built in this shard too (line ~70)
-# but its msgs package was only listed in dom_moveit, so this shard aborted on the missing
-# data_tamer_msgs/package.sh. A duplicate build of a tiny msgs package is harmless.
-data_tamer_msgs
-qt_gui_cpp
-rqt_gui_cpp
-rqt_image_view
-ros_image_to_qimage
-rqt_image_overlay_layer
-hri
