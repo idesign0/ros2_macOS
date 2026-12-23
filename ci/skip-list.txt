@@ -168,7 +168,6 @@ rc_genicam_driver
 # rc_reason_clients: Roboception rc_visard SDK client (proprietary, no macOS)
 
 # ign_rviz_common: needs classic ignition-math6; tree vendors gz-* only (classic ignition unsupported on macOS)
-ign_rviz_common
 
 # heaphook: Linux LD_PRELOAD heap hook (tlsf); macOS has no LD_PRELOAD equivalent
 heaphook
@@ -267,7 +266,6 @@ rmf_building_sim_gz_plugins
 rmf_robot_sim_gz_plugins
 # ign_rviz_plugins: find_package(gz_math_vendor) -- a gz vendor package not built in this
 # ROS workspace (gz/Fortress). No macOS path until the gz vendors are provided.
-ign_rviz_plugins
 # --- humble+jazzy common, blocked by a skipped/absent dep (2026-09-07) ---
 # kuka_{iiqka_eac,rsi,sunrise_fri}_driver: find_package(kuka-external-control-sdk), whose
 # provider kuka_external_control_sdk is skip-listed below (Linux epoll). Skip until it builds.
@@ -336,7 +334,6 @@ foxglove_sdk_vendor
 
 # ign_rviz: metapackage over ign_rviz_common/ign_rviz_plugins (both skipped — classic
 # ignition-math6 / gz vendor packages unavailable on macOS). Consumer cascades; skip.
-ign_rviz
 
 # cx_bringup: build-depends cx_protobuf_plugin (skipped above — needs Fawkes ProtobufComm,
 # not in tree). Unsatisfiable cascade; skip.
@@ -1627,3 +1624,18 @@ tuw_camera
 # packages' own upstreams have moved to gz.
 #
 # These stay skipped. This is the cause, not a guess, and it will not change.
+
+# --- UN-SKIPPED 2026-12-23: ign_rviz, ign_rviz_common, ign_rviz_plugins -----------------------
+# Asked for ignition-math6 / ignition-gui6 / ignition-common4 / ignition-rendering6, none of which
+# exist on a prefix carrying gz. Harmonic RENAMED those libraries rather than replacing them, so
+# id_ign_rviz 656949c only renames: gz/<lib> includes, gz::math and friends, GZ_ADD_PLUGIN, and a
+# gz_find_component() macro that probes the candidate majors -- gz-gui8 on Harmonic (jazzy, humble),
+# gz-gui9 on Ionic (kilted), gz-gui10 on Jetty (lyrical) -- so one fork branch serves every distro.
+#   The sources also used those libraries unqualified (math::Pose3d), which resolved only because
+#   the code sits inside namespace ignition; a gz_compat.hpp re-declares the six as aliases there,
+#   restoring that lookup. Qualifying by hand would have been wrong: ignition::rviz::common is the
+#   project's own namespace, unrelated to ignition::common.
+#   Verified against the installed humble keg: all three build, 16 plugin dylibs link libgz-gui8,
+#   libgz-common5 and libgz-rendering8, and no ignition library is referenced anywhere.
+# Taking Fortress from osrf/homebrew-simulation instead is a dead end: every Fortress formula there
+# carries deprecate! date: "2027-01-10", and gazebo11 was disabled 2026-10-26 and removed 12 days on.

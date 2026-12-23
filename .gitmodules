@@ -476,7 +476,7 @@
 	branch = rolling
 [submodule "gzsim/ign_rviz"]
 	path = gzsim/ign_rviz
-	url = https://github.com/ignitionrobotics/ign-rviz.git
+	url = https://github.com/idesign0/id_ign_rviz.git
 	branch = main
 [submodule "gzsim/leo_simulator"]
 	path = gzsim/leo_simulator
