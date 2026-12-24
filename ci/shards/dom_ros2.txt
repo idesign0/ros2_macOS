@@ -1,9 +1,9 @@
+# color_util: co-located from dom_ros-visualization.txt -- metro_nav_demo_utils (this shard)
+# depends on it and colcon --packages-select does not build deps; duplicate build is harmless.
 action_tutorials_cpp
 action_tutorials_py
 base2d_kinematics
 camera_aravis2
-# color_util: co-located from dom_ros-visualization.txt -- metro_nav_demo_utils (this shard)
-# depends on it and colcon --packages-select does not build deps; duplicate build is harmless.
 color_util
 composition
 dataspeed_can
@@ -63,6 +63,7 @@ metro_nav_demo_utils
 motion_capture_tracking
 mqtt_client
 multires_image
+paho_mqtt_vendor
 pendulum_control
 perception
 psdk_wrapper
