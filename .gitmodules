@@ -1656,7 +1656,7 @@
 	branch = main
 [submodule "ros2/interfaces/mqtt_client"]
 	path = ros2/interfaces/mqtt_client
-	url = https://github.com/ika-rwth-aachen/mqtt_client.git
+	url = https://github.com/idesign0/id_mqtt_client.git
 	branch = main
 [submodule "ros-planning/mrpt_ros"]
 	path = ros-planning/mrpt_ros

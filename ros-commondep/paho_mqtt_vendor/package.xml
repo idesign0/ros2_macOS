@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>paho_mqtt_vendor</name>
+  <version>1.7.0</version>
+  <description>
+    Builds Eclipse Paho MQTT C (v1.3.17) and C++ (v1.7.0) from source and installs them into the
+    workspace prefix. Homebrew has no formula for either -- paho-mqtt-c was deleted from
+    homebrew-core -- and mqtt_client find_library()s them directly, so without this there is no
+    Paho on macOS at all. Both build on macOS unpatched; only the C++ wrapper needed pointing at
+    the C library we just installed.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <license>EPL-2.0</license>
+  <buildtool_depend>cmake</buildtool_depend>
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>

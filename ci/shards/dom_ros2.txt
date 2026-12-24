@@ -1,3 +1,5 @@
+# cras_lint, cras_cpp_common: the ctu-vras common library the five compass/magnetometer
+# packages need. It was simply not in the tree, which is what their skip said.
 ackermann_nlmpc
 ackermann_nlmpc_msgs
 action_tutorials_cpp
@@ -14,12 +16,10 @@ camera_aravis2_msgs
 cheese
 cheese_interfaces
 compass_conversions
-# cras_lint, cras_cpp_common: the ctu-vras common library the five compass/magnetometer
-# packages need. It was simply not in the tree, which is what their skip said.
-cras_lint
-cras_cpp_common
 compass_interfaces
 composition
+cras_cpp_common
+cras_lint
 cras_msgs
 dataspeed_can
 dataspeed_can_msgs
@@ -102,6 +102,7 @@ nao_lola_client
 nao_lola_command_msgs
 nao_lola_sensor_msgs
 nao_sensor_msgs
+paho_mqtt_vendor
 pendulum_control
 pendulum_msgs
 perception
