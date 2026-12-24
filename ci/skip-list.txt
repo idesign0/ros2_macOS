@@ -1738,3 +1738,15 @@ tuw_camera
 #   build, and libmqtt_client_lib.dylib links the vendored libpaho dylibs.
 # On this branch mqtt_client and mqtt_client_interfaces were in no shard at all, so they are added
 # to dom_ros2 alongside the vendor -- otherwise un-skipping builds nothing.
+
+# === MEASURED 2026-12-24: adi_imu -- libiio builds, but will not install into a prefix =========
+# Tried to vendor libiio the way paho_mqtt_vendor now does for mqtt_client. libiio 1.1.0 does
+# compile on macOS 27.2 arm64 unpatched -- its CMakeLists has six APPLE/Darwin branches -- but its
+# install path is not a prefix install: the default build produces iio.framework and a libiio-pkg
+# target that runs pkgbuild/productbuild and then `installer`, which fails with "Must be run as root
+# to install this package". Setting -DOSX_FRAMEWORK=OFF does not avoid it, because libiio-pkg is
+# still part of ALL and still packages the framework.
+# Making it vendorable therefore means building a named target instead of all and installing the
+# library and headers by hand -- doable, but that is a bespoke vendor package for ONE driver, where
+# paho_mqtt_vendor cleared four entries for similar effort. Left skipped on that basis rather than
+# on "no formula", which was the old reason and is only half of it.
