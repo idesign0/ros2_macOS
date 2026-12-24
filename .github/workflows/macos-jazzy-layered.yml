@@ -35,6 +35,15 @@ env:
   # works then comes down to build order. Setting it here makes that irrelevant. It also only
   # states what is already true: these are ROS 2 builds on Python 3.
   ROS_VERSION: "2"
+  # ROS_DISTRO is the other half of the same problem. rtabmap_util does
+  #   if("$ENV{ROS_DISTRO}" STRLESS "jazzy")
+  #     add_definitions(-DPRE_ROS_JAZZY)
+  # and with the variable unset the empty string sorts before "jazzy", so that branch was taken on
+  # EVERY distro -- jazzy, kilted and lyrical all compiled with -DPRE_ROS_JAZZY, selecting pre-jazzy
+  # API paths they are not. It was only ever accidentally right on humble. ROS distro names are
+  # alphabetical by design (humble < iron < jazzy < kilted < lyrical), which is exactly what these
+  # STRLESS comparisons rely on, so naming the distro makes every one of them evaluate correctly.
+  ROS_DISTRO: "jazzy"
   ROS_PYTHON_VERSION: "3"
   # ci-install-prefix: build INTO the formula's prefix (a symlink to install/, made before
   # each colcon build) so compiled-in paths, exported configs and env hooks never name the
