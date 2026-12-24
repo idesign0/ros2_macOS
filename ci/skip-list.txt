@@ -1704,3 +1704,28 @@ tuw_camera
 # APPLE handling in its CMakeLists; paho.mqtt.cpp carries none, so the C++ wrapper is the unknown.
 # That is a new vendor package building two libraries, for four entries -- worth doing only if MQTT
 # is actually wanted on this platform, and a decision rather than a measurement.
+
+# === MEASURED 2026-12-24: python_mrpt is a chain, not one problem =============================
+# The old note said "deep MRPT-internal (nanogui submodule not vendored)" and "skip until MRPT is
+# consolidated". MRPT consolidation turned out to be irrelevant -- python_mrpt comes from its own
+# ros-planning/python_mrpt_ros submodule, which ExternalProject-builds MRPT 2.15.3 itself, so it
+# does not care which MRPT generation the tree carries. Three builds were run to take it apart:
+#   1. The vendor passed -DMRPT_BUILD_nanogui=OFF, which MRPT 2.15.3 does not define -- the option
+#      is MRPT_WITH_NANOGUI (cmakemodules/script_nanogui.cmake). CMake listed the old spelling under
+#      "Manually-specified variables were not used by the project", so nanogui was never actually
+#      disabled. FIXED in id_python_mrpt_ros a1f4214.
+#   2. An ExternalProject inherits nothing, so -DCMAKE_POLICY_VERSION_MINIMUM=3.5 from our colcon
+#      line never reached MRPT's own configure, which died on its cmake_minimum_required(VERSION
+#      3.1). FIXED in the same commit by putting it in CMAKE_ARGS.
+#   3. STILL BLOCKING: MRPT then configures its bundled EP_JPEG, whose first line has the same
+#      pre-3.5 problem. cmakemodules/script_jpeg.cmake prefers system JPEG on APPLE, and jpeg-turbo
+#      3.2.1 is installed, but passing the toolchain file through was not enough to make
+#      find_package(JPEG) take that branch -- and the toolchain demonstrably arrives (47 "Toolchain
+#      .cmake is being used" lines in that configure). MRPT 2.15.3 carries ~12 more 3rdparty
+#      submodules, so EP_JPEG is not necessarily the last of these.
+# Also fixed and waiting behind all of it: pymrpt.sources still lists nanogui/common.cpp,
+# common_1.cpp and glcanvas.cpp, which cannot compile with nanogui off; ci_patch_pymrpt.sh now drops
+# them (353 entries to 350, idempotent).
+# This is the ACADO shape -- nested ExternalProjects of a pre-CMake-4 codebase -- and the same
+# judgement applies: stop unless python_mrpt is actually wanted. Two of the three walls are down and
+# written up, so resuming is cheap if it ever is.
