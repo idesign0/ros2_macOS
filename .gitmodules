@@ -2693,7 +2693,7 @@
 [submodule "geometry/sdformat_urdf"]
 	path = geometry/sdformat_urdf
 	url = https://github.com/ros/sdformat_urdf.git
-	branch = rolling
+	branch = humble
 [submodule "ros-drivers/camera/zed-ros2-interfaces"]
 	path = ros-drivers/camera/zed-ros2-interfaces
 	url = https://github.com/stereolabs/zed-ros2-interfaces.git
