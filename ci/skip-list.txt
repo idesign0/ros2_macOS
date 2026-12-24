@@ -1346,3 +1346,16 @@ sm_husky_barrel_search_1
 # have a second copy of (the workspace protobuf is what every generated .pb.h is built against, and
 # a second abseil is what cost us rc_dynamics). eCAL's own macOS support is one APPLE mention in its
 # top-level CMakeLists. Four entries is not worth that risk; revisit only if eCAL is wanted.
+
+# === MEASURED 2026-12-24: mqtt_client has TWO problems, only one of them recorded ==============
+# The note said Eclipse Paho has no current Homebrew formula, which is still true: paho-mqtt-c and
+# paho-mqtt-cpp are both absent from homebrew-core today. But even with Paho present this would not
+# build, because mqtt_client/CMakeLists.txt asks for Linux filenames outright:
+#   find_library(PahoMqttC_LIBRARY   libpaho-mqtt3as.so.1 REQUIRED)
+#   find_library(PahoMqttCpp_LIBRARY libpaho-mqttpp3.so.1 REQUIRED)
+# A macOS Paho installs libpaho-mqtt3as.1.dylib, so those exact names never match. That half is a
+# two-line fix (find_library(... NAMES paho-mqtt3as ...) and let CMake pick the suffix).
+# The remaining half is the real cost: Paho would have to be vendored. paho.mqtt.c does carry
+# APPLE handling in its CMakeLists; paho.mqtt.cpp carries none, so the C++ wrapper is the unknown.
+# That is a new vendor package building two libraries, for four entries -- worth doing only if MQTT
+# is actually wanted on this platform, and a decision rather than a measurement.
