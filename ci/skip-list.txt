@@ -1060,7 +1060,7 @@ sm_husky_barrel_search_1
 # acado_vendor configures ACADO, which downloads hpmpc as a nested ExternalProject and configures it
 # itself -- without forwarding CMAKE_POLICY_VERSION_MINIMUM, so hpmpc's own CMakeLists.txt:1 still
 # fails with "Compatibility with CMake < 3.5 has been removed from CMake". Even with that forwarded,
-# ACADO's CMakeLists sets CMP0026 and CMP0028 to OLD at lines 161 and 164, and CMake 4 refuses OLD
+# ACADO's CMakeLists sets CMP0026 and CMP0042 to OLD at lines 161 and 164, and CMake 4 refuses OLD
 # for both outright. Fixing it means patching ACADO and hpmpc, which have been archived since 2019
 # (the project's own successor is acados), and then meeting whatever a 2015-era numerical codebase
 # makes of Apple clang 21. acado_vendor is a leaf here: nothing in the tree builds on it.
