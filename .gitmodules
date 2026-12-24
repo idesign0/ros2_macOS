@@ -1893,7 +1893,7 @@
 [submodule "geometry/sdformat_urdf"]
 	path = geometry/sdformat_urdf
 	url = https://github.com/ros/sdformat_urdf.git
-	branch = rolling
+	branch = kilted
 [submodule "ros-drivers/imu_gnss/septentrio_gnss_driver"]
 	path = ros-drivers/imu_gnss/septentrio_gnss_driver
 	url = https://github.com/idesign0/id_septentrio_gnss_driver.git
