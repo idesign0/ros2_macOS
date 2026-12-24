@@ -229,7 +229,6 @@ feetech_ros2_driver
 # rqt_play_motion_builder: build-depends on rqt_gui_cpp (skip-listed above; the Qt gui C++
 # binding does not build on macOS) -> "rqt_gui_cpp/plugin.h file not found". Same class as
 # rqt_image_overlay. Skip until rqt_gui_cpp builds.
-rqt_play_motion_builder
 # rmf_traffic_editor_test_maps: find_package(menge_vendor) REQUIRED, but menge_vendor is
 # skip-listed above (tinyxml). Skip until menge_vendor builds.
 # ign_rviz_plugins: find_package(gz_math_vendor) -- a gz vendor package not built in this
@@ -1399,3 +1398,15 @@ sm_husky_barrel_search_1
 #   and libpaho-mqttpp3.1.dylib.
 # paho_mqtt_vendor is listed in mqtt_client's own shard: colcon --packages-select does not build
 # dependencies, so a vendor package in no shard would never be built.
+
+# --- UN-SKIPPED 2026-12-24: rqt_play_motion_builder -------------------------------------------
+# The recorded cause was "skip until rqt_gui_cpp builds". It does: rqt_gui_cpp and rqt_image_overlay
+# are both absent from every branch's skip list now, cleared when qt_gui_core was forked earlier in
+# this run. The stated condition is met, so the entry had no reason left.
+#   NOT build-verified locally, and for a keg reason rather than a package one: the keg's
+#   moveit_core/cmake/moveit_coreTargetsExport.cmake names octomap::octomap in its link interface
+#   and the keg ships no octomap config at all (no octomap-config.cmake anywhere under it), so any
+#   overlay build touching moveit_core stops there -- the same "keg not usable as underlay" gap as
+#   urdfdom. Nothing about this package.
+# It sits in dom_ros-visualization, a domain shard, so if something else is wrong the failure stays
+# in that shard.
