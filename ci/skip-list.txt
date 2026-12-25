@@ -1921,3 +1921,18 @@ mvsim
 #   find_package(gripper_controllers) cannot succeed in any local overlay -- the same
 #   "keg not usable as underlay" gap as urdfdom and octomap.
 # dom_moveit is a domain shard, so if something else is wrong the failure stays there.
+
+# === 2026-12-25: adi_iio -- libiio is no longer the blocker, rclcpp is =========================
+# The old note said "requires libiio (iio.h) -- Analog Devices IIO lib not in the macOS brew set".
+# True about brew, but it was being read as "not portable", and that part was wrong. libiio needs no
+# source changes at all on macOS; ros-commondep/libiio_vendor now builds v0.25 and adi_iio finds and
+# links it (see that package for why OSX_FRAMEWORK/OSX_PACKAGE were the whole problem).
+# What actually blocks it on humble is a ROS version difference, not macOS:
+#   error: no matching member function for call to 'create_service'
+# humble's rclcpp declares create_service(name, callback, const rmw_qos_profile_t &, ...), while
+# analogdevicesinc/iio_ros2 is written against the newer create_service(name, callback,
+# const rclcpp::QoS &, ...). Un-skipping this on humble needs a fork adapting those call sites.
+# VERIFIED that the package is otherwise fine: with libiio_vendor on the newer API it builds clean
+# end to end against the installed ros2-jazzy keg, and adi_iio_node links @rpath/libiio.0.dylib
+# 0.25.0. So it is un-skipped on lyrical, and stays skipped here only for the rclcpp signature.
+adi_iio

@@ -1013,3 +1013,6 @@ xtl
 yasmin_msgs
 zed_description
 zed_msgs
+libserial_vendor
+paho_mqtt_vendor
+libiio_vendor

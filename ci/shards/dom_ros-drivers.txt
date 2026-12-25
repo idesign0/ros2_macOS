@@ -114,7 +114,6 @@ libcaer_driver
 libcreate
 libfranka
 libphidget22
-libserial_vendor
 lidar_situational_graphs
 lms1xx
 lsc_ros2_driver

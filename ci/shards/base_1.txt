@@ -327,3 +327,6 @@ sdformat_vendor
 gz_ogre_next_vendor
 gz_dartsim_vendor
 radar_msgs
+libserial_vendor
+paho_mqtt_vendor
+libiio_vendor

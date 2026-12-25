@@ -63,7 +63,6 @@ metro_nav_demo_utils
 motion_capture_tracking
 mqtt_client
 multires_image
-paho_mqtt_vendor
 pendulum_control
 perception
 psdk_wrapper
