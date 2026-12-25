@@ -227,7 +227,6 @@ pepper_meshes
 #     the tree vendors gz-* (Ignition/gz), NOT classic gazebo. These all pull in
 #     gazebo_dev/gazebo_ros which can never resolve on macOS. humble-only (jazzy/
 #     kilted already dropped classic-gazebo). ---
-bcr_arm_gazebo
 gazebo_no_physics_plugin
 gazebo_ros
 gazebo_ros2_control_demos
@@ -1906,3 +1905,19 @@ mvsim
 #   6. STILL BLOCKING: ParameterValue::setValue<std::__1::basic_string<...>> is declared and never
 #      instantiated -- the library's explicit instantiations are keyed to libstdc++ type spellings.
 #      That is a template-instantiation audit of a vendor library for one entry, so it stops here.
+
+# --- UN-SKIPPED 2026-12-25: bcr_arm_gazebo ----------------------------------------------------
+# It was filed in the "Classic Gazebo (gazebo11) cluster" whose note says "These all pull in
+# gazebo_dev/gazebo_ros which can never resolve on macOS". That is not true of this package. Its
+# package.xml names controller_manager, gripper_controllers, gz_ros2_control, ros_gz, ros_gz_bridge,
+# ros_gz_image, ros_gz_sim, ros2_control, ros2_controllers, rclcpp, trajectory_msgs and xacro --
+# modern gz throughout, and not one classic-gazebo package. The name misled whoever grouped it.
+# Every one of those dependencies is un-skipped and selected in a base shard, so they are in the
+# prefix by the time dom_moveit runs. Two of them only became buildable today: gz_ros2_control
+# needed its GZ_HEADERS export fixed, and the ros2_control family was being skipped wholesale
+# behind sdformat_urdf's wrong branch.
+#   NOT build-verified locally, for a keg reason rather than a package one: the keg ships
+#   share/gripper_controllers with only its hook and package files and no CMake config at all, so
+#   find_package(gripper_controllers) cannot succeed in any local overlay -- the same
+#   "keg not usable as underlay" gap as urdfdom and octomap.
+# dom_moveit is a domain shard, so if something else is wrong the failure stays there.
