@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(libserial_vendor NONE)
 
+find_package(ament_cmake REQUIRED)
+
 # crayzeewulf/libserial, built from source because homebrew-core deleted the formula and
 # feetech_ros2_driver locates it with pkg_check_modules(libserial) -- so a pkg-config file has to
 # exist somewhere on PKG_CONFIG_PATH.
@@ -10,7 +12,19 @@ project(libserial_vendor NONE)
 # with it. Tests are off because they pull gtest, which this build has no reason to fetch.
 include(ExternalProject)
 
-set(_ls_prefix "${CMAKE_INSTALL_PREFIX}/opt/libserial")
+
+# ament_cmake rather than a plain cmake project, and installed into this package's own prefix rather
+# than into an opt/<name> subdir of it. Both are needed for consumers to find this at all. They
+# locate it with find_library / find_path / pkg_check_modules, which search CMAKE_PREFIX_PATH and
+# PKG_CONFIG_PATH -- and for a plain cmake package colcon never puts the prefix on CMAKE_PREFIX_PATH.
+# colcon generates share/<pkg>/package.dsv itself, listing only the hooks it infers (dyld_library_path
+# and pkg_config_path, from lib/ and lib/pkgconfig), and it infers a cmake_prefix_path hook only from
+# an installed CMake config package. So a hand-written share/<pkg>/hook/<pkg>.dsv is installed and
+# then never sourced, and the consumer fails exactly as if nothing had been built. That is what the
+# earlier version of this file did, and mqtt_client and feetech_ros2_driver both failed on it.
+# ament_package() installs a config package, which is what puts this prefix on CMAKE_PREFIX_PATH,
+# and the plain lib/ + include/ layout is where the other two hooks already point.
+set(_ls_prefix "${CMAKE_INSTALL_PREFIX}")
 
 ExternalProject_Add(libserial
   GIT_REPOSITORY https://github.com/crayzeewulf/libserial.git
@@ -30,10 +44,4 @@ ExternalProject_Add(libserial
     -DLIBSERIAL_BUILD_DOCS=OFF
 )
 
-# Consumers find it through pkg-config and CMake, so both paths are put on the environment the
-# same way the other vendor packages here do.
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/libserial_vendor.dsv
-  "prepend-non-duplicate;CMAKE_PREFIX_PATH;opt/libserial\n"
-  "prepend-non-duplicate;PKG_CONFIG_PATH;opt/libserial/lib/pkgconfig\n")
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/libserial_vendor.dsv
-        DESTINATION share/${PROJECT_NAME}/hook)
+ament_package()

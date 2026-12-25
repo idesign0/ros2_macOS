@@ -12,8 +12,8 @@
   </description>
   <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
   <license>EPL-2.0</license>
-  <buildtool_depend>cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
   <export>
-    <build_type>cmake</build_type>
+    <build_type>ament_cmake</build_type>
   </export>
 </package>

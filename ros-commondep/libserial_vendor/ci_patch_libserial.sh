@@ -57,3 +57,35 @@ s = s.replace(marker, block + marker, 1)
 p.write_text(s)
 print('ci_patch_libserial: added 12 Apple baud enumerators to LibSerial::BaudRate')
 PY
+
+# --- result_of -> invoke_result_t -----------------------------------------------------------------
+# SerialPort.h declares call_with_retry() with the result_of trait, which C++20 removed. libserial
+# itself builds as C++17 and never notices, but a consumer that includes the header from a C++20
+# target -- feetech_ros2_driver sets cxx_std_20 -- fails with "no type named result_of in namespace
+# std". The two traits mean the same thing and invoke_result_t is already C++17, so this stays
+# correct under both standards instead of being a C++20-only shim. The "using" line is rewritten
+# first because it contains the other pattern as a substring, and no marker comment is placed
+# mid-expression: an inline comment there would swallow the statement's semicolon.
+python3 -I - "$1" <<'INNER'
+import pathlib, sys
+root = pathlib.Path(sys.argv[1])
+p = root / 'src' / 'libserial' / 'SerialPort.h'
+if not p.exists():
+    p = next(root.rglob('SerialPort.h'))
+s = p.read_text()
+TRAIT = 'std::result' + '_of'
+if 'ci-invoke-result' in s:
+    print('ci_patch_libserial: invoke_result already patched')
+else:
+    n = s.count(TRAIT)
+    assert n == 2, 'expected 2 uses in SerialPort.h, found %d' % n
+    s = s.replace('using result_type = typename ' + TRAIT + '<Fn(Args...)>::type ;',
+                  'using result_type = std::invoke_result_t<Fn, Args...> ;')
+    s = s.replace('    typename ' + TRAIT + '<Fn(Args...)>::type\n',
+                  '    // ci-invoke-result: C++20 removed the older trait; these two are equivalent.\n'
+                  '    std::invoke_result_t<Fn, Args...>\n')
+    left = s.count(TRAIT)
+    assert left == 0, '%d use(s) left behind' % left
+    p.write_text(s)
+    print('ci_patch_libserial: invoke_result_t applied (2 sites)')
+INNER
