@@ -44,7 +44,6 @@ adi_imu
 # calls the avahi-client dbus API directly; a macOS-native path would mean
 # porting Avahi discovery to Apple's Bonjour/dns_sd.h — a real API port, not
 # a mechanical fix. humble+jazzy only (same commit a91f86c); not in kilted's tree.
-ardrone_sdk
 
 # ardrone_sumo — sole consumer of ardrone_sdk in this tree; CMakeLists.txt
 # has a hard `find_package(ardrone_sdk REQUIRED)` + links
@@ -53,7 +52,6 @@ ardrone_sdk
 # not a self-clearing cascade — skip-listing directly so it doesn't resurface
 # every cycle as a "new" own-error root. Same commit a91f86c, humble+jazzy
 # only; not in kilted's tree.
-ardrone_sumo
 
 # husarion_asset_server downloads a prebuilt asset_server binary from GitHub
 # releases; upstream (husarion/husarion_asset_server) only ever publishes
@@ -1954,3 +1952,25 @@ adi_iio
 #   VERIFIED on macOS 15 arm64 in a clean workspace against the installed ros2-humble keg:
 #   libOpenNI2.dylib is arm64, the PS1080 (Kinect/Xtion) and PSLink (Structure) drivers build,
 #   openni2_camera reports Finished, and libopenni2_wrapper.dylib links @rpath/libOpenNI2.dylib.
+
+# --- UN-SKIPPED 2026-12-25: ardrone_sdk, ardrone_sumo -------------------------------------------
+# The note said Avahi is "Linux/systemd-only, confirmed via formulae.brew.sh: bottles only for
+# arm64_linux/x86_64_linux, hard-deps on systemd", that ARDISCOVERY_AvahiDiscovery.c calls the
+# avahi-client dbus API directly, and that a macOS path "would mean porting Avahi discovery to
+# Apple's Bonjour/dns_sd.h -- a real API port, not a mechanical fix". The Avahi facts are right. The
+# conclusion was not, because no port is needed: Parrot already ship
+# ARDISCOVERY_AvahiDiscovery_nodbus.c, the same publisher logic with the Avahi calls removed, for
+# platforms that have no dbus. The fork swaps that in on APPLE. The nodbus variant drops the
+# Browse/Browser_New/StopBrowsing half, which costs nothing here -- those are declared in the public
+# header and called from nowhere in the tree.
+# Four more portability bugs were behind it, all in idesign0/id_ardrone_ros2 @main:
+#   - HAS_MMSG (recvmmsg/sendmmsg are Linux syscalls) now off on APPLE; the SDK has recvmsg paths.
+#   - dynmbox.c used F_GETPIPE_SZ, a Linux extension; falls back to macOS's 16 KiB pipe buffer, which
+#     is conservative in both places the value is read.
+#   - pomp_timer.c #includes pomp_timer_kqueue.c, and the glob compiled it again -> duplicate symbol
+#     '_pomp_timer_kqueue_ops'. Excluded, as the linux and posix variants already were.
+#   - pkg_check_modules' bare library names were linked without its library dirs -> "ld: library
+#     'json-c' not found"; and ardrone_sumo included <opencv4/opencv2/opencv.hpp>, which only
+#     resolves where /usr/include is implicit.
+#   VERIFIED on macOS 15 arm64 against the installed ros2-humble keg, with no Avahi present at all:
+#   both ardrone_sdk and ardrone_sumo report Finished.

@@ -660,7 +660,7 @@
 	branch = main
 [submodule "aerial/ardrone_ros"]
 	path = aerial/ardrone_ros
-	url = https://github.com/vtalpaert/ardrone-ros2.git
+	url = https://github.com/idesign0/id_ardrone_ros2.git
 	branch = main
 [submodule "aerial/as2_platform_crazyflie"]
 	path = aerial/as2_platform_crazyflie
