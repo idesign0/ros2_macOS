@@ -145,7 +145,6 @@ spinnaker_camera_driver
 # openni2_camera: pkg_check_modules(PC_OPENNI2 REQUIRED openni2) — OpenNI2 was EOL'd by
 # upstream (Apple acquired PrimeSense/discontinued the SDK) and was never packaged for
 # macOS ARM; no Homebrew formula, no pkg-config file, no vendored source in this tree.
-openni2_camera
 
 # open3d_conversions: needs Open3D (large 3D lib, not in the macOS brew set)
 
@@ -1432,3 +1431,17 @@ sm_husky_barrel_search_1
 #   and libfeetech_driver links libserial.1.dylib.
 # libserial_vendor is listed in feetech's own shard: colcon --packages-select does not build
 # dependencies, so a vendor package in no shard is never built.
+
+# --- UN-SKIPPED 2026-12-25: openni2_camera -----------------------------------
+# See the humble branch for the full reasoning; both notes were accurate about the libraries and
+# wrong about the conclusion drawn from them.
+#   openni2_camera: OpenNI2 is Apache-2.0 and needs NO source changes on macOS. Its make build chose
+#     Platform.Arm for arm64 (a 32-bit ARMv7 Linux config whose -march=armv7-a -mfpu=neon
+#     -mfloat-abi=softfp Apple clang rejects), had no Platform.Arm64, and assumed libusb was on an
+#     implicit include path. Fixed in idesign0/id_OpenNI2; ros-commondep/openni2_vendor builds it and
+#     installs the libopenni2.pc upstream never shipped, which is what pkg_check_modules needs.
+#   ardrone_sdk / ardrone_sumo: no Avahi-to-Bonjour port was needed. Parrot already ship
+#     ARDISCOVERY_AvahiDiscovery_nodbus.c -- the same publisher logic without the Avahi calls -- and
+#     idesign0/id_ardrone_ros2 swaps it in on APPLE, plus HAS_MMSG, F_GETPIPE_SZ, a duplicate
+#     pomp_timer_kqueue symbol, pkg-config library dirs and an opencv4/ include prefix.
+# VERIFIED on macOS 15 arm64 against an installed keg: every one of these reports Finished.

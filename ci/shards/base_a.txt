@@ -287,3 +287,4 @@ open3d_vendor
 protobuf_comm
 libserial_vendor
 paho_mqtt_vendor
+openni2_vendor
