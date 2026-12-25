@@ -217,7 +217,6 @@ spinnaker_synchronized_camera_driver
 # === D-H triage (2026-09-04) ===
 # feetech_ros2_driver: pkg_check_modules(libserial) -- libserial has no current Homebrew
 # formula (deleted) and no vendored source; HW serial driver, no macOS path.
-feetech_ros2_driver
 # cx_protobuf_plugin: find_package(ProtobufComm) -- Fawkes' ProtobufComm library, not in
 # this tree and no macOS build.
 # nmea_hardware_interface: find_package(quaternion_operation REQUIRED) -- quaternion_operation
@@ -1417,3 +1416,19 @@ sm_husky_barrel_search_1
 # kilted (3ca74556).
 #   Verified against the installed kilted keg: aruco_opencv_msgs and aruco_opencv both build.
 # jazzy and humble already track their own release branches and were un-skipped on 2026-12-16.
+
+# --- UN-SKIPPED 2026-12-25: feetech_ros2_driver -----------------------------------------------
+# The note said libserial "has no current Homebrew formula (deleted) and no vendored source; HW
+# serial driver, no macOS path". The formula is indeed gone, but libserial is open source and needs
+# no porting: its one Linux-only include, <linux/serial.h>, is already behind #ifdef __linux__
+# upstream. ros-commondep/libserial_vendor builds crayzeewulf/libserial v1.1.1 from source and
+# installs its pkg-config file, which is what feetech finds it with.
+# One real patch was needed, in that vendor package: SerialPortConstants.h puts every rate above
+# BAUD_230400 behind #ifdef __linux__, so LibSerial::BaudRate has no BAUD_1000000 on macOS, which is
+# the rate this driver asks for. Darwin does not need those constants -- its termios speeds ARE the
+# literal rate (B230400 == 230400, checked) and cfsetspeed() takes an arbitrary speed_t -- so the
+# same enumerators are given their own values on Apple. The Linux branch is untouched.
+#   Verified against the installed jazzy keg: libserial_vendor and feetech_ros2_driver both build,
+#   and libfeetech_driver links libserial.1.dylib.
+# libserial_vendor is listed in feetech's own shard: colcon --packages-select does not build
+# dependencies, so a vendor package in no shard is never built.

@@ -72,6 +72,7 @@ libbno055_linux
 libcaer_driver
 libphidget22
 librealsense2
+libserial_vendor
 metavision_driver
 microstrain_inertial_description
 microstrain_inertial_driver

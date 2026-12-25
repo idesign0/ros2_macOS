@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>libserial_vendor</name>
+  <version>1.1.1</version>
+  <description>
+    Builds crayzeewulf/libserial v1.1.1 from source and installs it, with its pkg-config file,
+    into the workspace prefix. The Homebrew formula was deleted, and feetech_ros2_driver finds the
+    library with pkg_check_modules(libserial), so without this there is no libserial on macOS.
+    libserial itself needs no patching: its one Linux-only include is already guarded by
+    #ifdef __linux__.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>cmake</buildtool_depend>
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>
