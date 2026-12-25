@@ -2216,7 +2216,7 @@
 	branch = master
 [submodule "ros-visualization/rqml"]
 	path = ros-visualization/rqml
-	url = https://github.com/StefanFabian/rqml.git
+	url = https://github.com/idesign0/id_rqml.git
 	branch = rolling
 [submodule "ros-visualization/rqt"]
 	path = ros-visualization/rqt

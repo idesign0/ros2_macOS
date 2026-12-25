@@ -952,7 +952,6 @@ shmem_buffer
 # kqueue, which is a different model (no per-event file descriptors, coalesced directory
 # events), so this is a rewrite of the class rather than a shim. Skipped until upstream has a
 # portable watcher; the rest of rqml follows it.
-rqml_core
 
 # --- Qt5 applications in a Qt6-only distro (2026-12-15) -----------------------------------
 # plotjuggler: a Qt5 application, not a plugin with a Qt5 line in it -- 99 Qt5 references, 19
@@ -1758,3 +1757,17 @@ tuw_camera
 # branch this branch points at; only lyrical was left behind.
 # It was also in NO shard here, so removing the skip alone would have built nothing -- added to
 # dom_ros2_control, which is where jazzy selects it.
+
+# --- UN-SKIPPED 2026-12-24: rqml_core ---------------------------------------------------------
+# The note said this needed "a portable watcher" upstream and was a rewrite rather than a shim. It
+# was a rewrite, and id_rqml 84546200 has it: a kqueue backend beside the inotify one, Linux path
+# untouched.
+# The mapping is closer than it looks -- kqueue watches an open directory descriptor, so the
+# descriptor IS the watch and closing it replaces inotify_rm_watch, which let the class and its
+# members stay as they were. The real difference is that kqueue never says WHICH entry in a
+# directory changed, and two behaviours depend on knowing: an untracked file in a watched folder
+# must be ignored, and so must the .qmlc files the program writes itself -- otherwise each reload
+# triggers the next. So checkForChanges() drains the queue for the directories that moved, then
+# stats only the tracked filenames in them against a size/mtime snapshot. .qmlc files are never in
+# that set, so they are never consulted.
+#   Verified against the installed lyrical keg: rqml_core builds.
