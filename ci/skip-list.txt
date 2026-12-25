@@ -38,7 +38,6 @@ adi_imu
 # calls the avahi-client dbus API directly; a macOS-native path would mean
 # porting Avahi discovery to Apple's Bonjour/dns_sd.h — a real API port, not
 # a mechanical fix. humble+jazzy only (same commit a91f86c); not in kilted's tree.
-ardrone_sdk
 
 # ardrone_sumo — sole consumer of ardrone_sdk in this tree; CMakeLists.txt
 # has a hard `find_package(ardrone_sdk REQUIRED)` + links
@@ -47,7 +46,6 @@ ardrone_sdk
 # not a self-clearing cascade — skip-listing directly so it doesn't resurface
 # every cycle as a "new" own-error root. Same commit a91f86c, humble+jazzy
 # only; not in kilted's tree.
-ardrone_sumo
 
 # husarion_asset_server downloads a prebuilt asset_server binary from GitHub
 # releases; upstream (husarion/husarion_asset_server) only ever publishes
@@ -163,7 +161,6 @@ spinnaker_camera_driver
 # openni2_camera: pkg_check_modules(PC_OPENNI2 REQUIRED openni2) — OpenNI2 was EOL'd by
 # upstream (Apple acquired PrimeSense/discontinued the SDK) and was never packaged for
 # macOS ARM; no Homebrew formula, no pkg-config file, no vendored source in this tree.
-openni2_camera
 
 # open3d_conversions: needs Open3D (large 3D lib, not in the macOS brew set)
 
@@ -1785,3 +1782,16 @@ tuw_camera
 # It stays skipped on humble, and for an unrelated reason: humble's rclcpp declares
 # create_service(name, callback, const rmw_qos_profile_t &, ...) while iio_ros2 is written against
 # the rclcpp::QoS overload. That is a ROS version difference, not a macOS one.
+# --- UN-SKIPPED 2026-12-25: openni2_camera, ardrone_sdk, ardrone_sumo -----------------------------------
+# See the humble branch for the full reasoning; both notes were accurate about the libraries and
+# wrong about the conclusion drawn from them.
+#   openni2_camera: OpenNI2 is Apache-2.0 and needs NO source changes on macOS. Its make build chose
+#     Platform.Arm for arm64 (a 32-bit ARMv7 Linux config whose -march=armv7-a -mfpu=neon
+#     -mfloat-abi=softfp Apple clang rejects), had no Platform.Arm64, and assumed libusb was on an
+#     implicit include path. Fixed in idesign0/id_OpenNI2; ros-commondep/openni2_vendor builds it and
+#     installs the libopenni2.pc upstream never shipped, which is what pkg_check_modules needs.
+#   ardrone_sdk / ardrone_sumo: no Avahi-to-Bonjour port was needed. Parrot already ship
+#     ARDISCOVERY_AvahiDiscovery_nodbus.c -- the same publisher logic without the Avahi calls -- and
+#     idesign0/id_ardrone_ros2 swaps it in on APPLE, plus HAS_MMSG, F_GETPIPE_SZ, a duplicate
+#     pomp_timer_kqueue symbol, pkg-config library dirs and an opencv4/ include prefix.
+# VERIFIED on macOS 15 arm64 against an installed keg: every one of these reports Finished.

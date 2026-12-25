@@ -262,3 +262,4 @@ qt_gui_cpp
 protobuf_comm
 paho_mqtt_vendor
 libiio_vendor
+openni2_vendor

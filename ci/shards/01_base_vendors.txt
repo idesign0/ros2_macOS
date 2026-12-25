@@ -45,3 +45,4 @@ yaml_cpp_vendor
 zenoh_cpp_vendor
 paho_mqtt_vendor
 libiio_vendor
+openni2_vendor

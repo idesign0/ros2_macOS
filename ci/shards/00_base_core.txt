@@ -709,3 +709,4 @@ zstd_image_transport
 zstd_point_cloud_transport
 paho_mqtt_vendor
 libiio_vendor
+openni2_vendor
