@@ -27,16 +27,16 @@ autoware_auto_system_msgs
 autoware_auto_vehicle_msgs
 autoware_behavior_velocity_planner_common
 autoware_common_msgs
-autoware_component_interface_specs
 autoware_component_interface_admission
+autoware_component_interface_specs
 autoware_control_msgs
+autoware_interface_spec_lint
 autoware_internal_localization_msgs
 autoware_internal_metric_msgs
 autoware_internal_msgs
 autoware_internal_perception_msgs
 autoware_internal_planning_msgs
 autoware_interpolation
-autoware_interface_spec_lint
 autoware_lanelet2_extension
 autoware_lanelet2_utils
 autoware_localization_msgs
@@ -211,8 +211,8 @@ kinematics_interface_kdl
 kobuki_ros_interfaces
 kompass_interfaces
 kortex_description
-kuka_lbr_iisy_support
 kuka_lbr_iico_support
+kuka_lbr_iisy_support
 kuka_lbr_iiwa_support
 laser_filters
 laser_geometry
@@ -242,6 +242,7 @@ marti_sensor_msgs
 marti_status_msgs
 marti_visualization_msgs
 marvelmind_ros2
+marvelmind_ros2_msgs
 mavros_msgs
 mbf_msgs
 mecanum_drive_controller
@@ -437,10 +438,10 @@ rclc
 rclcpp
 rclcpp_action
 rclcpp_cascade_lifecycle
-rclpy_cascade_lifecycle
 rclcpp_components
 rclcpp_lifecycle
 rclpy
+rclpy_cascade_lifecycle
 rclpy_message_converter
 rclpy_message_converter_msgs
 realsense2_camera
@@ -699,6 +700,6 @@ weight_scale_interfaces
 wiimote_msgs
 wireless_msgs
 wrapyfi_ros2_interfaces
+yasmin_msgs
 zed_description
 zed_msgs
-yasmin_msgs

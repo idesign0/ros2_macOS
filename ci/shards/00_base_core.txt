@@ -411,6 +411,7 @@ marti_sensor_msgs
 marti_status_msgs
 marti_visualization_msgs
 marvelmind_ros2
+marvelmind_ros2_msgs
 mavros_msgs
 mbf_msgs
 mecanum_drive_controller

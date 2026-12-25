@@ -270,7 +270,6 @@ inuros2
 # REQUIRED), but marvelmind_ros2_msgs is NOT vendored in this tree (upstream ships it as a
 # separate package). Cannot configure until the msgs package is added. Un-skip by vendoring
 # marvelmind_ros2_msgs.
-marvelmind_ros2
 # === cascade siblings surfaced after §1 skips (2026-09-04, kilted run 33794872964) ===
 # Each depends on an already-skip-listed package, so it is a permanent cascade exposed once
 # its sibling stopped failing at config. Skip alongside the parent.
@@ -1853,3 +1852,18 @@ mvsim
 #   include path from the keg's yaml_cpp_vendor that points into a workspace long gone from this
 #   machine, so any local overlay build of a consumer stops there -- a keg artefact, not the
 #   drivers. They sit in dom_ros2_control and dom_ros-drivers, so a surprise stays in its shard.
+
+# --- UN-SKIPPED 2026-12-25: marvelmind_ros2 ---------------------------------------------------
+# The note prescribed the fix -- "Un-skip by vendoring marvelmind_ros2_msgs" -- and that package is
+# now a submodule (MarvelmindRobotics/marvelmind_ros2_msgs_upstream, BSD-2-Clause), selected in the
+# same shards as the driver. Two more gaps turned up behind it, both fixed in id_marvelmind_ros2
+# d51be96 and neither about the hardware:
+#   * marvelmind_hedge.c maps baud integers onto termios B-constants, and everything above B230400
+#     is Linux-only -> "use of undeclared identifier 'B576000'". Darwin's termios speeds ARE the
+#     literal rate (B230400 == 230400) and cfsetspeed() takes an arbitrary speed_t, so the eight
+#     constants it needs are defined with their own values, behind #ifndef.
+#   * sem_timedwait() is declared nowhere on macOS -- the named semaphores it supports (sem_open,
+#     sem_post, sem_trywait) just lack the timed form. A dispatch_semaphore_t is not a drop-in since
+#     this one is NAMED and GCD's are neither named nor shareable, so the shim polls sem_trywait()
+#     to the same absolute deadline: same type, same meaning.
+#   Verified against the installed humble keg: marvelmind_ros2_msgs and marvelmind_ros2 both build.

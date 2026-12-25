@@ -1438,9 +1438,13 @@
 	path = ros-drivers/imu_gnss/imu_pipeline
 	url = https://github.com/idesign0/id_imu_pipeline.git
 	branch = jazzy
+[submodule "ros2/interfaces/marvelmind_ros2_msgs"]
+	path = ros2/interfaces/marvelmind_ros2_msgs
+	url = https://github.com/MarvelmindRobotics/marvelmind_ros2_msgs_upstream.git
+	branch = main
 [submodule "ros-drivers/imu_gnss/marvelmind_ros2_release"]
 	path = ros-drivers/imu_gnss/marvelmind_ros2_release
-	url = https://github.com/MarvelmindRobotics/marvelmind_ros2_upstream.git
+	url = https://github.com/idesign0/id_marvelmind_ros2.git
 	branch = main
 [submodule "ros-drivers/imu_gnss/microstrain_inertial"]
 	path = ros-drivers/imu_gnss/microstrain_inertial
