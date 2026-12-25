@@ -179,7 +179,6 @@ spinnaker_camera_driver
 # openni2_camera: pkg_check_modules(PC_OPENNI2 REQUIRED openni2) — OpenNI2 was EOL'd by
 # upstream (Apple acquired PrimeSense/discontinued the SDK) and was never packaged for
 # macOS ARM; no Homebrew formula, no pkg-config file, no vendored source in this tree.
-openni2_camera
 
 # open3d_conversions: needs Open3D (large 3D lib, not in the macOS brew set)
 
@@ -1936,3 +1935,22 @@ mvsim
 # end to end against the installed ros2-jazzy keg, and adi_iio_node links @rpath/libiio.0.dylib
 # 0.25.0. So it is un-skipped on lyrical, and stays skipped here only for the rclcpp signature.
 adi_iio
+
+# --- UN-SKIPPED 2026-12-25: openni2_camera ------------------------------------------------------
+# The note read: "pkg_check_modules(PC_OPENNI2 REQUIRED openni2) -- OpenNI2 was EOL'd by upstream
+# (Apple acquired PrimeSense/discontinued the SDK) and was never packaged for macOS ARM; no Homebrew
+# formula, no pkg-config file, no vendored source in this tree." The history is right and the
+# conclusion was not. OpenNI2 is Apache-2.0, the source still builds, and it needs NO source changes
+# on macOS. Three build-system problems were in the way, all fixed in idesign0/id_OpenNI2:
+#   - uname -m reports arm64 and the host-platform test matched "arm" by substring, selecting
+#     Platform.Arm -- a 32-bit ARMv7 Linux config whose -march=armv7-a -mfpu=neon -mfloat-abi=softfp
+#     Apple clang rejects outright.
+#   - there was no Platform.Arm64; one was added, with XN_NEON left off because the code behind it is
+#     hand-written ARMv7 NEON that does not assemble for arm64.
+#   - libusb was assumed to be on an implicit include path, as it is on Debian.
+# ros-commondep/openni2_vendor drives that make build and lays the result out the way Debian's
+# libopenni2-dev does, including the libopenni2.pc upstream never shipped, which is what the
+# pkg_check_modules above actually needs.
+#   VERIFIED on macOS 15 arm64 in a clean workspace against the installed ros2-humble keg:
+#   libOpenNI2.dylib is arm64, the PS1080 (Kinect/Xtion) and PSLink (Structure) drivers build,
+#   openni2_camera reports Finished, and libopenni2_wrapper.dylib links @rpath/libOpenNI2.dylib.

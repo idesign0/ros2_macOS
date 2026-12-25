@@ -51,3 +51,4 @@ zstd_vendor
 libserial_vendor
 paho_mqtt_vendor
 libiio_vendor
+openni2_vendor
