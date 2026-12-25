@@ -1867,3 +1867,21 @@ mvsim
 #     this one is NAMED and GCD's are neither named nor shareable, so the shim polls sem_trywait()
 #     to the same absolute deadline: same type, same meaning.
 #   Verified against the installed humble keg: marvelmind_ros2_msgs and marvelmind_ros2 both build.
+
+# === 2026-12-25: nerian_stereo -- two walls down, a third still standing =======================
+# Still skipped, but the recorded cause ("bundled 3rdparty includes <bits/c++config.h>") is solved
+# and worth not re-deriving. The submodule now points at id_nerian_stereo_ros2 (96e2528f), whose
+# nested 3rdparty is id_nerian-vision-software.
+#   1. The <bits/c++config.h> include is guarded by "#if __GNUC__ == 4 && __GNUC_MINOR__ < 9" -- a
+#      workaround for GCC bug 54562. Apple clang reports itself as __GNUC__ 4, __GNUC_MINOR__ 2 for
+#      legacy compatibility (verified), so it MATCHED that guard and tried to include a
+#      libstdc++-internal header libc++ does not have. clang never had that bug; the guard now
+#      excludes it. This is the interesting one -- the same trap can fire in any bundled 3rdparty
+#      tree that tests __GNUC__ without excluding clang.
+#   2. Every cmake_minimum_required below 3.5 is raised (top level and gentl-producer asked 2.4.6,
+#      nvcom 3.0.0, libvisiontransfer 3.0.0). nerian_stereo_ros2 configures that tree through nested
+#      cmake invocations that do not inherit -DCMAKE_POLICY_VERSION_MINIMUM, so an old minimum there
+#      stops the build whatever the outer project is told.
+#   3. STILL BLOCKING: another "Compatibility with CMake < 3.5 has been removed" from a subproject I
+#      did not pin down. This is the ACADO/python_mrpt shape -- a pre-CMake-4 tree configured by
+#      nested cmake calls -- so it stops here on cost, for one entry, not on principle.

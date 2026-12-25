@@ -1368,7 +1368,7 @@
 	branch = master
 [submodule "ros-drivers/camera/nerian_stereo_ros2"]
 	path = ros-drivers/camera/nerian_stereo_ros2
-	url = https://github.com/nerian-vision/nerian_stereo_ros2.git
+	url = https://github.com/idesign0/id_nerian_stereo_ros2.git
 	branch = default
 [submodule "ros-drivers/camera/orbbec_camera_v2"]
 	path = ros-drivers/camera/orbbec_camera_v2
