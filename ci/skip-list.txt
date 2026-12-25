@@ -1885,3 +1885,24 @@ mvsim
 #   3. STILL BLOCKING: another "Compatibility with CMake < 3.5 has been removed" from a subproject I
 #      did not pin down. This is the ACADO/python_mrpt shape -- a pre-CMake-4 tree configured by
 #      nested cmake calls -- so it stops here on cost, for one entry, not on principle.
+
+# === 2026-12-25: nerian_stereo -- five walls down, one standing (still skipped) ================
+# Submodule is id_nerian_stereo_ros2 (e0db9e30); its bundled tree is id_nerian-vision-software at
+# tag vision-sw-10.6.0-macos. In order of discovery:
+#   1. <bits/c++config.h> is included behind "#if __GNUC__ == 4 && __GNUC_MINOR__ < 9", a GCC bug
+#      54562 workaround. Apple clang reports __GNUC__ 4 / __GNUC_MINOR__ 2 for legacy compatibility
+#      (verified), so it MATCHES and pulls a libstdc++-internal header libc++ lacks. Guard now
+#      excludes clang. Worth remembering: any bundled tree testing __GNUC__ can spring this.
+#   2. cmake_minimum_required below 3.5 in four files (2.4.6 top level and gentl-producer, 3.0.0
+#      nvcom and libvisiontransfer). All raised.
+#   3. The stub's nested cmake inherits nothing, so -DCMAKE_POLICY_VERSION_MINIMUM is passed to it
+#      explicitly as well.
+#   4. THE ONE THAT WASTED THE MOST TIME: visiontransfer_version.conf names a tag, and configure runs
+#      "git submodule foreach 'git checkout <that tag>'", which overrides the committed gitlink. Any
+#      fix made in the submodule's working tree or gitlink is discarded on the next build. The conf
+#      now names tags/vision-sw-10.6.0-macos on the fork. Fix the TAG, not the gitlink.
+#   5. exceptions.h includes <stdexcept> but stores std::string; libstdc++ drags <string> in with it
+#      and libc++ does not, so every throw site failed twice. <string> added.
+#   6. STILL BLOCKING: ParameterValue::setValue<std::__1::basic_string<...>> is declared and never
+#      instantiated -- the library's explicit instantiations are keyed to libstdc++ type spellings.
+#      That is a template-instantiation audit of a vendor library for one entry, so it stops here.
