@@ -1666,3 +1666,14 @@ mvsim
 #   include path from the keg's yaml_cpp_vendor that points into a workspace long gone from this
 #   machine, so any local overlay build of a consumer stops there -- a keg artefact, not the
 #   drivers. They sit in dom_ros2_control and dom_ros-drivers, so a surprise stays in its shard.
+
+# === CORRECTED 2026-12-25: raph_oak's recorded cause was wrong twice ===========================
+# The note reads "depends on depthai (Luxonis Linux/USB SDK, already skipped -- no macOS build)".
+# Neither half holds. depthai is NOT skipped -- depthai, depthai_bridge, depthai_ros_driver and the
+# rest build on all four branches, through id_depthai-core and id_depthai-ros. And raph_oak does not
+# depend on depthai at all: its package.xml asks for depthai_v3, the DepthAI v3 API, which is a
+# different package and is not in this tree in any form -- no submodule, no shard entry.
+# So this stays skipped, but for the real reason: a dependency that was never vendored, not a
+# platform limit. Clearing it means vendoring the DepthAI v3 SDK, which is a decision about whether
+# OAK cameras are wanted here, not a porting problem. Chasing depthai, as the old note invited,
+# would have found nothing wrong.
