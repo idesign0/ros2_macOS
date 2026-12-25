@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>libiio_vendor</name>
+  <version>0.25.0</version>
+  <description>
+    Builds analogdevicesinc/libiio v0.25 from source and installs it into the workspace prefix, so
+    adi_iio has an iio.h to include and a libiio to link. There is no homebrew-core formula for it,
+    which is all the old skip note really established; libiio needs no source changes on macOS. Its
+    OSX_FRAMEWORK and OSX_PACKAGE options both default to ON under APPLE, and OSX_PACKAGE sets
+    SKIP_INSTALL_ALL and ends the build in pkgbuild, which wants root. Both are turned OFF here and
+    the ordinary install works. v0.25 rather than 1.x because adi_iio uses the 0.x API and header
+    layout. Enabled backends: xml, network, ipv6, usb; the local backend is Linux sysfs and is
+    correctly absent on macOS.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <!-- libiio is LGPL-2.1; this vendor package builds and ships it as a shared library and
+       consumers link it dynamically. -->
+  <license>LGPL-2.1</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>libusb</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

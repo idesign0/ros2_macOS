@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(paho_mqtt_vendor NONE)
 
+find_package(ament_cmake REQUIRED)
+
 # Eclipse Paho MQTT, built from source because Homebrew has neither half: paho-mqtt-c was deleted
 # from homebrew-core and paho-mqtt-cpp was never there. mqtt_client calls find_library() on these
 # directly, so on macOS there is otherwise nothing to find.
@@ -10,7 +12,19 @@ project(paho_mqtt_vendor NONE)
 # is passed explicitly because openssl@3 is keg-only.
 include(ExternalProject)
 
-set(_paho_prefix "${CMAKE_INSTALL_PREFIX}/opt/paho-mqtt")
+
+# ament_cmake rather than a plain cmake project, and installed into this package's own prefix rather
+# than into an opt/<name> subdir of it. Both are needed for consumers to find this at all. They
+# locate it with find_library / find_path / pkg_check_modules, which search CMAKE_PREFIX_PATH and
+# PKG_CONFIG_PATH -- and for a plain cmake package colcon never puts the prefix on CMAKE_PREFIX_PATH.
+# colcon generates share/<pkg>/package.dsv itself, listing only the hooks it infers (dyld_library_path
+# and pkg_config_path, from lib/ and lib/pkgconfig), and it infers a cmake_prefix_path hook only from
+# an installed CMake config package. So a hand-written share/<pkg>/hook/<pkg>.dsv is installed and
+# then never sourced, and the consumer fails exactly as if nothing had been built. That is what the
+# earlier version of this file did, and mqtt_client and feetech_ros2_driver both failed on it.
+# ament_package() installs a config package, which is what puts this prefix on CMAKE_PREFIX_PATH,
+# and the plain lib/ + include/ layout is where the other two hooks already point.
+set(_paho_prefix "${CMAKE_INSTALL_PREFIX}")
 
 ExternalProject_Add(paho_mqtt_c
   GIT_REPOSITORY https://github.com/eclipse-paho/paho.mqtt.c.git
