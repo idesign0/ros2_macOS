@@ -97,11 +97,11 @@ io_context
 kdl_inverse_dynamics_solver
 kobuki_core
 kobuki_velocity_smoother
-kuka_external_control_sdk_examples
-kuka_external_control_sdk_kss
-kuka_external_control_sdk_iiqka2
-kuka_external_control_sdk_iiqka
 kuka_external_control_sdk_common
+kuka_external_control_sdk_examples
+kuka_external_control_sdk_iiqka
+kuka_external_control_sdk_iiqka2
+kuka_external_control_sdk_kss
 ld08_driver
 leo_bringup
 leo_desktop
@@ -114,9 +114,11 @@ libcaer_driver
 libcreate
 libfranka
 libphidget22
+libserial_vendor
 lidar_situational_graphs
 lms1xx
 lsc_ros2_driver
+lusb
 metavision_driver
 microstrain_inertial_description
 microstrain_inertial_examples
@@ -166,6 +168,7 @@ puma_motor_driver
 rc_genicam_driver
 robot_upstart
 robotont_driver
+robotont_msgs
 rosbag2_to_video
 rplidar_driver
 schunk_svh_description
@@ -243,5 +246,3 @@ vmbc_interface
 vrpn_mocap
 wireless_watcher
 zbar_ros
-robotont_msgs
-lusb
