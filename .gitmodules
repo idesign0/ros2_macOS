@@ -1257,7 +1257,7 @@
 [submodule "ros-drivers/arm/kuka_external_control_sdk"]
 	path = ros-drivers/arm/kuka_external_control_sdk
 	url = https://github.com/idesign0/id_kuka-external-control-sdk.git
-	branch = master
+	branch = 2.0.0-macos
 [submodule "ros-drivers/arm/ld08_driver"]
 	path = ros-drivers/arm/ld08_driver
 	url = https://github.com/idesign0/id_ld08_driver.git
