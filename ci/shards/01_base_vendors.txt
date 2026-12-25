@@ -44,3 +44,5 @@ uncrustify_vendor
 yaml_cpp_vendor
 zenoh_cpp_vendor
 zstd_vendor
+libserial_vendor
+paho_mqtt_vendor

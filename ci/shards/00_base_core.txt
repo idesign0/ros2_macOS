@@ -690,3 +690,5 @@ xtl
 yaets
 zed_description
 zstd_image_transport
+libserial_vendor
+paho_mqtt_vendor

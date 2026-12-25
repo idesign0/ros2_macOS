@@ -122,7 +122,6 @@ libbno055_linux
 libcaer_driver
 libphidget22
 librealsense2
-libserial_vendor
 lms1xx
 lusb
 metavision_driver
