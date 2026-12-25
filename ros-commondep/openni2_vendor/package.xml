@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>openni2_vendor</name>
+  <version>2.2.0</version>
+  <description>
+    Builds OpenNI2 from idesign0/id_OpenNI2 and installs it in the layout Debian's libopenni2-dev
+    uses, including the libopenni2.pc that upstream never shipped, so openni2_camera's
+    pkg_check_modules(libopenni2) finds it. OpenNI2 is Apache-2.0 and needs no source changes on
+    macOS; what blocked it was its make build picking a 32-bit ARMv7 Linux platform file for arm64,
+    having no Arm64 platform at all, and assuming libusb sits on an implicit include path.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>libusb</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

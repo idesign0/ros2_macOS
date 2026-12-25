@@ -258,3 +258,4 @@ protobuf_comm
 radar_msgs
 libserial_vendor
 paho_mqtt_vendor
+openni2_vendor
