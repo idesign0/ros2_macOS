@@ -296,7 +296,6 @@ ecal
 # create_publisher<sensor_msgs::msg::Image>("~/debug", 5) and the package builds -- both were
 # un-skipped on 2026-12-16 after being built against their kegs. Re-check here whenever the
 # tracked branch changes, or point kilted at a release branch once upstream makes one.
-aruco_opencv
 
 # foxglove_sdk_vendor: ships PREBUILT binaries for Linux x86_64/aarch64 only (CMakeLists FATAL_ERROR
 # "currently only supports Linux hosts"); no macOS artifact and no from-source build. Skip.
@@ -1410,3 +1409,11 @@ sm_husky_barrel_search_1
 #   urdfdom. Nothing about this package.
 # It sits in dom_ros-visualization, a domain shard, so if something else is wrong the failure stays
 # in that shard.
+
+# --- UN-SKIPPED 2026-12-24: aruco_opencv ------------------------------------------------------
+# The note ended "point kilted at a release branch once upstream makes one" -- upstream has: a
+# kilted branch now exists alongside humble, iron and jazzy, where before this tracked the ros2
+# development branch and its image_transport publisher form was what failed here. Repointed to
+# kilted (3ca74556).
+#   Verified against the installed kilted keg: aruco_opencv_msgs and aruco_opencv both build.
+# jazzy and humble already track their own release branches and were un-skipped on 2026-12-16.
