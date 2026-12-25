@@ -100,7 +100,6 @@ nao_command_msgs
 nao_lola
 nao_lola_client
 nao_sensor_msgs
-paho_mqtt_vendor
 pendulum_control
 pendulum_msgs
 perception

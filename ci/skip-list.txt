@@ -1025,7 +1025,6 @@ wuji_sdk_vendor
 # adi_iio: needs libiio (iio.h). Analog Devices' libiio is not in homebrew-core and the ROS
 # package does not vendor it; the 0.x series it targets would have to be built by hand. Left
 # skipped until there is a vendored libiio to point it at.
-adi_iio
 
 # tuw_camera: pkg-config libcamera, the Linux camera stack -- the same reason camera_ros is
 # skipped. There is no macOS port of libcamera (AVFoundation is the platform API and a
@@ -1771,3 +1770,18 @@ tuw_camera
 # stats only the tracked filenames in them against a size/mtime snapshot. .qmlc files are never in
 # that set, so they are never consulted.
 #   Verified against the installed lyrical keg: rqml_core builds.
+
+# --- UN-SKIPPED 2026-12-25: adi_iio -------------------------------------------------------------
+# The note said "requires libiio (iio.h) -- Analog Devices IIO lib not in the macOS brew set". True
+# about brew, but it was being read as "not portable", and that part was wrong: libiio needs no
+# source changes at all on macOS. Its OSX_FRAMEWORK and OSX_PACKAGE options both default ON under
+# APPLE, OSX_PACKAGE sets SKIP_INSTALL_ALL and ends the build in pkgbuild (which wants root), and
+# with both OFF the ordinary install lays down lib/libiio.dylib + include/iio.h like any other
+# prefix. ros-commondep/libiio_vendor now builds v0.25 -- 0.25 and not 1.x because iio_ros2 does
+# #include <iio.h> and calls the 0.x API, which 1.x moved and renamed.
+#   VERIFIED end to end on macOS 15 arm64, in a clean workspace against the installed ros2-jazzy keg,
+#   which carries the same newer rclcpp API lyrical has: libiio_vendor and then adi_iio both report
+#   Finished, and adi_iio_node links @rpath/libiio.0.dylib 0.25.0.
+# It stays skipped on humble, and for an unrelated reason: humble's rclcpp declares
+# create_service(name, callback, const rmw_qos_profile_t &, ...) while iio_ros2 is written against
+# the rclcpp::QoS overload. That is a ROS version difference, not a macOS one.
