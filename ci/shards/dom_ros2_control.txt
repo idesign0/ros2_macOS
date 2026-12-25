@@ -1,3 +1,5 @@
+# before gen_shards.py lays out the shards.
+# un-skipped 2026-12-15: no shard line, because a skipped package is dropped from the graph
 canopen_interfaces
 canopen_utils
 cm_topic_hardware_component
@@ -20,6 +22,8 @@ mujoco_ros2_control_demos
 mujoco_ros2_control_msgs
 mujoco_ros2_control_plugins
 mujoco_ros2_control_tests
+nmea_hardware_interface
+onnxruntime_vendor
 robstride_driver
 robstride_examples
 robstride_ros2
@@ -28,9 +32,4 @@ ros2_controllers_test_nodes
 rqt_controller_manager
 rqt_joint_trajectory_controller
 soar_ros
-# un-skipped 2026-12-15: no shard line, because a skipped package is dropped from the graph
-# before gen_shards.py lays out the shards.
 synapticon_ros2_control
-# un-skipped 2026-12-15: no shard line, because a skipped package is dropped from the graph
-# before gen_shards.py lays out the shards.
-onnxruntime_vendor

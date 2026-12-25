@@ -252,7 +252,6 @@ spinnaker_synchronized_camera_driver
 # this tree and no macOS build.
 # nmea_hardware_interface: find_package(quaternion_operation REQUIRED) -- quaternion_operation
 # is NOT vendored in this tree (Tier IV package). Skip until it is added.
-nmea_hardware_interface
 # menge_vendor: needs tinyxml (v1) via pkg-config; tinyxml is NOT a homebrew-core
 # formula (only osrf/simulation/tinyxml1, an untrusted tap). Do NOT add to BREW_BASE
 # -- an invalid formula name hard-fails the whole base brew install. Skip instead.
@@ -1750,3 +1749,12 @@ tuw_camera
 # library and headers by hand -- doable, but that is a bespoke vendor package for ONE driver, where
 # paho_mqtt_vendor cleared four entries for similar effort. Left skipped on that basis rather than
 # on "no formula", which was the old reason and is only half of it.
+
+# --- UN-SKIPPED 2026-12-24: nmea_hardware_interface -------------------------------------------
+# The recorded cause -- "find_package(quaternion_operation REQUIRED), not vendored in this tree
+# (Tier IV package). Skip until it is added" -- is satisfied: quaternion_operation is a submodule on
+# all four branches and is selected in 00_base_core and dom_ros-planning. jazzy, kilted and humble
+# cleared this entry already, with the same id_nmea_hardware_interface fork and the same master
+# branch this branch points at; only lyrical was left behind.
+# It was also in NO shard here, so removing the skip alone would have built nothing -- added to
+# dom_ros2_control, which is where jazzy selects it.
