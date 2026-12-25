@@ -246,8 +246,6 @@ spinnaker_synchronized_camera_driver
 # --- humble+jazzy common, blocked by a skipped/absent dep (2026-09-07) ---
 # kuka_{iiqka_eac,rsi,sunrise_fri}_driver: find_package(kuka-external-control-sdk), whose
 # provider kuka_external_control_sdk is skip-listed below (Linux epoll). Skip until it builds.
-kuka_iiqka_eac_driver
-kuka_sunrise_fri_driver
 # hri_rviz: find_package(hri) -- the ROS4HRI 'hri' package is not vendored in this tree. Skip.
 # turtlebot4_bringup: depends on depthai_bridge (skip-listed; Linux depthai camera stack). Skip.
 # callback_isolated_executor: build-depends on cie_thread_configurator, skip-listed above as
@@ -278,7 +276,6 @@ ecal
 # only supports Linux (x86_64/aarch64)/embedded; no macOS platform. Closed prebuilt SDK.
 # kuka_external_control_sdk_examples: find_package(kuka-external-control-sdk) not found -- the SDK
 # lib does not produce a usable macOS config here; examples package, low value. Skip.
-kuka_external_control_sdk_examples
 # puma_motor_driver: find_package(clearpath_socketcan_interface) -- SocketCAN is Linux-only
 # (no CAN sockets on macOS). No macOS path.
 # husarion_ugv_hardware_interfaces: SuperBuild ExternalProject builds ep_libgpiod (Linux GPIO
@@ -537,7 +534,6 @@ mvsim
 # ---- shard-coverage audit 2026-11-08: colcon finds these, no shard built them, and they
 # must NOT build. Reasons on their own lines: the skip step reads each line whole.
 # kroshu_drivers: depends on skip-listed kuka_iiqka_eac_driver + kuka_sunrise_fri_driver
-kroshu_drivers
 # mrpt_imgui_vendor: mrpt3 module; mrpt3 is skipped (we keep mrpt_ros v2)
 # plansys2: metapackage; depends on skip-listed plansys2_tools
 # sm_cl_px4_mr_test_3: depends on skip-listed cl_px4_mr
@@ -1648,3 +1644,25 @@ kroshu_drivers
 # the single kuka_external_control_sdk these notes were written against, and the drivers still
 # find_package(kuka-external-control-sdk) -- a name no package in the new layout exports yet. Which
 # names to un-skip has to come from a run against the current tip rather than from a guess here.
+
+# --- UN-SKIPPED 2026-12-25: the KUKA cluster (4 entries) --------------------------------
+# Every one of these traced to a single line in the kuka_external_control_sdk note -- its UDP layer,
+# os-core-udp-communication/secure_replier.cc, is written on epoll -- and the drivers were skipped
+# only because they find_package(kuka-external-control-sdk)s that provider. The SDK is Apache-2.0
+# C++, not a closed vendor SDK, so it was ported rather than worked around. Three things were wrong,
+# all now fixed in id_kuka-external-control-sdk @2.0.0-macos (050d8f7):
+#   1. epoll. kqueue covers all three calls: epoll_create -> kqueue, epoll_ctl(EPOLL_CTL_ADD) ->
+#      EV_SET(EVFILT_READ, EV_ADD|EV_CLEAR) with the socket pointer in udata (EPOLLET is EV_CLEAR,
+#      and udata is what epoll_event::data.ptr was for), epoll_wait -> kevent with a timespec.
+#   2. protoc's gRPC plugin was hardcoded to /usr/bin/grpc_cpp_plugin, which is Debian's path and
+#      nobody else's -> "program not found or is not executable". find_program finds it anywhere.
+#   3. Arena::CreateMessage<T>() was removed from protobuf in favour of Arena::Create<T>().
+# The branch is based on tag 2.0.0 deliberately: that is the layout this tree needs, shipping the
+# SDK inline as the package kuka_external_control_sdk. Upstream master has since split it into six
+# packages behind a nested submodule and exports no kuka-external-control-sdk config at all.
+#   VERIFIED against the installed jazzy keg: kuka_external_control_sdk builds. That package sits in
+#   base_1, so it was cascading into every driver behind it, the way sdformat_urdf was.
+#   NOT verified locally: the drivers themselves. The SDK's exported config carries an absolute
+#   include path from the keg's yaml_cpp_vendor that points into a workspace long gone from this
+#   machine, so any local overlay build of a consumer stops there -- a keg artefact, not the
+#   drivers. They sit in dom_ros2_control and dom_ros-drivers, so a surprise stays in its shard.
