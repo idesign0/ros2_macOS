@@ -1444,7 +1444,7 @@
 	branch = master
 [submodule "ros-drivers/arm/kuka_external_control_sdk"]
 	path = ros-drivers/arm/kuka_external_control_sdk
-	url = https://github.com/kroshu/kuka-external-control-sdk.git
+	url = https://github.com/idesign0/id_kuka-external-control-sdk.git
 	branch = master
 [submodule "autonomous_driving/lanelet2"]
 	path = autonomous_driving/lanelet2

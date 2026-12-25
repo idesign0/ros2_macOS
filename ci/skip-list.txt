@@ -1624,3 +1624,27 @@ kroshu_drivers
 #   and libfeetech_driver links libserial.1.dylib.
 # libserial_vendor is listed in feetech's own shard: colcon --packages-select does not build
 # dependencies, so a vendor package in no shard is never built.
+
+# === 2026-12-25: the KUKA cluster's epoll wall is DOWN (entries still listed, see why) =========
+# All six/four KUKA entries here trace to one sentence in the kuka_external_control_sdk note: its
+# UDP layer, os-core-udp-communication/secure_replier.cc, is written on epoll, which is Linux-only.
+# Everything else -- kuka_iiqka_eac_driver, kuka_rsi_driver, kuka_sunrise_fri_driver,
+# kuka_external_control_sdk_examples, kroshu_drivers -- was skipped only because it
+# find_package(kuka-external-control-sdk)s that provider.
+#
+# That SDK is Apache-2.0 C++, not a closed vendor SDK, so it can simply be ported. epoll is used in
+# exactly two files and three calls, and kqueue covers all three:
+#   epoll_create(1)                  -> kqueue()
+#   epoll_ctl(.., EPOLL_CTL_ADD, ..) -> EV_SET(.., EVFILT_READ, EV_ADD | EV_CLEAR, .., udata)
+#   epoll_wait(.., timeout_ms)       -> kevent(.., &timespec)
+# EPOLLET is EV_CLEAR, and epoll_event::data.ptr becomes kevent's udata, so the socket pointer makes
+# the same round trip. id_kuka_external_control_sdk fe708b4 carries it; the wrapper submodule now
+# points at id_kuka-external-control-sdk 7d1bedd, whose nested upstream is that fork.
+#   VERIFIED against the installed humble keg: kuka_external_control_sdk_common -- the package that
+#   contains secure_replier.cc -- builds on macOS. The epoll error is gone.
+#
+# The entries stay listed for one reason only: upstream has since restructured the package set.
+# master now ships kuka_external_control_sdk_{common,examples,iiqka,iiqka2,iiqka2_eki_rsi,kss}, not
+# the single kuka_external_control_sdk these notes were written against, and the drivers still
+# find_package(kuka-external-control-sdk) -- a name no package in the new layout exports yet. Which
+# names to un-skip has to come from a run against the current tip rather than from a guess here.
