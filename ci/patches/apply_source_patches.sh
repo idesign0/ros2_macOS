@@ -2990,3 +2990,41 @@ for _sm in $(find "$ROOT" -path '*mola_sm_loop_closure/*SimplemapLoopClosure.cpp
     echo "  mola_sm_loop_closure: typeof -> decltype in ${_sm#$ROOT/}"
   fi
 done
+
+# --- brew Qt 6.11: imported tool targets whose binaries are not shipped --------------------------
+# Homebrew's qt 6.11.0 declares Qt6::harmonydeployqt and Qt6::harmonyostestrunner in
+# Qt6CoreToolsTargets.cmake but installs neither binary. That file ends with a loop that verifies
+# every imported target's file exists and calls message(FATAL_ERROR) when one does not, so ANY
+# consumer that reaches find_package(Qt6) dies at configure:
+#
+#   CMake Error at .../Qt6CoreTools/Qt6CoreToolsTargets.cmake:466 (message):
+#     The imported target "Qt6::harmonydeployqt" references the file
+#        "/opt/homebrew/opt/qt/bin/harmonydeployqt"
+#     but this file does not exist.
+#
+# This is a brew packaging bug, not a Qt one: the HarmonyOS tools are new in 6.11 and the formula
+# does not install them. Nothing in this tree uses them -- they are HarmonyOS deployment helpers --
+# so the targets are removed rather than stubbed. moc, rcc and the rest are fine; they live in
+# share/qt/libexec and the targets file already points there.
+# Matched on shape (the target names) rather than on a line number, since the file is generated.
+_qt_tools_file="$(brew --prefix qt 2>/dev/null)/lib/cmake/Qt6CoreTools/Qt6CoreToolsTargets.cmake"
+if [ -f "$_qt_tools_file" ] && grep -q "harmonydeployqt" "$_qt_tools_file"; then
+  chmod u+w "$_qt_tools_file"
+  python3 -I - "$_qt_tools_file" <<'INNER'
+import pathlib, re, sys
+p = pathlib.Path(sys.argv[1]); s = p.read_text()
+if 'ci-harmony-dropped' in s:
+    print('qt6 tools: harmony targets already dropped'); raise SystemExit
+before = s
+for tool in ('harmonydeployqt', 'harmonyostestrunner'):
+    s = re.sub(r'# Create imported target Qt6::' + tool + r'\n.*?\n\n', '', s, flags=re.S)
+    s = re.sub(r'list\(APPEND _cmake_import_check_targets Qt6::' + tool + r'\s*\)\n', '', s)
+    s = re.sub(r'set\(_cmake_import_check_files_for_Qt6::' + tool + r'\s[^\n]*\)\n', '', s)
+    s = s.replace('Qt6::' + tool + ' ', '')
+    s = s.replace('Qt6::' + tool, '')
+assert s != before, 'harmony targets matched nothing -- the generated file changed shape'
+assert 'harmonydeployqt' not in s, 'a harmonydeployqt reference survived'
+p.write_text('# ci-harmony-dropped: brew qt declares these tool targets without shipping them\n' + s)
+print('qt6 tools: dropped Qt6::harmonydeployqt and Qt6::harmonyostestrunner')
+INNER
+fi
