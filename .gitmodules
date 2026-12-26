@@ -1136,7 +1136,7 @@
 	branch = jazzy
 [submodule "ros-drivers/arm/dynamixel_hardware"]
 	path = ros-drivers/arm/dynamixel_hardware
-	url = https://github.com/dynamixel-community/dynamixel_hardware.git
+	url = https://github.com/idesign0/id_dynamixel_hardware.git
 	branch = jazzy
 [submodule "ros2_control/dynamixel_hardware_interface"]
 	path = ros2_control/dynamixel_hardware_interface
