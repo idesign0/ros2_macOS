@@ -872,7 +872,6 @@ rcl_logging_journal
 # is a real driver refactor onto InterfaceDescription, which cannot be validated without the
 # hardware. Skipped here with that reason rather than left as a recurring red; report upstream
 # and drop the entries when each project migrates.
-dynamixel_hardware_interface
 dynamixel_hardware
 turtlebot3_manipulation_hardware
 
@@ -889,7 +888,6 @@ tobas_udev
 # in Ros2ControlSystem.{hpp,cpp}, which still exports interfaces with the 3-argument
 # Handle(name, iface, double*) ctor and overrides signatures that changed with it. Same
 # upstream-migration case, same reasoning: not macOS-specific, not verifiable without Webots.
-webots_ros2_control
 
 # cuda_buffer: FindCUDAToolkit cannot find nvcc, and never will -- NVIDIA ships no CUDA
 # toolkit for Apple silicon and none for macOS since 11.6 on Intel. The package is a CUDA
@@ -1808,3 +1806,28 @@ tuw_camera
 # a 1843200-byte frame at 1280x720; sustained 30.4 fps at 1280x720 UYVY; the v4l2_camera node
 # publishes 1280x720 yuv422_yuy2 on /image_raw. The earlier test only ran with no camera attached,
 # which is exactly how a backend that could never open one passed it.
+
+# --- UN-SKIPPED 2026-12-26: webots_ros2_control, dynamixel_hardware_interface -------------------
+# Both were skipped for the removed ros2_control handle API -- the 3-argument
+# Handle(name, iface, double*) constructor and the override signatures that changed with it:
+#   error: no matching constructor for initialization of 'hardware_interface::StateInterface'
+#   error: only virtual member functions can be marked 'override'
+# That was correct when written, and the note said so honestly: not macOS-specific, a real upstream
+# migration, not verifiable without the hardware. What it did not say is what to re-check, and both
+# upstreams have since migrated.
+#   webots_ros2_control: cyberbotics/webots_ros2 f442d2f7 (2026-08-19) is literally titled "Fix ROS 2
+#     Lyrical builds (#1057)". Our fork idesign0/id_webots_ros2 @master merged upstream on 2026-12-06
+#     and contains it. Ros2ControlSystem.hpp now declares
+#     on_init(const hardware_interface::HardwareComponentInterfaceParams &) override, which is the
+#     new signature, and export_state_interfaces/export_command_interfaces return the value types.
+#   dynamixel_hardware_interface: ROBOTIS-GIT @main (1fb60a5e) uses HardwareComponentInterfaceParams
+#     in both src/dynamixel_hardware_interface.cpp and its header.
+# SOURCE-VERIFIED, NOT BUILD-VERIFIED: there is no Rolling keg on the test machine, and building
+# against jazzy/kilted would prove nothing -- those still carry the OLD API, which is exactly why
+# these two build there and only lyrical skipped them. Both sit in domain shards, so if the migration
+# is incomplete the failure stays in its own shard.
+# STILL SKIPPED, and deliberately:
+#   dynamixel_hardware (dynamixel-community @rolling) -- no HardwareComponentInterfaceParams anywhere
+#     in the repository, so that one has not migrated.
+#   turtlebot3_manipulation_hardware -- inconclusive: a code search of idesign0/id_turtlebot3_manipulation
+#     returns neither the new API nor the old value_ptr_vec, so nothing was confirmed either way.
