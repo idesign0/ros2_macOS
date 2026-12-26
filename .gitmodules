@@ -1810,6 +1810,10 @@
 	path = ros-visualization/rosx_introspection
 	url = https://github.com/facontidavide/rosx_introspection.git
 	branch = master
+[submodule "ros-drivers/lidar/rplidar_driver"]
+	path = ros-drivers/lidar/rplidar_driver
+	url = https://github.com/idesign0/id_rplidar_driver.git
+	branch = main
 [submodule "ros-drivers/lidar/rplidar_ros"]
 	path = ros-drivers/lidar/rplidar_ros
 	url = https://github.com/allenh1/rplidar_ros.git

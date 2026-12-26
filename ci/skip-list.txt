@@ -28,7 +28,6 @@ rc_genicam_api
 # V4L2 video (linux/videodev2.h) — no macOS V4L2.
 
 # Linux serial / ioctls (asm/ioctls.h, linux/serial.h) — physical-HW drivers.
-rplidar_driver
 
 # Other Linux-only kernel/sysfs interfaces.
 libbno055_linux
@@ -1458,3 +1457,18 @@ sm_husky_barrel_search_1
 # a 1843200-byte frame at 1280x720; sustained 30.4 fps at 1280x720 UYVY; the v4l2_camera node
 # publishes 1280x720 yuv422_yuy2 on /image_raw. The earlier test only ran with no camera attached,
 # which is exactly how a backend that could never open one passed it.
+
+# --- UN-SKIPPED 2026-12-26: rplidar_driver ------------------------------------------------------
+# This entry was doing nothing here and hiding a gap. It sat under "Linux serial / ioctls
+# (asm/ioctls.h, linux/serial.h) -- physical-HW drivers" from the 2026-08-14 sweep, but kilted had no
+# rplidar_driver submodule at all and did not select the package in any shard, so the skip was inert.
+# jazzy, humble and lyrical all carry idesign0/id_rplidar_driver, un-skipped and building, and have
+# done for a while -- the fork's commit is "Build on macOS with the SDK's arch/macOS layer".
+# Slamtec's SDK ships sdk/src/arch/macOS beside arch/linux, and the package's CMakeLists already has
+# an if(APPLE) branch that globs it and defines _MACOS. Nothing needed porting; the original sweep
+# matched on the Linux arch directory's includes without noticing the macOS one next to it.
+# So the submodule and its shard entry are added here, giving kilted the package the other three
+# branches already build.
+#   Verified: idesign0/id_rplidar_driver @main builds clean against an installed keg on macOS 15
+#   arm64, as rplidar_driver. allenh1/rplidar_ros, the other lidar package in this tree, builds too
+#   and was never skipped.

@@ -162,3 +162,4 @@ vrpn_mocap
 zbar_ros
 zbar_ros_interfaces
 zed_msgs
+rplidar_driver
