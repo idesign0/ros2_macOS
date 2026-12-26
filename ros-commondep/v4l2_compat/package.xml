@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>v4l2_compat</name>
+  <version>0.1.0</version>
+  <description>
+    Presents a V4L2 video-capture device to a ROS camera node on platforms that have none, backed by
+    libuvc. macOS has no V4L2: no linux/videodev2.h, no /dev/video*, no VIDIOC ioctls. This package
+    supplies the UAPI subset the camera nodes in this tree use, and an implementation of the handful
+    of syscalls they make against it. libuvc is used rather than AVFoundation because USB Video Class
+    is the protocol Linux's uvcvideo driver speaks to these cameras in the first place, so formats,
+    frame intervals and unit controls map across directly -- and because it runs over libusb, so
+    enumeration and the error paths can be tested on a machine with no camera attached.
+    Video capture from a UVC camera only: no output devices, no overlay, no tuners, no non-UVC
+    cameras. Unsupported requests return -1/EINVAL rather than appearing to succeed.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>pkg-config</buildtool_depend>
+  <depend>libuvc</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
