@@ -8,12 +8,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     args = [
-        # vendor_id/product_id/serial select a specific camera; device_index picks the Nth one
-        # libuvc enumerates and is only consulted when none of those three is set. The ids are
-        # strings so they can be written in hex, which is how they are usually quoted.
-        DeclareLaunchArgument('vendor_id', default_value='0'),
-        DeclareLaunchArgument('product_id', default_value='0'),
-        DeclareLaunchArgument('serial', default_value=''),
+        # device_index picks the Nth camera AVFoundation enumerates: 0 is usually the built-in one.
         DeclareLaunchArgument('device_index', default_value='0'),
         DeclareLaunchArgument('image_width', default_value='640'),
         DeclareLaunchArgument('image_height', default_value='480'),
@@ -25,14 +20,11 @@ def generate_launch_description():
     ]
     return LaunchDescription(args + [
         Node(
-            package='uvc_camera',
-            executable='uvc_camera_node_exe',
-            name='uvc_camera',
+            package='avf_camera',
+            executable='avf_camera_node_exe',
+            name='avf_camera',
             output='screen',
             parameters=[{
-                'vendor_id': LaunchConfiguration('vendor_id'),
-                'product_id': LaunchConfiguration('product_id'),
-                'serial': LaunchConfiguration('serial'),
                 'device_index': LaunchConfiguration('device_index'),
                 'image_width': LaunchConfiguration('image_width'),
                 'image_height': LaunchConfiguration('image_height'),

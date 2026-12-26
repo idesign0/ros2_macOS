@@ -15,7 +15,7 @@ env:
   HOMEBREW_NO_AUTO_UPDATE: "1"
   GZ_VERSION: harmonic
   GZ_DIR: gz-harmonic
-  BREW_BASE: "graphviz eigen@3 GeographicLib vtk libuvc"
+  BREW_BASE: "graphviz eigen@3 GeographicLib vtk"
 
 jobs:
   # ---------------------------------------------------------------------------
