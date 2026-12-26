@@ -911,7 +911,6 @@ aws_robomaker_small_warehouse_world
 # It is the desktop traffic-editor GUI (Qt Widgets), and porting it to Qt6 is upstream work
 # that cannot be validated here. Its python sibling rmf_building_map_tools needs no Qt and
 # still builds -- that is the part rmf_demos_maps and the nav-graph generation depend on.
-rmf_traffic_editor
 
 # --- ros2 shard, run 49231294443 (2026-12-15) ---------------------------------------------
 # These five are ROS 1 packages: their CMakeLists do find_package(catkin REQUIRED), and catkin
@@ -1897,3 +1896,23 @@ tuw_camera
 #   VERIFIED: builds clean against the installed ros2-kilted keg with Homebrew OpenCV 5.1.0, with no
 #   old-API references left outside comments. NOT runtime-verified -- detection and pose accuracy
 #   need a camera and printed markers.
+
+# --- UN-SKIPPED 2026-12-26: rmf_traffic_editor --------------------------------------------------
+# The note said "porting it to Qt6 is upstream work that cannot be validated here". The Qt part
+# turned out to be four lines: one find_package(Qt5 ... REQUIRED) became the versionless
+# find_package(QT NAMES Qt6 Qt5 ...) with Qt${QT_VERSION_MAJOR}:: targets, and QWheelEvent's pos()
+# and delta() -- removed in Qt 6 -- became position().toPoint() and angleDelta().y(), which exist in
+# Qt 5.14/5.0 too, so no version guard is needed. None of the usual Qt5-to-Qt6 breakages (QRegExp,
+# QDesktopWidget, qVariantValue, SkipEmptyParts) appear anywhere in this package.
+# Unrelated to Qt, and the thing that actually took the longest to reach: proj was linked by bare
+# name with nothing finding it. PROJ::proj from its CMake config carries the include dir and library;
+# proj is added to BREW_BASE.
+# Fork: idesign0/id_rmf_traffic_editor @lyrical (aa4a2b52).
+#   VERIFIED on the Qt 5 path: builds clean against the installed ros2-kilted keg with Qt 5.15.19 and
+#   PROJ 9.9.1, which confirms the versionless find did not regress the released distros.
+#   THE Qt 6 PATH IS NOT VERIFIED, and not because of this package: Homebrew's qt 6.11.0 declares
+#   Qt6::harmonydeployqt and Qt6::harmonyostestrunner without shipping either binary, and
+#   Qt6CoreToolsTargets.cmake ends with an existence check that calls FATAL_ERROR, so EVERY
+#   find_package(Qt6) consumer dies at configure. ci/patches/apply_source_patches.sh now drops those
+#   two targets; this entry depends on that patch working. If lyrical's next run fails here, check
+#   that patch fired before suspecting the port.
