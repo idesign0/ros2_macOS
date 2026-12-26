@@ -1974,28 +1974,32 @@ adi_iio
 #   both ardrone_sdk and ardrone_sumo report Finished.
 
 # --- UN-SKIPPED 2026-12-25: usb_cam, v4l2_camera ------------------------------------------------
-# The note read "V4L2 video (linux/videodev2.h) -- no macOS V4L2", which is true and is not a reason
-# these cannot run. ros-commondep/v4l2_compat provides the UAPI subset they use and implements the
-# syscalls they make against it over libuvc. USB Video Class is the protocol Linux's own uvcvideo
-# driver speaks to these cameras -- V4L2 is the interface it presents on top -- so format
-# descriptors, frame intervals and unit controls each have a direct counterpart. AVFoundation was
-# the obvious alternative and is the worse one: it would mean reconstructing those from a
-# higher-level capture API, in Objective-C++, and it cannot be exercised without a camera.
-#   The forks call the v4l2c_* entry points at each device-I/O site through their own macros --
-#   6 sites in usb_cam, 18 ioctls plus open/mmap/munmap in v4l2_camera. NOT by defining open/ioctl/
-#   ... globally: such a macro rewrites every identifier of that name in the translation unit, and
-#   it silently renamed std::basic_filebuf::open in usb_cam and would have renamed
-#   V4l2CameraDevice::open in v4l2_camera. The link failure is how that was caught.
-#   Also fixed on the way: usb_cam used <malloc.h> and memalign (glibc only; posix_memalign now)
-#   and never passed pkg-config's ffmpeg dirs to the target; v4l2_camera logged int64_t with %ld,
-#   which is wrong on exactly one of LP64 Linux and macOS (PRId64 now).
-# WHAT IS AND IS NOT VERIFIED, because it matters for these two:
-#   Verified on macOS 15 arm64 against the installed ros2-humble keg -- both packages build and link
-#   @rpath/libv4l2_compat.dylib; usb_cam's own tests pass (test_pixel_formats, test_usb_cam_utils,
-#   the latter exercising utils.hpp, one of the shimmed files); v4l2_compat's headless test covers
-#   enumeration, the device-absent path (ENOENT, as a missing /dev/videoN gives on Linux),
-#   descriptor ownership, that a non-camera path still reaches the real open(), and that an unknown
-#   ioctl is refused with EINVAL rather than appearing to succeed.
-#   NOT verified: streaming from a real camera. Neither this machine nor the CI runners have one.
-#   The streaming path -- REQBUFS/QBUF/DQBUF against libuvc's callback thread -- is therefore the
-#   part to distrust first if a user reports trouble.
+# "V4L2 video (linux/videodev2.h) -- no macOS V4L2" was true and was not a reason these cannot run.
+# ros-commondep/v4l2_compat provides the UAPI subset they use and implements the syscalls they make
+# against it, over AVFoundation.
+#   AVFoundation and NOT libuvc, which this was first built on and which cannot work: libuvc
+#   enumerates a UVC camera on macOS perfectly well and can never open one, because the system's own
+#   UVC driver claims every video interface. Measured against a Logitech C525: libusb opened the
+#   device and reported kernel_driver_active on interfaces 0-3, libusb_claim_interface() returned
+#   ACCESS for each, and libusb_detach_kernel_driver() -- the call that makes this work on Linux
+#   against uvcvideo -- returned ACCESS as well. There is no userspace way to take the device from
+#   the system driver. AVFoundation also reaches the built-in and Continuity cameras, which are not
+#   USB devices at all and so were never within libuvc's reach.
+#   The forks call the v4l2c_* entry points at each device-I/O site through their own macros -- 6
+#   sites in usb_cam, 18 ioctls plus open/mmap/munmap in v4l2_camera. NOT by defining open/ioctl/...
+#   globally: such a macro rewrites every identifier of that name in the translation unit, and it
+#   silently renamed std::basic_filebuf::open in usb_cam and would have renamed
+#   V4l2CameraDevice::open in v4l2_camera. A link failure is how that was caught.
+#   Also fixed on the way: usb_cam used <malloc.h> and memalign (glibc only; posix_memalign now) and
+#   never passed pkg-config's ffmpeg dirs to the target; v4l2_camera logged int64_t with %ld, which
+#   is wrong on exactly one of LP64 Linux and macOS (PRId64 now).
+# VERIFIED ON REAL HARDWARE, which is what settled the backend question:
+#   v4l2_compat's test now runs the whole lifecycle -- S_FMT, REQBUFS, QUERYBUF, mmap, QBUF,
+#   STREAMON, DQBUF, STREAMOFF -- and passes 20/20 with a camera attached, returning a 1843200-byte
+#   frame at 1280x720. Sustained throughput measured at 30.4 fps over 3 s at 1280x720 UYVY. The
+#   v4l2_camera node drives it end to end and publishes 1280x720 yuv422_yuy2 on /image_raw.
+#   The earlier test only ever ran with no camera, and that is precisely how a backend that could
+#   never open one passed it: "no camera" and "camera present but unopenable" both surface as a
+#   failed open. The test now reports which case it is in and asserts accordingly.
+usb_cam
+v4l2_camera

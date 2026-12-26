@@ -74,7 +74,7 @@ env:
   GZ_DIR: gz-harmonic
   # python@3.11 is the interpreter the whole build now uses (setup action puts its
   # libexec/bin first on PATH); today it only arrives as another formula's dependency.
-  BREW_BASE: "python@3.11 graphviz eigen@3 geographiclib vtk opencv@4 zbar png++ sophus vrpn draco aravis zeromq cppzmq glfw libusb g2o librealsense libfreenect pdal qtsvg libpqxx leveldb libmodbus readline openvdb magic_enum gpsd range-v3 libuvc"
+  BREW_BASE: "python@3.11 graphviz eigen@3 geographiclib vtk opencv@4 zbar png++ sophus vrpn draco aravis zeromq cppzmq glfw libusb g2o librealsense libfreenect pdal qtsvg libpqxx leveldb libmodbus readline openvdb magic_enum gpsd range-v3"
 
 jobs:
   plan:

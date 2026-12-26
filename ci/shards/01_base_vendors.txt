@@ -53,4 +53,4 @@ paho_mqtt_vendor
 libiio_vendor
 openni2_vendor
 v4l2_compat
-uvc_camera
+avf_camera
