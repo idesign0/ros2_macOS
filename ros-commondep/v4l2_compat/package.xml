@@ -7,18 +7,19 @@
     Presents a V4L2 video-capture device to a ROS camera node on platforms that have none, backed by
     libuvc. macOS has no V4L2: no linux/videodev2.h, no /dev/video*, no VIDIOC ioctls. This package
     supplies the UAPI subset the camera nodes in this tree use, and an implementation of the handful
-    of syscalls they make against it. libuvc is used rather than AVFoundation because USB Video Class
-    is the protocol Linux's uvcvideo driver speaks to these cameras in the first place, so formats,
-    frame intervals and unit controls map across directly -- and because it runs over libusb, so
-    enumeration and the error paths can be tested on a machine with no camera attached.
-    Video capture from a UVC camera only: no output devices, no overlay, no tuners, no non-UVC
-    cameras. Unsupported requests return -1/EINVAL rather than appearing to succeed.
+    of syscalls they make against it, backed by AVFoundation.
+    AVFoundation and not libuvc, which this first used: libuvc enumerates a UVC camera on macOS and
+    can never open one, because the system's own UVC driver claims every video interface and
+    libusb_detach_kernel_driver -- the call that makes this work on Linux against uvcvideo -- is
+    refused. Measured against a Logitech C525, libusb could not claim interfaces 0-3 while
+    AVFoundation captured 64 frames in 3 s at 1920x1080 from the same camera. AVFoundation also
+    reaches the built-in and Continuity cameras, which are not USB devices at all.
+    Video capture only: no output devices, no overlay, no tuners. Unsupported requests return
+    -1/EINVAL rather than appearing to succeed.
   </description>
   <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
-  <buildtool_depend>pkg-config</buildtool_depend>
-  <depend>libuvc</depend>
   <export>
     <build_type>ament_cmake</build_type>
   </export>

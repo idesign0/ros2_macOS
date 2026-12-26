@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>avf_camera</name>
+  <version>0.1.0</version>
+  <description>
+    A ROS 2 camera node for macOS built on AVFoundation, with no V4L2 anywhere in it: no V4L2
+    structures, no ioctl dispatch, no buffer ring, no mmap indirection. It is the counterpart to
+    v4l2_compat rather than a replacement -- that package presents a V4L2 device to the nodes written
+    against one (usb_cam, v4l2_camera) so their parameters and launch files keep working, while this
+    one skips the translation and is the simpler path for new work. It shares v4l2_compat's capture
+    backend, so AVFoundation is spoken to in one place.
+    Parameter names follow usb_cam and v4l2_camera. Publishes sensor_msgs/Image and CameraInfo in
+    yuyv, uyvy, rgb8 or bgr8; a format with no sensor_msgs encoding is refused at startup rather than
+    published under a label that does not describe it.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>sensor_msgs</depend>
+  <depend>camera_info_manager</depend>
+  <depend>image_transport</depend>
+  <depend>v4l2_compat</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
