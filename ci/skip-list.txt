@@ -144,7 +144,6 @@ andino_base
 as2_platform_dji_osdk
 
 # nerian_stereo: bundled 3rdparty nerian-vision-software includes <bits/c++config.h> (libstdc++/GCC-internal) — assumes GCC libstdc++, no libc++ port.
-nerian_stereo
 
 # adi_iio: requires libiio (iio.h) — Analog Devices IIO lib not in the macOS brew set.
 adi_iio
@@ -2028,3 +2027,32 @@ mvsim
 #   no NOTFOUND, no missing package configuration -- and the single remaining configure error is the
 #   brew-VTK/JsonCpp target-ordering issue that ci/patches/apply_source_patches.sh already fixes in
 #   the keg, and which is unrelated to this package.
+
+# --- UN-SKIPPED 2026-12-26: nerian_stereo -------------------------------------------------------
+# Nine distinct walls, each hiding the next. Recorded in full because several generalise.
+#   1. <bits/c++config.h> included behind "#if __GNUC__ == 4 && __GNUC_MINOR__ < 9", a GCC bug 54562
+#      workaround. Apple clang reports __GNUC__ 4 / __GNUC_MINOR__ 2, so it MATCHES and pulls a
+#      libstdc++-internal header libc++ does not have. Guard now excludes clang.
+#   2. cmake_minimum_required below 3.5 in four files.
+#   3. The stub's nested cmake inherits nothing, so the policy flag is passed to it explicitly.
+#   4. TCP_CORK -> TCP_NOPUSH.
+#   5. visiontransfer_version.conf names a tag and configure runs "git submodule foreach git checkout
+#      <it>", which overrides the committed gitlink -- so fixes made to the submodule kept vanishing.
+#   6. exceptions.h stores std::string while including only <stdexcept>; libstdc++ drags <string> in
+#      with it and libc++ does not.
+#   7. THE SUBTLE ONE: fixing the tag is not enough. A shallow recursive clone -- which is what CI
+#      does -- fetches the submodule at its GITLINK and brings down no tags, so the checkout of the
+#      tag fails silently and the build proceeds on the stale gitlink, reproducing the pre-fix errors
+#      with nothing in the log to say a checkout was skipped. Tag AND gitlink must move together.
+#   8. std::vector<bool> is the bit-vector specialisation: libc++'s operator[] returns a proxy
+#      (__bit_const_reference), so setValue deduced T as the proxy and the link failed on a
+#      specialisation that cannot exist. libstdc++'s const operator[] returns a plain bool, which is
+#      why this never appeared on Linux. Fixed with static_cast<T> at the call site.
+#   9. The install rule hardcoded libvisiontransfer.so, so install failed after a successful compile
+#      and link. Now CMAKE_SHARED_LIBRARY_SUFFIX.
+# NOT a package problem, but needed to reproduce CI locally: OpenCV must be opencv@4. Brew's default
+# opencv is 5.x, which dropped opencv2/imgproc/types_c.h, and the keg's cv_bridge still includes it.
+# cmake/toolchain.cmake already pins OpenCV_DIR to opencv@4 for exactly this reason, and opencv@4 is
+# already in BREW_BASE -- so CI was always fine; only the local harness was not.
+#   VERIFIED: builds end to end against the installed ros2-humble keg with OpenCV 4.14.0.
+#   Submodule now at aec9bef9. NOT runtime-verified: that needs Nerian stereo hardware.
