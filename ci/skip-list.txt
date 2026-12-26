@@ -872,7 +872,6 @@ rcl_logging_journal
 # is a real driver refactor onto InterfaceDescription, which cannot be validated without the
 # hardware. Skipped here with that reason rather than left as a recurring red; report upstream
 # and drop the entries when each project migrates.
-turtlebot3_manipulation_hardware
 
 # --- aerial shard, run 49231294443 (2026-12-15) -------------------------------------------
 # tobas_udev: pkg-config libudev. udev is the Linux device manager; there is no macOS port and
@@ -1852,3 +1851,26 @@ tuw_camera
 #   Finished after it.
 # The same fork now backs jazzy and kilted too: both track a dynamixel_hardware branch carrying the
 # same unconditional link, and CI builds branch tips, so both were exposed to it.
+
+# --- UN-SKIPPED 2026-12-26: turtlebot3_manipulation_hardware ------------------------------------
+# The last of the removed-ros2_control-handle-API group, and the only one that genuinely needed the
+# migration: the other three turned out to be either already migrated upstream or blocked by
+# something else entirely. Rolling removed the 3-argument Handle(name, interface, double*) ctor and
+# made on_init(HardwareInfo) non-virtual:
+#   error: no matching constructor for initialization of 'hardware_interface::StateInterface'
+#   error: only virtual member functions can be marked 'override'
+# Migrated in idesign0/id_turtlebot3_manipulation @main (58339d61). The framework no longer takes
+# pointers into a driver's arrays -- StateInterface is built from an InterfaceDescription and owns its
+# storage, and SystemInterface generates the interfaces from the URDF -- so both export_* overrides
+# are gone and values cross through set_state()/get_command() instead. The driver's arrays are
+# untouched; two helpers, publish_states() and collect_commands(), do the moving.
+# THE MAPPING IS VERIFIED AGAINST THE URDF, not guessed: the package's own
+# ros2_control/turtlebot3_manipulation_system.ros2_control.xacro declares exactly 8 joints in the
+# assumed order (wheel_left/wheel_right with a velocity command, joint1..joint4 and both gripper
+# joints with a position command, every joint with position and velocity state) plus an imu with 10
+# state interfaces and a battery with 4 -- which is exactly the 14 entries of opencr_sensor_states_.
+#   Compile-verified against the installed ros2-kilted keg (hardware_interface 5.21.0): no deprecated
+#   constructor uses remain and the package builds clean.
+#   NOT runtime-verified: that needs a TurtleBot3 with an OpenCR board. If something is wrong it will
+#   be in the index mapping of collect_commands(), which is the part copied from the removed
+#   export_command_interfaces() rather than derived, because that mapping is not uniform.
