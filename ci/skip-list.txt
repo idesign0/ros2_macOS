@@ -1930,7 +1930,6 @@ mvsim
 # VERIFIED that the package is otherwise fine: with libiio_vendor on the newer API it builds clean
 # end to end against the installed ros2-jazzy keg, and adi_iio_node links @rpath/libiio.0.dylib
 # 0.25.0. So it is un-skipped on lyrical, and stays skipped here only for the rclcpp signature.
-adi_iio
 
 # --- UN-SKIPPED 2026-12-25: openni2_camera ------------------------------------------------------
 # The note read: "pkg_check_modules(PC_OPENNI2 REQUIRED openni2) -- OpenNI2 was EOL'd by upstream
@@ -2001,5 +2000,3 @@ adi_iio
 #   The earlier test only ever ran with no camera, and that is precisely how a backend that could
 #   never open one passed it: "no camera" and "camera present but unopenable" both surface as a
 #   failed open. The test now reports which case it is in and asserts accordingly.
-usb_cam
-v4l2_camera
