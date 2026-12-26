@@ -58,14 +58,16 @@ p.write_text(s)
 print('ci_patch_libserial: added 12 Apple baud enumerators to LibSerial::BaudRate')
 PY
 
-# --- result_of -> invoke_result_t -----------------------------------------------------------------
-# SerialPort.h declares call_with_retry() with the result_of trait, which C++20 removed. libserial
-# itself builds as C++17 and never notices, but a consumer that includes the header from a C++20
-# target -- feetech_ros2_driver sets cxx_std_20 -- fails with "no type named result_of in namespace
-# std". The two traits mean the same thing and invoke_result_t is already C++17, so this stays
-# correct under both standards instead of being a C++20-only shim. The "using" line is rewritten
-# first because it contains the other pattern as a substring, and no marker comment is placed
-# mid-expression: an inline comment there would swallow the statement's semicolon.
+
+# --- result_of / invoke_result_t ------------------------------------------------------------------
+# SerialPort.h declares call_with_retry() with the result_of trait, which C++20 removed, so a consumer
+# compiling the header as C++20 -- feetech_ros2_driver sets cxx_std_20 -- fails with "no type named
+# result_of in namespace std".
+#
+# The replacement has to be conditional, not unconditional. invoke_result_t is C++17, and consumers
+# older than that exist: andino_base compiles as C++14 and an unconditional swap broke it with
+# "no template named 'invoke_result_t' in namespace 'std'". So both spellings stay, selected on
+# __cplusplus. libserial's own build is C++17, and the header is what consumers compile.
 python3 -I - "$1" <<'INNER'
 import pathlib, sys
 root = pathlib.Path(sys.argv[1])
@@ -79,13 +81,23 @@ if 'ci-invoke-result' in s:
 else:
     n = s.count(TRAIT)
     assert n == 2, 'expected 2 uses in SerialPort.h, found %d' % n
-    s = s.replace('using result_type = typename ' + TRAIT + '<Fn(Args...)>::type ;',
-                  'using result_type = std::invoke_result_t<Fn, Args...> ;')
-    s = s.replace('    typename ' + TRAIT + '<Fn(Args...)>::type\n',
-                  '    // ci-invoke-result: C++20 removed the older trait; these two are equivalent.\n'
-                  '    std::invoke_result_t<Fn, Args...>\n')
-    left = s.count(TRAIT)
-    assert left == 0, '%d use(s) left behind' % left
+    s = s.replace(
+        '    typename ' + TRAIT + '<Fn(Args...)>::type\n',
+        '    // ci-invoke-result: C++20 removed result_of; invoke_result_t is C++17, so a C++14\n'
+        '    // consumer (andino_base) needs the old spelling kept alongside it.\n'
+        '#if __cplusplus >= 201703L\n'
+        '    std::invoke_result_t<Fn, Args...>\n'
+        '#else\n'
+        '    typename ' + TRAIT + '<Fn(Args...)>::type\n'
+        '#endif\n')
+    s = s.replace(
+        '        using result_type = typename ' + TRAIT + '<Fn(Args...)>::type ;',
+        '#if __cplusplus >= 201703L\n'
+        '        using result_type = std::invoke_result_t<Fn, Args...> ;\n'
+        '#else\n'
+        '        using result_type = typename ' + TRAIT + '<Fn(Args...)>::type ;\n'
+        '#endif')
+    assert 'ci-invoke-result' in s and s.count(TRAIT) == 2, 'both spellings should remain'
     p.write_text(s)
-    print('ci_patch_libserial: invoke_result_t applied (2 sites)')
+    print('ci_patch_libserial: invoke_result_t under __cplusplus >= 201703L, result_of kept below it')
 INNER

@@ -2696,7 +2696,7 @@
 	branch = master
 [submodule "ros-planning/andino"]
 	path = ros-planning/andino
-	url = https://github.com/Ekumen-OS/andino.git
+	url = https://github.com/idesign0/id_andino.git
 	branch = main
 [submodule "ros-drivers/arm/schunk_svh_ros_driver"]
 	path = ros-drivers/arm/schunk_svh_ros_driver

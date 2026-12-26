@@ -138,7 +138,6 @@ agnocast_cie_thread_configurator
 # cie_thread_configurator: Linux-only (error.h, CPU_SET/sched_setaffinity CPU-affinity) — no macOS port.
 
 # andino_base: LibSerial/SerialPort (Linux serial lib, not vendored on macOS) — no macOS port.
-andino_base
 
 # as2_platform_dji_osdk: DJI OnboardSDK (dji_onboardsdk FetchContent) — Linux-only USB bulk / hardware-sync (addUSBBulkChannel, HWSyncDataFlag). No macOS port.
 as2_platform_dji_osdk
@@ -2056,3 +2055,21 @@ mvsim
 # already in BREW_BASE -- so CI was always fine; only the local harness was not.
 #   VERIFIED: builds end to end against the installed ros2-humble keg with OpenCV 4.14.0.
 #   Submodule now at aec9bef9. NOT runtime-verified: that needs Nerian stereo hardware.
+
+# --- UN-SKIPPED 2026-12-26: andino_base ---------------------------------------------------------
+# The note said "LibSerial/SerialPort (Linux serial lib, not vendored on macOS) -- no macOS port."
+# That was true when written and stopped being true the moment ros-commondep/libserial_vendor was
+# added earlier in this session. The note simply outlived the fix: libserial is vendored, it exposes
+# a libserial.pc, and andino_base finds it with pkg_check_modules(SERIAL libserial), not REQUIRED.
+# Two further things, neither of them about serial:
+#   gflags was linked by bare name with no find_package anywhere, which resolves only where
+#   /usr/include and /usr/lib are implicit. idesign0/id_andino @main adds find_package(gflags
+#   REQUIRED) -- brew's gflags ships a config defining a plain `gflags` target, so the existing link
+#   lines are unchanged -- and gflags is added to BREW_BASE.
+#   AND A BUG OF OUR OWN, worth recording: ci_patch_libserial.sh had rewritten SerialPort.h's
+#   result_of trait to invoke_result_t unconditionally. invoke_result_t is C++17 and andino_base
+#   compiles as C++14, so that patch broke it with "no template named 'invoke_result_t' in namespace
+#   'std'". The patch now selects on __cplusplus and keeps both spellings, which is correct for
+#   feetech_ros2_driver (cxx_std_20, needs invoke_result_t) and andino_base (C++14, needs result_of)
+#   at the same time. feetech was re-verified after the change and still builds.
+#   VERIFIED: builds against the installed ros2-humble keg with gflags 2.3.1 and libserial_vendor.
