@@ -995,7 +995,6 @@ camera_ros
 # DetectorParameters::create() is gone with Ptr<Dictionary> becoming a value type. I started
 # the migration and stopped: it reaches across utils, aruco_markers and the detector, and the
 # upstream rolling branch has not been updated, so the work belongs there.
-aruco_markers
 
 # --- ros-drivers shard (2026-12-15) -------------------------------------------------------
 # socketcan_adapter, oscp_imu_driver: #include <linux/can.h>. SocketCAN is a Linux network
@@ -1874,3 +1873,27 @@ tuw_camera
 #   NOT runtime-verified: that needs a TurtleBot3 with an OpenCR board. If something is wrong it will
 #   be in the index mapping of collect_commands(), which is the part copied from the removed
 #   export_command_interfaces() rather than derived, because that mapping is not uniform.
+
+# --- UN-SKIPPED 2026-12-26: aruco_markers -------------------------------------------------------
+# The note was right about the cause and wrong about the conclusion. It read: "needs an OpenCV 4.7
+# migration, not a macOS fix -- it would fail the same way on Linux with any OpenCV >= 4.7 ... I
+# started the migration and stopped: it reaches across utils, aruco_markers and the detector, and the
+# upstream rolling branch has not been updated, so the work belongs there." Upstream still has not
+# updated it, and the migration turned out to be bounded: four files, and every change deterministic.
+# Done in idesign0/id_aruco_markers @rolling:
+#   opencv2/aruco.hpp, opencv2/aruco/dictionary.hpp -> opencv2/objdetect/aruco_{detector,dictionary}.hpp
+#   PREDEFINED_DICTIONARY_NAME -> PredefinedDictionaryType
+#   cv::Ptr<Dictionary>, cv::Ptr<DetectorParameters> -> value types; create() is gone
+#   free cv::aruco::detectMarkers() -> ArucoDetector::detectMarkers()
+#   cv::aruco::estimatePoseSingleMarkers() -> removed; solvePnP per marker
+# The pose replacement is the one OpenCV's own migration guide prescribes -- solvePnP against the
+# marker's canonical object points in detectMarkers()' corner order, with SOLVEPNP_IPPE_SQUARE, which
+# is the solver meant for four coplanar square points. Note the keg's OpenCV is 5.1, not 4.x, so the
+# target was further along than the note assumed.
+# ONE THING LEFT ALONE ON PURPOSE: camera_distortion_ is still passed to the pose solve even though
+# the image was already undistorted, which is probably an upstream bug (there is an unused zero
+# dist_coeffs beside it). Fixing it would change the poses this node reports, which a port cannot
+# validate, so it is preserved with a comment at the call site.
+#   VERIFIED: builds clean against the installed ros2-kilted keg with Homebrew OpenCV 5.1.0, with no
+#   old-API references left outside comments. NOT runtime-verified -- detection and pose accuracy
+#   need a camera and printed markers.
