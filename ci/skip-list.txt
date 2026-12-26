@@ -1794,16 +1794,17 @@ tuw_camera
 #     pomp_timer_kqueue symbol, pkg-config library dirs and an opencv4/ include prefix.
 # VERIFIED on macOS 15 arm64 against an installed keg: every one of these reports Finished.
 
-# --- UN-SKIPPED 2026-12-25: usb_cam, v4l2_camera ---------------------------------------------
+# --- UN-SKIPPED 2026-12-25: usb_cam, v4l2_camera ------------------------------------------------
 # "V4L2 video (linux/videodev2.h) -- no macOS V4L2" was true and was not a reason these cannot run.
-# ros-commondep/v4l2_compat supplies the UAPI subset they use and implements the syscalls they make
-# against it over libuvc: USB Video Class is the protocol Linux's own uvcvideo driver speaks to these
-# cameras, with V4L2 being the interface it presents on top, so format descriptors, frame intervals
-# and unit controls each have a direct counterpart. See the humble branch for the full account.
-# ros-commondep/uvc_camera is also added: a ROS 2 node written against libuvc directly, with no V4L2
-# anywhere in it, which is the one to prefer for new work.
-# VERIFIED on macOS 15 arm64 against an installed keg: both build and link libv4l2_compat, usb_cam's
-# own tests pass, and v4l2_compat's headless test covers enumeration, the device-absent path, and an
-# unknown ioctl being refused rather than appearing to succeed.
-# NOT VERIFIED: streaming from a real camera -- no machine here or in CI has one. The
-# REQBUFS/QBUF/DQBUF path is the part to distrust first if a user reports trouble.
+# ros-commondep/v4l2_compat provides the UAPI subset they use and implements the syscalls they make
+# against it, over AVFoundation. See the humble branch for the full account.
+#   AVFoundation and NOT libuvc, which this was first built on and which cannot work: libuvc
+#   enumerates a UVC camera on macOS and can never open one, because the system's own UVC driver
+#   claims every video interface. Measured against a Logitech C525: claim_interface returned ACCESS
+#   on interfaces 0-3 and detach_kernel_driver -- the call that makes this work on Linux against
+#   uvcvideo -- returned ACCESS too. AVFoundation also reaches the built-in and Continuity cameras,
+#   which are not USB devices at all.
+# VERIFIED ON REAL HARDWARE: v4l2_compat's test passes 20/20 through the whole lifecycle and returns
+# a 1843200-byte frame at 1280x720; sustained 30.4 fps at 1280x720 UYVY; the v4l2_camera node
+# publishes 1280x720 yuv422_yuy2 on /image_raw. The earlier test only ran with no camera attached,
+# which is exactly how a backend that could never open one passed it.
