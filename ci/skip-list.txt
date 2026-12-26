@@ -336,7 +336,6 @@ psdk_wrapper
 husarion_ugv_hardware_interfaces
 # lidar_situational_graphs: find_package(ndt_omp) -- ndt_omp is not a standalone vendored package
 # in this tree (it only exists embedded inside autoware_ndt_scan_matcher). Skip until vendored.
-lidar_situational_graphs
 
 # === MRPT consolidation (2026-09-04): keep mrpt_ros v2.x (mrpt_lib*), drop mrpt3 v3.x ===
 # mrpt3 (ros-planning/mrpt3, v3.1.3 modules) and mrpt_ros (v2.15.21, mrpt_lib*) both install
@@ -2000,3 +1999,32 @@ mvsim
 #   The earlier test only ever ran with no camera, and that is precisely how a backend that could
 #   never open one passed it: "no camera" and "camera present but unopenable" both surface as a
 #   failed open. The test now reports which case it is in and asserts accordingly.
+
+# --- UN-SKIPPED 2026-12-26: lidar_situational_graphs --------------------------------------------
+# The note said "find_package(ndt_omp) -- ndt_omp is not a standalone vendored package in this tree
+# (it only exists embedded inside autoware_ndt_scan_matcher). Skip until vendored." That was an
+# explicit TODO and it named only the first of four things in the way.
+#   1. ndt_omp: now a submodule, idesign0/id_ndt_omp @tier4/main. tier4's fork rather than koide3's
+#      because koide3's forces -std=c++14 and modern PCL requires 17. Two fixes of our own: the SSE
+#      flags were unconditional ("unsupported option '-msse' for target 'arm64-apple-darwin'") and
+#      are now x86-only, and five files included pcl/filters/boost.h or pcl/registration/boost.h,
+#      which PCL removed in 1.11 -- the keg has 1.15. Those headers also supplied boost/mpl and the
+#      boost::random pieces, so replacing them with shared_ptr alone was not enough.
+#   2. fast_gicp: also missing and also needed. Added as a submodule at koide3/fast_gicp @master,
+#      UNPATCHED -- it builds on arm64 as-is, with BUILD_VGICP_CUDA off by default.
+#   3. g2o: already in BREW_BASE (homebrew-core has it, 20241228) -- nothing to do, and worth
+#      recording that it was checked rather than assumed. libomp IS added, though: ndt_omp's
+#      find_package(OpenMP) is not REQUIRED, so without it the package builds single-threaded and
+#      says nothing, which for a package whose whole point is the "omp" is a quiet loss.
+#   4. The one with teeth: Homebrew's g2o is built WITHOUT SuiteSparse, so it has no csparse and no
+#      cholmod solver, and this package linked both. idesign0/id_lidar_situational_graphs
+#      @feature/ros2 clears those NOTFOUND variables, links g2o_solver_eigen instead, registers the
+#      solver libraries conditionally, and -- the part that would otherwise have failed silently at
+#      RUNTIME rather than at build time -- changes the default g2o_solver_type from lm_var_cholmod
+#      to lm_var. g2o looks the solver up by name at construction and prints "failed to allocate
+#      solver!!" and continues with no algorithm when it was never registered. lm_var is the same
+#      Levenberg-Marquardt variable-block algorithm on g2o's eigen solver, which every g2o ships.
+#   VERIFIED on macOS 15 arm64 against the installed ros2-humble keg: every dependency resolves --
+#   no NOTFOUND, no missing package configuration -- and the single remaining configure error is the
+#   brew-VTK/JsonCpp target-ordering issue that ci/patches/apply_source_patches.sh already fixes in
+#   the keg, and which is unrelated to this package.

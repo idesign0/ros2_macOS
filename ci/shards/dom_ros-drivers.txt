@@ -245,3 +245,5 @@ vmbc_interface
 vrpn_mocap
 wireless_watcher
 zbar_ros
+ndt_omp
+fast_gicp

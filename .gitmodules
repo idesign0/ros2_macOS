@@ -1510,9 +1510,17 @@
 	path = ros-drivers/lidar/dual_laser_merger
 	url = https://github.com/pradyum/dual_laser_merger.git
 	branch = humble
+[submodule "ros-drivers/lidar/ndt_omp"]
+	path = ros-drivers/lidar/ndt_omp
+	url = https://github.com/idesign0/id_ndt_omp.git
+	branch = tier4/main
+[submodule "ros-drivers/lidar/fast_gicp"]
+	path = ros-drivers/lidar/fast_gicp
+	url = https://github.com/koide3/fast_gicp.git
+	branch = master
 [submodule "ros-drivers/lidar/lidar_situational_graphs"]
 	path = ros-drivers/lidar/lidar_situational_graphs
-	url = https://github.com/snt-arg/lidar_situational_graphs.git
+	url = https://github.com/idesign0/id_lidar_situational_graphs.git
 	branch = feature/ros2
 [submodule "ros-drivers/lidar/lsc_ros2_driver"]
 	path = ros-drivers/lidar/lsc_ros2_driver
