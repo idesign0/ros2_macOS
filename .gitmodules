@@ -1380,11 +1380,11 @@
 	branch = ros2-master
 [submodule "ros-drivers/camera/usb_cam"]
 	path = ros-drivers/camera/usb_cam
-	url = https://github.com/ros-drivers/usb_cam.git
+	url = https://github.com/idesign0/id_usb_cam.git
 	branch = main
 [submodule "ros-drivers/camera/v4l2_camera"]
 	path = ros-drivers/camera/v4l2_camera
-	url = https://gitlab.com/boldhearts/ros2_v4l2_camera.git
+	url = https://github.com/idesign0/id_v4l2_camera.git
 	branch = humble
 [submodule "ros-drivers/camera/vimbax_ros2_driver"]
 	path = ros-drivers/camera/vimbax_ros2_driver
