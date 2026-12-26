@@ -1916,3 +1916,24 @@ tuw_camera
 #   find_package(Qt6) consumer dies at configure. ci/patches/apply_source_patches.sh now drops those
 #   two targets; this entry depends on that patch working. If lyrical's next run fails here, check
 #   that patch fired before suspecting the port.
+
+# --- 2026-12-26: python_mrpt -- still skipped, but the recorded reason is now WRONG -------------
+# python_mrpt: THE NANOGUI DIAGNOSIS IS OUT OF DATE. The note above says the build dies on
+# "'nanogui/common.h' file not found" after ~22 min. That wall is gone: idesign0/id_python_mrpt_ros
+# @main (8460fbf2) drops the three nanogui binding sources from pymrpt.sources, which the
+# -DMRPT_BUILD_nanogui=OFF setting had always contradicted. Measured today: the build now reaches
+# 68% and compiles well past where it used to stop.
+#   Note the trap that hid this: every branch's gitlink for python_mrpt_ros was 4111d9df while the
+#   fork head was 8460fbf2. CI builds branch TIPS, so CI already had the fix -- only local
+#   reproductions and this note did not. Gitlinks bumped in this commit.
+# WHAT ACTUALLY BLOCKS IT NOW, measured at 68%:
+#   /opt/homebrew/opt/ros2-<distro>/include/mrpt/maps/logoddscell_traits.h:25,33 declares
+#   "static constexpr std::size_t LOGODDS_LUT_ENTRIES" including only <cstdint>. libstdc++ drags
+#   <cstddef> in with <cstdint> and libc++ does not, so it fails with "no type named 'size_t' in
+#   namespace 'std'". That header is one WE ship: fixed in idesign0/id_mrpt3 @develop (e1384fb), and
+#   the fix reaches consumers when the keg is next built.
+#   Worth seeing: python_mrpt builds its own MRPT from MRPT/mrpt.git, yet compiles against the KEG's
+#   mrpt headers, which shadow it. That is the two-distribution problem the MRPT note describes, and
+#   it is why fixing the keg's copy is what matters here.
+# Kept skipped because it has not been seen to COMPLETE -- two walls down, no finish line yet. The
+# next attempt should start from 68%, not from scratch.
