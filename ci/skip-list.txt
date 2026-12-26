@@ -872,7 +872,6 @@ rcl_logging_journal
 # is a real driver refactor onto InterfaceDescription, which cannot be validated without the
 # hardware. Skipped here with that reason rather than left as a recurring red; report upstream
 # and drop the entries when each project migrates.
-dynamixel_hardware
 turtlebot3_manipulation_hardware
 
 # --- aerial shard, run 49231294443 (2026-12-15) -------------------------------------------
@@ -1831,3 +1830,25 @@ tuw_camera
 #     in the repository, so that one has not migrated.
 #   turtlebot3_manipulation_hardware -- inconclusive: a code search of idesign0/id_turtlebot3_manipulation
 #     returns neither the new API nor the old value_ptr_vec, so nothing was confirmed either way.
+
+# --- UN-SKIPPED 2026-12-26: dynamixel_hardware --------------------------------------------------
+# Skipped as part of the removed-ros2_control-handle-API group, and that diagnosis was wrong for this
+# one. Upstream had ALREADY migrated: dynamixel_hardware/compat.hpp gates on
+# HARDWARE_INTERFACE_VERSION_GTE and dynamixel_hardware.cpp takes
+# HardwareComponentInterfaceParams. An earlier re-check reported it unmigrated because a GitHub code
+# search for that symbol returned zero hits in the repository -- the search was simply wrong, and
+# reading the source settled it. Code search is not evidence of absence.
+# What actually blocked it is unrelated to ros2_control: dynamixel_workbench_toolbox ships in two
+# shapes, and the one in these kegs is the old ament_cmake_export_libraries style with no namespaced
+# target, while upstream dynamixel_hardware links
+# dynamixel_workbench_toolbox::dynamixel_workbench_toolbox unconditionally:
+#   CMake Error: Target "dynamixel_hardware" links to:
+#     dynamixel_workbench_toolbox::dynamixel_workbench_toolbox  but the target was not found.
+# idesign0/id_dynamixel_hardware accepts either spelling and adds the include dirs the old-style
+# package carries on no target.
+#   VERIFIED by building against the installed ros2-kilted keg, whose hardware_interface is 5.21.0 --
+#   past every gate in compat.hpp, so the NEW API paths are the ones that compiled, which is what
+#   makes this evidence for Rolling and not just for Kilted. Fails at configure before the change,
+#   Finished after it.
+# The same fork now backs jazzy and kilted too: both track a dynamixel_hardware branch carrying the
+# same unconditional link, and CI builds branch tips, so both were exposed to it.
