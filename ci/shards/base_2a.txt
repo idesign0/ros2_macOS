@@ -259,3 +259,11 @@ ament_nodl
 generate_parameter_library_py
 generate_parameter_library_runtime_cpp
 generate_parameter_library_runtime_py
+
+# avf_camera -- the AVFoundation camera node. It must sit in the same base layer as rclcpp,
+# image_transport and camera_info_manager, not earlier: base-1 -> base-2a -> base-2b run in
+# sequence, and listed in base_1 it failed in under a second with "Failed to find
+# .../rclcpp/package.sh" because those packages did not exist yet. Within one layer colcon
+# orders by the declared dependencies, so being listed alongside them is enough.
+# v4l2_compat stays in the earliest layer: plain C and Objective-C, no ROS dependencies.
+avf_camera

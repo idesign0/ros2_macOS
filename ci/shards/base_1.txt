@@ -264,7 +264,6 @@ paho_mqtt_vendor
 libiio_vendor
 openni2_vendor
 v4l2_compat
-avf_camera
 
 # tinyxml_vendor -- in base, not in a domain shard. menge_vendor (dom_fleet) needs TinyXML 1, and
 # resolves it with find_package(tinyxml_vendor) + find_library before falling back to pkg-config.
