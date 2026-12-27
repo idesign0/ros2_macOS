@@ -142,7 +142,10 @@ ros_gz_sim
 ros_testing
 rosbag2_storage_mcap
 rosbag2_storage_sqlite3
-rqt_image_view
+# rqt_image_view is NOT built here. It needs qt_gui_cpp and rqt_gui_cpp, which build in the
+# dom_ros-visualization shard, long after base_b. Listed here it failed every run in 0.2s with
+# "Failed to find .../qt_gui_cpp/package.sh" while the very same package built fine in that shard
+# later in the run -- a duplicate listing reporting a failure for a package that does build.
 rqt_msg
 rqt_reconfigure
 rqt_topic
@@ -286,3 +289,10 @@ ros2nodl
 nodl
 nodl_generator_cpp
 nodl_generator_py
+
+# avf_camera -- the AVFoundation camera node. It belongs in base_b, not base_a: it needs rclcpp,
+# image_transport and camera_info_manager, and all three are built in base_b. Listed in base_a it
+# failed in 0.6s every run with "Failed to find .../rclcpp/package.sh", because base_a runs first
+# and those packages did not exist yet. v4l2_compat stays in base_a: it is plain C/Objective-C with
+# no ROS dependencies, and the domain packages that use it need it early.
+avf_camera

@@ -2,6 +2,13 @@
 # `colcon list --topological-order` (authoritative dep resolution). Prefix = deps.
 # websocketpp (id_websocketpp: 0.8.2 + Boost 1.87 port; Homebrew disabled its formula) -- header-only,
 # here so it is installed before every domain (rmf_websocket in dom_fleet needs it).
+# mrpt_v2_names -- installs the MRPT 2 dash-spelled CMake config names (mrpt-maps, mrpt-obs, ...)
+# as shims over the MRPT 3 underscore packages. Here, like websocketpp above, so every domain sees
+# it: the consumers that need it (mola_*, plansys2_tools, kitti_metrics_eval, mrpt_libros_bridge)
+# do not declare a dependency colcon can order on, because the name they ask for is not a package
+# in this workspace. Building it in base is what makes the ordering moot.
+mrpt_v2_names
+
 websocketpp
 ament_lint
 ament_package
@@ -289,4 +296,3 @@ libserial_vendor
 paho_mqtt_vendor
 openni2_vendor
 v4l2_compat
-avf_camera

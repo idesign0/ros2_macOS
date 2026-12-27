@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>mrpt_v2_names</name>
+  <version>0.1.0</version>
+  <description>
+    Installs the MRPT 2 dash-spelled CMake config names (mrpt-maps, mrpt-obs, ...) as thin shims
+    over the MRPT 3 underscore packages (mrpt_maps, mrpt_obs, ...). MRPT 3 renamed its CMake
+    projects but kept the mrpt:: target namespace, so consumers still written against the old
+    find_package spelling fail at configure while the library they want is installed and its target
+    is present. Each shim only finds the real package; nothing is redefined and no version is faked.
+    Delete this once the consumers have been migrated upstream.
+  </description>
+  <maintainer email="dhruvpatel2991998@gmail.com">Dhruv Patel</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
