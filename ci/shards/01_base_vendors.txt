@@ -1,3 +1,4 @@
+avf_camera
 clips_vendor
 console_bridge_vendor
 foonathan_memory_vendor
@@ -23,12 +24,15 @@ gz_utils_vendor
 libcaer_vendor
 libcurl_vendor
 liblz4_vendor
+libserial_vendor
 libyaml_vendor
 mcap_vendor
 mimick_vendor
 mujoco_vendor
+openni2_vendor
 orocos_kdl_vendor
 osqp_vendor
+paho_mqtt_vendor
 pybind11_vendor
 python_orocos_kdl_vendor
 rviz_assimp_vendor
@@ -39,12 +43,9 @@ spdlog_vendor
 sqlite3_vendor
 tango_icons_vendor
 tinyxml2_vendor
+tinyxml_vendor
 uncrustify_vendor
+v4l2_compat
 yaml_cpp_vendor
 zenoh_cpp_vendor
 zstd_vendor
-libserial_vendor
-paho_mqtt_vendor
-openni2_vendor
-v4l2_compat
-avf_camera

@@ -296,3 +296,13 @@ libserial_vendor
 paho_mqtt_vendor
 openni2_vendor
 v4l2_compat
+
+# tinyxml_vendor -- in base, not in a domain shard. menge_vendor (dom_fleet) needs TinyXML 1, and
+# resolves it with find_package(tinyxml_vendor) + find_library before falling back to pkg-config.
+# With tinyxml_vendor built in dom_ros2 instead, dom_fleet cannot see it: the find_library misses,
+# the fallback runs, and pkg-config has nothing either -- homebrew-core DELETED the tinyxml formula,
+# so no runner has tinyxml.pc. That is the failure in run 51955712418:
+#   CMake Error at FindPkgConfig.cmake: The following required packages were not found: - tinyxml
+# jazzy and humble already keep tinyxml_vendor in base and menge_vendor builds there; this matches
+# them. Base also serves any other consumer, which a single domain shard cannot.
+tinyxml_vendor

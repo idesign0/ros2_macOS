@@ -10,3 +10,10 @@
 # Nothing is listed yet: the 16 mismatches this reports on kilted have not been reviewed one by one,
 # and listing them now would record "unreviewed" as "intentional". They are the backlog, not
 # exceptions.
+
+# ros-drivers/crowd/menge_vendor -- lyrical tracks id_menge_vendor@master on purpose, not the
+# fork's own `lyrical` branch. master carries the find-tinyxml-by-path fix (b443fb4, 2026-12-17)
+# and the distro-named branches did not; following the audit's suggestion there would have
+# reintroduced the pkg-config failure. The two stale branches have since been brought into line
+# (86f3ea8, dc4217d), so this is now a preference rather than a requirement -- kept as a record of
+# why, and as the first worked example of what belongs in this file.

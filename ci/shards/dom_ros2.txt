@@ -157,7 +157,6 @@ test_tracetools_launch
 tf2_bullet
 tf2_tools
 tile_map
-tinyxml_vendor
 tlsf_cpp
 topic_monitor
 topic_statistics_demo
