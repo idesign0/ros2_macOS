@@ -135,7 +135,13 @@ static void frame_arrived(const void *data, size_t bytes, void *user)
   memcpy(slot->data, data, bytes);
   slot->bytesused = bytes;
   slot->sequence = d->sequence++;
-  gettimeofday(&slot->timestamp, NULL);
+  /* CLOCK_MONOTONIC, not gettimeofday: DQBUF reports V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC below, and
+   * a consumer that sees that flag is entitled to assume the stamp never jumps. uvcvideo stamps
+   * from the monotonic clock for the same reason. */
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  slot->timestamp.tv_sec = ts.tv_sec;
+  slot->timestamp.tv_usec = (suseconds_t)(ts.tv_nsec / 1000);
   slot->ready = 1;
 
   pthread_cond_signal(&d->frame_ready);
@@ -455,7 +461,8 @@ int v4l2c_ioctl(int fd, unsigned long request, ...)
     b->timestamp = got->timestamp;
     b->sequence = got->sequence;
     b->field = V4L2_FIELD_NONE;
-    b->flags = V4L2_BUF_FLAG_MAPPED | V4L2_BUF_FLAG_DONE;
+    b->flags = V4L2_BUF_FLAG_MAPPED | V4L2_BUF_FLAG_DONE |
+               V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
     b->memory = V4L2_MEMORY_MMAP;
     b->type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     b->length = (uint32_t)got->capacity;
