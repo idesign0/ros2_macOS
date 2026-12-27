@@ -780,58 +780,21 @@ if [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ] && ! grep -q 'Wno-macro-redefined' 
   echo "  lely_core_libraries: configure CFLAGS+CXXFLAGS (macro-redefined/keyword/fcommon + unterminated-string-initialization off) + CPPFLAGS -DLELY_HAVE_UCHAR_H=0 -DLELY_HAVE_TIMESPEC=1 -DLELY_HAVE_THREADS_H=0 -DLELY_HAVE_PTHREAD_H=1. TIMESPEC: lely/libc/time.h only sets LELY_HAVE_TIMESPEC via __STDC_VERSION__/_POSIX_C_SOURCE/_TIMESPEC_DEFINED, none of which hold for the C++ coapp TUs on macOS, so it redefined 'struct timespec' (hard error) + CLOCK_* macros; forcing =1 (honoured via #if !LELY_HAVE_TIMESPEC) suppresses the fallback. The feature -D's move to CPPFLAGS so BOTH C and the C++ coapp files (device.cpp etc.) see them; CXXFLAGS mirrors CFLAGS so the CLOCK_* -Wmacro-redefined does not -Werror in C++."
 fi
 
-# --- Lane 6: lely_core_libraries's vendored libc/sys/types.h only treats
-#     _POSIX_C_SOURCE/__MINGW32__/__NEWLIB__ as "has a real <sys/types.h>"; on
-#     macOS none of those are defined, so it falls back to `typedef int
-#     clockid_t;`, which conflicts with Apple SDK <time.h>'s `enum clockid_t`
-#     (Xcode 26.6 / macOS 26) -> "typedef redefinition with different types".
-#     Drop a patch file + wire it into the ExternalProject's UPDATE_COMMAND,
-#     matching this package's existing git-apply patch mechanism. ---
-d="$(_pkg_dir lely_core_libraries)"
-if [ -n "$d" ] && [ -f "$d/CMakeLists.txt" ] && ! grep -q '0099-macos-clockid_t.patch' "$d/CMakeLists.txt"; then
-  mkdir -p "$d/patches"
-  cat > "$d/patches/0099-macos-clockid_t.patch" <<'PATCHEOF'
-From 0000000000000000000000000000000000000099 Mon Sep 17 00:00:00 2001
-From: Build Fix <noreply@example.com>
-Date: Sat, 15 Aug 2026 00:00:00 +0000
-Subject: [PATCH] Fix macOS clockid_t redefinition
-
-LELY_HAVE_SYS_TYPES_H only recognizes _POSIX_C_SOURCE, __MINGW32__ and
-__NEWLIB__ as "the platform provides a real <sys/types.h>". On macOS
-none of those are defined in this build (no -D_POSIX_C_SOURCE), so
-lely falls back to its own `typedef int clockid_t;` shim. But Apple's
-SDK <time.h> (pulled in separately by lely/libc/time.h) already
-declares `clockid_t` as `enum clockid_t` (Xcode 26.6 / macOS 26 SDK),
-so the two declarations conflict:
-
-  error: typedef redefinition with different types
-  ('enum clockid_t' vs 'int')
-
-macOS has a real, POSIX-conformant <sys/types.h> (with clockid_t and
-ssize_t), so treat __APPLE__ the same as the existing __MINGW32__ /
-__NEWLIB__ platform cases and use the system header instead of the
-shim.
----
- include/lely/libc/sys/types.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/lely/libc/sys/types.h b/include/lely/libc/sys/types.h
-index 9c4dd70d..5802fb39 100644
---- a/include/lely/libc/sys/types.h
-+++ b/include/lely/libc/sys/types.h
-@@ -26,7 +26,7 @@
- #include <lely/features.h>
-
- #ifndef LELY_HAVE_SYS_TYPES_H
--#if defined(_POSIX_C_SOURCE) || defined(__MINGW32__) || defined(__NEWLIB__)
-+#if defined(_POSIX_C_SOURCE) || defined(__MINGW32__) || defined(__NEWLIB__) || defined(__APPLE__)
- #define LELY_HAVE_SYS_TYPES_H 1
- #endif
- #endif
-PATCHEOF
-  perl -0pi -e 's{(\n[ \t]*#CONFIGURE step execute autoreconf and configure)}{\n  COMMAND git apply --whitespace=fix --reject \$\{CMAKE_CURRENT_SOURCE_DIR\}/patches/0099-macos-clockid_t.patch$1}' "$d/CMakeLists.txt"
-  echo "  lely_core_libraries: added 0099-macos-clockid_t.patch to UPDATE_COMMAND"
-fi
+# --- Lane 6: the macOS clockid_t fix for lely-core USED to be injected here as
+#     0099-macos-clockid_t.patch. It is not needed any more and must not come back: the change
+#     now lives in the source itself. ros2_canopen builds lely-core from our own fork,
+#     idesign0/id_lely_core at tag v2.3.5-macos, and that tag already reads
+#
+#       #if defined(_POSIX_C_SOURCE) || defined(__MINGW32__) || defined(__NEWLIB__) || defined(__APPLE__)
+#
+#     Re-applying it on top is what broke the build: git apply found the change already present,
+#     rejected the only hunk, and the ExternalProject patch step failed the whole package.
+#
+#       error: patch failed: include/lely/libc/sys/types.h:26
+#       Applying patch include/lely/libc/sys/types.h with 1 reject...
+#
+#     Verified by cloning id_lely_core at v2.3.5-macos and running git apply --check: the patch
+#     does not apply, because the thing it adds is there. ---
 
 # --- Lane 6: lely_core_libraries's src/*/Makefile.am append -Wl,--as-needed to
 #     EVERY library's LDFLAGS unconditionally. That flag is GNU-ld-only; Apple's
