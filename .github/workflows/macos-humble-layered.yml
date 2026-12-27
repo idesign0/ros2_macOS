@@ -1305,6 +1305,31 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.CATS_DEPLOY_TOKEN }}
     steps:
+      # The dispatch below starts a SEPARATE workflow run, which competes for the same small macOS
+      # runner pool as this build. Firing it the moment `package` finishes is a race this chain kept
+      # losing: GitHub had not yet released the slot, the smoke run's own package job waited for a
+      # runner, and it was cancelled at exactly 15 minutes having executed no steps at all
+      # (run 52112764750: started 13:04:30, completed 13:19:30, runner empty). publish and overlay
+      # then skipped, so a fully green build released nothing and the tap stayed on 26.12.10.29.
+      # This job runs on ubuntu-latest, so waiting here costs the macOS pool nothing.
+      - name: Wait for this build's macOS jobs to release their runners
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            busy=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --paginate \
+                     --jq '[.jobs[] | select(.name != "release")
+                            | select(.status == "in_progress" or .status == "queued")] | length')
+            if [ "$busy" -eq 0 ]; then
+              echo "all other jobs of this run have finished"
+              break
+            fi
+            echo "waiting: $busy job(s) of this run still hold runners (check $i/60)"
+            sleep 30
+          done
+          # A short settle after the last job reports complete: the runner is returned to the pool
+          # slightly after the API marks the job finished, and the whole point here is not to ask
+          # for a slot before one exists.
+          sleep 60
       - name: Start package-smoke-humble.yml (publish + promote) on this build
         run: |
           set -euo pipefail
