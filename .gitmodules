@@ -2477,7 +2477,7 @@
 [submodule "ros-drivers/camera/v4l2_camera"]
 	path = ros-drivers/camera/v4l2_camera
 	url = https://github.com/idesign0/id_v4l2_camera.git
-	branch = rolling
+	branch = jazzy
 [submodule "ros2_control/vector_pursuit_controller"]
 	path = ros2_control/vector_pursuit_controller
 	url = https://github.com/blackcoffeerobotics/vector_pursuit_controller.git
