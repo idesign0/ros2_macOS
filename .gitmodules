@@ -2081,7 +2081,7 @@
 [submodule "ros-drivers/camera/v4l2_camera"]
 	path = ros-drivers/camera/v4l2_camera
 	url = https://github.com/idesign0/id_v4l2_camera.git
-	branch = rolling
+	branch = kilted
 [submodule "ros-drivers/lidar/velodyne"]
 	path = ros-drivers/lidar/velodyne
 	url = https://github.com/ros-drivers/velodyne.git
