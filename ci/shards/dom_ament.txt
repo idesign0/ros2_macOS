@@ -28,3 +28,8 @@ nodl_tutorial_services_without_blocking
 test_ament_nodl
 test_nodl_generators
 test_nodl_generators_downstream
+
+# Cross-shard dependency, added after run 51955712418: nodl_tutorial_basics and
+# nodl_tutorial_dummy_robot build-depend on demo_nodes_cpp, which lives in dom_ros2. Both failed
+# with "Failed to find .../demo_nodes_cpp/package.sh" while demo_nodes_cpp built fine there.
+demo_nodes_cpp
