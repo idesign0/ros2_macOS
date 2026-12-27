@@ -241,3 +241,10 @@ ecl_time
 ecl_type_traits
 ecl_utilities
 quaternion_operation
+
+# Cross-shard dependencies. colcon --packages-select does not build dependencies, and domain
+# shards run in parallel seeing only base plus their own list, so a provider that lives only in
+# another domain shard is simply absent here.
+# rtabmap and plansys2_tools need the rqt C++ bindings (dom_ros-visualization).
+qt_gui_cpp
+rqt_gui_cpp

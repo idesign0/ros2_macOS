@@ -247,3 +247,45 @@ wireless_watcher
 zbar_ros
 ndt_omp
 fast_gicp
+
+# Cross-shard dependencies. colcon --packages-select does not build dependencies, and domain
+# shards run in parallel seeing only base plus their own list, so a provider that lives only in
+# another domain shard is simply absent here.
+# kobuki_core and kobuki_velocity_smoother need the ecl_* family (dom_ros-planning); metavision_driver needs openeb_vendor (dom_ros-perception).
+ecl_build
+ecl_license
+ecl_tools
+ecl_config
+ecl_console
+ecl_converters_lite
+ecl_errors
+ecl_io
+ecl_sigslots_lite
+ecl_time_lite
+ecl_lite
+ecl_command_line
+ecl_concepts
+ecl_containers
+ecl_converters
+ecl_core
+ecl_core_apps
+ecl_devices
+ecl_eigen
+ecl_exceptions
+ecl_filesystem
+ecl_formatters
+ecl_geometry
+ecl_ipc
+ecl_linear_algebra
+ecl_manipulators
+ecl_math
+ecl_mobile_robot
+ecl_mpl
+ecl_sigslots
+ecl_statistics
+ecl_streams
+ecl_threads
+ecl_time
+ecl_type_traits
+ecl_utilities
+openeb_vendor
