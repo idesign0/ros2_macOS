@@ -1128,6 +1128,24 @@ jobs:
               cp -p "$_r" "summaries/crash_$(basename "$_r")" 2>/dev/null || true
             done
           done
+          # Collect the logs of NESTED builds -- ExternalProject stamp logs and vcpkg's manifest
+          # install log. colcon only ever shows the outer failure for these, which is useless on its
+          # own: novatel_oem7_driver reports "Command failed: 2 ... See also <logfile>" and depthai
+          # reports "vcpkg install failed. See logs for more information: <logfile>", and neither
+          # logfile leaves the runner, so the actual compiler error is unobtainable after the fact.
+          # Scoped to packages that actually failed, and to non-empty files, so a green shard uploads
+          # nothing.
+          for _l in $(grep -E 'Failed +<<<' "build_${{ matrix.shard }}.log" 2>/dev/null \
+                      | sed -E 's/.*<<< ([^ ]+).*/\1/' | sort -u); do
+            [ -d "build/$_l" ] || continue
+            find "build/$_l" \
+                 \( -name '*-build-err.log'     -o -name '*-configure-err.log' \
+                 -o -name '*-install-err.log'   -o -name '*-download-err.log' \
+                 -o -name 'vcpkg-manifest-install.log' \) -size +0 2>/dev/null | head -20 |
+            while read -r _f; do
+              cp -p "$_f" "summaries/nested_${_l}_$(basename "$_f")" 2>/dev/null || true
+            done
+          done
           ls -1 summaries
           # Diagnostic: capture the compile database of every failed package (small JSON) so
           # include-path / flag issues that the non-verbose make log hides (e.g. cartographer_rviz's
