@@ -29,3 +29,12 @@ test_ros_gz_bridge
 turtlebot3_fake_node
 turtlebot3_gazebo
 turtlebot3_simulations
+
+# Cross-shard dependencies, added after run 51955712418.
+# ros_gz needs the rqt C++ bindings, which are built in dom_ros-visualization. Domain shards run in
+# parallel and see only base plus their own list, so ros_gz failed here with "Failed to find
+# qt_gui_cpp/package.sh" while that package built fine in the other shard.
+# colcon --packages-select does not build dependencies, so a dependency that lives only in
+# another shard is simply absent here.
+qt_gui_cpp
+rqt_gui_cpp

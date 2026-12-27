@@ -32,3 +32,9 @@ nmea_hardware_interface
 onnxruntime_vendor
 rqt_controller_manager
 rqt_joint_trajectory_controller
+
+# Cross-shard dependencies, added after run 51955712418.
+# nmea_hardware_interface needs quaternion_operation, built in dom_ros-planning.
+# colcon --packages-select does not build dependencies, so a dependency that lives only in
+# another shard is simply absent here.
+quaternion_operation

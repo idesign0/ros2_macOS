@@ -348,3 +348,14 @@ turtlebot3_teleop
 undo_path_global_planner
 xtensor
 xtl
+
+# Cross-shard dependencies, added after run 51955712418.
+# rtabmap and plansys2_tools need the rqt C++ bindings (built in dom_ros-visualization).
+# mrpt_libapps_cli and mrpt_libapps_gui were in NO shard at all, so they were never built anywhere;
+# mrpt_apps_cli, mrpt_apps_gui, mrpt_examples_cpp and mola_input_ouster all failed waiting for them.
+# colcon --packages-select does not build dependencies, so a dependency that lives only in
+# another shard is simply absent here.
+qt_gui_cpp
+rqt_gui_cpp
+mrpt_libapps_cli
+mrpt_libapps_gui

@@ -163,3 +163,47 @@ zbar_ros
 zbar_ros_interfaces
 zed_msgs
 rplidar_driver
+
+# Cross-shard dependencies, added after run 51955712418.
+# kobuki_core and kobuki_velocity_smoother need the whole ecl_* family, and metavision_driver needs
+# openeb_vendor. ecl_* is built in dom_ros-planning and openeb_vendor in dom_ros-perception, neither
+# visible from here.
+# colcon --packages-select does not build dependencies, so a dependency that lives only in
+# another shard is simply absent here.
+ecl_build
+ecl_command_line
+ecl_concepts
+ecl_config
+ecl_console
+ecl_containers
+ecl_converters
+ecl_converters_lite
+ecl_core
+ecl_core_apps
+ecl_devices
+ecl_eigen
+ecl_errors
+ecl_exceptions
+ecl_filesystem
+ecl_formatters
+ecl_geometry
+ecl_io
+ecl_ipc
+ecl_license
+ecl_linear_algebra
+ecl_lite
+ecl_manipulators
+ecl_math
+ecl_mobile_robot
+ecl_mpl
+ecl_sigslots
+ecl_sigslots_lite
+ecl_statistics
+ecl_streams
+ecl_threads
+ecl_time
+ecl_time_lite
+ecl_tools
+ecl_type_traits
+ecl_utilities
+openeb_vendor

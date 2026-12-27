@@ -88,3 +88,9 @@ rqt_gui_cpp
 rqt_image_view
 ros_image_to_qimage
 rqt_image_overlay_layer
+
+# Cross-shard dependencies, added after run 51955712418.
+# foxglove_compressed_video_transport needs ffmpeg_encoder_decoder, built in dom_ros-perception.
+# colcon --packages-select does not build dependencies, so a dependency that lives only in
+# another shard is simply absent here.
+ffmpeg_encoder_decoder
