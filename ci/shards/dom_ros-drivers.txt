@@ -281,3 +281,45 @@ phidgets_temperature
 libbno055_linux
 kobuki_core
 kobuki_velocity_smoother
+
+# Cross-shard dependencies. colcon --packages-select does not build dependencies, and domain
+# shards run in parallel seeing only base plus their own list, so a provider that lives only in
+# another domain shard is simply absent here.
+# kobuki_core and kobuki_velocity_smoother need the ecl_* family (dom_ros-planning); metavision_driver needs openeb_vendor (dom_ros-perception).
+ecl_build
+ecl_command_line
+ecl_concepts
+ecl_config
+ecl_console
+ecl_containers
+ecl_converters
+ecl_converters_lite
+ecl_core
+ecl_core_apps
+ecl_devices
+ecl_eigen
+ecl_errors
+ecl_exceptions
+ecl_filesystem
+ecl_formatters
+ecl_geometry
+ecl_io
+ecl_ipc
+ecl_license
+ecl_linear_algebra
+ecl_lite
+ecl_manipulators
+ecl_math
+ecl_mobile_robot
+ecl_mpl
+ecl_sigslots
+ecl_sigslots_lite
+ecl_statistics
+ecl_streams
+ecl_threads
+ecl_time
+ecl_time_lite
+ecl_tools
+ecl_type_traits
+ecl_utilities
+openeb_vendor
