@@ -47,3 +47,9 @@ nodl_tutorial_services_without_blocking
 test_ament_nodl
 test_nodl_generators
 test_nodl_generators_downstream
+
+# Cross-shard dependencies. colcon --packages-select does not build dependencies, and domain
+# shards run in parallel seeing only base plus their own list, so a provider that lives only in
+# another domain shard is simply absent here.
+# nodl_tutorial_basics and nodl_tutorial_dummy_robot build-depend on demo_nodes_cpp (dom_ros2).
+demo_nodes_cpp
