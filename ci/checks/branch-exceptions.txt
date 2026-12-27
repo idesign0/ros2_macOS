@@ -1,0 +1,12 @@
+# Submodule paths that audit_submodule_branches.py should NOT report, with the reason.
+#
+# A submodule tracking something other than this distro's branch is often correct -- a fork branch
+# carrying our own fix, or a repository whose `main` really is the right thing to build. The audit
+# cannot tell those from an accident, so the rule is simply that a mismatch must be a decision
+# somebody wrote down here rather than something nobody noticed.
+#
+# One path per line, exactly as it appears in .gitmodules. Say WHY.
+#
+# Nothing is listed yet: the 16 mismatches this reports on kilted have not been reviewed one by one,
+# and listing them now would record "unreviewed" as "intentional". They are the backlog, not
+# exceptions.
