@@ -1004,8 +1004,8 @@
 	branch = kilted
 [submodule "ros-drivers/lidar/dual_laser_merger"]
 	path = ros-drivers/lidar/dual_laser_merger
-	url = https://github.com/pradyum/dual_laser_merger.git
-	branch = rolling
+	url = https://github.com/idesign0/id_dual_laser_merger.git
+	branch = kilted
 [submodule "ros-drivers/arm/dynamixel_hardware"]
 	path = ros-drivers/arm/dynamixel_hardware
 	url = https://github.com/idesign0/id_dynamixel_hardware.git
