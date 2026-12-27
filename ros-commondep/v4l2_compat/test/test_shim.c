@@ -35,7 +35,15 @@ int main(void)
 
   int missing = v4l2c_open("/dev/video99", O_RDWR);
   check(missing < 0, "a camera index that does not exist fails");
-  check(errno == ENOENT, "and reports ENOENT, as a missing /dev/videoN does on Linux");
+  /* ENOENT normally, but EACCES when this process has no camera permission: the backend checks
+   * authorization before it enumerates, because without permission there is no device list to index
+   * into and "no such camera" cannot honestly be distinguished from "not allowed to look". Both are
+   * correct answers, and a CI runner -- where authorization is never granted -- only ever sees the
+   * second, so asserting ENOENT alone fails there for the wrong reason. */
+  check(errno == ENOENT || errno == EACCES,
+        errno == EACCES
+          ? "and reports EACCES, because camera permission is denied for this process"
+          : "and reports ENOENT, as a missing /dev/videoN does on Linux");
 
   int cam = v4l2c_open("/dev/video0", O_RDWR);
   if (cam < 0) {

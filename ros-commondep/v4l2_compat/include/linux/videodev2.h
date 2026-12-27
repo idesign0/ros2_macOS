@@ -230,6 +230,14 @@ struct v4l2_buffer {
 #define V4L2_BUF_FLAG_MAPPED    0x00000001
 #define V4L2_BUF_FLAG_QUEUED    0x00000002
 #define V4L2_BUF_FLAG_DONE      0x00000004
+/* Which clock a buffer's timestamp came from. v4l2_camera reads these to decide whether it may
+ * treat the timestamp as a monotonic clock, so the values are the real UAPI ones and the shim
+ * reports honestly: frames are stamped from CLOCK_MONOTONIC, which is what uvcvideo does, so
+ * MONOTONIC is set rather than UNKNOWN. */
+#define V4L2_BUF_FLAG_TIMESTAMP_MASK      0x0000e000
+#define V4L2_BUF_FLAG_TIMESTAMP_UNKNOWN   0x00000000
+#define V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC 0x00002000
+#define V4L2_BUF_FLAG_TIMESTAMP_COPY      0x00004000
 
 struct v4l2_rect { int32_t left; int32_t top; uint32_t width; uint32_t height; };
 
