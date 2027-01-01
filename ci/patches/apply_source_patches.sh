@@ -3412,3 +3412,41 @@ elif [ -n "$_f" ] && grep -q 'target_link_libraries(ParsePDDL[^)]*${FLEX_LIBRARI
     && echo "  popf: dropped \${FLEX_LIBRARIES} from the ParsePDDL link (${_f#$ROOT/})" \
     || echo "::error::popf: the FLEX_LIBRARIES removal did not apply (${_f#$ROOT/})"
 fi
+
+# --- MRPT 3: consumers still use the MRPT 2 package and target spelling. ---
+#       pose_cov_ops: CMake Error at CMakeLists.txt:70 (find_package): Could not find a package
+#       configuration file provided by "mrpt-poses"
+#     We ship MRPT 3 (confirmed in the install tree of run 52956694502: libmrpt_poses.3.8.0.dylib,
+#     include/mrpt/poses/, and the v2 monolithic mrpt_lib* set is skip-listed). MRPT 3 renamed
+#     BOTH halves of the contract, and a consumer written for 2.x gets neither:
+#         package   mrpt-poses      ->  mrpt_poses     (lib/mrpt_poses/cmake/mrpt_poses-config.cmake)
+#         target    mrpt::poses     ->  mrpt::mrpt_poses
+#     Both verified by reading the installed files: all 32 component configs live at
+#     lib/mrpt_<comp>/cmake/mrpt_<comp>-config.cmake and every one of them does
+#     `add_library(mrpt::mrpt_<comp> ...)` in its -targets.cmake. (The earlier read of this that
+#     concluded "no MRPT config is installed" was searching the hyphen spelling and missed them.)
+#     The component list is explicit, NOT a `mrpt-*` glob: mrpt-ros2bridge is a real package that
+#     keeps its hyphen -- it installs lib/cmake/mrpt-ros2bridge/mrpt-ros2bridge-config.cmake --
+#     and a glob would rename it into something that does not exist.
+#  UPSTREAM: these are unported consumers, not an MRPT bug; MRPT 3 renamed deliberately. Each
+#     needs its own one-line PR. None is macOS-specific.
+_MRPT3_COMPONENTS="bayes comms config containers core expr graphs graphslam gui hwdrivers img imgui io kinematics maps math nav obs opengl poses random rtti serialization slam system tfest topography typemeta viz"
+_mrpt_n=0
+while IFS= read -r _f; do
+  [ -f "$_f" ] || continue
+  grep -q 'ci-mrpt3-names' "$_f" && continue
+  _before=$(cksum < "$_f")
+  for _c in $_MRPT3_COMPONENTS; do
+    # package name: mrpt-<comp> -> mrpt_<comp>  (find_package, find_dependency, package.xml depends)
+    perl -0pi -e "s~\\bmrpt-${_c}\\b~mrpt_${_c}~g" "$_f"
+    # target name: mrpt::<comp> -> mrpt::mrpt_<comp>, but never mrpt::mrpt_<comp> again
+    perl -0pi -e "s~\\bmrpt::(?!mrpt_)${_c}\\b~mrpt::mrpt_${_c}~g" "$_f"
+  done
+  if [ "$(cksum < "$_f")" != "$_before" ]; then
+    _mrpt_n=$((_mrpt_n+1))
+    printf '\n# ci-mrpt3-names: MRPT 3 renamed the packages mrpt-<c> -> mrpt_<c> and the targets\n# mrpt::<c> -> mrpt::mrpt_<c>; rewritten from the 2.x spelling.\n' >> "$_f"
+  fi
+done <<EOF
+$(_rgrep -rlE 'mrpt-(bayes|comms|config|containers|core|expr|graphs|graphslam|gui|hwdrivers|img|imgui|io|kinematics|maps|math|nav|obs|opengl|poses|random|rtti|serialization|slam|system|tfest|topography|typemeta|viz)\b|mrpt::(bayes|comms|config|containers|core|expr|graphs|graphslam|gui|hwdrivers|img|imgui|io|kinematics|maps|math|nav|obs|opengl|poses|random|rtti|serialization|slam|system|tfest|topography|typemeta|viz)\b' "$ROOT" --include='CMakeLists.txt' --include='*.cmake' --include='package.xml' 2>/dev/null || true)
+EOF
+[ "$_mrpt_n" -gt 0 ] && echo "  MRPT 3: rewrote the 2.x package/target names in $_mrpt_n file(s)"
