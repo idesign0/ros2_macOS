@@ -428,6 +428,32 @@ jobs:
               -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee retry_basea.log
           fi
           echo "== summary =="; grep -E 'Summary:|packages? failed' build_basea.log || true
+      # ci-abort-guard: a shard that builds NOTHING must not pass. Lyrical run 52956694502
+      # lost the entire ros-tooling shard because two submodules registered the same repo, so
+      # colcon refused to start: "ERROR:colcon:colcon build: Duplicate package names not
+      # supported". The build step is continue-on-error (package failures are tolerated on
+      # purpose), so the job exited 0, uploaded a 0-entry delta, and the summary step found
+      # nothing to report: 61 packages silently absent from the release. Ported from lyrical
+      # 501ce2e87. NOT continue-on-error, and narrow on purpose -- it fires only on a
+      # shard-level abort or "selected packages, started none", never on package failures.
+      - name: Fail on a basea colcon abort (infra guard)
+        run: |
+          log="build_basea.log"
+          if [ ! -f "$log" ]; then
+            echo "no build log (empty shard) -- nothing to check"; exit 0
+          fi
+          if grep -qE 'ERROR:colcon:colcon build: ' "$log"; then
+            echo "::error::basea: colcon aborted before building anything -- this is an infra fault, not a package failure"
+            grep -m1 -A12 'ERROR:colcon:colcon build: ' "$log"
+            exit 1
+          fi
+          started=$(grep -c 'Starting >>> ' "$log" || true)
+          if [ "${started:-0}" -eq 0 ]; then
+            echo "::error::basea: colcon started 0 of the selected packages"
+            tail -n 40 "$log"
+            exit 1
+          fi
+          echo "basea: colcon started $started package(s)"
       - name: Relax recorded brew dependency version pins
         run: |
           # ceres-solver bakes the EXACT brew SuiteSparse/METIS version it was configured against
@@ -652,6 +678,32 @@ jobs:
               -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee retry_baseb.log
           fi
           echo "== summary =="; grep -E 'Summary:|packages? failed' build_baseb.log || true
+      # ci-abort-guard: a shard that builds NOTHING must not pass. Lyrical run 52956694502
+      # lost the entire ros-tooling shard because two submodules registered the same repo, so
+      # colcon refused to start: "ERROR:colcon:colcon build: Duplicate package names not
+      # supported". The build step is continue-on-error (package failures are tolerated on
+      # purpose), so the job exited 0, uploaded a 0-entry delta, and the summary step found
+      # nothing to report: 61 packages silently absent from the release. Ported from lyrical
+      # 501ce2e87. NOT continue-on-error, and narrow on purpose -- it fires only on a
+      # shard-level abort or "selected packages, started none", never on package failures.
+      - name: Fail on a baseb colcon abort (infra guard)
+        run: |
+          log="build_baseb.log"
+          if [ ! -f "$log" ]; then
+            echo "no build log (empty shard) -- nothing to check"; exit 0
+          fi
+          if grep -qE 'ERROR:colcon:colcon build: ' "$log"; then
+            echo "::error::baseb: colcon aborted before building anything -- this is an infra fault, not a package failure"
+            grep -m1 -A12 'ERROR:colcon:colcon build: ' "$log"
+            exit 1
+          fi
+          started=$(grep -c 'Starting >>> ' "$log" || true)
+          if [ "${started:-0}" -eq 0 ]; then
+            echo "::error::baseb: colcon started 0 of the selected packages"
+            tail -n 40 "$log"
+            exit 1
+          fi
+          echo "baseb: colcon started $started package(s)"
       - name: Relax recorded brew dependency version pins
         run: |
           # ceres-solver bakes the EXACT brew SuiteSparse/METIS version it was configured against
@@ -912,6 +964,32 @@ jobs:
           ( cd install && find . \( -type f -o -type l \) -cnewer /tmp/base_marker -print0 ) > /tmp/delta.lst
           tar --zstd -cf install_shard/delta.tar.zst -C install --null -T /tmp/delta.lst
           echo "shard delta: $(tr -cd '\0' < /tmp/delta.lst | wc -c | tr -d ' ') entries, $(du -h install_shard/delta.tar.zst | cut -f1)"
+      # ci-abort-guard: a shard that builds NOTHING must not pass. Lyrical run 52956694502
+      # lost the entire ros-tooling shard because two submodules registered the same repo, so
+      # colcon refused to start: "ERROR:colcon:colcon build: Duplicate package names not
+      # supported". The build step is continue-on-error (package failures are tolerated on
+      # purpose), so the job exited 0, uploaded a 0-entry delta, and the summary step found
+      # nothing to report: 61 packages silently absent from the release. Ported from lyrical
+      # 501ce2e87. NOT continue-on-error, and narrow on purpose -- it fires only on a
+      # shard-level abort or "selected packages, started none", never on package failures.
+      - name: Fail on a ${{ matrix.shard }} colcon abort (infra guard)
+        run: |
+          log="build_${{ matrix.shard }}.log"
+          if [ ! -f "$log" ]; then
+            echo "no build log (empty shard) -- nothing to check"; exit 0
+          fi
+          if grep -qE 'ERROR:colcon:colcon build: ' "$log"; then
+            echo "::error::${{ matrix.shard }}: colcon aborted before building anything -- this is an infra fault, not a package failure"
+            grep -m1 -A12 'ERROR:colcon:colcon build: ' "$log"
+            exit 1
+          fi
+          started=$(grep -c 'Starting >>> ' "$log" || true)
+          if [ "${started:-0}" -eq 0 ]; then
+            echo "::error::${{ matrix.shard }}: colcon started 0 of the selected packages"
+            tail -n 40 "$log"
+            exit 1
+          fi
+          echo "${{ matrix.shard }}: colcon started $started package(s)"
       - name: Summarize shard
         if: always()
         run: |
@@ -979,7 +1057,7 @@ jobs:
     # not acquired -> cancelled, or an earlier base failed -> skipped), assembling can only
     # fail fetching install-base and turn a capacity cancel into a fake build failure
     # (run 45603889822). !cancelled(): still assemble when some domain legs failed.
-    needs: [base-b, domains]
+    needs: [plan, base-b, domains]
     if: ${{ !cancelled() && needs.base-b.result == 'success' }}
     runs-on: macos-26
     steps:
@@ -1018,6 +1096,34 @@ jobs:
         run: chmod -R +x install/bin 2>/dev/null || true
       - uses: actions/download-artifact@v4
         with: { pattern: install-dom-*, path: deltas }
+
+      # ci-domain-completeness: assemble must not quietly ship a tree missing whole domains.
+      # In lyrical run 52956694502 three domain jobs never got a macOS runner -- queued for
+      # ~11 h, cancelled with zero steps executed -- and assemble merged the deltas that did
+      # exist and reported success. Only the run's overall failure conclusion kept `package`
+      # from shipping that tree, which is luck, not a guard. Ported from lyrical e93280a19.
+      - name: Every domain must have delivered a delta
+        env:
+          DOMAINS_JSON: ${{ needs.plan.outputs.domains }}
+        run: |
+          echo "$DOMAINS_JSON" | jq -r '.[]' | sort -u > /tmp/dom_expected.txt
+          ls deltas 2>/dev/null | sed 's/^install-dom-//' | sort -u > /tmp/dom_got.txt
+          comm -23 /tmp/dom_expected.txt /tmp/dom_got.txt > /tmp/dom_missing.txt
+          echo "domains expected: $(wc -l < /tmp/dom_expected.txt | tr -d ' ')  delivered: $(wc -l < /tmp/dom_got.txt | tr -d ' ')"
+          if [ -s /tmp/dom_missing.txt ]; then
+            echo "::error::$(wc -l < /tmp/dom_missing.txt | tr -d ' ') domain(s) delivered no install delta, so the assembled tree is incomplete: $(tr '\n' ' ' < /tmp/dom_missing.txt)"
+            {
+              echo "### Assembled tree is INCOMPLETE"
+              echo
+              echo "These domains produced no install delta:"
+              echo
+              sed 's/^/- /' /tmp/dom_missing.txt
+              echo
+              echo 'A domain with no runner is cancelled with no steps at all; re-run those jobs before packaging.'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "every domain delivered a delta"
       - name: Merge shard deltas
         run: |
           if [ -d deltas ]; then find deltas -mindepth 1 -maxdepth 1 -type d | while read -r d; do
