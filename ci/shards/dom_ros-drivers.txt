@@ -323,3 +323,9 @@ ecl_tools
 ecl_type_traits
 ecl_utilities
 openeb_vendor
+
+# ci-lyrical-orphan-deps (2027-01-01, run 52956694502): in NO shard and not
+# skip-listed, so never built and invisible -- cx_tutorial_agents needs cx_protobuf_plugin + cx_bringup; depthai_bridge needs depthai.
+cx_protobuf_plugin
+cx_bringup
+depthai

@@ -185,3 +185,7 @@ tlsf
 tlsf_cpp
 topic_monitor
 topic_statistics_demo
+
+# ci-lyrical-orphan-deps (2027-01-01, run 52956694502): in NO shard and not
+# skip-listed, so never built and invisible -- dataspeed_can needs it (lusb, its other dep, is already in 00_base_core).
+dataspeed_can_usb

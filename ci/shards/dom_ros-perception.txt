@@ -68,10 +68,8 @@ swri_console_util
 swri_dbw_interface
 swri_geometry_util
 swri_image_util
-swri_math_util
 swri_opencv_util
 swri_route_util
-swri_transform_util
 turbojpeg_compressed_image_transport
 video_to_image_msg_publisher
 vision_msgs_layers
@@ -91,3 +89,5 @@ zdepth
 zdepth_image_transport
 # un-skipped 2026-12-14: swri_serial_util (marti_common), with its swri_* siblings.
 swri_serial_util
+# ci-lyrical-xdomain-deps: swri_math_util, swri_transform_util moved to base_2b (>=2 domains depend on it;
+# domain jobs all restore install-base, so a base package is visible to every one).

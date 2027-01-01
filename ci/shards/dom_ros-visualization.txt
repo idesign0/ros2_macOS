@@ -84,7 +84,6 @@ qml_ros2_plugin
 qt_gui_app
 qt_gui_core
 rig_reconfigure
-rosx_introspection
 rqml
 rqml_core
 rqml_default_plugins
@@ -107,3 +106,5 @@ swri_console
 system_webview
 tf_tree_terminal
 turtle_nest
+# ci-lyrical-xdomain-deps: rosx_introspection moved to base_2b (>=2 domains depend on it;
+# domain jobs all restore install-base, so a base package is visible to every one).

@@ -1963,3 +1963,41 @@ python3_torch_cuda_vendor
 robot_arm_demo
 torch_conversions_cuda
 torch_conversions_py_cuda
+
+# --- 2027-01-01, run 52956694502: five packages that CANNOT build on Lyrical/macOS ---
+# Skipped only where the blocker is in the package's own premise, not in our toolchain.
+# Everything else from that run was fixed instead (patches, shard placement, pip).
+#
+# mir_driver, mir_dwb_critics  -- ROS 1, not ROS 2.
+#     CMake Error at CMakeLists.txt:5 (find_package): Could not find a package configuration
+#     file provided by "catkin". These two packages of the mir_robot repo were never ported;
+#     the rest of that repo (mir_description etc.) builds and stays selected. Nothing we can
+#     patch: catkin is the ROS 1 build system.
+#
+# open_manipulator_gui, tuw_rviz  -- Qt5-only on a Qt6 distro.
+#     CMake Error: find_package for module Qt5 called with REQUIRED, but
+#     CMAKE_DISABLE_FIND_PACKAGE_Qt5 is enabled.
+#     Lyrical's rviz/rqt stack is Qt6 and our toolchain disables Qt5 on purpose; a Qt5 rviz
+#     plugin loaded into a Qt6 rviz would not work even if it linked (two QApplication
+#     implementations in one process). Both still call qt5_wrap_ui. The fix is an upstream
+#     Qt6 port (ROBOTIS-GIT/open_manipulator, tuw-robotics/tuw_rviz), not a local patch.
+#
+# mola_viz_imgui  -- Darwin has no sigtimedwait().
+#     src/VideoRecorder.cpp:73: error: use of undeclared identifier 'sigtimedwait'
+#     Verified locally: sigtimedwait is declared in neither signal.h nor sys/signal.h of the
+#     MacOSX.sdk (Xcode 26.6), and `clang -std=c11` on a two-line call reproduces the same
+#     "call to undeclared function" error. Darwin has no POSIX queued-signal wait; a port
+#     would have to use kqueue/EVFILT_SIGNAL or sigwait, which is upstream work.
+#
+# gdrive_ros  -- its Python dependency is py2-only and abandoned.
+#     ModuleNotFoundError: No module named 'pydrive'. PyPI ships PyDrive 1.3.1 as a
+#     py2-none-any wheel (no py3 wheel at all) and it has not been released since the
+#     oauth2client era; the maintained fork is PyDrive2, which imports as `pydrive2`, a
+#     different module name. So this cannot be fixed by adding a line to ci/distro/pip-3.14.txt
+#     -- gdrive_ros has to move to PyDrive2 upstream first.
+gdrive_ros
+mir_driver
+mir_dwb_critics
+mola_viz_imgui
+open_manipulator_gui
+tuw_rviz

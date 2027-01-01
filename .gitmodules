@@ -2125,10 +2125,19 @@
 	path = ros-visualization/foxglove_sdk_vendor
 	url = https://gitlab.com/jlack/foxglove_sdk_vendor.git
 	branch = main
-[submodule "ros-visualization/libhri"]
-	path = ros-visualization/libhri
-	url = https://github.com/ros4hri/libhri.git
-	branch = humble-devel
+# ci-lyrical-dup-libhri: ros4hri/libhri was registered TWICE -- here as
+# ros-visualization/libhri and as ros-tooling/hri -- with the same url, the same
+# branch and the same gitlink. Two copies of the same package names (hri, pyhri)
+# in one workspace make colcon refuse to start AT ALL:
+#   ERROR:colcon:colcon build: Duplicate package names not supported:
+#   - hri:   ros-tooling/hri/hri   ros-visualization/libhri/hri
+# In run 52956694502 that aborted the whole ros-tooling shard before a single
+# package was built (61 packages silently unbuilt, job still exited 0), and it
+# would have done the same to ros-visualization had it got a runner.
+# The ros-tooling/hri copy is kept because its shard selects both hri and pyhri;
+# dom_ros-visualization.txt keeps selecting `hri` by name, which colcon now
+# resolves to the single remaining checkout, so hri_rviz still gets its
+# dependency. Removed 2027-01-01.
 [submodule "ros-visualization/hri_rviz"]
 	path = ros-visualization/hri_rviz
 	url = https://github.com/ros4hri/hri_rviz.git

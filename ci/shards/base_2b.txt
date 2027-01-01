@@ -262,3 +262,31 @@ moveit_setup_srdf_plugins
 moveit_setup_assistant
 turtlebot3_manipulation_moveit_config
 moveit
+
+# ci-lyrical-xdomain-deps (2027-01-01, run 52956694502): packages that MORE THAN ONE
+# domain depends on, so by gen_shards.py's own rule ("depended on by >=2 domains sinks
+# into BASE") they belong here. They were in one domain shard or in none at all, and
+# --packages-select does not build dependencies, so every dependent in another domain
+# died with "Failed to find .../<dep>/package.sh".
+#
+#   jsk_data, jsk_tools, jsk_topic_tools, image_view2
+#       in NO shard at all (coverage drift: skip-listed when COVERAGE.txt was generated
+#       on 2026-12-04, un-skipped since, never given a shard). Blocked jsk_perception and
+#       sound_classification (domain ros2) and ros_speech_recognition (ros-perception).
+#   swri_math_util, swri_transform_util
+#       were domain-private to ros-perception; novatel_gps_driver (ros-drivers) and
+#       mapviz (ros2) both need them. (swri_serial_util was already in two domain shards,
+#       which is the precedent for this being a real cross-domain dependency.)
+#   rosx_introspection
+#       was domain-private to ros-visualization; mqtt_client (ros2) needs it.
+#   ros2_controllers_test_nodes
+#       was domain-private to ros2_control; ur_robot_driver (ros-drivers) needs it.
+# Each is removed from the domain shard it used to sit in, so nothing is built twice.
+jsk_data
+jsk_tools
+jsk_topic_tools
+image_view2
+swri_math_util
+swri_transform_util
+rosx_introspection
+ros2_controllers_test_nodes

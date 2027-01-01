@@ -28,8 +28,9 @@ robstride_driver
 robstride_examples
 robstride_ros2
 robstride_ros2_control
-ros2_controllers_test_nodes
 rqt_controller_manager
 rqt_joint_trajectory_controller
 soar_ros
 synapticon_ros2_control
+# ci-lyrical-xdomain-deps: ros2_controllers_test_nodes moved to base_2b (>=2 domains depend on it;
+# domain jobs all restore install-base, so a base package is visible to every one).

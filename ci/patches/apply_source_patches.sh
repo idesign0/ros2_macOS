@@ -3246,3 +3246,98 @@ print(f"  cpp-httplib: accept_socket() SOCK_CLOEXEC branch now excludes Apple ({
 INNER
   break
 done
+
+# --- Lyrical: tf2 headers renamed .h -> .hpp, and the .h shims were REMOVED. ---
+#     Four packages in run 52956694502 died on an include that no longer exists:
+#       reach_ros                            include/reach_ros/utils.h:25   'tf2/convert.h'
+#       libbno055_linux                      ros2_heading_control_node.cpp  'tf2/LinearMath/Matrix3x3.h'
+#       lidar_mirror_fov_reshaper_calibration                               'tf2/utils.h'
+#       lidar_mirror_fov_reshaper_runtime                                   'tf2/LinearMath/Quaternion.h'
+#     Verified against the installed keg: /opt/homebrew/opt/ros2-lyrical/include/tf2/tf2/
+#     ships ONLY .hpp -- buffer_core, convert, exceptions, time, time_cache, utils,
+#     transform_datatypes, transform_storage, and LinearMath/{Matrix3x3,MinMax,QuadWord,
+#     Quaternion,Scalar,Transform,Vector3} -- with exactly one .h left, visibility_control.h.
+#     So the rewrite is tree-wide but skips visibility_control.h, the one name that is
+#     still correct with a .h. Scoped to tf2/ paths only: other packages' own .h headers
+#     are untouched. Idempotent by shape (a rewritten include no longer matches \.h").
+#  UPSTREAM: these four are unported packages, not bugs in tf2 -- ros2/geometry2 renamed the
+#     headers on purpose and dropped the shims for Lyrical. Each needs its own one-line PR to
+#     its own repo; none is macOS-specific (they fail identically on Linux Lyrical). Listed in
+#     ~/Documents/ci-failure-report.md, not opened.
+_tf2_n=0
+while IFS= read -r _f; do
+  [ -f "$_f" ] || continue
+  perl -0pi -e 's~(\btf2/(?:[A-Za-z0-9_]+/)*(?!visibility_control\b)[A-Za-z0-9_]+)\.h([">])~$1.hpp$2~g' "$_f"
+  _tf2_n=$((_tf2_n+1))
+done <<EOF
+$(_rgrep -rlE '["<]tf2/([A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.h[">]' "$ROOT" \
+    --include='*.h' --include='*.hpp' --include='*.cpp' --include='*.cc' --include='*.hh' --include='*.hxx' 2>/dev/null || true)
+EOF
+[ "$_tf2_n" -gt 0 ] && echo "  tf2: rewrote .h -> .hpp includes in $_tf2_n file(s)"
+
+# --- libc++ chrono differs from libstdc++ in TWO ways, one package each. ---
+#
+#  (a) high_resolution_clock is an ALIAS of system_clock in libstdc++ and of steady_clock in
+#      libc++, so code that mixes the two compiles on Linux and cannot compile with libc++:
+#        grid_map_pcl  include/grid_map_pcl/helpers.hpp:51
+#          error: invalid operands to binary expression ('const time_point<system_clock>' and
+#                 'const time_point<steady_clock, duration<long long, ratio<1,1000000000>>>')
+#      printTimeElapsedToRosInfoStream() takes `const high_resolution_clock::time_point & start`
+#      and subtracts it from `system_clock::now()`. Taking `stop` from the SAME clock as the
+#      parameter is the fix, and it is the right one twice over: an elapsed-time measurement
+#      belongs on the monotonic clock, which is what high_resolution_clock is here.
+#
+#  (b) system_clock::duration is NANOseconds in libstdc++ and MICROseconds in libc++, so
+#      brace-initialising a system_clock::time_point from a nanoseconds duration has no
+#      matching constructor (the narrowing is ill-formed in a braced init):
+#        ffmpeg_image_transport_tools  src/uncompress_bag.cpp:48
+#          error: no matching constructor for initialization of
+#                 'const std::chrono::system_clock::time_point'
+#      duration_cast to system_clock::duration is exact on libstdc++ and truncates to
+#      microseconds on libc++ -- which the very next line does anyway, since to_time_t()
+#      resolves to seconds.
+#
+#  UPSTREAM: neither is fixed and neither is macOS-specific -- any libc++ toolchain (clang
+#     with libc++ on Linux, FreeBSD) fails identically. (a) is in our fork idesign0/id_grid_map
+#     (branch lyrical) and so belongs in a fork commit on top of ANYbotics/grid_map; (b) is
+#     straight upstream. PR CANDIDATE -> ros-misc-utilities/ffmpeg_image_transport_tools.
+_f="$(_pkg_dir grid_map_pcl)/include/grid_map_pcl/helpers.hpp"
+if [ -f "$_f" ] && grep -q 'high_resolution_clock::time_point & start' "$_f" \
+                && ! grep -q 'ci-libcxx-hrclock' "$_f"; then
+  perl -0pi -e 's~(const auto stop =\s*)std::chrono::system_clock::now\(\);~$1std::chrono::high_resolution_clock::now();  // ci-libcxx-hrclock: same clock as `start`~' "$_f"
+  echo "  grid_map_pcl: helpers.hpp stop now taken from high_resolution_clock (${_f#$ROOT/})"
+fi
+_f="$(_pkg_dir ffmpeg_image_transport_tools)/src/uncompress_bag.cpp"
+if [ -f "$_f" ] && grep -q 'system_clock::time_point tp{std::chrono::nanoseconds(ns)}' "$_f" \
+                && ! grep -q 'ci-libcxx-sysclock-us' "$_f"; then
+  perl -0pi -e 's~std::chrono::system_clock::time_point tp\{std::chrono::nanoseconds\(ns\)\};~std::chrono::system_clock::time_point tp\{  // ci-libcxx-sysclock-us: libc++ system_clock is microseconds\n    std::chrono::duration_cast<std::chrono::system_clock::duration>(std::chrono::nanoseconds(ns))};~' "$_f"
+  echo "  ffmpeg_image_transport_tools: uncompress_bag.cpp time_point duration_cast (${_f#$ROOT/})"
+fi
+
+# --- Apple ld64 does not take GNU ld's --no-undefined / -no-undefined. ---
+#       axiomatic_adapter     ld: unknown options: --no-undefined --no-undefined
+#       socketcan_adapter_ros ld: unknown options: -no-undefined
+#     Both live in idesign0/id_socketcan_adapter. Four call sites, three shapes:
+#       add_link_options("-Wl,--no-undefined")                                   axiomatic
+#       add_link_options(-Wl,-no-undefined)                                      socketcan_ros
+#       set_target_properties(<tgt> PROPERTIES LINK_FLAGS "-Wl,--no-undefined")  axiomatic x2
+#     and the guard in front of them is `CMAKE_CXX_COMPILER_ID MATCHES "Clang"`, which Apple
+#     clang satisfies -- so the flag is handed to ld64, which rejects it outright.
+#     NOTE the flag cannot simply be stripped from inside the quotes: "-Wl,--no-undefined"
+#     would become the meaningless "-Wl," and `LINK_FLAGS ""`. The whole statement line is
+#     commented out instead. Nothing is lost: refusing to link a shared library with an
+#     unresolved symbol is ld64's DEFAULT (-undefined error), which is exactly the intent.
+#  UPSTREAM: NOT fixed. The flag has no platform guard and breaks on any Apple toolchain.
+#     Ours is a fork of the upstream socketcan_adapter, so this belongs in a fork commit and,
+#     from there, a PR adding `if(NOT APPLE)` around the link options.
+_lu_n=0
+while IFS= read -r _f; do
+  [ -f "$_f" ] || continue
+  grep -q 'ci-apple-no-undefined' "$_f" && continue
+  perl -0pi -e 's~^([ \t]*)((?:add_link_options|set_target_properties)\([^\n]*-Wl,-{1,2}no-undefined[^\n]*\))[ \t]*$~$1# ci-apple-no-undefined: GNU ld only; ld64 rejects it and already errors on an\n$1# unresolved symbol in a shared library. Original line:\n$1# $2~mg' "$_f"
+  _lu_n=$((_lu_n+1))
+  echo "  $(basename "$(dirname "$_f")"): commented out the GNU --no-undefined link option(s) (${_f#$ROOT/})"
+done <<EOF
+$(_rgrep -rl -- '-Wl,--no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null; _rgrep -rl -- '-Wl,-no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null)
+EOF
+[ "$_lu_n" -gt 0 ] && echo "  --no-undefined: $_lu_n CMakeLists.txt adjusted"

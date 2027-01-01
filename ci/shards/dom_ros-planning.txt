@@ -381,3 +381,7 @@ nav2_system_tests
 # un-skipped 2026-12-15: Qt6 distro, so the Qt5-vs-Qt6 rtabmap conflict does not apply here;
 # it had no shard line because a skipped package is dropped before gen_shards.py runs.
 rtabmap_rviz_plugins
+
+# ci-lyrical-orphan-deps (2027-01-01, run 52956694502): in NO shard and not
+# skip-listed, so never built and invisible -- cras_topic_tools needs it ("Could not find a package configuration file provided by cxxopts").
+cxxopts

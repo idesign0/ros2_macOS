@@ -301,17 +301,6 @@ jobs:
           gz-version: ${{ env.GZ_VERSION }}
           brew-base-formulae: ${{ env.BREW_BASE }}
           brew-core-sha: ${{ needs.plan.outputs.brewcore }}
-      - name: Shard coverage diagnostics (non-fatal)
-        run: |
-          set +e
-          colcon list --names-only 2>/dev/null | sort -u > /tmp/all_names.txt
-          echo "unique package names: $(wc -l < /tmp/all_names.txt)"
-          cat ci/shards/00_base_core.txt ci/shards/01_base_vendors.txt ci/shards/dom_*.txt ci/skip-list.txt \
-            | grep -vE '^\s*#|^\s*$' | sort -u > /tmp/assigned.txt
-          comm -23 /tmp/all_names.txt /tmp/assigned.txt > /tmp/unassigned.txt
-          echo "not covered by any shard: $(wc -l < /tmp/unassigned.txt)"
-          head -40 /tmp/unassigned.txt
-          exit 0
       - name: Apply skip-list (COLCON_IGNORE)
         run: |
           # `colcon list` walks the whole 648-submodule tree and takes ~16s. Running it
@@ -325,6 +314,66 @@ jobs:
             path=$(awk -F'\t' -v p="$pkg" '$1==p{print $2; exit}' /tmp/colcon_pkgs.tsv)
             [ -n "$path" ] && touch "$path/COLCON_IGNORE" && echo "ignore: $pkg" || true
           done
+
+      # ci-lyrical-shard-coverage: a package in NEITHER a shard NOR the skip-list is never
+      # built and never reported -- nothing selects it, so there is no error and no warning,
+      # and it is simply absent from the release. On 2027-01-01, 62 packages were in that
+      # state: COVERAGE.txt was generated on 2026-12-04 with 190 packages skip-listed, the
+      # skip-list is down to 65, and of the 125+ un-skipped since, 62 were never given a
+      # shard. Two of them had already cost a whole domain's worth of failures before anyone
+      # noticed (rqt_image_view blocked rqt_common_plugins/ros_gz_sim_demos/tobas_gazebo_sim;
+      # jsk_data blocked jsk_perception/sound_classification/ros_speech_recognition).
+      # base-1 is the earliest job with the full submodule tree, and `colcon list` has
+      # already been run by the step above, so this check is free. It fails the job on
+      # purpose: shipping a keg that silently omits packages is the worse outcome, and the
+      # remedy is one line in a shard file or in ci/skip-list.txt.
+      - name: Shard coverage (every package must be in a shard or the skip-list)
+        run: |
+          cut -f1 /tmp/colcon_pkgs.tsv | sort -u > /tmp/cov_all.txt
+          # Exactly the files the jobs build from. NOT ci/shards/*.txt: that would pull in
+          # COVERAGE.txt (a generated report whose second line lists 190 names inside one
+          # set of parentheses) and _domains.txt (domain names, not packages). And NOT
+          # 00_base_core.txt / 01_base_vendors.txt, which no job reads -- the old non-fatal
+          # diagnostic this step replaces compared against those two plus dom_*, so it both
+          # missed base_2b's own entries and counted stale ones, which is part of why 62
+          # unassigned packages went unnoticed in every run it printed them in.
+          cat ci/shards/base_1.txt ci/shards/base_2a.txt ci/shards/base_2b.txt ci/shards/dom_*.txt \
+            2>/dev/null | grep -vE '^\s*#|^\s*$' | sort -u > /tmp/cov_sharded.txt
+          grep -vE '^\s*#|^\s*$' ci/skip-list.txt | sort -u > /tmp/cov_skipped.txt
+          comm -23 /tmp/cov_all.txt /tmp/cov_sharded.txt | comm -23 - /tmp/cov_skipped.txt > /tmp/cov_missing.txt
+          n=$(wc -l < /tmp/cov_missing.txt | tr -d ' ')
+          echo "packages: $(wc -l < /tmp/cov_all.txt | tr -d ' ')  sharded: $(wc -l < /tmp/cov_sharded.txt | tr -d ' ')  skipped: $(wc -l < /tmp/cov_skipped.txt | tr -d ' ')  unassigned: $n"
+          {
+            echo "### Shard coverage"
+            echo
+            echo "packages \`$(wc -l < /tmp/cov_all.txt | tr -d ' ')\` · sharded \`$(wc -l < /tmp/cov_sharded.txt | tr -d ' ')\` · skip-listed \`$(wc -l < /tmp/cov_skipped.txt | tr -d ' ')\` · **unassigned \`$n\`**"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$n" -gt 0 ]; then
+            # Deliberately NOT fatal here. Failing base-1 would throw away a ~30 h build over
+            # a shard-file omission, and the job that must not ship an incomplete tree is
+            # `package`, which is where the gate below lives. What this step owes the reader
+            # is an annotation that cannot be scrolled past -- the step it replaces printed
+            # the same list as plain stdout in every run for a month and nobody saw it.
+            echo "::error::$n package(s) are in no shard and not skip-listed, so they are never built and are silently absent from the keg: $(tr '\n' ' ' < /tmp/cov_missing.txt)"
+            {
+              echo
+              echo 'Add each to a `ci/shards/*.txt` file or to `ci/skip-list.txt`. The `package` job will refuse to build the keg until this is empty.'
+              echo
+              echo '```'
+              cat /tmp/cov_missing.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "shard coverage OK"
+          fi
+      - name: Upload shard-coverage gap list
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-coverage-gap
+          path: /tmp/cov_missing.txt
+          if-no-files-found: ignore
+
       - name: Download gz-install (protobuf + gz, built in the gz job)
         uses: actions/download-artifact@v4
         with: { name: gz-install, path: . }
@@ -470,6 +519,35 @@ jobs:
               -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee retry_base1.log
           fi
           echo "== summary =="; grep -E 'Summary:|packages? failed' build_base1.log || true
+      # ci-lyrical-abort-guard: a shard that builds NOTHING must not pass.
+      # Run 52956694502 lost the entire ros-tooling shard because two submodules
+      # registered the same repo, so colcon refused to start:
+      #   ERROR:colcon:colcon build: Duplicate package names not supported:
+      #   - hri: ros-tooling/hri/hri  ros-visualization/libhri/hri
+      # The build step is continue-on-error (package failures are tolerated on
+      # purpose), so the job exited 0, uploaded a 0-entry delta, and the summary
+      # step found nothing to report: 61 packages silently absent from the
+      # release. This step is deliberately NOT continue-on-error. It fires only
+      # on a shard-level abort or on "selected packages, started none" -- never
+      # on ordinary package failures, which stay tolerated.
+      - name: Fail on a base-1 colcon abort (infra guard)
+        run: |
+          log="build_base1.log"
+          if [ ! -f "$log" ]; then
+            echo "no build log (empty shard) -- nothing to check"; exit 0
+          fi
+          if grep -qE 'ERROR:colcon:colcon build: ' "$log"; then
+            echo "::error::base-1: colcon aborted before building anything -- this is an infra fault, not a package failure"
+            grep -m1 -A12 'ERROR:colcon:colcon build: ' "$log"
+            exit 1
+          fi
+          started=$(grep -c 'Starting >>> ' "$log" || true)
+          if [ "${started:-0}" -eq 0 ]; then
+            echo "::error::base-1: colcon started 0 of the selected packages"
+            tail -n 40 "$log"
+            exit 1
+          fi
+          echo "base-1: colcon started $started package(s)"
       - name: Check base-1 colcon actually ran
         # The build step above is continue-on-error (package failures are reported, not fatal), so
         # a colcon that aborts before building anything also "passes" it. Lyrical run 47560342230:
@@ -716,6 +794,35 @@ jobs:
               -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee retry_base2a.log
           fi
           echo "== summary =="; grep -E 'Summary:|packages? failed' build_base2a.log || true
+      # ci-lyrical-abort-guard: a shard that builds NOTHING must not pass.
+      # Run 52956694502 lost the entire ros-tooling shard because two submodules
+      # registered the same repo, so colcon refused to start:
+      #   ERROR:colcon:colcon build: Duplicate package names not supported:
+      #   - hri: ros-tooling/hri/hri  ros-visualization/libhri/hri
+      # The build step is continue-on-error (package failures are tolerated on
+      # purpose), so the job exited 0, uploaded a 0-entry delta, and the summary
+      # step found nothing to report: 61 packages silently absent from the
+      # release. This step is deliberately NOT continue-on-error. It fires only
+      # on a shard-level abort or on "selected packages, started none" -- never
+      # on ordinary package failures, which stay tolerated.
+      - name: Fail on a base-2a colcon abort (infra guard)
+        run: |
+          log="build_base2a.log"
+          if [ ! -f "$log" ]; then
+            echo "no build log (empty shard) -- nothing to check"; exit 0
+          fi
+          if grep -qE 'ERROR:colcon:colcon build: ' "$log"; then
+            echo "::error::base-2a: colcon aborted before building anything -- this is an infra fault, not a package failure"
+            grep -m1 -A12 'ERROR:colcon:colcon build: ' "$log"
+            exit 1
+          fi
+          started=$(grep -c 'Starting >>> ' "$log" || true)
+          if [ "${started:-0}" -eq 0 ]; then
+            echo "::error::base-2a: colcon started 0 of the selected packages"
+            tail -n 40 "$log"
+            exit 1
+          fi
+          echo "base-2a: colcon started $started package(s)"
       - name: Relax recorded brew dependency version pins
         run: |
           # ceres-solver bakes the EXACT brew SuiteSparse/METIS version it was configured against
@@ -948,6 +1055,35 @@ jobs:
               -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache 2>&1 | tee retry_base2b.log
           fi
           echo "== summary =="; grep -E 'Summary:|packages? failed' build_base2b.log || true
+      # ci-lyrical-abort-guard: a shard that builds NOTHING must not pass.
+      # Run 52956694502 lost the entire ros-tooling shard because two submodules
+      # registered the same repo, so colcon refused to start:
+      #   ERROR:colcon:colcon build: Duplicate package names not supported:
+      #   - hri: ros-tooling/hri/hri  ros-visualization/libhri/hri
+      # The build step is continue-on-error (package failures are tolerated on
+      # purpose), so the job exited 0, uploaded a 0-entry delta, and the summary
+      # step found nothing to report: 61 packages silently absent from the
+      # release. This step is deliberately NOT continue-on-error. It fires only
+      # on a shard-level abort or on "selected packages, started none" -- never
+      # on ordinary package failures, which stay tolerated.
+      - name: Fail on a base-2b colcon abort (infra guard)
+        run: |
+          log="build_base2b.log"
+          if [ ! -f "$log" ]; then
+            echo "no build log (empty shard) -- nothing to check"; exit 0
+          fi
+          if grep -qE 'ERROR:colcon:colcon build: ' "$log"; then
+            echo "::error::base-2b: colcon aborted before building anything -- this is an infra fault, not a package failure"
+            grep -m1 -A12 'ERROR:colcon:colcon build: ' "$log"
+            exit 1
+          fi
+          started=$(grep -c 'Starting >>> ' "$log" || true)
+          if [ "${started:-0}" -eq 0 ]; then
+            echo "::error::base-2b: colcon started 0 of the selected packages"
+            tail -n 40 "$log"
+            exit 1
+          fi
+          echo "base-2b: colcon started $started package(s)"
       - name: Relax recorded brew dependency version pins
         run: |
           # ceres-solver bakes the EXACT brew SuiteSparse/METIS version it was configured against
@@ -1204,6 +1340,35 @@ jobs:
           ( cd install && find . \( -type f -o -type l \) -cnewer /tmp/base_marker -print0 ) > /tmp/delta.lst
           tar --zstd -cf install_shard/delta.tar.zst -C install --null -T /tmp/delta.lst
           echo "shard delta: $(tr -cd '\0' < /tmp/delta.lst | wc -c | tr -d ' ') entries, $(du -h install_shard/delta.tar.zst | cut -f1)"
+      # ci-lyrical-abort-guard: a shard that builds NOTHING must not pass.
+      # Run 52956694502 lost the entire ros-tooling shard because two submodules
+      # registered the same repo, so colcon refused to start:
+      #   ERROR:colcon:colcon build: Duplicate package names not supported:
+      #   - hri: ros-tooling/hri/hri  ros-visualization/libhri/hri
+      # The build step is continue-on-error (package failures are tolerated on
+      # purpose), so the job exited 0, uploaded a 0-entry delta, and the summary
+      # step found nothing to report: 61 packages silently absent from the
+      # release. This step is deliberately NOT continue-on-error. It fires only
+      # on a shard-level abort or on "selected packages, started none" -- never
+      # on ordinary package failures, which stay tolerated.
+      - name: Fail on a shard colcon abort (infra guard)
+        run: |
+          log="build_${{ matrix.shard }}.log"
+          if [ ! -f "$log" ]; then
+            echo "no build log (empty shard) -- nothing to check"; exit 0
+          fi
+          if grep -qE 'ERROR:colcon:colcon build: ' "$log"; then
+            echo "::error::${{ matrix.shard }}: colcon aborted before building anything -- this is an infra fault, not a package failure"
+            grep -m1 -A12 'ERROR:colcon:colcon build: ' "$log"
+            exit 1
+          fi
+          started=$(grep -c 'Starting >>> ' "$log" || true)
+          if [ "${started:-0}" -eq 0 ]; then
+            echo "::error::${{ matrix.shard }}: colcon started 0 of the selected packages"
+            tail -n 40 "$log"
+            exit 1
+          fi
+          echo "${{ matrix.shard }}: colcon started $started package(s)"
       - name: Summarize shard
         if: always()
         run: |
@@ -1349,6 +1514,30 @@ jobs:
           gz-version: ${{ env.GZ_VERSION }}
           brew-base-formulae: ${{ env.BREW_BASE }}
           brew-core-sha: ${{ needs.plan.outputs.brewcore }}
+      # ci-lyrical-shard-coverage gate: base-1 lists every package that is in no shard and
+      # not skip-listed. Such a package is never built, so it is absent from the keg with no
+      # error anywhere -- on 2027-01-01 that was 62 packages, two of which had already caused
+      # cascades elsewhere (rqt_image_view, jsk_data). base-1 only annotates, so a shard-file
+      # omission does not throw away a ~30 h build; THIS is where it has to stop, because
+      # this job is the one that produces the artifact people install.
+      - name: Download shard-coverage gap list
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: shard-coverage-gap, path: /tmp/cov }
+      - name: Refuse to package a tree with unassigned packages
+        run: |
+          f=/tmp/cov/cov_missing.txt
+          if [ ! -f "$f" ]; then
+            echo "::warning::no shard-coverage gap list from base-1; cannot verify shard coverage"
+            exit 0
+          fi
+          n=$(grep -cvE '^\s*$' "$f" || true)
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "::error::refusing to build the keg: $n package(s) are in no shard and not skip-listed, so the tree is incomplete: $(tr '\n' ' ' < "$f")"
+            echo "Put each in a ci/shards/*.txt file or in ci/skip-list.txt, then re-run."
+            exit 1
+          fi
+          echo "shard coverage verified: every package is in a shard or the skip-list"
       - name: Fetch the assembled tree
         run: |
           set -euo pipefail
