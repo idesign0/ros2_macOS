@@ -390,7 +390,15 @@ jobs:
           brew unlink boost || true
           brew unlink boost-python3 || true
           brew unlink xtensor || true
-          brew unlink xdm || true
+          # ci-xdm-noop: there is no Homebrew formula called `xdm` -- every job of every run
+          # logs a failure annotation "No available formula with the name \"xdm\". Did you mean
+          # pdm?" here. Harmless (|| true), but it is noise in 25 jobs' annotations and it
+          # hides real ones. Sitting between xtensor and xtl, this looks like a typo for
+          # `xsimd`, the third of that stack -- which would mean xsimd has NEVER been
+          # unlinked. Not silently turned into `xsimd` here: unlinking a formula that is
+          # currently linked is a behaviour change and needs its own decision. Guarded so
+          # the no-op is silent; remove the line or settle the xsimd question separately.
+          brew list xdm >/dev/null 2>&1 && { brew unlink xdm || true; }
           brew unlink xtl || true
           brew unlink qt || true
           # qtbase too, since Homebrew MODULARISED Qt6 at 6.12.0 and moved the QtCore
@@ -698,7 +706,15 @@ jobs:
           brew unlink boost || true
           brew unlink boost-python3 || true
           brew unlink xtensor || true
-          brew unlink xdm || true
+          # ci-xdm-noop: there is no Homebrew formula called `xdm` -- every job of every run
+          # logs a failure annotation "No available formula with the name \"xdm\". Did you mean
+          # pdm?" here. Harmless (|| true), but it is noise in 25 jobs' annotations and it
+          # hides real ones. Sitting between xtensor and xtl, this looks like a typo for
+          # `xsimd`, the third of that stack -- which would mean xsimd has NEVER been
+          # unlinked. Not silently turned into `xsimd` here: unlinking a formula that is
+          # currently linked is a behaviour change and needs its own decision. Guarded so
+          # the no-op is silent; remove the line or settle the xsimd question separately.
+          brew list xdm >/dev/null 2>&1 && { brew unlink xdm || true; }
           brew unlink xtl || true
           brew unlink qt || true
           # qtbase too, since Homebrew MODULARISED Qt6 at 6.12.0 and moved the QtCore
@@ -959,7 +975,15 @@ jobs:
           brew unlink boost || true
           brew unlink boost-python3 || true
           brew unlink xtensor || true
-          brew unlink xdm || true
+          # ci-xdm-noop: there is no Homebrew formula called `xdm` -- every job of every run
+          # logs a failure annotation "No available formula with the name \"xdm\". Did you mean
+          # pdm?" here. Harmless (|| true), but it is noise in 25 jobs' annotations and it
+          # hides real ones. Sitting between xtensor and xtl, this looks like a typo for
+          # `xsimd`, the third of that stack -- which would mean xsimd has NEVER been
+          # unlinked. Not silently turned into `xsimd` here: unlinking a formula that is
+          # currently linked is a behaviour change and needs its own decision. Guarded so
+          # the no-op is silent; remove the line or settle the xsimd question separately.
+          brew list xdm >/dev/null 2>&1 && { brew unlink xdm || true; }
           brew unlink xtl || true
           brew unlink qt || true
           # qtbase too, since Homebrew MODULARISED Qt6 at 6.12.0 and moved the QtCore
@@ -1225,7 +1249,15 @@ jobs:
           brew unlink boost || true
           brew unlink boost-python3 || true
           brew unlink xtensor || true
-          brew unlink xdm || true
+          # ci-xdm-noop: there is no Homebrew formula called `xdm` -- every job of every run
+          # logs a failure annotation "No available formula with the name \"xdm\". Did you mean
+          # pdm?" here. Harmless (|| true), but it is noise in 25 jobs' annotations and it
+          # hides real ones. Sitting between xtensor and xtl, this looks like a typo for
+          # `xsimd`, the third of that stack -- which would mean xsimd has NEVER been
+          # unlinked. Not silently turned into `xsimd` here: unlinking a formula that is
+          # currently linked is a behaviour change and needs its own decision. Guarded so
+          # the no-op is silent; remove the line or settle the xsimd question separately.
+          brew list xdm >/dev/null 2>&1 && { brew unlink xdm || true; }
           brew unlink xtl || true
           brew unlink qt || true
           # qtbase too, since Homebrew MODULARISED Qt6 at 6.12.0 and moved the QtCore
