@@ -3450,3 +3450,56 @@ done <<EOF
 $(_rgrep -rlE 'mrpt-(bayes|comms|config|containers|core|expr|graphs|graphslam|gui|hwdrivers|img|imgui|io|kinematics|maps|math|nav|obs|opengl|poses|random|rtti|serialization|slam|system|tfest|topography|typemeta|viz)\b|mrpt::(bayes|comms|config|containers|core|expr|graphs|graphslam|gui|hwdrivers|img|imgui|io|kinematics|maps|math|nav|obs|opengl|poses|random|rtti|serialization|slam|system|tfest|topography|typemeta|viz)\b' "$ROOT" --include='CMakeLists.txt' --include='*.cmake' --include='package.xml' 2>/dev/null || true)
 EOF
 [ "$_mrpt_n" -gt 0 ] && echo "  MRPT 3: rewrote the 2.x package/target names in $_mrpt_n file(s)"
+
+# --- mola_viz_imgui: Darwin has no sigtimedwait(). ---
+#       VideoRecorder.cpp:73: error: use of undeclared identifier 'sigtimedwait'
+#     consume_pending_sigpipe() drains a SIGPIPE that a failed write to a dead ffmpeg left
+#     PENDING in the writer thread (which blocks SIGPIPE deliberately, so the signal stays
+#     pending instead of killing the process). It does that with a zero-timeout
+#     sigtimedwait(), i.e. "poll and discard". Darwin declares sigtimedwait nowhere --
+#     verified against MacOSX.sdk (Xcode 26.6): neither signal.h nor sys/signal.h has it.
+#     The portable equivalent is sigpending() + sigwait(): sigwait() blocks only when
+#     nothing is pending, and it is called ONLY when SIGPIPE is pending, so it returns at
+#     once -- the same semantics as the zero timeout, with no risk of hanging the recorder.
+#     Tested locally, not merely compiled: with SIGPIPE blocked in the thread,
+#     raise(SIGPIPE) makes it pending (sigpending reports 1), the replacement drains it
+#     (back to 0), and a second call with nothing pending returns immediately instead of
+#     blocking -- which is the one way this could have gone wrong.
+#     Guarded on __APPLE__ so the Linux path keeps sigtimedwait and this stays a clean PR.
+#  UPSTREAM: NOT fixed. MOLAorg/mola @develop uses the bare sigtimedwait with no platform
+#     guard. Not our fork -- straight upstream. PR CANDIDATE -> MOLAorg/mola.
+_f="$(_pkg_dir mola_viz_imgui)/src/VideoRecorder.cpp"
+if [ -f "$_f" ] && grep -q 'sigtimedwait' "$_f" && ! grep -q 'ci-apple-no-sigtimedwait' "$_f"; then
+  python3 -I - "$_f" <<'INNER'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); s = p.read_text()
+old = """  const timespec zero{0, 0};
+  while (sigtimedwait(&set, nullptr, &zero) == SIGPIPE)
+  {
+  }"""
+new = """#if defined(__APPLE__)
+  // ci-apple-no-sigtimedwait: Darwin declares no sigtimedwait(). sigpending() + sigwait()
+  // is the equivalent of the zero timeout below: sigwait() blocks only when nothing is
+  // pending, and it is reached only while SIGPIPE IS pending, so it returns immediately.
+  for (;;)
+  {
+    sigset_t pending;
+    sigemptyset(&pending);
+    if (sigpending(&pending) != 0) break;
+    if (!sigismember(&pending, SIGPIPE)) break;
+    int sig = 0;
+    if (sigwait(&set, &sig) != 0) break;
+  }
+#else
+  const timespec zero{0, 0};
+  while (sigtimedwait(&set, nullptr, &zero) == SIGPIPE)
+  {
+  }
+#endif"""
+if old not in s:
+    print("::error::mola_viz_imgui: consume_pending_sigpipe() does not have the expected shape; left alone")
+    raise SystemExit
+p.write_text(s.replace(old, new, 1))
+print("  mola_viz_imgui: sigtimedwait -> sigpending+sigwait on Apple (VideoRecorder.cpp)")
+INNER
+fi

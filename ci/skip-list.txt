@@ -1982,12 +1982,13 @@ torch_conversions_py_cuda
 #     implementations in one process). Both still call qt5_wrap_ui. The fix is an upstream
 #     Qt6 port (ROBOTIS-GIT/open_manipulator, tuw-robotics/tuw_rviz), not a local patch.
 #
-# mola_viz_imgui  -- Darwin has no sigtimedwait().
-#     src/VideoRecorder.cpp:73: error: use of undeclared identifier 'sigtimedwait'
-#     Verified locally: sigtimedwait is declared in neither signal.h nor sys/signal.h of the
-#     MacOSX.sdk (Xcode 26.6), and `clang -std=c11` on a two-line call reproduces the same
-#     "call to undeclared function" error. Darwin has no POSIX queued-signal wait; a port
-#     would have to use kqueue/EVFILT_SIGNAL or sigwait, which is upstream work.
+# mola_viz_imgui -- NO LONGER SKIPPED (2027-01-01). Was here for
+#     src/VideoRecorder.cpp:73: error: use of undeclared identifier 'sigtimedwait'.
+#     Now ported in ci/patches/apply_source_patches.sh: the zero-timeout sigtimedwait()
+#     that drains a pending SIGPIPE becomes sigpending() + sigwait() on __APPLE__, which
+#     has the same semantics and cannot block. Kept off the list because MRPT 3 turns
+#     nanogui OFF on Apple by upstream's own choice, so mola_viz (nanogui) cannot build
+#     and this imgui-based viewer is the usable one.
 #
 # gdrive_ros  -- its Python dependency is py2-only and abandoned.
 #     ModuleNotFoundError: No module named 'pydrive'. PyPI ships PyDrive 1.3.1 as a
@@ -1998,7 +1999,6 @@ torch_conversions_py_cuda
 gdrive_ros
 mir_driver
 mir_dwb_critics
-mola_viz_imgui
 open_manipulator_gui
 tuw_rviz
 # shmem_buffer_backend, shmem_buffer_backend_py  -- upstream excludes Darwin by hand.
