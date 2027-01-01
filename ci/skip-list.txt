@@ -2007,3 +2007,12 @@ tuw_rviz
 #     the package stops itself on purpose. (The _py sibling fails behind it.)
 shmem_buffer_backend
 shmem_buffer_backend_py
+
+# feetech_ros2_driver -- its pkg-config dependency is not packaged for macOS.
+#     CMake Error at FindPkgConfig.cmake:1250: The following required packages were not
+#     found: - libserial   (feetech_driver/CMakeLists.txt:39)
+#     `libserial` (crayzeewulf/libserial, the C++ serial library) has no Homebrew formula --
+#     formulae.brew.sh returns 404 for it. brew's `libserialport` is a different library
+#     (sigrok, C API) and not a drop-in. Vendoring libserial for one leaf driver is not
+#     worth it; revisit if anything else starts needing it.
+feetech_ros2_driver
