@@ -1418,7 +1418,10 @@ jobs:
     # not acquired -> cancelled, or an earlier base failed -> skipped), assembling can only
     # fail fetching install-base and turn a capacity cancel into a fake build failure
     # (run 45603889822). !cancelled(): still assemble when some domain legs failed.
-    needs: [base-2b, domains]
+    # plan is in needs only so needs.plan.outputs.domains is readable by the
+    # domain-completeness check below; it adds no ordering base-2b did not already impose.
+    # Without it that expression is empty and the check would pass vacuously.
+    needs: [plan, base-2b, domains]
     if: ${{ !cancelled() && needs.base-2b.result == 'success' }}
     runs-on: macos-26
     steps:
@@ -1457,6 +1460,38 @@ jobs:
         run: chmod -R +x install/bin 2>/dev/null || true
       - uses: actions/download-artifact@v4
         with: { pattern: install-dom-*, path: deltas }
+
+      # ci-lyrical-domain-completeness: assemble must not quietly ship a tree that is
+      # missing whole domains. In run 52956694502 three domain jobs (ros-visualization,
+      # ros2_control, teleop) never got a macOS runner -- queued from 05:34, cancelled ~11 h
+      # later with zero steps executed, annotated "not acquired by Runner of type hosted" --
+      # and a fourth (ros-planning) was killed at GitHub's 6 h cap. assemble merged whatever
+      # deltas existed and reported success; only the run's overall `failure` conclusion kept
+      # `package` and `release` from shipping that tree, which is luck, not a guard. Compare
+      # what arrived against the matrix the plan job produced and say so plainly.
+      - name: Every domain must have delivered a delta
+        env:
+          DOMAINS_JSON: ${{ needs.plan.outputs.domains }}
+        run: |
+          echo "$DOMAINS_JSON" | jq -r '.[]' | sort -u > /tmp/dom_expected.txt
+          ls deltas 2>/dev/null | sed 's/^install-dom-//' | sort -u > /tmp/dom_got.txt
+          comm -23 /tmp/dom_expected.txt /tmp/dom_got.txt > /tmp/dom_missing.txt
+          echo "domains expected: $(wc -l < /tmp/dom_expected.txt | tr -d ' ')  delivered: $(wc -l < /tmp/dom_got.txt | tr -d ' ')"
+          if [ -s /tmp/dom_missing.txt ]; then
+            echo "::error::$(wc -l < /tmp/dom_missing.txt | tr -d ' ') domain(s) delivered no install delta, so the assembled tree is incomplete: $(tr '\n' ' ' < /tmp/dom_missing.txt)"
+            {
+              echo "### Assembled tree is INCOMPLETE"
+              echo
+              echo "These domains produced no install delta:"
+              echo
+              sed 's/^/- /' /tmp/dom_missing.txt
+              echo
+              echo 'A domain with no runner is cancelled with no steps at all; re-run those jobs before packaging.'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "every domain delivered a delta"
+
       - name: Merge shard deltas
         run: |
           if [ -d deltas ]; then find deltas -mindepth 1 -maxdepth 1 -type d | while read -r d; do

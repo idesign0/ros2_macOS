@@ -74,9 +74,21 @@ runs:
         # on "untracked working tree files would be overwritten" (humble run 45602018103:
         # 11 domain jobs). Skipping the smudge leaves LFS pointer files.
         export GIT_LFS_SKIP_SMUDGE=1
+        # --jobs: measured on ros-planning of lyrical run 52956694502 (2027-01-01), where the
+        # submodule checkout took 53 MINUTES (12:19:48 -> 13:12:40, 13167 "Submodule path"
+        # lines). That is an order of magnitude past the "6m16s cold" figure in the note above,
+        # which was measured on humble 37193719299 when the tree was a fraction of this size,
+        # and it is the single largest item in a 2 h 30 m setup that every one of the ~25 jobs
+        # of a run pays. With 21 domains at max-parallel 6 that setup cost is also why the last
+        # three domain jobs sat in the queue for 11 h and were cancelled without ever starting,
+        # and why ros-planning (2 h 30 m setup + 3 h 25 m build) crossed GitHub's unraisable
+        # 6 h job cap although its build had finished.
+        # These fetches are network-bound, not CPU-bound, so oversubscribing the 8-core runner
+        # is the cheap half of the fix; the real one is to stop every domain job checking out
+        # every submodule, which needs its own change and a test dispatch (see TODO).
         ok=0; force=""
         for n in 1 2 3 4 5 6; do
-          if git submodule update --init --recursive --jobs 8 $force; then ok=1; break; fi
+          if git submodule update --init --recursive --jobs 24 $force; then ok=1; break; fi
           # A failed checkout leaves files behind; force the next checkout over them.
           force="--force"
           echo "submodule update attempt $n failed (transient); retrying in $((n*20))s…"
