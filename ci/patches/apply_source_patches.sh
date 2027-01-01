@@ -3334,13 +3334,31 @@ _lu_n=0
 while IFS= read -r _f; do
   [ -f "$_f" ] || continue
   grep -q 'ci-apple-no-undefined' "$_f" && continue
-  perl -0pi -e 's~^([ \t]*)((?:add_link_options|set_target_properties)\([^\n]*-Wl,-{1,2}no-undefined[^\n]*\))[ \t]*$~$1# ci-apple-no-undefined: GNU ld only; ld64 rejects it and already errors on an\n$1# unresolved symbol in a shared library. Original line:\n$1# $2~mg' "$_f"
-  _lu_n=$((_lu_n+1))
-  echo "  $(basename "$(dirname "$_f")"): commented out the GNU --no-undefined link option(s) (${_f#$ROOT/})"
+  # Shape 1: the flag IS the whole statement -- comment the statement out. Stripping the flag
+  # from inside the quotes here would leave the meaningless "-Wl," / LINK_FLAGS "".
+  perl -0pi -e 's~^([ \t]*)((?:add_link_options|set_target_properties|target_link_options)\([^\n]*-Wl,(?:-{1,2}no-undefined|-z,defs)[^\n]*\))[ \t]*$~$1# ci-apple-no-undefined: GNU ld only; ld64 rejects it and already errors on an\n$1# unresolved symbol in a shared library. Original line:\n$1# $2~mg' "$_f"
+  # Shape 2: the flag is one token among others, e.g.
+  #   set(POPF_LINK_FLAGS "-Wl,--no-undefined -Wl,-z,defs")   (popf CMakeLists.txt:12)
+  # Strip just the GNU tokens and tidy the whitespace, leaving a valid (possibly empty) string.
+  # -Wl,-z,defs goes the same way: `-z defs` is GNU ld's spelling of the same request and ld64
+  # does not take it either.
+  # Tokens only -- NO whitespace tidying. An earlier version also collapsed spaces around
+  # quotes and turned `set_target_properties(ParsePDDL PROPERTIES LINK_FLAGS "${POPF_LINK_FLAGS}")`
+  # into `... LINK_FLAGS"${POPF_LINK_FLAGS}"`, which CMake reads as one argument and so loses
+  # the property name entirely. A string left holding spaces, or empty, is harmless as link
+  # flags; a mangled property name is not.
+  perl -0pi -e 's~-Wl,(?:-{1,2}no-undefined|-z,defs)~~g' "$_f"
+  if grep -q -- '-Wl,--no-undefined\|-Wl,-no-undefined\|-Wl,-z,defs' "$_f"; then
+    echo "::error::$(basename "$(dirname "$_f")"): a GNU-only link flag survived the rewrite (${_f#$ROOT/})"
+    grep -n -- '-Wl,--no-undefined\|-Wl,-no-undefined\|-Wl,-z,defs' "$_f" | head -3
+  else
+    _lu_n=$((_lu_n+1))
+    echo "  $(basename "$(dirname "$_f")"): removed the GNU --no-undefined / -z,defs link flags (${_f#$ROOT/})"
+  fi
 done <<EOF
-$(_rgrep -rl -- '-Wl,--no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null; _rgrep -rl -- '-Wl,-no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null)
+$(_rgrep -rl -- '-Wl,--no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null; _rgrep -rl -- '-Wl,-no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null; _rgrep -rl -- '-Wl,-z,defs' "$ROOT" --include='CMakeLists.txt' 2>/dev/null)
 EOF
-[ "$_lu_n" -gt 0 ] && echo "  --no-undefined: $_lu_n CMakeLists.txt adjusted"
+[ "$_lu_n" -gt 0 ] && echo "  GNU-only link flags: $_lu_n CMakeLists.txt adjusted"
 
 # --- domain_bridge still asks for zstd_vendor, which rosbag2 replaced. ---
 #       CMake Error at CMakeLists.txt:27 (find_package): Could not find a package
@@ -3365,4 +3383,32 @@ if [ -n "$_d" ] && [ -f "$_d/CMakeLists.txt" ] && grep -q 'zstd_vendor' "$_d/CMa
   grep -q 'zstd_cmake_module' "$_d/CMakeLists.txt" \
     && echo "  domain_bridge: zstd_vendor -> zstd_cmake_module (${_d#$ROOT/})" \
     || echo "::error::domain_bridge: the zstd_vendor rename did not apply (${_d#$ROOT/})"
+fi
+
+# --- popf: FL_LIBRARY does not exist on macOS, and its lexer does not need it. ---
+#       CMake Error: The following variables are used in this project, but they are set to
+#       NOTFOUND: FL_LIBRARY (ADVANCED) linked by target "ParsePDDL"
+#     CMakeLists.txt:108 is
+#       target_link_libraries(ParsePDDL PRIVATE VALGlobals ${FLEX_LIBRARIES})
+#     and CMake's own FindFLEX sets FLEX_LIBRARIES to ${FL_LIBRARY}, i.e.
+#     find_library(FL_LIBRARY NAMES fl). macOS ships flex but no libfl (brew's flex is
+#     keg-only as :provided_by_macos and is not in BREW_BASE; nothing poured it in run
+#     52956694502), so the variable stays NOTFOUND and configure fails.
+#     libfl exists only to supply yywrap() and a default main(). popf needs NEITHER:
+#     src/VALfiles/parsing/pddl+.lex line 14 is `%option noyywrap`, so the generated scanner
+#     defines its own, and ParsePDDL is a library with no main. Dropping ${FLEX_LIBRARIES}
+#     from the link therefore removes a dependency that contributes no symbol -- it is not a
+#     macOS workaround, the link was always spurious. flex the PROGRAM is still required and
+#     still found; only the library reference goes.
+#  UPSTREAM: NOT fixed. fmrico/popf (and the VAL parser it vendors) links ${FLEX_LIBRARIES}
+#     unconditionally on every platform; it only happens to succeed where libfl is installed.
+#     PR CANDIDATE -> fmrico/popf (guard it, or drop it given %option noyywrap).
+_f="$(_pkg_cml popf)"
+if [ -n "$_f" ] && grep -q 'ci-popf-no-libfl' "$_f"; then
+  : # already patched
+elif [ -n "$_f" ] && grep -q 'target_link_libraries(ParsePDDL[^)]*${FLEX_LIBRARIES}' "$_f"; then
+  perl -0pi -e 's~^(\s*target_link_libraries\(ParsePDDL[^\n)]*?)\s*\$\{FLEX_LIBRARIES\}~# ci-popf-no-libfl: macOS has no libfl, and pddl+.lex uses %option noyywrap, so the\n# generated scanner needs no symbol from it. flex the program is still required.\n$1~m' "$_f"
+  grep -q 'ci-popf-no-libfl' "$_f" \
+    && echo "  popf: dropped \${FLEX_LIBRARIES} from the ParsePDDL link (${_f#$ROOT/})" \
+    || echo "::error::popf: the FLEX_LIBRARIES removal did not apply (${_f#$ROOT/})"
 fi

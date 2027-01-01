@@ -851,6 +851,20 @@ if(IS_CI AND DEFINED ENV{ROS2_PREFIX} AND EXISTS "${_FASTDDS_ASIO_INC}/asio.hpp"
 endif()
 if(EXISTS "${_FASTDDS_ASIO_INC}/asio.hpp")
   list(APPEND CMAKE_INCLUDE_PATH "${_FASTDDS_ASIO_INC}")
+  # ci-asio-isystem: CMAKE_INCLUDE_PATH only feeds find_path(), so it fixes the packages that
+  # LOOK for asio and does nothing for a package that merely gets handed a header which
+  # includes it. opensw installs include/opensw/client.h with a bare `#include <asio.hpp>`
+  # (line 39) and ships no CMake config at all -- no share/opensw/cmake -- so it exports no
+  # include directory, and every consumer died with
+  #     /.../include/opensw/client.h:39:10: fatal error: 'asio.hpp' file not found
+  # (opensw_ros, lyrical run 52956694502). Since brew asio is deliberately unlinked, nothing
+  # else provides a top-level asio.hpp, so putting the vendored 1.34.2 on the include path for
+  # real is the same decision this block already made -- just applied where it is needed.
+  # Verified: a TU of `#include <asio.hpp>` + asio::io_context fails with the CI error
+  # verbatim and compiles with -isystem on this directory. SYSTEM so asio's own warnings stay
+  # out of -Werror builds, and AFTER the find_path hint so a package that vendors its own copy
+  # and says so with target_include_directories still wins (target scope beats directory).
+  include_directories(SYSTEM "${_FASTDDS_ASIO_INC}")
   message(STATUS "Toolchain: using Fast-DDS vendored asio 1.34.2 at ${_FASTDDS_ASIO_INC}")
 endif()
 link_directories(/opt/homebrew/lib)
