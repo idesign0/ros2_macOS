@@ -611,9 +611,18 @@ if(EXISTS "/opt/homebrew/opt/qtbase/lib/cmake/Qt6")
   set(QT6_PREFIX "/opt/homebrew/opt/qtbase" CACHE PATH "Qt6 prefix path" FORCE)
   set(Qt6_DIR "/opt/homebrew/opt/qtbase/lib/cmake/Qt6" CACHE PATH "Qt6 CMake path" FORCE)
   set(_ci_qt6_kegs "")
+  # ci-qt6-scxml: Qt6StateMachine lives in the qtscxml keg (Qt moved QtStateMachine into the
+  # qtscxml repo in Qt 6). It is installed on the runner (brew-state of run 52956694502:
+  # qtscxml 6.12.0_1) but was not on this list, so nav2_rviz_plugins' find_package(Qt6
+  # COMPONENTS ... StateMachine) set Qt6_FOUND=FALSE -- "Expected Config file at
+  # /opt/homebrew/opt/qtbase/lib/cmake/Qt6StateMachine/... does NOT exist".
+  # Curated, not a qt* glob: /opt/homebrew/opt/qt (the full formula) also has lib/cmake, and it
+  # symlinks into the LINKED prefix, which `brew unlink qtbase` deletes -- the very breakage the
+  # note above describes.
   foreach(_ci_qt6_mod qtdeclarative qtsvg qtshadertools qttools qt5compat
                       qtmultimedia qtwebengine qtwebsockets qtwebchannel
-                      qtserialport qtpositioning qtcharts qtimageformats)
+                      qtserialport qtpositioning qtcharts qtimageformats
+                      qtscxml)
     if(EXISTS "/opt/homebrew/opt/${_ci_qt6_mod}/lib/cmake")
       list(APPEND _ci_qt6_kegs "/opt/homebrew/opt/${_ci_qt6_mod}")
     endif()

@@ -93,7 +93,6 @@ rqt
 rqt_dotgraph
 rqt_gauges
 rqt_gnss_skyview
-rqt_gui_cpp
 rqt_multiplot
 rqt_robot_dashboard
 rqt_robot_monitor

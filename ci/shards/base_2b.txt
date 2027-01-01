@@ -236,6 +236,18 @@ moveit_resources_prbt_pg70_support
 moveit_ros_visualization
 nav2_bringup
 play_motion2
+# ci-lyrical-rqt-base: both rqt_common_plugins and ros_gz_sim_demos (below, and in THIS layer)
+# build-depend on rqt_gui_cpp and rqt_image_view, and tobas_gazebo_sim in the aerial domain needs
+# all three plus ros_gz. In run 52956694502 neither was built before base-2b:
+#   rqt_gui_cpp     lived only in dom_ros-visualization, which runs AFTER the base layers;
+#   rqt_image_view  was in NO shard at all -- it was on the skip-list when COVERAGE.txt was
+#                   generated (2026-12-04) and nobody gave it a shard when it came off.
+# colcon therefore died at once with "Failed to find .../rqt_gui_cpp/package.sh", which also left
+# the ros_gz metapackage unprocessed and cascaded into tobas_gazebo_sim. Their own dependencies
+# (qt_gui_cpp in base-1, rqt_gui + image_view in base-2a) are all earlier, so base-2b is the
+# correct layer; rqt_gui_cpp is removed from dom_ros-visualization, which restores install-base.
+rqt_gui_cpp
+rqt_image_view
 rqt_common_plugins
 turtlebot3_manipulation_navigation2
 moveit_ros

@@ -3037,3 +3037,178 @@ print(f'  qt6 tools: harmony targets unchecked in {p.name}')
 INNER
   done
 done
+
+# ════════════════════════════════════════════════════════════════════════════════════════════
+# Lyrical run 52956694502 (2026-12-31 → 2027-01-01). Each block below fixes one failure from
+# that run; the run id is quoted so the next reader can pull the log.
+# ════════════════════════════════════════════════════════════════════════════════════════════
+
+# --- moveit_ros_robot_interaction: std::shared_ptr::unique() was REMOVED in C++20. ---
+#     Deprecated in C++17, gone in C++20, and lyrical builds at CXX_STANDARD=20:
+#       locked_robot_state.cpp:69:16: error: no member named 'unique' in
+#         'std::shared_ptr<moveit::core::RobotState>'
+#     use_count() == 1 is the documented replacement and is exact here: both call sites hold
+#     state_lock_ (std::scoped_lock) across the test and the branch, which is the only thing
+#     unique() ever guaranteed either. Same substitution upstream moveit made on main.
+for _f in $(_rfind -name locked_robot_state.cpp 2>/dev/null); do
+  grep -q 'state_\.unique()' "$_f" || continue
+  sed "${SEDI[@]}" 's/state_\.unique()/(state_.use_count() == 1)/g' "$_f"
+  echo "  moveit_ros_robot_interaction: shared_ptr::unique() -> use_count() == 1 (${_f#$ROOT/})"
+done
+
+# --- laser_filters: message_filters dropped its .h headers. ---
+#     scan_to_cloud_filter_chain.hpp:48:10: fatal error: 'message_filters/subscriber.h' file not
+#     found. The keg ships subscriber.hpp and no .h at all (message_filters completed the .h->.hpp
+#     rename for Lyrical). idesign0/id_laser_filters @main is already converted; the @ros2 branch
+#     that .gitmodules pins is not, and CI builds branch TIPS.
+_d="$(_pkg_dir laser_filters)"
+if [ -n "$_d" ] && _rgrep -rq 'message_filters/[A-Za-z0-9_]*\.h"' "$_d" 2>/dev/null; then
+  for _f in $(_rgrep -rl 'message_filters/[A-Za-z0-9_]*\.h[">]' "$_d" 2>/dev/null); do
+    perl -0pi -e 's~(message_filters/[A-Za-z0-9_]+)\.h([">])~$1.hpp$2~g' "$_f"
+    echo "  laser_filters: message_filters/*.h -> *.hpp (${_f#$ROOT/})"
+  done
+fi
+
+# --- nav2_behaviors: dependent template name needs the `template` keyword. ---
+#     timed_behavior.hpp:140:28: error: use 'template' keyword to treat 'create_action_server'
+#     as a dependent template name. `node` here is of a template parameter's type, so clang
+#     (correctly, per [temp.names]) refuses the bare angle brackets; gcc accepts it.
+for _f in $(_rfind -name timed_behavior.hpp 2>/dev/null); do
+  # idempotent by shape: once rewritten the bare form is gone, so a re-run matches nothing.
+  grep -q 'node->create_action_server<' "$_f" || continue
+  sed "${SEDI[@]}" 's/node->create_action_server</node->template create_action_server</g' "$_f"
+  echo "  nav2_behaviors: create_action_server -> template create_action_server (${_f#$ROOT/})"
+done
+
+# --- rmf_fleet_adapter: <malloc.h> is glibc-only; the lyrical branch lost its guard. ---
+#     LegacyTask.cpp:25:10: fatal error: 'malloc.h' file not found.
+#     open-rmf/rmf_ros2 @main has `#ifdef __GLIBC__` around BOTH the include and the
+#     malloc_trim(0) call; the @lyrical branch that .gitmodules pins has neither. This restores
+#     the upstream guard verbatim rather than inventing a macOS variant.
+for _f in $(_rfind -name LegacyTask.cpp 2>/dev/null); do
+  grep -q '__GLIBC__' "$_f" && continue
+  grep -q 'malloc\.h' "$_f" || continue
+  perl -0pi -e 's~^\#include <malloc\.h>$~#ifdef __GLIBC__  // ci-glibc-malloc\n#include <malloc.h>\n#endif~m' "$_f"
+  perl -0pi -e 's~^(\s*)malloc_trim\(0\);$~#ifdef __GLIBC__  // ci-glibc-malloc\n$1malloc_trim(0);\n#endif~m' "$_f"
+  echo "  rmf_fleet_adapter: restored #ifdef __GLIBC__ around malloc.h/malloc_trim (${_f#$ROOT/})"
+done
+
+# --- rmf_robot_sim_common: sdf::Element::Get<std::size_t> has no match on macOS. ---
+#     readonly_common.hpp:122 does sdf->template Get<std::size_t>("graph_index"). sdformat's
+#     ParamVariant holds ... int, unsigned long long, unsigned int ... and NOT `unsigned long`.
+#     On Linux size_t IS unsigned long == uint64_t, so the variant lookup succeeds; on Apple
+#     size_t is `unsigned long` while uint64_t is `unsigned long long`, they are DISTINCT types,
+#     and std::get_if fails its static_assert "type not found in type list" -- 1 error, and
+#     rmf_robot_sim_gz_plugins with it.
+#     sdf/Param.hh declares the variant with std::uint64_t, so std::uint64_t is the exact
+#     alternative on EVERY platform -- that is why the substitution is std::uint64_t and not
+#     the `unsigned long long` clang printed: that spelling is what uint64_t happens to be on
+#     Apple and it would break the same call on Linux, where uint64_t is `unsigned long`.
+#     Converts to the std::size_t field without narrowing on either.
+for _f in $(_rfind -name readonly_common.hpp 2>/dev/null); do
+  grep -q 'Get<std::size_t>' "$_f" || continue
+  sed "${SEDI[@]}" 's/Get<std::size_t>/Get<std::uint64_t>/g' "$_f"
+  grep -q '<cstdint>' "$_f" || perl -0pi -e 's~^(\#include )~#include <cstdint>  // ci-sdf-sizet\n$1~m' "$_f"
+  echo "  rmf_robot_sim_common: sdf Get<std::size_t> -> Get<std::uint64_t> (${_f#$ROOT/})"
+done
+
+# --- rmf_traffic_editor: `return NULL;` from a QUuid function. ---
+#     building.cpp:248/260/357: error: no viable conversion from returned value of type 'long'
+#     to function return type 'QUuid'. NULL is __null (a long) under clang, and Qt 6 removed the
+#     implicit conversions that let Qt 5 swallow it. All three sites are QUuid-returning
+#     (add_fiducial, add_feature, add_model) and they are the only `return NULL;` in the file,
+#     so the rewrite cannot reach a pointer-returning function.
+for _f in $(_rfind -path '*rmf_traffic_editor*' -name building.cpp 2>/dev/null); do
+  grep -q 'return NULL;' "$_f" || continue
+  sed "${SEDI[@]}" 's/return NULL;/return QUuid();/g' "$_f"
+  echo "  rmf_traffic_editor: return NULL -> return QUuid() (${_f#$ROOT/})"
+done
+
+# --- tobas_math: headers that libstdc++ supplied for free and libc++ does not. ---
+#     The errors land in the INSTALLED copy (/opt/homebrew/opt/ros2-<distro>/include/tobas_math/),
+#     so they take out every consumer, not tobas_math itself:
+#       core.hpp:49:34:  error: unknown type name 'size_t'        -> tobas_std_tools,
+#       float.hpp:15:52: error: no member named 'max' in 'std'       tobas_trajectory_generation
+#     Both headers include only <cmath>. libstdc++ pulls <cstddef> and <algorithm> in behind it;
+#     libc++ does not, and is within its rights. Patching the SOURCE is what matters here: the
+#     keg's copy is this file, installed.
+_d="$(_pkg_dir tobas_math)"
+if [ -n "$_d" ]; then
+  _f="$_d/include/tobas_math/core.hpp"
+  if [ -f "$_f" ] && grep -q 'size_t' "$_f" && ! grep -q '<cstddef>' "$_f"; then
+    perl -0pi -e 's~^\#include <cmath>$~#include <cmath>\n#include <cstddef>  // ci-libcxx-size_t: size_t, not dragged in by <cmath> under libc++~m' "$_f"
+    echo "  tobas_math: core.hpp += <cstddef> (${_f#$ROOT/})"
+  fi
+  _f="$_d/include/tobas_math/float.hpp"
+  if [ -f "$_f" ] && grep -q 'std::max' "$_f" && ! grep -q '<algorithm>' "$_f"; then
+    perl -0pi -e 's~^\#include <cmath>$~#include <algorithm>  // ci-libcxx-std-max: std::max, not dragged in by <cmath> under libc++\n#include <cmath>~m' "$_f"
+    echo "  tobas_math: float.hpp += <algorithm> (${_f#$ROOT/})"
+  fi
+fi
+
+# --- tobas_git / tobas_ssh_authkey: pkg-config bare library NAMES do not link on macOS. ---
+#       ld: library 'git2' not found      (tobas_git)
+#       ld: library 'ssh' not found       (tobas_ssh_authkey)
+#     Both are installed -- libgit2 and libssh are in BREW_BASE and the run's brew-state lists
+#     them. pkg_check_modules sets <P>_LIBRARIES to bare names (`git2`) and the directory
+#     separately in <P>_LIBRARY_DIRS; on Linux that works because the lib sits in a default
+#     search path, on macOS /opt/homebrew/lib is not one and -lgit2 finds nothing.
+#     <P>_LINK_LIBRARIES is the same list as ABSOLUTE PATHS -- pkg_check_modules has set it
+#     since CMake 3.6 -- so it needs no link_directories() (which a toolchain file cannot
+#     usefully provide anyway) and no brew prefix hard-coded here.
+for _pkg in tobas_git:LIBGIT2 tobas_ssh_authkey:LIBSSH; do
+  _name="${_pkg%%:*}"; _pfx="${_pkg##*:}"
+  _f="$(_pkg_cml "$_name")"
+  [ -n "$_f" ] || continue
+  grep -q "\${${_pfx}_LIBRARIES}" "$_f" || continue
+  sed "${SEDI[@]}" "s/\${${_pfx}_LIBRARIES}/\${${_pfx}_LINK_LIBRARIES}/g" "$_f"
+  echo "  $_name: \${${_pfx}_LIBRARIES} -> \${${_pfx}_LINK_LIBRARIES} (absolute paths) (${_f#$ROOT/})"
+done
+
+# --- python3_torch_vendor: two OpenMP runtimes in one `import torch`. ---
+#     CMakeLists.txt:70 runs the staged wheel once to assert its version. That import aborts:
+#       OMP: Error #15: Initializing libomp.dylib, but found libomp.dylib already initialized.
+#     Two copies really are loaded, and the crash log names both: torch ships its own
+#     libomp.dylib, and numpy's libopenblasp-r0.3.34.dylib links Homebrew's. Neither is ours to
+#     deduplicate from here, and the check is a VERSION ASSERTION -- it reads torch.__version__
+#     and exits -- so it never runs OpenMP work that the duplicate could corrupt.
+#     Scoped to this one execute_process by extending its own `cmake -E env` list; nothing else
+#     in the build sees KMP_DUPLICATE_LIB_OK.
+_f="$(_pkg_cml python3_torch_vendor)"
+if [ -n "$_f" ] && grep -q 'PYTHONNOUSERSITE=1' "$_f" && ! grep -q 'KMP_DUPLICATE_LIB_OK' "$_f"; then
+  perl -0pi -e 's~^(\s*)"PYTHONNOUSERSITE=1"$~$1"PYTHONNOUSERSITE=1"\n$1"KMP_DUPLICATE_LIB_OK=TRUE"  # ci-omp-dup: torch libomp + openblas libomp~m' "$_f"
+  echo "  python3_torch_vendor: version check env += KMP_DUPLICATE_LIB_OK (${_f#$ROOT/})"
+fi
+
+# --- cpp-httplib 0.68.0: accept4() on macOS. NOT a source patch -- the brew HEADER. ---
+#     ros2_medkit_gateway dies building its PCH:
+#       /opt/homebrew/include/httplib.h:7998:10: error: use of undeclared identifier 'accept4'
+#     httplib::detail::accept_socket() picks its branch on SOCK_CLOEXEC:
+#         #if defined _WIN32            -> WSAAccept
+#         #elif defined SOCK_CLOEXEC    -> accept4(...)
+#         #else                         -> accept(...)
+#     Recent macOS SDKs DEFINE SOCK_CLOEXEC while Darwin still has no accept4(), so the middle
+#     branch is taken and cannot compile. An upstream bug (the guard tests the wrong thing);
+#     worth a PR to yhirose/cpp-httplib. Until then, steer Apple to the plain-accept() branch,
+#     which is what httplib did on macOS before SOCK_CLOEXEC appeared in the SDK.
+for _hl in "$(brew --prefix cpp-httplib 2>/dev/null)/include/httplib.h" /opt/homebrew/include/httplib.h; do
+  [ -f "$_hl" ] || continue
+  grep -q 'ci-apple-no-accept4' "$_hl" && continue
+  grep -q 'accept4(svr_sock' "$_hl" || continue
+  chmod u+w "$_hl" 2>/dev/null || true
+  python3 -I - "$_hl" <<'INNER'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); s = p.read_text()
+old = "#elif defined SOCK_CLOEXEC\n  return accept4(svr_sock, nullptr, nullptr, SOCK_CLOEXEC);"
+new = ("// ci-apple-no-accept4: the macOS SDK defines SOCK_CLOEXEC but Darwin has no accept4();\n"
+       "// without !__APPLE__ this branch is chosen and does not compile.\n"
+       "#elif defined SOCK_CLOEXEC && !defined(__APPLE__)\n"
+       "  return accept4(svr_sock, nullptr, nullptr, SOCK_CLOEXEC);")
+if old not in s:
+    print(f"  cpp-httplib: {p} does not have the expected accept_socket() shape; left alone")
+    raise SystemExit
+p.write_text(s.replace(old, new, 1))
+print(f"  cpp-httplib: accept_socket() SOCK_CLOEXEC branch now excludes Apple ({p})")
+INNER
+  break
+done

@@ -1937,3 +1937,29 @@ tuw_camera
 #   it is why fixing the keg's copy is what matters here.
 # Kept skipped because it has not been seen to COMPLETE -- two walls down, no finish line yet. The
 # next attempt should start from 68%, not from scratch.
+
+# --- 2027-01-01 (run 52956694502, ament shard): CUDA. There is no CUDA on macOS --------------
+# Apple dropped CUDA support after macOS 10.13 and NVIDIA has shipped no arm64 toolkit, so
+# `find_package(CUDAToolkit REQUIRED)` can never succeed here: "Could not find `nvcc` executable
+# in any searched paths". Lane 7, permanent -- not something a later toolchain fixes.
+#   cuda_buffer_backend      CMakeLists.txt:15 find_package(CUDAToolkit REQUIRED)
+#   libtorch_cuda_vendor     CMakeLists.txt:43 "the pinned CUDA fallback requires a compatible
+#                            CUDA toolkit (12.6 through 12.x for cu126, 13.0+ for cu130 ...)"
+#   robot_arm_demo           CMakeLists.txt:16 CUDAToolkit, and also X11, GLEW and SDL2 REQUIRED
+#                            -- a Linux desktop demo, not only a CUDA one
+#   python3_torch_cuda_vendor  downloads the +cuNNN torch wheel; PyTorch publishes no CUDA build
+#                            for macOS arm64 at all, so the pip download cannot resolve
+# And the three that only exist to bridge to those, skipped because their dep is skipped (see the
+# shard-cascade rule: a package whose dependency is skip-listed cannot link):
+#   cuda_buffer_py           exec_depend cuda_buffer_backend
+#   torch_conversions_cuda   exec_depend cuda_buffer_backend
+#   torch_conversions_py_cuda  exec_depend cuda_buffer_py + python3_torch_cuda_vendor
+# Deliberately NOT here: cuda_buffer and cuda_buffer_backend_msgs, which are headers/messages and
+# built clean in the same run, and every *_cpu / plain variant, which is the macOS path.
+cuda_buffer_backend
+cuda_buffer_py
+libtorch_cuda_vendor
+python3_torch_cuda_vendor
+robot_arm_demo
+torch_conversions_cuda
+torch_conversions_py_cuda

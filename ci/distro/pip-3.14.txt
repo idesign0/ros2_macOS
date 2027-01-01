@@ -56,6 +56,13 @@ sip
 # have been sitting in the skip list. PyPI has a pure-Python wheel, so 3.14 is served.
 jsonschema
 
+# ... and nodl_schema/rewrite.py then does `from ruamel.yaml import YAML`, so jsonschema alone only
+# moved the ModuleNotFoundError one import further down. That is what failed nodl_common_interfaces
+# in base-2a of run 52956694502 and the six nodl packages in the ament shard of the same run
+# (nodl_tutorial_basics / _dummy_robot / _lifecycle_migration / _services_without_blocking,
+# test_ament_nodl, test_nodl_generators). Pure-Python wheel, so 3.14 is served.
+ruamel.yaml
+
 # rc_reason_clients generates its gRPC stubs from protos/ when setup.py runs, via
 # `python -m grpc_tools.protoc`. Without grpcio-tools the generated package is empty and the build
 # fails; with it the stubs land in rc_reason_clients/generated.
