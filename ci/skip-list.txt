@@ -2001,3 +2001,9 @@ mir_dwb_critics
 mola_viz_imgui
 open_manipulator_gui
 tuw_rviz
+# shmem_buffer_backend, shmem_buffer_backend_py  -- upstream excludes Darwin by hand.
+#     CMake Error at CMakeLists.txt:7 (message): shmem_buffer_backend supports Linux and
+#     Windows only (CMAKE_SYSTEM_NAME='Darwin'). Not a portability bug we can patch around:
+#     the package stops itself on purpose. (The _py sibling fails behind it.)
+shmem_buffer_backend
+shmem_buffer_backend_py

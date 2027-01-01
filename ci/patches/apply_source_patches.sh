@@ -3341,3 +3341,28 @@ done <<EOF
 $(_rgrep -rl -- '-Wl,--no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null; _rgrep -rl -- '-Wl,-no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null)
 EOF
 [ "$_lu_n" -gt 0 ] && echo "  --no-undefined: $_lu_n CMakeLists.txt adjusted"
+
+# --- domain_bridge still asks for zstd_vendor, which rosbag2 replaced. ---
+#       CMake Error at CMakeLists.txt:27 (find_package): Could not find a package
+#       configuration file provided by "zstd_vendor"
+#     rosbag2 on rolling no longer ships zstd_vendor; the package that now provides zstd to
+#     ROS consumers is zstd_cmake_module, whose share/zstd_cmake_module/cmake/Modules/
+#     Findzstd.cmake is what defines the imported target zstd::zstd (verified in the install
+#     tree this very run shipped: zstd_cmake_module is present, zstd_vendor is nowhere, and
+#     Findzstd.cmake lines 60-65 create zstd::zstd). So the fix is a one-for-one rename of the
+#     vendor package name in CMakeLists.txt and package.xml -- `find_package(zstd REQUIRED)`
+#     and the zstd::zstd link stay exactly as they are.
+#     NOTE this also makes base_2a's `zstd_vendor` shard entry dead; it is replaced there by
+#     nothing, because zstd_cmake_module is already built in base_1.
+#  UPSTREAM: NOT fixed. ros2/domain_bridge @main still has find_package(zstd_vendor REQUIRED)
+#     at line 27 and zstd_vendor in its ament_export_dependencies list at 135, against a
+#     rosbag2 that no longer provides it -- so it fails on EVERY platform on Rolling/Lyrical,
+#     not just macOS. PR CANDIDATE -> ros2/domain_bridge.
+_d="$(_pkg_dir domain_bridge)"
+if [ -n "$_d" ] && [ -f "$_d/CMakeLists.txt" ] && grep -q 'zstd_vendor' "$_d/CMakeLists.txt"; then
+  sed "${SEDI[@]}" 's/zstd_vendor/zstd_cmake_module/g' "$_d/CMakeLists.txt"
+  [ -f "$_d/package.xml" ] && sed "${SEDI[@]}" 's/zstd_vendor/zstd_cmake_module/g' "$_d/package.xml"
+  grep -q 'zstd_cmake_module' "$_d/CMakeLists.txt" \
+    && echo "  domain_bridge: zstd_vendor -> zstd_cmake_module (${_d#$ROOT/})" \
+    || echo "::error::domain_bridge: the zstd_vendor rename did not apply (${_d#$ROOT/})"
+fi

@@ -231,7 +231,10 @@ rosbag2_storage
 # find_package(zstd_vendor REQUIRED) and failed on it. Same repo as rosbag2_storage.
 # (sqlite3_vendor is also unassigned, but nothing has failed for it:
 #  rosbag2_storage_default_plugins finds Homebrew sqlite3 directly. Left as is.)
-zstd_vendor
+# ci-lyrical-stale-shard-entry: zstd_vendor no longer exists -- rosbag2 on rolling
+# replaced it with zstd_cmake_module, which is already built in base_1. colcon logged
+# "ignoring unknown package 'zstd_vendor' in --packages-select" in base-2a of run
+# 52956694502, and domain_bridge then failed looking for its CMake config.
 rqt_console
 rqt_graph
 rqt_image_overlay_layer
