@@ -1342,10 +1342,18 @@
 	path = ros-tooling/hri
 	url = https://github.com/ros4hri/libhri.git
 	branch = humble-devel
-[submodule "ros-visualization/libhri"]
-	path = ros-visualization/libhri
-	url = https://github.com/ros4hri/libhri.git
-	branch = humble-devel
+# ci-dup-libhri: ros4hri/libhri was registered TWICE -- here as ros-visualization/libhri
+# and as ros-tooling/hri -- with the same url, the same branch and the same gitlink. Two
+# copies of the package names hri/pyhri make colcon refuse to start AT ALL:
+#   ERROR:colcon:colcon build: Duplicate package names not supported:
+#   - hri: ros-tooling/hri/hri  ros-visualization/libhri/hri
+# and because the shard build step is continue-on-error, the job then exits 0 having built
+# nothing, uploads an empty delta, and reports an empty summary. That is exactly what
+# happened to the ros-tooling shard of lyrical run 52956694502 (61 packages silently
+# absent from the release). This branch selects `hri` in dom_ros-visualization.txt and
+# skip-lists neither name, so the same total-shard abort was waiting here.
+# The ros-tooling/hri copy is kept; `hri` now resolves to that single checkout, so
+# hri_rviz still gets its dependency. Removed 2027-01-01.
 [submodule "ros-visualization/hri_rviz"]
 	path = ros-visualization/hri_rviz
 	url = https://github.com/ros4hri/hri_rviz.git
