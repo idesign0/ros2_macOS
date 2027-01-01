@@ -3050,6 +3050,9 @@ done
 #     use_count() == 1 is the documented replacement and is exact here: both call sites hold
 #     state_lock_ (std::scoped_lock) across the test and the branch, which is the only thing
 #     unique() ever guaranteed either. Same substitution upstream moveit made on main.
+#  UPSTREAM: NOT fixed. moveit/moveit2 @main still has both call sites (lines 69 and 90 as of
+#     2027-01-01). Not macOS-specific: any moveit2 built at C++20 hits it, and Lyrical is C++20.
+#     PR CANDIDATE -> moveit/moveit2 main.
 for _f in $(_rfind -name locked_robot_state.cpp 2>/dev/null); do
   grep -q 'state_\.unique()' "$_f" || continue
   sed "${SEDI[@]}" 's/state_\.unique()/(state_.use_count() == 1)/g' "$_f"
@@ -3061,6 +3064,10 @@ done
 #     found. The keg ships subscriber.hpp and no .h at all (message_filters completed the .h->.hpp
 #     rename for Lyrical). idesign0/id_laser_filters @main is already converted; the @ros2 branch
 #     that .gitmodules pins is not, and CI builds branch TIPS.
+#  UPSTREAM: ALREADY FIXED, and NO PR is needed -- .gitmodules now pins `rolling` (upstream's
+#     default and maintained branch) instead of the legacy `ros2` branch, which has been frozen
+#     at 2.0.10 since 2026-08-13. This block stays only as a shape-guarded safety net: on
+#     rolling it matches nothing and does nothing.
 _d="$(_pkg_dir laser_filters)"
 if [ -n "$_d" ] && _rgrep -rq 'message_filters/[A-Za-z0-9_]*\.h"' "$_d" 2>/dev/null; then
   for _f in $(_rgrep -rl 'message_filters/[A-Za-z0-9_]*\.h[">]' "$_d" 2>/dev/null); do
@@ -3073,6 +3080,9 @@ fi
 #     timed_behavior.hpp:140:28: error: use 'template' keyword to treat 'create_action_server'
 #     as a dependent template name. `node` here is of a template parameter's type, so clang
 #     (correctly, per [temp.names]) refuses the bare angle brackets; gcc accepts it.
+#  UPSTREAM: NOT fixed. ros-navigation/navigation2 @main still has the bare form (line 139 as of
+#     2027-01-01), and no issue or PR mentions it. Not macOS-specific: this is clang vs gcc, so
+#     any clang build of nav2 fails the same way. PR CANDIDATE -> ros-navigation/navigation2 main.
 for _f in $(_rfind -name timed_behavior.hpp 2>/dev/null); do
   # idempotent by shape: once rewritten the bare form is gone, so a re-run matches nothing.
   grep -q 'node->create_action_server<' "$_f" || continue
@@ -3085,6 +3095,9 @@ done
 #     open-rmf/rmf_ros2 @main has `#ifdef __GLIBC__` around BOTH the include and the
 #     malloc_trim(0) call; the @lyrical branch that .gitmodules pins has neither. This restores
 #     the upstream guard verbatim rather than inventing a macOS variant.
+#  UPSTREAM: ALREADY FIXED on open-rmf/rmf_ros2 @main; only the @lyrical branch regressed. This
+#     restores main's exact text, so the patch no-ops once the backport lands.
+#     BACKPORT PR -> open-rmf/rmf_ros2 lyrical (cherry-pick from main).
 for _f in $(_rfind -name LegacyTask.cpp 2>/dev/null); do
   grep -q '__GLIBC__' "$_f" && continue
   grep -q 'malloc\.h' "$_f" || continue
@@ -3101,15 +3114,17 @@ done
 #     and std::get_if fails its static_assert "type not found in type list" -- 1 error, and
 #     rmf_robot_sim_gz_plugins with it.
 #     sdf/Param.hh declares the variant with std::uint64_t, so std::uint64_t is the exact
-#     alternative on EVERY platform -- that is why the substitution is std::uint64_t and not
-#     the `unsigned long long` clang printed: that spelling is what uint64_t happens to be on
-#     Apple and it would break the same call on Linux, where uint64_t is `unsigned long`.
-#     Converts to the std::size_t field without narrowing on either.
+#     alternative on EVERY platform -- unlike the `unsigned long long` clang printed, which is
+#     only what uint64_t happens to be on Apple and would break the same call on Linux.
+#  UPSTREAM: ALREADY FIXED on open-rmf/rmf_simulation @main, which reads
+#     `static_cast<std::size_t>(sdf->template Get<uint64_t>("graph_index"))`. The @lyrical branch
+#     .gitmodules pins does not have it. This reproduces main's form EXACTLY, static_cast and
+#     all, so the patch is a no-op once the backport lands -- a BACKPORT PR (main -> lyrical),
+#     not a new fix. See the PRABLE list in ~/Documents/ci-failure-report.md.
 for _f in $(_rfind -name readonly_common.hpp 2>/dev/null); do
   grep -q 'Get<std::size_t>' "$_f" || continue
-  sed "${SEDI[@]}" 's/Get<std::size_t>/Get<std::uint64_t>/g' "$_f"
-  grep -q '<cstdint>' "$_f" || perl -0pi -e 's~^(\#include )~#include <cstdint>  // ci-sdf-sizet\n$1~m' "$_f"
-  echo "  rmf_robot_sim_common: sdf Get<std::size_t> -> Get<std::uint64_t> (${_f#$ROOT/})"
+  perl -0pi -e 's~sdf->template Get<std::size_t>\(([^)]*)\)~static_cast<std::size_t>(sdf->template Get<uint64_t>($1))~g' "$_f"
+  echo "  rmf_robot_sim_common: sdf Get<std::size_t> -> static_cast<size_t>(Get<uint64_t>) [upstream main form] (${_f#$ROOT/})"
 done
 
 # --- rmf_traffic_editor: `return NULL;` from a QUuid function. ---
@@ -3118,6 +3133,11 @@ done
 #     implicit conversions that let Qt 5 swallow it. All three sites are QUuid-returning
 #     (add_fiducial, add_feature, add_model) and they are the only `return NULL;` in the file,
 #     so the rewrite cannot reach a pointer-returning function.
+#  UPSTREAM: NOT fixed. open-rmf/rmf_traffic_editor @main still has all three, and is still on
+#     Qt5 -- which is why nobody has hit it: Qt5's QUuid(const char*) is implicit and swallows
+#     NULL, Qt6 made it explicit. `return QUuid();` is correct under Qt5 too (it builds the same
+#     null QUuid, just without going through a null char*), so the PR needs no version guard.
+#     PR CANDIDATE -> open-rmf/rmf_traffic_editor main.
 for _f in $(_rfind -path '*rmf_traffic_editor*' -name building.cpp 2>/dev/null); do
   grep -q 'return NULL;' "$_f" || continue
   sed "${SEDI[@]}" 's/return NULL;/return QUuid();/g' "$_f"
@@ -3132,6 +3152,8 @@ done
 #     Both headers include only <cmath>. libstdc++ pulls <cstddef> and <algorithm> in behind it;
 #     libc++ does not, and is within its rights. Patching the SOURCE is what matters here: the
 #     keg's copy is this file, installed.
+#  UPSTREAM: NOT fixed. TobasFlightControl/tobas. Not macOS-specific -- it is a missing-include
+#     bug that any strict standard library exposes; libstdc++ only hides it. PR CANDIDATE.
 _d="$(_pkg_dir tobas_math)"
 if [ -n "$_d" ]; then
   _f="$_d/include/tobas_math/core.hpp"
@@ -3156,6 +3178,10 @@ fi
 #     <P>_LINK_LIBRARIES is the same list as ABSOLUTE PATHS -- pkg_check_modules has set it
 #     since CMake 3.6 -- so it needs no link_directories() (which a toolchain file cannot
 #     usefully provide anyway) and no brew prefix hard-coded here.
+#  UPSTREAM: NOT fixed. TobasFlightControl/tobas. Not macOS-specific either: the same -lgit2
+#     fails on any Linux where libgit2 lives outside the default search path (a /opt or ~/.local
+#     prefix, Nix, Spack). <P>_LINK_LIBRARIES is the documented variable for exactly this.
+#     PR CANDIDATE, same PR as tobas_math.
 for _pkg in tobas_git:LIBGIT2 tobas_ssh_authkey:LIBSSH; do
   _name="${_pkg%%:*}"; _pfx="${_pkg##*:}"
   _f="$(_pkg_cml "$_name")"
@@ -3174,6 +3200,10 @@ done
 #     and exits -- so it never runs OpenMP work that the duplicate could corrupt.
 #     Scoped to this one execute_process by extending its own `cmake -E env` list; nothing else
 #     in the build sees KMP_DUPLICATE_LIB_OK.
+#  UPSTREAM: NOT fixed. ros2/rosidl_buffer_backends. Arguably worth upstreaming -- any machine
+#     whose numpy links a second OpenMP hits it, which is the norm on macOS and happens on Linux
+#     with conda -- but it is a workaround for someone else's duplicate runtime, so it is the
+#     weakest of these as a PR. WEAK PR CANDIDATE.
 _f="$(_pkg_cml python3_torch_vendor)"
 if [ -n "$_f" ] && grep -q 'PYTHONNOUSERSITE=1' "$_f" && ! grep -q 'KMP_DUPLICATE_LIB_OK' "$_f"; then
   perl -0pi -e 's~^(\s*)"PYTHONNOUSERSITE=1"$~$1"PYTHONNOUSERSITE=1"\n$1"KMP_DUPLICATE_LIB_OK=TRUE"  # ci-omp-dup: torch libomp + openblas libomp~m' "$_f"
@@ -3191,6 +3221,10 @@ fi
 #     branch is taken and cannot compile. An upstream bug (the guard tests the wrong thing);
 #     worth a PR to yhirose/cpp-httplib. Until then, steer Apple to the plain-accept() branch,
 #     which is what httplib did on macOS before SOCK_CLOEXEC appeared in the SDK.
+#  UPSTREAM: NOT fixed. yhirose/cpp-httplib @master still has the bare `#elif defined
+#     SOCK_CLOEXEC` (httplib.h line 8272 as of 2027-01-01) and no open issue mentions accept4 or
+#     SOCK_CLOEXEC. This is the STRONGEST of the candidates: three-word diff, plainly a bug, and
+#     it breaks every macOS consumer on a recent SDK. PR CANDIDATE -> yhirose/cpp-httplib master.
 for _hl in "$(brew --prefix cpp-httplib 2>/dev/null)/include/httplib.h" /opt/homebrew/include/httplib.h; do
   [ -f "$_hl" ] || continue
   grep -q 'ci-apple-no-accept4' "$_hl" && continue

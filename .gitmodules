@@ -1237,7 +1237,14 @@
 [submodule "ros-perception/laser_filters"]
 	path = ros-perception/laser_filters
 	url = https://github.com/idesign0/id_laser_filters.git
-	branch = ros2
+	# ros2 -> rolling (2027-01-01). `ros2` is upstream's LEGACY branch, frozen at 2.0.10 since
+	# 2026-08-13; `rolling` is ros-perception/laser_filters' default and is actively maintained
+	# (last commit 2026-12-24). Building a 4-month-stale branch against Lyrical is what produced
+	# "'message_filters/subscriber.h' file not found" -- rolling has used .hpp for months.
+	# Nothing of ours is lost: our only commit on ros2 (afb3096f7, an __has_include shim for the
+	# tf2 .h/.hpp rename in box_filter.h and footprint_filter.h) exists on rolling as the plain
+	# <tf2/transform_datatypes.hpp> include, so the shim is redundant there.
+	branch = rolling
 [submodule "ros-perception/laser_geometry"]
 	path = ros-perception/laser_geometry
 	url = https://github.com/ros-perception/laser_geometry.git
