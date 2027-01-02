@@ -3355,8 +3355,20 @@ while IFS= read -r _f; do
     _lu_n=$((_lu_n+1))
     echo "  $(basename "$(dirname "$_f")"): removed the GNU --no-undefined / -z,defs link flags (${_f#$ROOT/})"
   fi
+# ci-grep-dashdash: the patterns start with '-', so an earlier version passed them after a
+# bare `--`. That ends OPTION parsing for the whole command line, so the `--include` that
+# followed was taken as a FILE operand and silently dropped ("--include=CMakeLists.txt: No
+# such file or directory"), leaving the search unfiltered. Lyrical run 53202837791 rewrote
+# 20-odd non-build files that way -- ci/skip-list.txt, .md/.rst docs, absl's CI shell
+# scripts, a gtsam .mk, two Android toolchains, a pangolin vcpkg .patch -- and mangled
+# ros2/rclcpp's rclcpp_components_register_node.cmake, which already guards the flag behind
+# check_cxx_compiler_flag and needed no help. None of it was fatal (the rclcpp rewrite
+# leaves check_cxx_compiler_flag("") -> true with a commented-out body, so the flag is still
+# not added), but the search has to stay inside CMakeLists.txt as intended. `-e PATTERN`
+# says "this is the pattern" without ending option parsing, and the filters now precede the
+# path so no grep flavour can read them as operands.
 done <<EOF
-$(_rgrep -rl -- '-Wl,--no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null; _rgrep -rl -- '-Wl,-no-undefined' "$ROOT" --include='CMakeLists.txt' 2>/dev/null; _rgrep -rl -- '-Wl,-z,defs' "$ROOT" --include='CMakeLists.txt' 2>/dev/null)
+$(_rgrep -rl --include='CMakeLists.txt' -e '-Wl,--no-undefined' "$ROOT" 2>/dev/null; _rgrep -rl --include='CMakeLists.txt' -e '-Wl,-no-undefined' "$ROOT" 2>/dev/null; _rgrep -rl --include='CMakeLists.txt' -e '-Wl,-z,defs' "$ROOT" 2>/dev/null)
 EOF
 [ "$_lu_n" -gt 0 ] && echo "  GNU-only link flags: $_lu_n CMakeLists.txt adjusted"
 

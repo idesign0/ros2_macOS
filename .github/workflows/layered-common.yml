@@ -340,8 +340,17 @@ jobs:
           cat ci/shards/base_1.txt ci/shards/base_2a.txt ci/shards/base_2b.txt ci/shards/dom_*.txt \
             2>/dev/null | grep -vE '^\s*#|^\s*$' | sort -u > /tmp/cov_sharded.txt
           grep -vE '^\s*#|^\s*$' ci/skip-list.txt | sort -u > /tmp/cov_skipped.txt
-          comm -23 /tmp/cov_all.txt /tmp/cov_sharded.txt | comm -23 - /tmp/cov_skipped.txt > /tmp/cov_missing.txt
-          n=$(wc -l < /tmp/cov_missing.txt | tr -d ' ')
+          mkdir -p /tmp/covgap
+          comm -23 /tmp/cov_all.txt /tmp/cov_sharded.txt | comm -23 - /tmp/cov_skipped.txt > /tmp/covgap/cov_missing.txt
+          # ci-covgap-paths: a bare name does not say which shard a package belongs in, and
+          # half of the 57 this step found on lyrical run 53202837791 could not be placed
+          # from the name alone (canopen_*, executorch_*, tuw_*, example_library, ...).
+          # colcon already knows the path, which IS the domain, so carry it: the gap list
+          # then places itself.
+          awk -F'\t' 'NR==FNR{want[$1]=1; next} want[$1]{print $1 "\t" $2}' \
+            /tmp/covgap/cov_missing.txt /tmp/colcon_pkgs.tsv | sort > /tmp/covgap/cov_missing_paths.tsv
+          cp /tmp/covgap/cov_missing.txt /tmp/cov_missing.txt
+          n=$(wc -l < /tmp/covgap/cov_missing.txt | tr -d ' ')
           echo "packages: $(wc -l < /tmp/cov_all.txt | tr -d ' ')  sharded: $(wc -l < /tmp/cov_sharded.txt | tr -d ' ')  skipped: $(wc -l < /tmp/cov_skipped.txt | tr -d ' ')  unassigned: $n"
           {
             echo "### Shard coverage"
@@ -359,9 +368,9 @@ jobs:
               echo
               echo 'Add each to a `ci/shards/*.txt` file or to `ci/skip-list.txt`. The `package` job will refuse to build the keg until this is empty.'
               echo
-              echo '```'
-              cat /tmp/cov_missing.txt
-              echo '```'
+              echo '| package | path |'
+              echo '| --- | --- |'
+              awk -F'\t' '{printf "| `%s` | `%s` |\n", $1, $2}' /tmp/covgap/cov_missing_paths.tsv
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "shard coverage OK"
@@ -371,7 +380,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shard-coverage-gap
-          path: /tmp/cov_missing.txt
+          # A directory, so the artifact carries both the plain name list (which the
+          # `package` gate reads as /tmp/cov/cov_missing.txt, unchanged) and the
+          # name<TAB>path table that says where each one lives.
+          path: /tmp/covgap
           if-no-files-found: ignore
 
       - name: Download gz-install (protobuf + gz, built in the gz job)

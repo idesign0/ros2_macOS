@@ -86,11 +86,60 @@ runs:
         # These fetches are network-bound, not CPU-bound, so oversubscribing the 8-core runner
         # is the cheap half of the fix; the real one is to stop every domain job checking out
         # every submodule, which needs its own change and a test dispatch (see TODO).
+        # Splits the submodules that are still missing into $blocking (a real failure) and
+        # $tolerated (hosts the long note below says to forgive). Factored out of the verdict
+        # code so the retry loop can ask the same question after EVERY attempt instead of only
+        # after the last one. Runs under the step's `-e -o pipefail`; turns both off while it
+        # works -- a missing .gitmodules or an awk with no match must not end the step -- and
+        # puts them back before returning.
+        blocking=""; tolerated=""
+        _classify_missing() {
+          set +e +o pipefail
+          blocking=""; tolerated=""
+          local decl gm base key val name url missing p u
+          decl=$(mktemp)
+          while IFS= read -r gm; do
+            base=$(dirname "${gm#./}"); [ "$base" = "." ] && base=""
+            git config --file "$gm" --get-regexp '^submodule\..*\.path$' 2>/dev/null |
+              while read -r key val; do
+                name=${key#submodule.}; name=${name%.path}
+                url=$(git config --file "$gm" --get "submodule.${name}.url" 2>/dev/null)
+                if [ -n "$base" ]; then printf '%s/%s\t%s\n' "$base" "$val" "$url"
+                else printf '%s\t%s\n' "$val" "$url"; fi
+              done
+          done < <(find . -name .gitmodules -not -path './.git/*') > "$decl"
+          missing=$(git submodule status --recursive 2>/dev/null | awk '/^-/{print $2}')
+          for p in $missing; do
+            u=$(awk -F'\t' -v p="$p" '$1==p{print $2; exit}' "$decl")
+            case "$u" in
+              *forge.etsi.org*|*git.code.sf.net*) tolerated="$tolerated $p" ;;
+              *)                                  blocking="$blocking $p" ;;
+            esac
+          done
+          rm -f "$decl"
+          set -e -o pipefail
+          return 0
+        }
+
         ok=0; force=""
         for n in 1 2 3 4 5 6; do
           if git submodule update --init --recursive --jobs 24 $force; then ok=1; break; fi
           # A failed checkout leaves files behind; force the next checkout over them.
           force="--force"
+          # ci-submodule-fast-outage: a host that is down for good does not get five more
+          # full passes. git.code.sf.net has been answering "repository not found" for every
+          # sf.net repo since 2026-12-11, so ecal's nested thirdparty/qwt/qwt can never be
+          # fetched and `git submodule update` can never return 0 -- yet the loop kept
+          # retrying it. Measured on lyrical run 53202837791 base-1: attempt 1 took 22 min
+          # and attempts 2-6 added 23 min of pure waste, in EVERY one of the ~25 jobs of the
+          # run. Classify first: retry only while something that is NOT a known-dead host is
+          # still missing, and otherwise drop straight through to the verdict below, which
+          # already knows how to warn and continue.
+          _classify_missing
+          if [ -z "$blocking" ]; then
+            echo "submodule update attempt $n failed, but every submodule still missing is on a tolerated host -- not retrying"
+            break
+          fi
           echo "submodule update attempt $n failed (transient); retrying in $((n*20))s…"
           git submodule sync --recursive || true
           sleep $((n*20))
@@ -119,28 +168,8 @@ runs:
         # every humble-devel domain job that started during it -- fleet, micro_ros, middleware,
         # eclipse-iceoryx -- although ecal is in ci/skip-list.txt on every branch and nothing
         # built uses qwt.
-        decl=$(mktemp)
-        while IFS= read -r gm; do
-          base=$(dirname "${gm#./}"); [ "$base" = "." ] && base=""
-          git config --file "$gm" --get-regexp '^submodule\..*\.path$' 2>/dev/null |
-            while read -r key val; do
-              name=${key#submodule.}; name=${name%.path}
-              url=$(git config --file "$gm" --get "submodule.${name}.url" 2>/dev/null)
-              if [ -n "$base" ]; then printf '%s/%s\t%s\n' "$base" "$val" "$url"
-              else printf '%s\t%s\n' "$val" "$url"; fi
-            done
-        done < <(find . -name .gitmodules -not -path './.git/*') > "$decl"
-
-        missing=$(git submodule status --recursive 2>/dev/null | awk '/^-/{print $2}')
-        blocking=""
-        tolerated=""
-        for p in $missing; do
-          u=$(awk -F'\t' -v p="$p" '$1==p{print $2; exit}' "$decl")
-          case "$u" in
-            *forge.etsi.org*|*git.code.sf.net*) tolerated="$tolerated $p" ;;
-            *)                blocking="$blocking $p" ;;
-          esac
-        done
+        # $blocking / $tolerated are already set: the loop classified after its last failed
+        # attempt, which is the state of the tree right now.
 
         if [ -n "$blocking" ]; then
           echo "::error::submodule update failed after 6 attempts; missing submodules not attributable to forge.etsi.org / git.code.sf.net:"
